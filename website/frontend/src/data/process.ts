@@ -16,6 +16,8 @@ export interface ProcessStep {
 
 export const processData: ProcessStep[] = [
   {
+    number: '01',
+    duration: '1-2 Weeks',
     phase: 'DISCOVER',
     title: 'Understand your business & goals',
     summary: 'Deep-dive alignment on your vision, technical specs, competitive positioning, and target metrics.',
@@ -39,6 +41,8 @@ export const processData: ProcessStep[] = [
     }
   },
   {
+    number: '02',
+    duration: '1-2 Weeks',
     phase: 'STRATEGIZE',
     title: 'Plan the right approach',
     summary: 'Crafting the narrative spine, visual direction, technical stack selection, and feature roadmap.',
@@ -62,6 +66,8 @@ export const processData: ProcessStep[] = [
     }
   },
   {
+    number: '03',
+    duration: '2-3 Weeks',
     phase: 'DESIGN',
     title: 'Create intuitive experiences',
     summary: 'High-fidelity UI screens, interactive 3D elements, tokenized design systems, and micro-animations.',
@@ -85,6 +91,8 @@ export const processData: ProcessStep[] = [
     }
   },
   {
+    number: '04',
+    duration: '3-5 Weeks',
     phase: 'BUILD',
     title: 'Develop with precision',
     summary: 'Clean Next.js & React code, GSAP ScrollTrigger scrollytelling, Lenis smooth scroll, and API integrations.',
@@ -108,6 +116,8 @@ export const processData: ProcessStep[] = [
     }
   },
   {
+    number: '05',
+    duration: 'Ongoing',
     phase: 'LAUNCH & GROW',
     title: 'Launch, optimize & scale',
     summary: 'Deployment to edge CDNs, SEO indexation, CRO analytics monitoring, and continuous scaling.',

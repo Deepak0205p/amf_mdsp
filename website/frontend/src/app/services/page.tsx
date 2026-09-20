@@ -27,10 +27,10 @@ const categories: {
   short: string;
   icon: LucideIcon;
 }[] = [
-  { id: 'ALL', label: 'All Capabilities',icon: Layers },
-  { id: 'BUILD', label: 'Engineering & Apps',icon: Layers },
-  { id: 'AI', label: 'AI & Autonomous Agents',icon: Cpu },
-  { id: 'CREATE', label: 'Design & Visual Systems',icon: Palette },
+  { id: 'ALL', label: 'All Capabilities', short: 'ALL', icon: Layers },
+  { id: 'BUILD', label: 'Engineering & Apps', short: 'ENG', icon: Layers },
+  { id: 'AI', label: 'AI & Autonomous Agents', short: 'AI', icon: Cpu },
+  { id: 'CREATE', label: 'Design & Visual Systems', short: 'DES', icon: Palette },
 ];
 
 export default function ServicesOverviewPage() {
