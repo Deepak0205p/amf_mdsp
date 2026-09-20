@@ -1,0 +1,107 @@
+'use client';
+
+import React from 'react';
+import Image from 'next/image';
+import { agencyData } from '@/data/agency';
+import { teamData, careersData } from '@/data/team';
+import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
+import { Button } from '@/components/ui/Button';
+import { FinalCTA } from '@/components/home/FinalCTA';
+import { Sparkles, ArrowRight, Code2, Cpu, Palette, Award, ShieldCheck, Globe, Users, Terminal, Zap, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+export default function AboutPage() {
+  return (
+    <div className="pt-28 pb-16 relative bg-[#08090b] ambient-glow-top overflow-hidden min-h-screen">
+      {/* Blueprint Grid Overlay */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
+
+      {/* Ambient Spotlight */}
+      <div className="absolute top-28 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-blue-900/10 rounded-full blur-[180px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+        
+        {/* Story & Mission Hero */}
+        <ScrollReveal className="text-center max-w-4xl mx-auto space-y-6">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
+            Pioneering Next-Gen <br />
+            <span className="text-white underline decoration-white/30 underline-offset-8">
+              Digital Craft
+            </span>
+          </h1>
+
+          <p className="text-lg sm:text-2xl text-paper-400 max-w-3xl mx-auto leading-relaxed font-normal">
+            Founded in 2026, Amber Flow is an independent creative studio operating at the intersection of high-end design, hardware-accelerated engineering, and autonomous AI systems
+          </p>
+        </ScrollReveal>
+
+        {/* Mission & Values Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <motion.div
+            whileHover={{ y: -4 }}
+            className="spotlight-card specular-border-t p-8 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4 shadow-2xl relative overflow-hidden"
+          >
+            
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Moving Ambitious Brands Forward
+            </h2>
+            <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed font-normal">
+              We believe static websites and generic software templates are relics of the past. Our mission is to engineer high-performance, scrollytelling web applications and autonomous AI systems that transform how category leaders communicate.
+            </p>
+          </motion.div>
+
+          <motion.div
+            whileHover={{ y: -4 }}
+            className="spotlight-card specular-border-t p-8 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4 shadow-2xl relative overflow-hidden"
+          >
+            
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Uncompromising Precision
+            </h2>
+            <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed font-normal">
+              We refuse low-effort defaults. Every pixel, motion curve, vector logo, and database query is crafted with care by senior specialists who take pride in their craft.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Leadership Team */}
+        <div className="space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight uppercase">
+              Meet our team
+            </h2>
+            <p className="text-xs text-foreground/50 font-mono">Specialists in Web apps, WebGL motion, AI agent systems, and brand strategy</p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:flex-nowrap justify-center gap-6">
+            {teamData.map((member) => (
+              <motion.div
+                key={member.name}
+                whileHover={{ y: -6 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+                className="group spotlight-card specular-border-t p-6 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4 text-center shadow-xl relative overflow-hidden w-full sm:w-[calc(25%-12px)] min-w-[220px]"
+              >
+                <div className="relative w-28 h-28 mx-auto rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                  <Image src={member.avatar} alt={member.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="112px" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-white group-hover:text-white/80 transition-colors">{member.name}</h3>
+                  <p className="text-xs font-mono font-semibold text-[#a1a1aa] mt-0.5">{member.role}</p>
+                </div>
+                <p className="text-xs text-[#a1a1aa] leading-relaxed font-normal">{member.bio}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        
+        <div className="pt-6">
+          <FinalCTA />
+        </div>
+
+      </div>
+    </div>
+  );
+}
+

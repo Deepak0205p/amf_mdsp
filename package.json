@@ -1,0 +1,17 @@
+{
+  "name": "digital-creative-agency-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "website/frontend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=website/frontend && node copy-out.js",
+    "start": "npm run start --workspace=website/frontend",
+    "dev": "npm run dev --workspace=website/frontend",
+    "lint": "npm run lint --workspace=website/frontend"
+  },
+  "dependencies": {
+    "@next/swc-win32-x64-msvc": "^16.3.5"
+  }
+}

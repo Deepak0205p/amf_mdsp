@@ -1,0 +1,61 @@
+import type { Metadata } from 'next';
+import { Inter, JetBrains_Mono } from 'next/font/google';
+import './globals.css';
+import { ThemeProvider } from '@/components/ui/ThemeProvider';
+import { SmoothScrollProvider } from '@/components/layout/SmoothScrollProvider';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { CustomCursor } from '@/components/ui/CustomCursor';
+import { GrainOverlay } from '@/components/ui/GrainOverlay';
+import { LoadingScreen } from '@/components/ui/LoadingScreen';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', weight: ['400', '500', '600', '700'] });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
+
+export const metadata: Metadata = {
+  title: {
+    default: 'AMBER FLOW — Creative Technology Studio',
+    template: '%s | AMBER FLOW',
+  },
+  description:
+    'Award-caliber studio portfolio. We engineer scrollytelling web apps, autonomous AI workflows, and category-defining digital flagships.',
+  keywords: [
+    'Digital Creative Agency',
+    'Next.js Studio',
+    'Brutalist Web Design',
+    'AI Agents Studio',
+    'WebGL Scrollytelling',
+    'Creative Technology',
+  ],
+  authors: [{ name: 'Amber Flow Studio' }],
+  openGraph: {
+    title: 'AMBER FLOW — Creative Technology Studio',
+    description: 'Award-caliber studio portfolio site.',
+    url: 'https://amberflow.studio',
+    siteName: 'AMBER FLOW',
+    type: 'website',
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={`dark ${inter.variable} ${mono.variable}`}>
+      <body className="bg-[#09090b] text-[#fafafa] font-sans min-h-screen flex flex-col antialiased selection:bg-[#fafafa]/15 selection:text-[#fafafa]">
+        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
+          <SmoothScrollProvider>
+            <LoadingScreen />
+            <GrainOverlay />
+            <CustomCursor />
+            <Navbar />
+            <main className="flex-grow">{children}</main>
+            <Footer />
+          </SmoothScrollProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

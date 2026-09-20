@@ -1,0 +1,5 @@
+services:
+  - type: static
+    name: digital-creative-agency
+    buildCommand: npm run build
+    publishDir: out
