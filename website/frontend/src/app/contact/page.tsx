@@ -22,6 +22,7 @@ import {
   Bot,
   Layers,
   HelpCircle,
+  Loader2,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -43,10 +44,12 @@ export default function ContactPage() {
   });
   const [phoneError, setPhoneError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const phoneRegex = /^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{6,15}$/;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!formData.phone.trim()) {
@@ -60,13 +63,38 @@ export default function ContactPage() {
     }
 
     setPhoneError('');
-    playSound('success');
-    setSubmitted(true);
-    confetti({
-      particleCount: 120,
-      spread: 75,
-      origin: { y: 0.6 },
-    });
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/submit-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sheetName: 'call',
+          ...formData,
+        }),
+      });
+
+      const resData = await response.json();
+
+      if (!response.ok) {
+        throw new Error(resData.error || 'Failed to submit message. Please try again.');
+      }
+
+      playSound('success');
+      setSubmitted(true);
+      confetti({
+        particleCount: 120,
+        spread: 75,
+        origin: { y: 0.6 },
+      });
+    } catch (err: any) {
+      console.error(err);
+      setSubmitError(err.message || 'Something went wrong. Please check your connection and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -248,11 +276,26 @@ export default function ContactPage() {
                   />
                 </div>
 
+                {/* Error Banner */}
+                {submitError && (
+                  <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-mono">
+                    {submitError}
+                  </div>
+                )}
+
                 {/* Form Footer */}
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  
-                  <Button type="submit" variant="primary" size="md">
-                    Send Message <Send className="w-4 h-4 ml-1" />
+                  <div />
+                  <Button type="submit" variant="primary" size="md" disabled={isSubmitting}>
+                    {isSubmitting ? (
+                      <>
+                        Submitting... <Loader2 className="w-4 h-4 ml-1 animate-spin" />
+                      </>
+                    ) : (
+                      <>
+                        Send Message <Send className="w-4 h-4 ml-1" />
+                      </>
+                    )}
                   </Button>
                 </div>
               </form>

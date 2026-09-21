@@ -29,6 +29,7 @@ import {
   Bot,
   PenTool,
   SlidersHorizontal,
+  Loader2,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -151,14 +152,42 @@ export default function StartProjectPage() {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const onSubmit = () => {
-    playSound('success');
-    setSubmitted(true);
-    confetti({
-      particleCount: 140,
-      spread: 80,
-      origin: { y: 0.6 },
-    });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+
+  const onSubmit = async () => {
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/submit-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sheetName: 'project',
+          ...formData,
+        }),
+      });
+
+      const resData = await response.json();
+
+      if (!response.ok) {
+        throw new Error(resData.error || 'Failed to submit brief. Please try again.');
+      }
+
+      playSound('success');
+      setSubmitted(true);
+      confetti({
+        particleCount: 140,
+        spread: 80,
+        origin: { y: 0.6 },
+      });
+    } catch (err: any) {
+      console.error(err);
+      setSubmitError(err.message || 'Something went wrong. Please check your connection and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -296,7 +325,18 @@ export default function StartProjectPage() {
                 </div>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)}>
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                onKeyDown={(e) => {
+                  // Prevent Enter key in text inputs from submitting form early
+                  if (e.key === 'Enter' && (e.target as HTMLElement).tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                    if (currentStep < 5) {
+                      nextStep();
+                    }
+                  }
+                }}
+              >
                 <AnimatePresence mode="wait">
                   
                   {/* STEP 1: Contact Info */}
@@ -767,13 +807,21 @@ export default function StartProjectPage() {
 
                 </AnimatePresence>
 
+                {/* Error Banner */}
+                {submitError && (
+                  <div className="mt-4 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-mono">
+                    {submitError}
+                  </div>
+                )}
+
                 {/* Wizard Nav Controls */}
                 <div className="mt-8 pt-5 border-t border-[#24262d] flex items-center justify-between">
                   {currentStep > 1 ? (
                     <button
                       type="button"
                       onClick={prevStep}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-foreground/60 hover:text-white p-2 rounded-lg transition-colors"
+                      disabled={isSubmitting}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-foreground/60 hover:text-white p-2 rounded-lg transition-colors disabled:opacity-50"
                     >
                       <ArrowLeft className="w-4 h-4" /> Back
                     </button>
@@ -784,8 +832,16 @@ export default function StartProjectPage() {
                       Next Step <ArrowRight className="w-4 h-4 ml-1" />
                     </Button>
                   ) : (
-                    <Button type="submit" variant="primary" size="md">
-                      Submit Brief <Send className="w-4 h-4 ml-1" />
+                    <Button type="submit" variant="primary" size="md" disabled={isSubmitting}>
+                      {isSubmitting ? (
+                        <>
+                          Submitting Brief... <Loader2 className="w-4 h-4 ml-1 animate-spin" />
+                        </>
+                      ) : (
+                        <>
+                          Submit Brief <Send className="w-4 h-4 ml-1" />
+                        </>
+                      )}
                     </Button>
                   )}
                 </div>
