@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 import { playSound } from '@/lib/sound';
+import { submitLeadToSheet } from '@/lib/submitLead';
 import confetti from 'canvas-confetti';
 import {
   Mail,
@@ -67,20 +68,10 @@ export default function ContactPage() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/submit-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sheetName: 'call',
-          ...formData,
-        }),
+      await submitLeadToSheet({
+        sheetName: 'call',
+        ...formData,
       });
-
-      const resData = await response.json();
-
-      if (!response.ok) {
-        throw new Error(resData.error || 'Failed to submit message. Please try again.');
-      }
 
       playSound('success');
       setSubmitted(true);

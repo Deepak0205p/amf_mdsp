@@ -8,6 +8,7 @@ import { onboardingFormSchema, OnboardingFormData } from '@/lib/validations';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 import { playSound } from '@/lib/sound';
+import { submitLeadToSheet } from '@/lib/submitLead';
 import {
   CheckCircle2,
   ArrowRight,
@@ -160,20 +161,10 @@ export default function StartProjectPage() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/submit-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sheetName: 'project',
-          ...formData,
-        }),
+      await submitLeadToSheet({
+        sheetName: 'project',
+        ...formData,
       });
-
-      const resData = await response.json();
-
-      if (!response.ok) {
-        throw new Error(resData.error || 'Failed to submit brief. Please try again.');
-      }
 
       playSound('success');
       setSubmitted(true);
