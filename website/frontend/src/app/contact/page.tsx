@@ -66,17 +66,15 @@ export default function ContactPage() {
         
         {/* Header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-[10px] font-mono font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-white/20 bg-white/[0.05] text-white">
-            DIRECT COMMUNICATION
-          </span>
+          
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
             Let's Talk <br />
             <span className="text-white underline decoration-white/30 underline-offset-8">
-              Possibilities.
+              Possibilities
             </span>
           </h1>
           <p className="text-base sm:text-lg text-paper-400 font-normal leading-relaxed max-w-xl mx-auto">
-            Whether you have a fully scoped project or need exploratory consultation on WebGL, Next.js, or AI agents — our directors are here.
+            Whether you have a fully scoped project or need exploratory consultation on WebGL, Next.js, or AI agents we are here.
           </p>
         </ScrollReveal>
 
@@ -139,13 +137,13 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <h2 className="text-2xl font-extrabold text-white tracking-tight">Send a Direct Message</h2>
-                  <p className="text-xs text-foreground/50 mt-1">Guaranteed personal response from a founder in less than 24 hours.</p>
+                  
                 </div>
 
                 {/* Interactive Topic Selector */}
                 <div className="space-y-2">
                   <label className="block text-xs font-mono font-semibold text-white uppercase">
-                    Select Inquiry Domain *
+                    Inquiry Domain
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     {topics.map((top) => {
@@ -180,7 +178,7 @@ export default function ContactPage() {
                 {/* Name & Email Fields */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Your Name *</label>
+                    <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Your Name</label>
                     <input
                       type="text"
                       required
@@ -192,7 +190,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Your Email *</label>
+                    <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Your Email</label>
                     <input
                       type="email"
                       required
@@ -206,7 +204,7 @@ export default function ContactPage() {
 
                 {/* Phone / WhatsApp Field */}
                 <div>
-                  <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Direct Phone / WhatsApp (Optional)</label>
+                  <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Direct Phone / WhatsApp</label>
                   <input
                     type="text"
                     value={formData.phone}
@@ -218,7 +216,7 @@ export default function ContactPage() {
 
                 {/* Message Field */}
                 <div>
-                  <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Message / Project Details *</label>
+                  <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Message</label>
                   <textarea
                     required
                     rows={4}
@@ -231,84 +229,14 @@ export default function ContactPage() {
 
                 {/* Form Footer */}
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 text-xs font-mono text-foreground/50">
-                    <ShieldCheck className="w-4 h-4 text-white" />
-                    <span>Strict 100% NDA Protection</span>
-                  </div>
+                  
                   <Button type="submit" variant="primary" size="md">
                     Send Message <Send className="w-4 h-4 ml-1" />
                   </Button>
                 </div>
               </form>
             )}
-          </div>
-
-          {/* Quick Direct Channels & Project Wizard Prompt */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            
-            {/* Direct Emails Card */}
-            <div className="p-6 rounded-2xl bg-[#141519] border border-[#24262d] space-y-3">
-              <span className="text-[10px] font-mono tracking-widest text-[#71717a] uppercase block">
-                DIRECT INBOX
-              </span>
-              <a
-                href="mailto:deepakspatel.dev@gmail.com"
-                className="flex items-center justify-between text-xs font-mono text-white hover:text-white/80 transition-colors group"
-              >
-                <span className="truncate">deepakspatel.dev@gmail.com</span>
-                <ArrowRight className="w-3.5 h-3.5 text-foreground/40 group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="mailto:pawankumar.61214@gmail.com"
-                className="flex items-center justify-between text-xs font-mono text-white hover:text-white/80 transition-colors group"
-              >
-                <span className="truncate">pawankumar.61214@gmail.com</span>
-                <ArrowRight className="w-3.5 h-3.5 text-foreground/40 group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="mailto:amanyadav7046302@gmail.com"
-                className="flex items-center justify-between text-xs font-mono text-white hover:text-white/80 transition-colors group"
-              >
-                <span className="truncate">amanyadav7046302@gmail.com</span>
-                <ArrowRight className="w-3.5 h-3.5 text-foreground/40 group-hover:translate-x-1 transition-transform" />
-              </a>
-            </div>
-
-            {/* Fast-Track Wizard Card */}
-            <div className="p-6 rounded-2xl bg-[#141519] border border-[#24262d] flex flex-col justify-between space-y-3">
-              <div className="space-y-1">
-                <span className="text-[10px] font-mono tracking-widest text-[#71717a] uppercase block flex items-center gap-1.5">
-                  <Zap className="w-3 h-3 text-white" /> NEED INSTANT PRICING?
-                </span>
-                <h3 className="text-sm font-bold text-white">
-                  Use our 5-Step Project Wizard
-                </h3>
-                <p className="text-xs text-[#a1a1aa] font-normal">
-                  Select capabilities, set your target budget in INR, and get a roadmap quote.
-                </p>
-              </div>
-              <Button href="/start-project" variant="secondary" size="sm" className="w-full justify-center">
-                Launch Project Wizard <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-              </Button>
-            </div>
-
-          </div>
-
-          {/* Studio Presence */}
-          <div className="p-6 rounded-2xl bg-[#141519] border border-[#24262d] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-            <div className="flex items-center gap-3">
-              <div className="w-2.5 h-2.5 rounded-full bg-white animate-pulse shrink-0" />
-              <div className="text-left">
-                <span className="font-bold text-white block">AMBER FLOW DIGITAL STUDIO</span>
-                <span className="text-[#a1a1aa] text-[11px]">INDIA • GLOBAL REMOTE COLLABORATION</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 text-[#71717a] text-[11px]">
-              <Clock className="w-3.5 h-3.5" />
-              <span>Typical Response Time: &lt; 2 Hours</span>
-            </div>
-          </div>
-
+          </div> 
         </div>
 
       </div>
