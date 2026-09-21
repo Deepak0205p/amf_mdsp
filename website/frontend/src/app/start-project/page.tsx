@@ -235,23 +235,84 @@ export default function StartProjectPage() {
           <div className="p-6 sm:p-10 rounded-3xl bg-[#141519] border border-[#24262d] shadow-2xl relative">
             {submitted ? (
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="text-center py-12 space-y-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="text-center py-6 sm:py-10 space-y-7"
               >
-                <div className="w-20 h-20 rounded-2xl bg-white/[0.05] border border-white/20 text-white flex items-center justify-center mx-auto">
-                  <Sparkles className="w-10 h-10" />
+                {/* Redesigned Animated Verified Badge */}
+                <div className="relative w-24 h-24 mx-auto flex items-center justify-center">
+                  <div className="absolute inset-0 rounded-full bg-emerald-500/15 blur-2xl animate-pulse" />
+                  <div
+                    className="absolute inset-0 rounded-full border border-dashed border-emerald-500/30 animate-spin"
+                    style={{ animationDuration: '24s' }}
+                  />
+                  <div className="relative w-20 h-20 rounded-full bg-gradient-to-b from-[#18201a] to-[#0f1311] border border-emerald-400/40 flex items-center justify-center shadow-[0_0_35px_rgba(52,211,153,0.2)]">
+                    <CheckCircle2 className="w-9 h-9 text-emerald-400" />
+                  </div>
                 </div>
-                <h2 className="text-3xl font-extrabold text-white uppercase tracking-tight">Project Brief Received!</h2>
-                <p className="text-sm text-foreground/70 max-w-md mx-auto leading-relaxed">
-                  Thank you <strong className="text-white">{formData.fullName}</strong>. Our technical director has received your brief for <strong className="text-white">{formData.companyName}</strong> and will email your roadmap & quote within 24 hours.
-                </p>
-                <div className="pt-4 flex justify-center gap-4">
-                  <Button href="/" variant="primary">
+
+                {/* Status Capsule */}
+                <div className="flex justify-center">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-mono tracking-widest uppercase">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                    BRIEF DISPATCHED TO DIRECTORS
+                  </span>
+                </div>
+
+                {/* Headline & Thank You */}
+                <div className="space-y-2">
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">
+                    Project Brief Received
+                  </h2>
+                  <p className="text-sm text-foreground/75 max-w-lg mx-auto leading-relaxed">
+                    Thank you <strong className="text-white">{formData.fullName || 'there'}</strong>. We have securely logged the brief for{' '}
+                    <strong className="text-white">{formData.companyName || 'your organization'}</strong>.
+                  </p>
+                </div>
+
+                {/* Snapshot Card of Submitted Brief */}
+                <div className="p-5 rounded-2xl bg-white/[0.03] border border-[#24262d] max-w-lg mx-auto text-left space-y-3 font-mono text-xs">
+                  <div className="flex items-center justify-between border-b border-[#24262d] pb-2.5">
+                    <span className="text-[#71717a] text-[11px] uppercase tracking-wider">RESPONSE WINDOW</span>
+                    <span className="text-white font-bold">&lt; 24 Hours</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 pt-1">
+                    <div>
+                      <span className="text-[#71717a] text-[10px] uppercase block">SERVICES</span>
+                      <span className="text-white font-medium truncate block">
+                        {formData.services?.length ? `${formData.services.length} Capabilities` : 'General Scope'}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[#71717a] text-[10px] uppercase block">TARGET BUDGET</span>
+                      <span className="text-emerald-400 font-bold truncate block">
+                        {formData.budgetRange || 'Bespoke Quote'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* What Happens Next Checklist */}
+                <div className="max-w-md mx-auto text-left space-y-2 text-xs font-mono text-foreground/70">
+                  <span className="text-[10px] text-[#71717a] uppercase tracking-widest block">Next Steps</span>
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                    <span>Technical feasibility & architecture review</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                    <span>Milestone proposal & squad allocation sent via email</span>
+                  </div>
+                </div>
+
+                {/* CTAs */}
+                <div className="pt-2 flex flex-col sm:flex-row justify-center gap-3.5 max-w-sm mx-auto">
+                  <Button href="/" variant="primary" className="w-full sm:w-auto">
                     Return to Home
                   </Button>
-                  <Button href="/services" variant="secondary">
-                    View Services
+                  <Button href="/services" variant="secondary" className="w-full sm:w-auto">
+                    Explore Services
                   </Button>
                 </div>
               </motion.div>
