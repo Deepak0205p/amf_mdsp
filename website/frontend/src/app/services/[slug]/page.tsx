@@ -1,29 +1,13 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import { servicesData } from '@/data/services';
-import { projectsData } from '@/data/projects';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 import { FinalCTA } from '@/components/home/FinalCTA';
 // Animated tech stack showcase
 import { TechStackShowcase } from '@/components/services/TechStackShowcase';
 import { ServiceFAQ } from '@/components/services/ServiceFAQ';
-import {
-  CheckCircle2,
-  ArrowRight,
-  HelpCircle,
-  Code2,
-  Layers,
-  Cpu,
-  Palette,
-  Terminal,
-  Zap,
-  Sparkles,
-  ArrowUpRight,
-  ShieldCheck,
-  TrendingUp,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface ServicePageProps {
   params: Promise<{
@@ -40,10 +24,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ServicePageProps) {
   const { slug } = await params;
   const service = servicesData.find((s) => s.slug === slug);
-  if (!service) return { title: 'Service Not Found | AMBER FLOW' };
+  if (!service) return { title: 'Amber Flow' };
 
   return {
-    title: `${service.title} | AMBER FLOW`,
+    title: 'Amber Flow',
     description: service.tagline,
   };
 }
@@ -55,14 +39,6 @@ export default async function IndividualServicePage({ params }: ServicePageProps
   if (!service) {
     notFound();
   }
-
-  // Related projects
-  const relatedProjects = projectsData.filter(
-    (p) =>
-      (service.category === 'BUILD' && (p.category === 'Websites' || p.category === 'Apps')) ||
-      (service.category === 'AI' && p.category === 'AI Solutions') ||
-      (service.category === 'CREATE' && (p.category === 'Branding' || p.category === 'UI/UX' || p.category === 'Video'))
-  ).slice(0, 2);
 
   const categoryColor =
     service.category === 'BUILD'
@@ -94,9 +70,6 @@ export default async function IndividualServicePage({ params }: ServicePageProps
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <Button href="/start-project" variant="primary" size="lg">
               Book {service.title} <ArrowRight className="w-4 h-4 ml-1" />
-            </Button>
-            <Button href="/work" variant="secondary" size="lg">
-              Projects
             </Button>
           </div>
         </ScrollReveal>
@@ -149,9 +122,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
                   className="group py-3 first:pt-0 last:pb-0 transition-colors"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="font-mono text-xs text-[#a1a1aa] group-hover:text-white transition-colors pt-0.5 tabular-nums">
-                      0{idx + 1}
-                    </span>
+                    <span className="w-2 h-2 rounded-full bg-white/70 group-hover:bg-white group-hover:scale-125 transition-all mt-1.5 flex-shrink-0" />
                     <div className="space-y-0.5 flex-1">
                       <h4 className="text-sm font-semibold text-white tracking-tight group-hover:text-white transition-colors">
                         {item.title}
@@ -195,44 +166,6 @@ export default async function IndividualServicePage({ params }: ServicePageProps
 
         {/* Technologies & Tools Showcase */}
         <TechStackShowcase technologies={service.technologies} />
-
-        {/* Related Case Studies */}
-        {relatedProjects.length > 0 && (
-          <div className="space-y-8">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase">
-                  Related Case Studies
-                </h2>
-              </div>
-              <Button href="/work" variant="secondary" size="sm">
-                All Case Studies <ArrowRight className="w-3.5 h-3.5 ml-1" />
-              </Button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {relatedProjects.map((p) => (
-                <div key={p.slug} className="group p-6 rounded-2xl bg-[#141519] border border-[#24262d] hover:border-white/40 transition-all duration-300 space-y-4 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-white">{p.client}</span>
-                      <span className="text-[10px] font-mono text-foreground/40">{p.year}</span>
-                    </div>
-                    <h3 className="text-xl font-bold text-white group-hover:text-white/80 transition-colors">{p.title}</h3>
-                    <p className="text-xs text-[#a1a1aa] leading-relaxed line-clamp-2">{p.description}</p>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#24262d] flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-emerald-400">{p.metrics[0]?.value}</span>
-                    <Link href={`/work/${p.slug}`} className="inline-flex items-center gap-1 text-xs font-bold text-white hover:text-[#a1a1aa] transition-colors">
-                      View Case Study <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* FAQs */}
         <ServiceFAQ faqs={service.faqs} />

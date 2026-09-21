@@ -23,13 +23,13 @@ export function Footer() {
           <div className="md:col-span-3">
             <span className="metadata-sublabel text-[#a1a1aa] block mb-4">NAVIGATION</span>
             <ul className="space-y-2.5">
-              {['HOME', 'SERVICES', 'WORK', 'ABOUT', 'PROCESS', 'INSIGHTS'].map((link) => (
+              {['HOME', 'SERVICES', 'ABOUT', 'PROCESS'].map((link) => (
                 <li key={link}>
                   <Link
                     href={link === 'HOME' ? '/' : `/${link.toLowerCase()}`}
                     className="text-[11px] font-mono uppercase tracking-[0.15em] text-[#a1a1aa] hover:text-[#fafafa] transition-colors flex items-center gap-2 group"
                   >
-                    <span className="w-1 h-1 bg-[#24262d] group-hover:bg-white transition-colors"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#24262d] group-hover:bg-white transition-colors"></span>
                     {link}
                   </Link>
                 </li>
@@ -39,30 +39,38 @@ export function Footer() {
 
           {/* Contact & Socials (4 cols) */}
           <div className="md:col-span-4">
-            <span className="metadata-sublabel text-[#a1a1aa] block mb-4">CONTACT & LOCATIONS</span>
-            <p className="body-sm text-[#fafafa] font-mono mb-2">
-              hello@amberflow.studio
-            </p>
+            <span className="metadata-sublabel text-[#a1a1aa] block mb-4">CONTACT</span>
+            <div className="space-y-2 mb-6">
+              <a
+                href="mailto:deepakspatel.dev@gmail.com"
+                className="body-sm text-[#fafafa] font-mono block hover:text-white transition-colors"
+              >
+                deepakspatel.dev@gmail.com
+              </a>
+              <a
+                href="mailto:pawankumar.61214@gmail.com"
+                className="body-sm text-[#fafafa] font-mono block hover:text-white transition-colors"
+              >
+                pawankumar.61214@gmail.com
+              </a>
+              <a
+                href="mailto:amanyadav7046302@gmail.com"
+                className="body-sm text-[#fafafa] font-mono block hover:text-white transition-colors"
+              >
+                amanyadav7046302@gmail.com
+              </a>
+            </div>
             <p className="body-sm text-[#a1a1aa] mb-6">
               INDIA
             </p>
-            <div className="flex items-center gap-4 text-[11px] font-mono uppercase tracking-widest text-[#a1a1aa]">
-              <a href="https://x.com" target="_blank" rel="noreferrer" className="hover:text-[#fafafa]">X (TWITTER)</a>
-              <span className="text-[#24262d]">/</span>
-              <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-[#fafafa]">GITHUB</a>
-              <span className="text-[#24262d]">/</span>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-[#fafafa]">LINKEDIN</a>
-            </div>
+
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-[#a1a1aa]">
           <span>© {new Date().getFullYear()} AMBER FLOW STUDIO. ALL RIGHTS RESERVED.</span>
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>
-            SWISS / BRUTALIST PRECISION
-          </span>
+
         </div>
       </div>
     </footer>

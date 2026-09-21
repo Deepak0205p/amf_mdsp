@@ -3,6 +3,7 @@ import { z } from 'zod';
 export const onboardingFormSchema = z.object({
   // Step 1: Select Service
   services: z.array(z.string()).min(1, 'Please select at least one service'),
+  customScope: z.string().optional(),
 
   // Step 2: Project Details
   projectTitle: z.string().min(3, 'Project title must be at least 3 characters'),

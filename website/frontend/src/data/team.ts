@@ -1,8 +1,9 @@
 export interface TeamMember {
   name: string;
   role: string;
-  bio: string;
+  bio?: string;
   avatar: string;
+  services: string[];
   socials: {
     twitter?: string;
     linkedin?: string;
@@ -22,23 +23,38 @@ export interface CareerOpening {
 export const teamData: TeamMember[] = [
   {
     name: 'Deepak Singh Patel',
-    role: 'Founder & Creative Director',
-    bio: 'Former lead designer at Apple & Design Studio. 12+ years pioneering brand identities and digital experiences.',
+    role: 'FOUNDER',
     avatar: '',
+    services: [
+      'Website Development (Next.js)',
+      'Mobile App Development',
+      'Full-Stack & Cloud Architecture',
+      'Performance Optimization'
+    ],
     socials: { twitter: '#', linkedin: '#', github: '#' }
   },
   {
     name: 'Pawan Kumar',
-    role: 'Founder & Head of AI',
-    bio: 'Ex-Stanford AI lab researcher & OpenAI developer grant recipient. Specializes in multi-agent orchestration systems.',
+    role: 'FOUNDER',
     avatar: '',
+    services: [
+      'UI/UX Design & Systems',
+      'Branding & Visual Identity',
+      'Video Production & 3D Motion',
+      'Content Creation & Assets'
+    ],
     socials: { twitter: '#', linkedin: '#', github: '#' }
   },
   {
     name: 'Aman Yadav',
-    role: 'Founder & Principal Engineer',
-    bio: 'GSAP and WebGL wizard. Former lead frontend architect at Vercel ecosystem partners.',
+    role: 'FOUNDER',
     avatar: '',
+    services: [
+      'Autonomous AI Agents',
+      'AI Workflow Automation',
+      'Digital Marketing & Campaigns',
+      'SEO & Organic Dominance'
+    ],
     socials: { twitter: '#', linkedin: '#', github: '#' }
   }
 ];

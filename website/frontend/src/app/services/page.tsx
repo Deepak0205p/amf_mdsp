@@ -24,13 +24,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 const categories: {
   id: ServiceCategory | 'ALL';
   label: string;
-  short: string;
   icon: LucideIcon;
 }[] = [
-  { id: 'ALL', label: 'All Capabilities', short: 'ALL', icon: Layers },
-  { id: 'BUILD', label: 'Engineering & Apps', short: 'ENG', icon: Layers },
-  { id: 'AI', label: 'AI & Autonomous Agents', short: 'AI', icon: Cpu },
-  { id: 'CREATE', label: 'Design & Visual Systems', short: 'DES', icon: Palette },
+  { id: 'ALL', label: 'All Capabilities', icon: Layers },
+  { id: 'BUILD', label: 'Engineering & Apps', icon: Layers },
+  { id: 'AI', label: 'AI & Autonomous Agents', icon: Cpu },
+  { id: 'CREATE', label: 'Design & Visual Systems', icon: Palette },
 ];
 
 export default function ServicesOverviewPage() {
@@ -76,7 +75,7 @@ export default function ServicesOverviewPage() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCategory(cat.id)}
-                    className="relative flex items-center gap-2 px-5 py-2.5 text-xs sm:text-[13px] font-semibold transition-all duration-300 overflow-hidden"
+                    className="relative flex items-center gap-2 px-5 py-2.5 text-xs sm:text-[13px] font-semibold transition-all duration-300 overflow-hidden rounded-none"
                     style={{
                       background: isActive ? '#141519' : 'rgba(255,255,255,0.03)',
                       border: isActive ? '1px solid rgba(255,255,255,0.4)' : '1px solid rgba(255,255,255,0.08)',
@@ -84,9 +83,6 @@ export default function ServicesOverviewPage() {
                     }}
                   >
                     <Icon className="w-4 h-4 text-white" />
-                    <span className="font-mono text-[10px] font-bold tracking-widest uppercase opacity-60">
-                      {cat.short}
-                    </span>
                     <span>{cat.label}</span>
                     {isActive && (
                       <motion.span

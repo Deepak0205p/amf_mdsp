@@ -13,10 +13,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans', weight: ['400
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
-  title: {
-    default: 'AMBER FLOW — Creative Technology Studio',
-    template: '%s | AMBER FLOW',
-  },
+  title: 'Amber Flow',
   description:
     'Award-caliber studio portfolio. We engineer scrollytelling web apps, autonomous AI workflows, and category-defining digital flagships.',
   keywords: [
@@ -29,10 +26,10 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amber Flow Studio' }],
   openGraph: {
-    title: 'AMBER FLOW — Creative Technology Studio',
+    title: 'Amber Flow',
     description: 'Award-caliber studio portfolio site.',
     url: 'https://amberflow.studio',
-    siteName: 'AMBER FLOW',
+    siteName: 'Amber Flow',
     type: 'website',
   },
 };

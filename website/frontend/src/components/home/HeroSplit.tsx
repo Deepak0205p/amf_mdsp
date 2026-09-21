@@ -27,8 +27,8 @@ export function HeroSplit({
   subtitle,
   ctaText = 'Start a Project',
   ctaHref = '/start-project',
-  secondaryCtaText = 'View Case Studies',
-  secondaryCtaHref = '/work',
+  secondaryCtaText = 'View Services',
+  secondaryCtaHref = '/services',
   stats = [
     { label: 'Core Web Vitals', value: '99.8%' },
     { label: 'Conversion Lift', value: '+142%' },

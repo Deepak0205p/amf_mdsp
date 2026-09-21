@@ -33,7 +33,7 @@ export function StatementSection() {
             >
               We don&apos;t build generic websites. We engineer high-frequency digital flagships
               that combine WebGL physics, autonomous AI agent execution, and uncompromising brutalist
-              typography. Every pixel is calculated; every interaction is intentional.
+              typography. Every pixel is calculated, every interaction is intentional.
             </motion.p>
 
             <motion.div

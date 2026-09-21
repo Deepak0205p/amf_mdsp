@@ -22,15 +22,16 @@ export function Navbar() {
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    if (typeof document !== 'undefined') {
+      document.title = 'Amber Flow';
+    }
   }, [pathname]);
 
   const navLinks = [
     { name: 'HOME', href: '/' },
     { name: 'SERVICES', href: '/services' },
-    { name: 'WORK', href: '/work' },
     { name: 'ABOUT', href: '/about' },
     { name: 'PROCESS', href: '/process' },
-    { name: 'INSIGHTS', href: '/insights' },
   ];
 
   return (

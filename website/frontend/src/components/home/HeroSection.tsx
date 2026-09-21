@@ -76,8 +76,8 @@ export function HeroSection() {
             <Button href="/start-project" variant="primary" size="lg">
               START A PROJECT →
             </Button>
-            <Button href="/work" variant="secondary" size="lg">
-              EXPLORE PORTFOLIO
+            <Button href="/services" variant="secondary" size="lg">
+              OUR CAPABILITIES
             </Button>
           </motion.div>
         </div>

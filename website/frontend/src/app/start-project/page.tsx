@@ -22,6 +22,13 @@ import {
   Zap,
   HelpCircle,
   FileCheck,
+  Globe,
+  Smartphone,
+  Video,
+  Search,
+  Bot,
+  PenTool,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -57,28 +64,50 @@ export default function StartProjectPage() {
   const formData = watch();
 
   const availableServices = [
-    { id: 'Website Development', category: 'BUILD', icon: Layers, tag: 'Next.js & WebGL' },
-    { id: 'Mobile App Development', category: 'BUILD', icon: Layers, tag: 'React Native & iOS' },
-    { id: 'AI Agents', category: 'AI', icon: Cpu, tag: 'LangChain & RAG' },
-    { id: 'AI Automation', category: 'AI', icon: Cpu, tag: 'n8n & LLM Pipelines' },
-    { id: 'UI/UX Design', category: 'CREATE', icon: Palette, tag: 'Figma Design System' },
-    { id: 'Branding', category: 'CREATE', icon: Palette, tag: 'Identity & Typography' },
-    { id: 'Video Production', category: 'CREATE', icon: Palette, tag: '3D VFX & Motion' },
-    { id: 'SEO & Performance', category: 'CREATE', icon: Palette, tag: 'Core Web Vitals' },
+    { id: 'Website Development', icon: Globe },
+    { id: 'Mobile App Development', icon: Smartphone },
+    { id: 'AI Agents', icon: Bot },
+    { id: 'AI Automation', icon: Zap },
+    { id: 'UI/UX Design', icon: Layers },
+    { id: 'Branding', icon: PenTool },
+    { id: 'Video Production', icon: Video },
+    { id: 'SEO & Performance', icon: Search },
   ];
 
+  const [isCustomBudget, setIsCustomBudget] = useState(false);
+  const [customBudgetValue, setCustomBudgetValue] = useState(250000);
+  const [isCustomTimeline, setIsCustomTimeline] = useState(false);
+  const [customTimelineWeeks, setCustomTimelineWeeks] = useState(6);
+
+  const formatINR = (val: number) => {
+    if (val >= 100000) {
+      const lakhs = (val / 100000).toFixed(val % 100000 === 0 ? 0 : 1);
+      return `₹${val.toLocaleString('en-IN')} (~${lakhs} Lakh${Number(lakhs) > 1 ? 's' : ''})`;
+    }
+    return `₹${val.toLocaleString('en-IN')}`;
+  };
+
+  const formatTimelineWeeks = (weeks: number) => {
+    if (weeks === 1) return '1 Week (Urgent Sprint)';
+    if (weeks < 4) return `${weeks} Weeks (Fast-track)`;
+    const months = Math.floor(weeks / 4);
+    const rem = weeks % 4;
+    if (rem === 0) return `${months} Month${months > 1 ? 's' : ''}`;
+    return `${months} Month${months > 1 ? 's' : ''} ${rem} Wk${rem > 1 ? 's' : ''}`;
+  };
+
   const budgetRanges = [
-    '$10,000 - $25,000',
-    '$25,000 - $50,000',
-    '$50,000 - $100,000',
-    '$100,000+',
+    { range: '₹50,000 - ₹1,50,000', label: 'Starter MVP Sprint' },
+    { range: '₹1,50,000 - ₹4,00,000', label: 'Core Flagship Build' },
+    { range: '₹4,00,000 - ₹10,00,000', label: 'Advanced Enterprise' },
+    { range: '₹10,00,000+', label: 'Custom Scale & Retainer' },
   ];
 
   const timelines = [
-    'Immediate (< 2 weeks)',
-    '1 - 2 Months',
-    '3 - 6 Months',
-    'Flexible / Long-term',
+    { time: 'Immediate (< 2 weeks)', label: 'Fast-track priority' },
+    { time: '1 - 2 Months', label: 'Standard agile delivery' },
+    { time: '3 - 6 Months', label: 'Phased multi-sprint build' },
+    { time: 'Flexible / Long-term', label: 'Ongoing partnership' },
   ];
 
   const handleServiceToggle = (serviceId: string) => {
@@ -144,13 +173,11 @@ export default function StartProjectPage() {
         
         {/* Header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-[10px] font-mono font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-white/20 bg-white/[0.05] text-white">
-            5-STEP ONBOARDING WIZARD
-          </span>
+          
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
             Let's Build Something <br />
             <span className="text-white underline decoration-white/30 underline-offset-8">
-              Extraordinary.
+              Extraordinary
             </span>
           </h1>
 
@@ -191,11 +218,11 @@ export default function StartProjectPage() {
                   <span className={`text-[11px] font-mono mt-2 hidden sm:block uppercase tracking-wider font-semibold ${
                     isActive ? 'text-white' : isDone ? 'text-white/80' : 'text-foreground/40'
                   }`}>
-                    {stepNum === 1 && '1. Contact'}
-                    {stepNum === 2 && '2. Scope'}
-                    {stepNum === 3 && '3. Budget'}
-                    {stepNum === 4 && '4. Vision'}
-                    {stepNum === 5 && '5. Review'}
+                    {stepNum === 1 && 'Contact'}
+                    {stepNum === 2 && 'Scope'}
+                    {stepNum === 3 && 'Budget'}
+                    {stepNum === 4 && 'Vision'}
+                    {stepNum === 5 && 'Review'}
                   </span>
                 </button>
               );
@@ -203,11 +230,9 @@ export default function StartProjectPage() {
           </div>
         )}
 
-        {/* Main 2-Column Grid: Form + Live Brief Summary Sidebar */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Main Form Container (7 Cols on desktop) */}
-          <div className="lg:col-span-8 p-6 sm:p-10 rounded-3xl bg-[#141519] border border-[#24262d] shadow-2xl relative">
+        {/* Centered Main Form Container */}
+        <div className="max-w-3xl mx-auto w-full">
+          <div className="p-6 sm:p-10 rounded-3xl bg-[#141519] border border-[#24262d] shadow-2xl relative">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -225,8 +250,8 @@ export default function StartProjectPage() {
                   <Button href="/" variant="primary">
                     Return to Home
                   </Button>
-                  <Button href="/work" variant="secondary">
-                    Explore Work
+                  <Button href="/services" variant="secondary">
+                    View Services
                   </Button>
                 </div>
               </motion.div>
@@ -245,35 +270,35 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">1. Who are we working with?</h2>
+                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Who are we working with?</h2>
                         <p className="text-xs text-foreground/50 mt-1">Start with basic contact details so we know where to send your proposal.</p>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Full Name *</label>
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Full Name</label>
                           <input
                             {...register('fullName')}
                             type="text"
-                            placeholder="Jane Doe"
+                            placeholder="Raj Kumar"
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
                           />
                           {errors.fullName && <p className="text-xs text-rose-500 mt-1">{errors.fullName.message}</p>}
                         </div>
 
                         <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Work Email *</label>
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Email</label>
                           <input
                             {...register('email')}
                             type="email"
-                            placeholder="jane@company.com"
+                            placeholder="rajk@company.com"
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
                           />
                           {errors.email && <p className="text-xs text-rose-500 mt-1">{errors.email.message}</p>}
                         </div>
 
                         <div className="sm:col-span-2">
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Company / Organization *</label>
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Company</label>
                           <input
                             {...register('companyName')}
                             type="text"
@@ -288,7 +313,7 @@ export default function StartProjectPage() {
                           <input
                             {...register('phone')}
                             type="text"
-                            placeholder="+1 (555) 019-2834"
+                            placeholder="+91 915600000"
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
                           />
                         </div>
@@ -307,7 +332,7 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">2. What capabilities do you need?</h2>
+                        <h2 className="text-2xl font-extrabold text-white tracking-tight">What capabilities do you need?</h2>
                         <p className="text-xs text-foreground/50 mt-1">Select one or multiple core capabilities for your build.</p>
                         {errors.services && (
                           <p className="text-xs text-rose-500 font-semibold mt-1">{errors.services.message}</p>
@@ -323,28 +348,39 @@ export default function StartProjectPage() {
                             <div
                               key={srv.id}
                               onClick={() => handleServiceToggle(srv.id)}
-                              className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between group ${
+                              className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between group overflow-hidden ${
                                 isSelected
-                                  ? 'border-white bg-white/[0.08] text-white font-semibold'
-                                  : 'border-[#24262d] bg-white/[0.03] text-foreground/70 hover:border-white/20 hover:bg-white/[0.05]'
+                                  ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                                  : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
                               }`}
                             >
-                              <div className="flex items-center gap-3">
-                                <div className={`p-2 rounded-xl border ${
-                                  isSelected ? 'bg-white text-[#09090b] border-white' : 'bg-white/[0.05] border-white/10 text-foreground/50'
-                                }`}>
+                              {/* Specular highlight when selected */}
+                              {isSelected && (
+                                <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                              )}
+
+                              <div className="flex items-center gap-3.5">
+                                <div
+                                  className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-200 ${
+                                    isSelected
+                                      ? 'bg-white text-[#09090b] border-white shadow-[0_0_12px_rgba(255,255,255,0.2)]'
+                                      : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white group-hover:border-white/20'
+                                  }`}
+                                >
                                   <Icon className="w-4 h-4" />
                                 </div>
-                                <div>
-                                  <span className="text-sm font-bold block">{srv.id}</span>
-                                  <span className="text-[10px] font-mono text-[#a1a1aa]">{srv.tag}</span>
-                                </div>
+                                <span className="text-sm font-bold tracking-tight">{srv.id}</span>
                               </div>
-                              {isSelected ? (
-                                <CheckCircle2 className="w-5 h-5 text-white shrink-0" />
-                              ) : (
-                                <div className="w-5 h-5 rounded-full border border-white/20 shrink-0" />
-                              )}
+
+                              <div className="shrink-0 flex items-center">
+                                {isSelected ? (
+                                  <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
+                                    <CheckCircle2 className="w-4 h-4 text-[#09090b]" />
+                                  </div>
+                                ) : (
+                                  <div className="w-5 h-5 rounded-full border border-white/20 group-hover:border-white/40 transition-colors" />
+                                )}
+                              </div>
                             </div>
                           );
                         })}
@@ -360,69 +396,227 @@ export default function StartProjectPage() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -20 }}
                       transition={{ ease: [0.16, 1, 0.3, 1] }}
-                      className="space-y-6"
+                      className="space-y-7"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">3. Budget & Target Timeline</h2>
-                        <p className="text-xs text-foreground/50 mt-1">Help us calibrate scope and squad sizing accurately.</p>
+                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Budget & Target Timeline</h2>
+                        
                       </div>
 
-                      <div className="space-y-6">
-                        <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-2 uppercase">Estimated Investment Range *</label>
-                          <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-7">
+                        {/* Budget Section */}
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <label className="block text-xs font-mono font-semibold text-white uppercase tracking-wider">
+                              Estimated Investment Range
+                            </label>
+                            
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {budgetRanges.map((b) => {
-                              const isSelected = formData.budgetRange === b;
+                              const isSelected = formData.budgetRange === b.range && !isCustomBudget;
                               return (
                                 <button
                                   type="button"
-                                  key={b}
+                                  key={b.range}
                                   onClick={() => {
                                     playSound('click');
-                                    setValue('budgetRange', b, { shouldValidate: true });
+                                    setIsCustomBudget(false);
+                                    setValue('budgetRange', b.range, { shouldValidate: true });
                                   }}
-                                  className={`p-4 rounded-2xl border text-xs font-mono font-bold transition-all text-left ${
+                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 text-left group overflow-hidden ${
                                     isSelected
-                                      ? 'border-white bg-white/[0.08] text-white'
-                                      : 'border-[#24262d] bg-white/[0.03] text-foreground/70 hover:border-white/20'
+                                      ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                                      : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
                                   }`}
                                 >
-                                  <span className="block text-sm text-white">{b}</span>
-                                  <span className="text-[10px] font-normal text-[#a1a1aa] mt-0.5 block">Fixed Milestone Pricing</span>
+                                  {isSelected && (
+                                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                                  )}
+                                  <span className="block text-sm font-bold text-white tracking-tight">{b.range}</span>
+                                  
                                 </button>
                               );
                             })}
                           </div>
+
+                          {/* Custom Budget Slider Trigger */}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playSound('click');
+                              const next = !isCustomBudget;
+                              setIsCustomBudget(next);
+                              if (next) {
+                                setValue('budgetRange', `Custom: ${formatINR(customBudgetValue)}`, { shouldValidate: true });
+                              }
+                            }}
+                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 text-left flex items-center justify-between group overflow-hidden ${
+                              isCustomBudget
+                                ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                                : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-3.5">
+                              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
+                                isCustomBudget ? 'bg-white text-[#09090b] border-white' : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white'
+                              }`}>
+                                <SlidersHorizontal className="w-4 h-4" />
+                              </div>
+                              <div>
+                                <span className="text-sm font-bold block">Custom</span>
+                                
+                              </div>
+                            </div>
+                            
+                          </button>
+
+                          {/* Interactive Budget Slider Drawer */}
+                          <AnimatePresence>
+                            {isCustomBudget && (
+                              <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: 'auto' }}
+                                exit={{ opacity: 0, height: 0 }}
+                                className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-3.5 shadow-xl overflow-hidden"
+                              >
+                                <div className="flex items-center justify-between">
+                                  <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Target Budget</span>
+                                  <span className="text-base sm:text-lg font-black font-mono text-white">
+                                    {formatINR(customBudgetValue)}
+                                  </span>
+                                </div>
+                                <input
+                                  type="range"
+                                  min={10000}
+                                  max={2500000}
+                                  step={25000}
+                                  value={customBudgetValue}
+                                  onChange={(e) => {
+                                    const val = Number(e.target.value);
+                                    setCustomBudgetValue(val);
+                                    setValue('budgetRange', `Custom: ${formatINR(val)}`, { shouldValidate: true });
+                                  }}
+                                  className="w-full accent-white cursor-pointer h-2 bg-[#24262d] rounded-lg"
+                                />
+                                <div className="flex justify-between text-[10px] font-mono text-[#71717a]">
+                                  <span>₹10,000 (Min)</span>
+                                  <span>₹10 Lakhs</span>
+                                  <span>₹25 Lakhs+ (Scale)</span>
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+
                           {errors.budgetRange && (
                             <p className="text-xs text-rose-500 mt-1">{errors.budgetRange.message}</p>
                           )}
                         </div>
 
-                        <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-2 uppercase">Target Delivery Window *</label>
-                          <div className="grid grid-cols-2 gap-3">
+                        {/* Timeline Section */}
+                        <div className="space-y-3 pt-2">
+                          <div className="flex items-center justify-between">
+                            <label className="block text-xs font-mono font-semibold text-white uppercase tracking-wider">
+                              Timeline
+                            </label>
+                            
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {timelines.map((t) => {
-                              const isSelected = formData.desiredTimeline === t;
+                              const isSelected = formData.desiredTimeline === t.time && !isCustomTimeline;
                               return (
                                 <button
                                   type="button"
-                                  key={t}
+                                  key={t.time}
                                   onClick={() => {
                                     playSound('click');
-                                    setValue('desiredTimeline', t, { shouldValidate: true });
+                                    setIsCustomTimeline(false);
+                                    setValue('desiredTimeline', t.time, { shouldValidate: true });
                                   }}
-                                  className={`p-4 rounded-2xl border text-xs font-mono font-bold transition-all text-left ${
+                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 text-left group overflow-hidden ${
                                     isSelected
-                                      ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
-                                      : 'border-[#24262d] bg-white/[0.03] text-foreground/70 hover:border-white/20'
+                                      ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                                      : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
                                   }`}
                                 >
-                                  <span className="block text-sm text-white">{t}</span>
-                                  <span className="text-[10px] font-normal text-[#a1a1aa] mt-0.5 block">Fast-track available</span>
+                                  {isSelected && (
+                                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                                  )}
+                                  <span className="block text-sm font-bold text-white tracking-tight">{t.time}</span>
+                                  
                                 </button>
                               );
                             })}
                           </div>
+
+                          {/* Custom Timeline Slider Trigger */}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playSound('click');
+                              const next = !isCustomTimeline;
+                              setIsCustomTimeline(next);
+                              if (next) {
+                                setValue('desiredTimeline', `Custom: ${formatTimelineWeeks(customTimelineWeeks)}`, { shouldValidate: true });
+                              }
+                            }}
+                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 text-left flex items-center justify-between group overflow-hidden ${
+                              isCustomTimeline
+                                ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                                : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-3.5">
+                              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
+                                isCustomTimeline ? 'bg-white text-[#09090b] border-white' : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white'
+                              }`}>
+                                <SlidersHorizontal className="w-4 h-4" />
+                              </div>
+                              <div>
+                                <span className="text-sm font-bold block">Custom</span>
+                                
+                              </div>
+                            </div>
+                            
+                          </button>
+
+                          {/* Interactive Timeline Slider Drawer */}
+                          <AnimatePresence>
+                            {isCustomTimeline && (
+                              <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: 'auto' }}
+                                exit={{ opacity: 0, height: 0 }}
+                                className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-3.5 shadow-xl overflow-hidden"
+                              >
+                                <div className="flex items-center justify-between">
+                                  <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Target Timeline</span>
+                                  
+                                </div>
+                                <input
+                                  type="range"
+                                  min={1}
+                                  max={24}
+                                  step={1}
+                                  value={customTimelineWeeks}
+                                  onChange={(e) => {
+                                    const val = Number(e.target.value);
+                                    setCustomTimelineWeeks(val);
+                                    setValue('desiredTimeline', `Custom: ${formatTimelineWeeks(val)}`, { shouldValidate: true });
+                                  }}
+                                  className="w-full accent-white cursor-pointer h-2 bg-[#24262d] rounded-lg"
+                                />
+                                <div className="flex justify-between text-[10px] font-mono text-[#71717a]">
+                                  <span>1 Week (Urgent)</span>
+                                  <span>12 Weeks (3 Mo)</span>
+                                  <span>24 Weeks (6 Mo)</span>
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+
                           {errors.desiredTimeline && (
                             <p className="text-xs text-rose-500 mt-1">{errors.desiredTimeline.message}</p>
                           )}
@@ -442,19 +636,19 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">4. Project Vision & Context</h2>
+                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Project Details</h2>
                         <p className="text-xs text-foreground/50 mt-1">Share project objectives, features, and reference links.</p>
                       </div>
 
                       <div className="space-y-4">
                         <div>
                           <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
-                            Project Name / Title *
+                            Title
                           </label>
                           <input
                             {...register('projectTitle')}
                             type="text"
-                            placeholder="e.g. Lumina AI Platform Redesign"
+                            placeholder="e.g. Amber Flow Website Redesign"
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
                           />
                           {errors.projectTitle && (
@@ -464,7 +658,7 @@ export default function StartProjectPage() {
 
                         <div>
                           <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
-                            Scope & Key Deliverables *
+                            Description
                           </label>
                           <textarea
                             {...register('projectScope')}
@@ -491,7 +685,7 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">5. Review Brief & Submit</h2>
+                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Review Brief & Submit</h2>
                         <p className="text-xs text-foreground/50 mt-1">Verify brief details before dispatching to our engineering leadership.</p>
                       </div>
 
@@ -553,74 +747,7 @@ export default function StartProjectPage() {
             )}
           </div>
 
-          {/* Right Sidebar: Live Brief Summary & Guarantees (4 Cols) */}
-          <div className="lg:col-span-4 space-y-6">
-            
-            {/* Live Brief Card */}
-            <div className="p-7 rounded-3xl bg-[#141519] border border-[#24262d] space-y-5 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-[#24262d] pb-3">
-                <span className="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                  <FileCheck className="w-4 h-4" /> Live Brief Summary
-                </span>
-                <span className="text-[10px] font-mono text-foreground/40">Step {currentStep} of 5</span>
-              </div>
-
-              <div className="space-y-3.5 text-xs font-mono">
-                <div>
-                  <span className="text-foreground/40 block text-[10px] uppercase">Client / Company</span>
-                  <p className="text-white font-semibold">{formData.companyName || formData.fullName || '—'}</p>
-                </div>
-
-                <div>
-                  <span className="text-foreground/40 block text-[10px] uppercase">Selected Capabilities</span>
-                  <div className="flex flex-wrap gap-1.5 mt-1">
-                    {formData.services && formData.services.length > 0 ? (
-                      formData.services.map((s) => (
-                        <span key={s} className="px-2 py-0.5 rounded bg-white/[0.08] border border-white/20 text-[10px] text-white font-bold">
-                          {s}
-                        </span>
-                      ))
-                    ) : (
-                      <span className="text-foreground/40 italic">None selected yet</span>
-                    )}
-                  </div>
-                </div>
-
-                <div>
-                  <span className="text-foreground/40 block text-[10px] uppercase">Budget Tier</span>
-                  <p className="text-emerald-400 font-bold">{formData.budgetRange || '—'}</p>
-                </div>
-
-                <div>
-                  <span className="text-foreground/40 block text-[10px] uppercase">Target Timeline</span>
-                  <p className="text-amber-400 font-bold">{formData.desiredTimeline || '—'}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Studio Guarantees */}
-            <div className="p-7 rounded-3xl bg-[#141519] border border-[#24262d] space-y-4">
-              <span className="text-xs font-mono font-bold text-white uppercase tracking-wider block">
-                Studio Guarantees
-              </span>
-              
-              <div className="space-y-3 text-xs font-mono text-foreground/70">
-                <div className="flex items-center gap-3">
-                  <Clock className="w-4 h-4 text-white shrink-0" />
-                  <span>Proposal & spec delivered in &lt; 24h</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Mutual NDA signed before kick-off</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Zap className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Direct Slack/Telegram channel access</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
+          
 
         </div>
 

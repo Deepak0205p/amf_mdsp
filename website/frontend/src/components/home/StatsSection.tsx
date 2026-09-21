@@ -23,7 +23,7 @@ function AnimatedCounter({ target, decimals = 0, prefix = '', suffix = '' }: { t
 
 const metrics = [
   {
-    target: 340,
+    target: 150,
     prefix: '+',
     suffix: '%',
     decimals: 0,

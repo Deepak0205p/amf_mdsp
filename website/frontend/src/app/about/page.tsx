@@ -74,22 +74,51 @@ export default function AboutPage() {
             <p className="text-xs text-foreground/50 font-mono">Specialists in Web apps, WebGL motion, AI agent systems, and brand strategy</p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:flex-nowrap justify-center gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {teamData.map((member) => (
               <motion.div
                 key={member.name}
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className="group spotlight-card specular-border-t p-6 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4 text-center shadow-xl relative overflow-hidden w-full sm:w-[calc(25%-12px)] min-w-[220px]"
+                className="group spotlight-card specular-border-t p-6 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-5 text-center shadow-xl relative overflow-hidden"
               >
-                <div className="relative w-28 h-28 mx-auto rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-                  <Image src={member.avatar} alt={member.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="112px" />
+                {/* Avatar / Monogram */}
+                <div className="relative w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.08)]">
+                  {member.avatar ? (
+                    <Image src={member.avatar} alt={member.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="96px" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#24262f] to-[#141519] text-white font-mono font-bold text-lg tracking-widest">
+                      {member.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
+                    </div>
+                  )}
                 </div>
+
+                {/* Name & Tag */}
                 <div>
-                  <h3 className="text-base font-bold text-white group-hover:text-white/80 transition-colors">{member.name}</h3>
-                  <p className="text-xs font-mono font-semibold text-[#a1a1aa] mt-0.5">{member.role}</p>
+                  <h3 className="text-base font-bold text-white group-hover:text-white/80 transition-colors">
+                    {member.name}
+                  </h3>
+                  <div className="flex justify-center mt-2">
+                    <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-[#fafafa] bg-white/[0.06] border border-white/20 px-3 py-1 rounded-full uppercase">
+                      {member.role}
+                    </span>
+                  </div>
                 </div>
-                <p className="text-xs text-[#a1a1aa] leading-relaxed font-normal">{member.bio}</p>
+
+                {/* Responsibilities & Services */}
+                <div className="pt-4 border-t border-[#24262d] text-left space-y-2.5">
+                  <span className="text-[10px] font-mono tracking-[0.16em] text-[#71717a] uppercase block">
+                    EXPERT
+                  </span>
+                  <ul className="space-y-2">
+                    {member.services.map((service) => (
+                      <li key={service} className="text-xs text-[#a1a1aa] flex items-center gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/40 shrink-0 group-hover:bg-white transition-colors"></span>
+                        <span>{service}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </motion.div>
             ))}
           </div>

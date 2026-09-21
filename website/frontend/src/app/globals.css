@@ -21,7 +21,6 @@
 @layer base {
   * {
     border-color: var(--border);
-    border-radius: 0 !important;
   }
 
   html, body {
@@ -150,6 +149,8 @@
     position: relative;
     background-color: var(--surface);
     border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    overflow: hidden;
     transition: border-color 0.3s ease, transform 0.3s ease;
   }
 

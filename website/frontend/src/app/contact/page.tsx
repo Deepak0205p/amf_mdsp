@@ -114,8 +114,8 @@ export default function ContactPage() {
                   Thank you <strong className="text-white">{formData.name}</strong>. We've received your note and will reach out to <strong className="text-white">{formData.email}</strong> shortly.
                 </p>
                 <div className="pt-2">
-                  <Button href="/work" variant="outline" size="sm">
-                    Explore Case Studies
+                  <Button href="/services" variant="outline" size="sm">
+                    Explore Capabilities
                   </Button>
                 </div>
               </motion.div>
