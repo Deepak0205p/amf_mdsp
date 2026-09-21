@@ -129,7 +129,7 @@ export default function StartProjectPage() {
   const nextStep = async () => {
     let isValid = false;
     if (currentStep === 1) {
-      isValid = await trigger(['fullName', 'email', 'companyName']);
+      isValid = await trigger(['fullName', 'email', 'companyName', 'phone']);
     } else if (currentStep === 2) {
       isValid = await trigger('services');
     } else if (currentStep === 3) {
@@ -349,13 +349,19 @@ export default function StartProjectPage() {
                         </div>
 
                         <div className="sm:col-span-2">
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Direct Phone / WhatsApp (Optional)</label>
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Direct Phone / WhatsApp</label>
                           <input
-                            {...register('phone')}
-                            type="text"
-                            placeholder="+91 915600000"
+                            {...register('phone', {
+                              onChange: (e) => {
+                                // Allow only +, digits, spaces, parentheses, and dashes
+                                e.target.value = e.target.value.replace(/[^0-9+\s\-()]/g, '');
+                              },
+                            })}
+                            type="tel"
+                            placeholder="+91 98765 43210"
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
                           />
+                          {errors.phone && <p className="text-xs text-rose-500 mt-1">{errors.phone.message}</p>}
                         </div>
                       </div>
                     </motion.div>

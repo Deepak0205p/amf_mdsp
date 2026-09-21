@@ -41,10 +41,25 @@ export default function ContactPage() {
     subject: 'Website & 3D WebGL',
     message: '',
   });
+  const [phoneError, setPhoneError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const phoneRegex = /^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{6,15}$/;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!formData.phone.trim()) {
+      setPhoneError('Phone number is required');
+      return;
+    }
+
+    if (!phoneRegex.test(formData.phone.trim())) {
+      setPhoneError('Please enter a valid phone number (e.g. +91 98765 43210)');
+      return;
+    }
+
+    setPhoneError('');
     playSound('success');
     setSubmitted(true);
     confetti({
@@ -206,12 +221,18 @@ export default function ContactPage() {
                 <div>
                   <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Direct Phone / WhatsApp</label>
                   <input
-                    type="text"
+                    type="tel"
+                    required
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    onChange={(e) => {
+                      const cleaned = e.target.value.replace(/[^0-9+\s\-()]/g, '');
+                      setFormData({ ...formData, phone: cleaned });
+                      if (phoneError) setPhoneError('');
+                    }}
                     placeholder="+91 98765 43210"
                     className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#101114] text-sm text-white focus:outline-none focus:border-white"
                   />
+                  {phoneError && <p className="text-xs text-rose-500 mt-1">{phoneError}</p>}
                 </div>
 
                 {/* Message Field */}

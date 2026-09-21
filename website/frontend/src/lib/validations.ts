@@ -18,7 +18,15 @@ export const onboardingFormSchema = z.object({
   fullName: z.string().min(2, 'Full name is required'),
   email: z.string().email('Please enter a valid email address'),
   companyName: z.string().min(1, 'Company or organization name is required'),
-  phone: z.string().optional(),
+  phone: z
+    .string()
+    .min(1, 'Phone number is required')
+    .refine(
+      (val) => /^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{6,15}$/.test(val.trim()),
+      {
+        message: 'Please enter a valid phone number (e.g. +91 98765 43210)',
+      }
+    ),
   referralSource: z.string().optional(),
 });
 
