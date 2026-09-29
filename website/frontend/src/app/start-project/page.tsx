@@ -623,15 +623,6 @@ export default function StartProjectPage() {
                           {errors.fullAddress && <p className="text-xs text-rose-500 mt-1">{errors.fullAddress.message}</p>}
                         </div>
 
-                        {/* ── Phone Section ── */}
-                        <div className="sm:col-span-2 pt-2">
-                          <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717a] mb-3 flex items-center gap-2">
-                            <span className="w-4 h-px bg-[#71717a]" />
-                            PHONE & WHATSAPP
-                            <span className="flex-1 h-px bg-[#24262d]" />
-                          </div>
-                        </div>
-
                         <div className="sm:col-span-2">
                           <div className="flex items-center justify-between mb-1.5">
                             <label className="block text-xs font-mono font-semibold text-white uppercase">
