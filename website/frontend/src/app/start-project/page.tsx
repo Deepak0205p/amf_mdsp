@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import confetti from 'canvas-confetti';
 import { onboardingFormSchema, OnboardingFormData } from '@/lib/validations';
+import { countriesData } from '@/data/countries';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 import { playSound } from '@/lib/sound';
@@ -38,6 +39,7 @@ export default function StartProjectPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [maxVisitedStep, setMaxVisitedStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [selectedCountryCode, setSelectedCountryCode] = useState('');
 
   const {
     register,
@@ -58,6 +60,11 @@ export default function StartProjectPage() {
       fullName: '',
       email: '',
       companyName: '',
+      country: '',
+      state: '',
+      district: '',
+      fullAddress: '',
+      postalCode: '',
       phone: '',
       referralSource: '',
     },
@@ -131,7 +138,7 @@ export default function StartProjectPage() {
   const nextStep = async () => {
     let isValid = false;
     if (currentStep === 1) {
-      isValid = await trigger(['fullName', 'email', 'companyName', 'phone']);
+      isValid = await trigger(['fullName', 'email', 'companyName', 'country', 'state', 'fullAddress', 'postalCode', 'phone']);
     } else if (currentStep === 2) {
       isValid = await trigger('services');
     } else if (currentStep === 3) {
@@ -379,19 +386,136 @@ export default function StartProjectPage() {
                           {errors.companyName && <p className="text-xs text-rose-500 mt-1">{errors.companyName.message}</p>}
                         </div>
 
-                        <div className="sm:col-span-2">
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Direct Phone / WhatsApp</label>
-                          <input
-                            {...register('phone', {
+                        {/* ── Address Section ── */}
+                        <div className="sm:col-span-2 pt-2">
+                          <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717a] mb-3 flex items-center gap-2">
+                            <span className="w-4 h-px bg-[#71717a]" />
+                            ADDRESS
+                            <span className="flex-1 h-px bg-[#24262d]" />
+                          </div>
+                        </div>
+
+                        {/* Country Dropdown */}
+                        <div>
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Country</label>
+                          <select
+                            {...register('country', {
                               onChange: (e) => {
-                                // Allow only +, digits, spaces, parentheses, and dashes
-                                e.target.value = e.target.value.replace(/[^0-9+\s\-()]/g, '');
+                                const code = e.target.value;
+                                setSelectedCountryCode(code);
+                                // Reset state when country changes
+                                setValue('state', '', { shouldValidate: false });
+                                // Auto-set ISD code on phone field
+                                const country = countriesData.find((c) => c.code === code);
+                                if (country) {
+                                  setValue('phone', country.isdCode + ' ', { shouldValidate: false });
+                                }
                               },
                             })}
-                            type="tel"
-                            placeholder="+91 98765 43210"
+                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer"
+                            defaultValue=""
+                          >
+                            <option value="" disabled className="bg-[#141519] text-[#71717a]">
+                              Select Country
+                            </option>
+                            {countriesData.map((c) => (
+                              <option key={c.code} value={c.code} className="bg-[#141519] text-white">
+                                {c.name} ({c.isdCode})
+                              </option>
+                            ))}
+                          </select>
+                          {errors.country && <p className="text-xs text-rose-500 mt-1">{errors.country.message}</p>}
+                        </div>
+
+                        {/* State / Region Dropdown */}
+                        <div>
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">State / Region</label>
+                          <select
+                            {...register('state')}
+                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer disabled:opacity-40"
+                            disabled={!selectedCountryCode}
+                            defaultValue=""
+                          >
+                            <option value="" disabled className="bg-[#141519] text-[#71717a]">
+                              {selectedCountryCode ? 'Select State / Region' : 'Select country first'}
+                            </option>
+                            {(countriesData.find((c) => c.code === selectedCountryCode)?.states || []).map((st) => (
+                              <option key={st} value={st} className="bg-[#141519] text-white">
+                                {st}
+                              </option>
+                            ))}
+                          </select>
+                          {errors.state && <p className="text-xs text-rose-500 mt-1">{errors.state.message}</p>}
+                        </div>
+
+                        {/* District */}
+                        <div>
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">District <span className="text-[#71717a] font-normal">(optional)</span></label>
+                          <input
+                            {...register('district')}
+                            type="text"
+                            placeholder="e.g. South Delhi"
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
                           />
+                        </div>
+
+                        {/* Postal / ZIP Code */}
+                        <div>
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Postal / ZIP Code</label>
+                          <input
+                            {...register('postalCode')}
+                            type="text"
+                            placeholder="110001"
+                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                          />
+                          {errors.postalCode && <p className="text-xs text-rose-500 mt-1">{errors.postalCode.message}</p>}
+                        </div>
+
+                        {/* Full Address */}
+                        <div className="sm:col-span-2">
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Full Address</label>
+                          <textarea
+                            {...register('fullAddress')}
+                            rows={2}
+                            placeholder="House / Building No., Street, Locality, Landmark..."
+                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white resize-none"
+                          />
+                          {errors.fullAddress && <p className="text-xs text-rose-500 mt-1">{errors.fullAddress.message}</p>}
+                        </div>
+
+                        {/* ── Phone Section ── */}
+                        <div className="sm:col-span-2 pt-2">
+                          <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717a] mb-3 flex items-center gap-2">
+                            <span className="w-4 h-px bg-[#71717a]" />
+                            PHONE
+                            <span className="flex-1 h-px bg-[#24262d]" />
+                          </div>
+                        </div>
+
+                        <div className="sm:col-span-2">
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Direct Phone / WhatsApp</label>
+                          <div className="flex items-stretch">
+                            {/* ISD Badge */}
+                            <div className="flex items-center justify-center px-4 border border-r-0 border-[#24262d] bg-[#0e0f12] text-xs font-mono text-[#a1a1aa] select-none min-w-[60px]">
+                              {selectedCountryCode
+                                ? countriesData.find((c) => c.code === selectedCountryCode)?.isdCode || '—'
+                                : '—'}
+                            </div>
+                            <input
+                              {...register('phone', {
+                                onChange: (e) => {
+                                  e.target.value = e.target.value.replace(/[^0-9+\s\-()]/g, '');
+                                },
+                              })}
+                              type="tel"
+                              placeholder={
+                                selectedCountryCode
+                                  ? `${countriesData.find((c) => c.code === selectedCountryCode)?.isdCode || ''} XXXXX XXXXX`
+                                  : 'Select country first'
+                              }
+                              className="flex-1 px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                            />
+                          </div>
                           {errors.phone && <p className="text-xs text-rose-500 mt-1">{errors.phone.message}</p>}
                         </div>
                       </div>
@@ -791,6 +915,11 @@ export default function StartProjectPage() {
                         <div className="pt-3 border-t border-[#24262d] flex flex-col sm:flex-row justify-between text-foreground/60 gap-2">
                           <span>Contact: <strong className="text-white">{formData.fullName}</strong> ({formData.email})</span>
                           <span>Company: <strong className="text-white">{formData.companyName}</strong></span>
+                        </div>
+
+                        <div className="flex flex-col text-foreground/60 gap-1">
+                          <span>Address: <strong className="text-white">{[formData.fullAddress, formData.district, formData.state, countriesData.find(c => c.code === formData.country)?.name, formData.postalCode].filter(Boolean).join(', ')}</strong></span>
+                          <span>Phone: <strong className="text-white">{formData.phone}</strong></span>
                         </div>
                       </div>
                     </motion.div>
