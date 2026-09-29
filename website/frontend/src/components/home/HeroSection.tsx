@@ -62,8 +62,8 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="body-lg max-w-2xl text-[#a1a1aa] mb-10"
           >
-            Award-caliber scrollytelling web applications, custom AI agent workflows, and
-            category-defining brand systems built with brutalist precision.
+            High-speed custom websites, mobile apps, and smart AI automations built for ambitious
+            founders and growing brands. No templates, no fluff—just solid engineering that delivers real business growth.
           </motion.p>
 
           {/* Action CTAs */}
@@ -77,7 +77,7 @@ export function HeroSection() {
               START A PROJECT →
             </Button>
             <Button href="/services" variant="secondary" size="lg">
-              OUR CAPABILITIES
+              VIEW SERVICES
             </Button>
           </motion.div>
         </div>

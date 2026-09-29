@@ -19,7 +19,7 @@ export function FinalCTA() {
           transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="display-lg font-medium tracking-tight uppercase text-[#fafafa] max-w-4xl mx-auto mb-8"
         >
-          DESIGN THAT MOVES BUSINESS
+          LET'S BUILD SOMETHING GREAT TOGETHER
         </motion.h2>
 
         <motion.p
@@ -29,7 +29,7 @@ export function FinalCTA() {
           transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="body-lg text-[#a1a1aa] max-w-xl mx-auto mb-10"
         >
-          Ready to elevate your digital presence? We deliver fixed-scope proposals within 24 hours
+          Ready to take your digital presence to the next level? Share your requirements with us and get a clear, transparent proposal within 24 hours.
         </motion.p>
 
         <motion.div
@@ -43,7 +43,7 @@ export function FinalCTA() {
             START A PROJECT →
           </Button>
           <Button href="/contact" variant="secondary" size="lg">
-            SCHEDULE A CALL
+            GET IN TOUCH
           </Button>
         </motion.div>
       </div>

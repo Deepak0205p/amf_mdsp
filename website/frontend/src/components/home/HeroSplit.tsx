@@ -115,8 +115,8 @@ export function HeroSplit({
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-signal/10 via-secondary to-background">
                     <Layers className="w-12 h-12 text-signal mb-3 animate-pulse" />
-                    <span className="text-xs font-mono font-bold text-foreground uppercase tracking-widest">TECHNICAL SPECIFICATION</span>
-                    <span className="text-[11px] font-mono text-paper-400 mt-1">Responsive Scrollytelling Component</span>
+                    <span className="text-xs font-mono font-bold text-foreground uppercase tracking-widest">TECHNICAL EXCELLENCE</span>
+                    <span className="text-[11px] font-mono text-paper-400 mt-1">Modern Responsive Web Architecture</span>
                   </div>
                 )}
               </div>

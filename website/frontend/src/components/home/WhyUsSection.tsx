@@ -5,28 +5,20 @@ import { motion } from 'framer-motion';
 
 const values = [
   {
-    
-    title: 'CUSTOM CREATIVE ARCHITECTURE',
-    description: 'Bespoke design systems and custom 3D web graphics built specifically for your brand DNA.',
-    
+    title: 'BUILT FROM SCRATCH',
+    description: 'No recycled templates or cookie-cutter themes. Every screen is designed custom to match your unique brand identity and business goals.',
   },
   {
-    
-    title: 'ZERO COMPROMISE STANDARDS',
-    description: 'Lighthouse 99+ scores, strict WCAG accessibility compliance, and sub-100ms load latencies.',
-    
+    title: 'ROCK-SOLID SPEED & CODE',
+    description: 'Fast-loading pages, clean modern code, and responsive design that looks stunning across every phone, tablet, and desktop.',
   },
   {
-    
-    title: 'AUTONOMOUS AI INTEGRATION',
-    description: 'Custom multi-agent workflows, vector search RAG systems, and production LLM orchestration.',
-    
+    title: 'PRACTICAL AI AUTOMATION',
+    description: 'Smart AI tools and automated workflows that save your team hours every week—no gimmicks, just real business utility.',
   },
   {
-    
-    title: 'METRIC-DRIVEN CONVERSIONS',
-    description: 'Scrollytelling designs built to maximize user retention, brand equity, and business revenue.',
-    
+    title: 'HONEST COMMUNICATION',
+    description: 'Direct communication with the founders and builders doing the work. Clear milestone updates, transparent timelines, and zero agency runarounds.',
   },
 ];
 
@@ -35,9 +27,8 @@ export function WhyUsSection() {
     <section className="py-24 md:py-32 bg-[#08090b] border-t border-[#24262d] relative">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
         <div className="mb-16">
-          
           <h2 className="heading-1 font-medium tracking-tight uppercase text-[#fafafa]">
-            ENGINEERED DIFFERENT
+            WHY CLIENTS TRUST US
           </h2>
         </div>
 

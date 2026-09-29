@@ -14,8 +14,7 @@ export function Footer() {
               AMBER FLOW
             </Link>
             <p className="body-sm text-[#a1a1aa] max-w-sm mb-6">
-              Creative technology studio engineering high-frequency scrollytelling web apps,
-              autonomous AI agent workflows, and brand identity systems.
+              Independent digital studio based in India, building high-speed websites, custom web apps, and practical AI automations for ambitious brands worldwide.
             </p>
           </div>
 

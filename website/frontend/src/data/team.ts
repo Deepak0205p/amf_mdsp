@@ -40,8 +40,8 @@ export const teamData: TeamMember[] = [
     services: [
       'UI/UX Design & Systems',
       'Branding & Visual Identity',
-      'Video Production & 3D Motion',
-      'Content Creation & Assets'
+      'Video Production & Motion',
+      'Content Creation & Visuals'
     ],
     socials: { twitter: '#', linkedin: '#', github: '#' }
   },
@@ -50,10 +50,10 @@ export const teamData: TeamMember[] = [
     role: 'FOUNDER',
     avatar: '',
     services: [
-      'Autonomous AI Agents',
+      'Practical AI Agents',
       'AI Workflow Automation',
       'Digital Marketing & Campaigns',
-      'SEO & Organic Dominance'
+      'SEO & Organic Growth'
     ],
     socials: { twitter: '#', linkedin: '#', github: '#' }
   }
@@ -62,26 +62,26 @@ export const teamData: TeamMember[] = [
 export const careersData: CareerOpening[] = [
   {
     id: '1',
-    title: 'Senior Creative Technologist (WebGL / GSAP)',
+    title: 'Full-Stack Next.js / TypeScript Engineer',
     department: 'Engineering',
-    location: 'San Francisco, CA or Remote',
+    location: 'India (Remote / Hybrid)',
     type: 'Full-time',
-    summary: 'Build high-performance 3D WebGL experiences and GSAP scroll-triggered animations for world-class tech brands.'
+    summary: 'Build clean, high-performance web applications and API integrations with Next.js, React, and TypeScript.'
   },
   {
     id: '2',
-    title: 'AI Systems Engineer (LangChain / Python)',
+    title: 'AI & Automation Engineer (Python / n8n)',
     department: 'AI',
-    location: 'Remote (US/EU)',
+    location: 'India (Remote)',
     type: 'Full-time',
-    summary: 'Architect autonomous agent workflows, RAG vector retrieval pipelines, and custom LLM integrations.'
+    summary: 'Develop custom workflow automations, RAG search pipelines, and practical LLM integrations for client operations.'
   },
   {
     id: '3',
-    title: 'Senior UI/UX Product Designer',
+    title: 'UI/UX & Product Designer',
     department: 'Design',
-    location: 'London, UK or Remote',
+    location: 'India (Remote / Hybrid)',
     type: 'Full-time',
-    summary: 'Design luxury brand identities, tokenized Figma design systems, and scrollytelling web prototypes.'
+    summary: 'Create clean, intuitive Figma design systems, mobile app interfaces, and modern visual branding for ambitious companies.'
   }
 ];

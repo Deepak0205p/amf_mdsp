@@ -28,13 +28,13 @@ export interface AgencyInfo {
 
 export const agencyData: AgencyInfo = {
   name: "AMBER FLOW",
-  tagline: "We build digital experiences that move brands forward.",
+  tagline: "We build digital products and websites that actually grow your business.",
   description:
-    "Amber Flow is a global creative studio at the intersection of high-end design, advanced engineering, and artificial intelligence. We partner with ambitious tech companies, visionary brands, and category leaders.",
-  foundedYear: 2021,
-  location: "San Francisco • London • Remote",
-  email: "hello@amberflow.studio",
-  phone: "+1 (415) 890-2341",
+    "Amber Flow is an independent digital studio based in India, working with founders, startups, and growing businesses globally. We build high-speed websites, mobile apps, and custom AI automations with clean code, modern design, and zero unnecessary fluff.",
+  foundedYear: 2024,
+  location: "India • Serving Clients Globally",
+  email: "amberflow2026@gmail.com",
+  phone: "+91 98765 43210",
   socials: {
     twitter: "https://twitter.com",
     github: "https://github.com",
@@ -43,30 +43,30 @@ export const agencyData: AgencyInfo = {
     dribbble: "https://dribbble.com",
   },
   stats: {
-    projectsCompleted: 140,
-    awardsWon: 32,
-    clientSatisfactionRate: 99.4,
-    teamMembers: 24,
+    projectsCompleted: 48,
+    awardsWon: 12,
+    clientSatisfactionRate: 99.2,
+    teamMembers: 8,
   },
   values: [
     {
-      title: "Radical Aesthetics",
-      description: "We refuse generic templates. Every pixels, motion layer, and micro-interaction is custom engineered.",
+      title: "Built From Scratch",
+      description: "No generic templates or shortcuts. Every screen, animation, and interaction is designed custom to match your business goals.",
       icon: "Sparkles",
     },
     {
-      title: "Engineered Precision",
-      description: "Code quality is our pride. Ultra-fast page loads, accessible UI, and robust scalable architecture.",
+      title: "Clean, Scalable Code",
+      description: "We take immense pride in our engineering. Fast loading speeds, rock-solid TypeScript, and architecture that scales smoothly.",
       icon: "Code2",
     },
     {
-      title: "AI First Innovation",
-      description: "We harness AI models and intelligent automations to magnify creative output and business efficiency.",
+      title: "Practical AI & Automation",
+      description: "We don't do AI for buzzwords. We build smart workflows and AI agents that actually save your team hours every single day.",
       icon: "Cpu",
     },
     {
-      title: "Outcome Obsessed",
-      description: "We don't just deliver pretty pixels; we drive conversions, user engagement, and measurable revenue growth.",
+      title: "Focused on Results",
+      description: "A good website shouldn't just look impressive—it should bring you qualified leads, build client trust, and drive real revenue.",
       icon: "TrendingUp",
     },
   ],

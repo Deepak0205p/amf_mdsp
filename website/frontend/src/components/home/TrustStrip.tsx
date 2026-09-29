@@ -7,16 +7,16 @@ interface CapabilityItem {
 }
 
 const capabilities: CapabilityItem[] = [
-  { label: 'NEXT.JS 15 & REACT' },
-  { label: 'AI AGENT WORKFLOWS' },
-  { label: 'THREE.JS & WEBGL 3D' },
-  { label: 'SCROLLYTELLING EXPERIENCES' },
-  { label: 'TYPESCRIPT ARCHITECTURE' },
-  { label: 'HIGH-CONVERSION ARCHITECTURE' },
-  { label: 'TAILWIND & GSAP MOTION' },
-  { label: 'FULL-STACK SAAS PLATFORMS' },
-  { label: 'SUB-100MS LATENCY & SEO' },
-  { label: 'DESIGN SYSTEMS & BRAND IDENTITY' },
+  { label: 'NEXT.JS & REACT' },
+  { label: 'CLEAN TYPESCRIPT' },
+  { label: 'PRACTICAL AI AGENTS' },
+  { label: 'MOBILE APP DEVELOPMENT' },
+  { label: 'SUB-SECOND LOAD SPEEDS' },
+  { label: 'INTUITIVE UI/UX DESIGN' },
+  { label: 'WORKFLOW AUTOMATIONS' },
+  { label: 'ON-TIME DELIVERY' },
+  { label: '100% CODE OWNERSHIP' },
+  { label: 'SCALABLE CLOUD ARCHITECTURE' },
 ];
 
 export function TrustStrip() {

@@ -24,14 +24,14 @@ export default function AboutPage() {
         {/* Story & Mission Hero */}
         <ScrollReveal className="text-center max-w-4xl mx-auto space-y-6">
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
-            Pioneering Next-Gen <br />
+            Crafting Digital Excellence <br />
             <span className="text-white underline decoration-white/30 underline-offset-8">
-              Digital Craft
+              From India to the World
             </span>
           </h1>
 
           <p className="text-lg sm:text-2xl text-paper-400 max-w-3xl mx-auto leading-relaxed font-normal">
-            Founded in 2026, Amber Flow is an independent creative studio operating at the intersection of high-end design, hardware-accelerated engineering, and autonomous AI systems
+            Amber Flow is an independent digital studio founded by engineers and designers. We build high-speed websites, mobile apps, and practical AI automations for ambitious startups and growing businesses.
           </p>
         </ScrollReveal>
 
@@ -41,12 +41,11 @@ export default function AboutPage() {
             whileHover={{ y: -4 }}
             className="spotlight-card specular-border-t p-8 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4 shadow-2xl relative overflow-hidden"
           >
-            
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Moving Ambitious Brands Forward
+              Built to Help You Grow
             </h2>
             <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed font-normal">
-              We believe static websites and generic software templates are relics of the past. Our mission is to engineer high-performance, scrollytelling web applications and autonomous AI systems that transform how category leaders communicate.
+              Slow websites, confusing designs, and outdated tech hold great businesses back. Our mission is to build fast, intuitive, and high-converting digital products that help you attract more clients and look world-class.
             </p>
           </motion.div>
 
@@ -54,12 +53,11 @@ export default function AboutPage() {
             whileHover={{ y: -4 }}
             className="spotlight-card specular-border-t p-8 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4 shadow-2xl relative overflow-hidden"
           >
-            
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Uncompromising Precision
+              End-to-End Ownership
             </h2>
             <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed font-normal">
-              We refuse low-effort defaults. Every pixel, motion curve, vector logo, and database query is crafted with care by senior specialists who take pride in their craft.
+              We never cut corners or outsource to random third parties. From the first Figma wireframe to the final database index and live server deployment, our founders take complete personal responsibility for your project.
             </p>
           </motion.div>
         </div>
@@ -67,11 +65,10 @@ export default function AboutPage() {
         {/* Leadership Team */}
         <div className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight uppercase">
               Meet our team
             </h2>
-            <p className="text-xs text-foreground/50 font-mono">Specialists in Web apps, WebGL motion, AI agent systems, and brand strategy</p>
+            <p className="text-xs text-foreground/50 font-mono">Founders and specialists in Web engineering, UI/UX design, AI automations, and growth</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">

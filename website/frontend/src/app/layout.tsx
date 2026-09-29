@@ -13,16 +13,16 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans', weight: ['400
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
-  title: 'Amber Flow',
+  title: 'Amber Flow | Custom Websites, Mobile Apps & AI Automation',
   description:
-    'Award-caliber studio portfolio. We engineer scrollytelling web apps, autonomous AI workflows, and category-defining digital flagships.',
+    'Independent digital engineering studio based in India. We design and build fast custom websites, mobile apps, and practical AI automations for ambitious brands worldwide.',
   keywords: [
-    'Digital Creative Agency',
-    'Next.js Studio',
-    'Brutalist Web Design',
-    'AI Agents Studio',
-    'WebGL Scrollytelling',
-    'Creative Technology',
+    'Web Development Studio India',
+    'Custom Next.js Development',
+    'Mobile App Development',
+    'AI Automation & Agents',
+    'UI/UX Design Studio',
+    'Performance Web Engineering',
   ],
   authors: [{ name: 'Amber Flow Studio' }],
   openGraph: {

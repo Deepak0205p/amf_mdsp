@@ -19,125 +19,125 @@ export const processData: ProcessStep[] = [
     number: '01',
     duration: '1-2 Weeks',
     phase: 'DISCOVER',
-    title: 'Understand your business & goals',
-    summary: 'Deep-dive alignment on your vision, technical specs, competitive positioning, and target metrics.',
-    description: 'Before writing a single line of code or designing a screen, we immerse ourselves in your domain. We conduct stakeholder interviews, audit competitor ecosystems, analyze analytics data, and define explicit KPI success benchmarks.',
+    title: 'Understand Your Business & Goals',
+    summary: 'A direct deep-dive into your business model, target audience, technical needs, and key milestones.',
+    description: 'Before writing a single line of code or designing any screen, we sit down with you to understand your real business goals. We look at your competitors, analyze what your customers actually care about, and define clear deliverables and timelines.',
     deliverables: [
-      'Strategic Discovery Brief',
-      'User Personas & Journey Maps',
-      'Technical Architecture Blueprint',
-      'Project Scope & Timeline Roadmap'
+      'Project Scope & Technical Roadmap',
+      'User Personas & Customer Journey Maps',
+      'System Architecture Blueprint',
+      'Clear Timelines & Milestones'
     ],
     keyActivities: [
-      'Executive alignment sessions',
-      'Competitor audit & market positioning',
-      'Analytics & funnel bottleneck analysis',
-      'Technical stack evaluation'
+      'Direct discussions with key decision-makers',
+      'Competitor audit and positioning review',
+      'Analytics and conversion bottleneck analysis',
+      'Tech stack selection and feasibility check'
     ],
     deepDiveDetails: {
-      heading: 'Laying the Unshakable Foundation',
-      body: 'Our discovery phase eliminates assumptions. We ask hard questions about unit economics, conversion bottlenecks, target customer psychology, and scalability expectations to craft a precise blueprint.',
-      toolsUsed: ['Miro', 'Notion', 'Google Analytics 4', 'Hotjar', 'Figma']
+      heading: 'Starting With Total Clarity',
+      body: 'No guesswork. We ask the right questions about your business, what your customers look for, and what technical scale you need so everyone is 100% aligned from day one.',
+      toolsUsed: ['Notion', 'Miro', 'Google Analytics 4', 'Figma']
     }
   },
   {
     number: '02',
     duration: '1-2 Weeks',
     phase: 'STRATEGIZE',
-    title: 'Plan the right approach',
-    summary: 'Crafting the narrative spine, visual direction, technical stack selection, and feature roadmap.',
-    description: 'We translate raw discovery insights into an actionable strategy. We establish the narrative arc for scrollytelling, map out wireframe page hierarchies, design content systems, and select the optimal frontend technology stack.',
+    title: 'Plan The Architecture & User Flow',
+    summary: 'Organizing site structure, wireframes, messaging hierarchy, and technical architecture.',
+    description: 'We turn initial discussions into a clear action plan. We map out simple, logical user journeys, build wireframes to review layouts, and choose the most reliable, cost-effective tech stack for your project.',
     deliverables: [
-      'Information Architecture (IA)',
-      'Wireframes & UX Flowcharts',
-      'Moodboards & Motion Concepts',
-      'Content Spine & Copywriting Framework'
+      'Information Architecture & Sitemap',
+      'Wireframes & User Flow Diagrams',
+      'Design Moodboard & Visual Direction',
+      'Content Structure & Copy Guidelines'
     ],
     keyActivities: [
-      'Page hierarchy mapping',
-      'Low-fidelity wireframing',
-      'Creative direction & moodboarding',
-      'API & backend integration schema'
+      'Page structure and navigation planning',
+      'Low-fidelity wireframing and reviews',
+      'Design direction alignment',
+      'API and database architecture planning'
     ],
     deepDiveDetails: {
-      heading: 'Architecting Motion and Narrative',
-      body: 'Great scrollytelling requires careful pacing. In this phase, we map every scroll tick to a specific visual trigger, ensuring smooth storytelling that guides users down the conversion funnel naturally.',
-      toolsUsed: ['Figma Wireframing', 'Whimsical', 'Loom']
+      heading: 'Structure First, Visuals Second',
+      body: 'A great product needs an intuitive flow. We ensure your visitors can find what they need in seconds, understand your value immediately, and take action without friction.',
+      toolsUsed: ['Figma', 'Whimsical', 'Loom']
     }
   },
   {
     number: '03',
     duration: '2-3 Weeks',
     phase: 'DESIGN',
-    title: 'Create intuitive experiences',
-    summary: 'High-fidelity UI screens, interactive 3D elements, tokenized design systems, and micro-animations.',
-    description: 'Our design team crafts pixel-perfect, high-end interfaces that command attention. We build full component libraries in Figma, prototype interactive transitions, render 3D visuals, and establish responsive dark/light theme systems.',
+    title: 'Design Clean, Modern UI & UX',
+    summary: 'High-fidelity screens, cohesive component design systems, and thoughtful interactive prototypes.',
+    description: 'Our design team creates sleek, polished interfaces tailored to your brand. We design complete component systems in Figma, preview real interactions with prototypes, and ensure flawless usability on both mobile and desktop screens.',
     deliverables: [
-      'High-Fidelity Figma UI Prototypes',
-      'Tokenized Design System & UI Kit',
-      'Custom 3D Assets & Micro-animations',
-      'Interactive Handoff Specifications'
+      'High-Fidelity Figma Screens (Mobile & Desktop)',
+      'Design System with Colors, Fonts & Components',
+      'Interactive Prototypes for Review',
+      'Ready-to-Code Developer Specifications'
     ],
     keyActivities: [
-      'High-fidelity UI layout design',
-      'Figma token & component architecture',
-      '3D modeling & shader rendering',
-      'Interactive prototype validation'
+      'Modern UI layout and visual styling',
+      'Mobile-first responsive design adaptation',
+      'Micro-interactions and subtle animations',
+      'Client feedback and design iterations'
     ],
     deepDiveDetails: {
-      heading: 'Crafting Visual Excellence',
-      body: 'We ban generic defaults. Every typography pair, shadow token, glow gradient, and button hover reaction is engineered to give your brand a ultra-premium visual edge.',
-      toolsUsed: ['Figma', 'Blender', 'Cinema 4D', 'Rive', 'Adobe Illustrator']
+      heading: 'Clean, Purposeful Aesthetics',
+      body: 'We stay away from cluttered, over-the-top designs. Every layout, color choice, and button is created to build trust with your visitors and make your product effortless to use.',
+      toolsUsed: ['Figma', 'Adobe Illustrator', 'Rive']
     }
   },
   {
     number: '04',
     duration: '3-5 Weeks',
     phase: 'BUILD',
-    title: 'Develop with precision',
-    summary: 'Clean Next.js & React code, GSAP ScrollTrigger scrollytelling, Lenis smooth scroll, and API integrations.',
-    description: 'Our engineering team turns approved designs into production code. We write modular, strongly typed TypeScript, implement GSAP and Framer Motion scrollytelling sequences, optimize for Core Web Vitals, and build custom API endpoints.',
+    title: 'Clean Engineering & Integration',
+    summary: 'Production-ready Next.js code, responsive design, fast page load speeds, and robust backend integrations.',
+    description: 'Our development team brings designs to life with clean, modular code. We build with modern TypeScript, optimize for high Google PageSpeed scores, integrate custom APIs and databases, and conduct thorough multi-device testing.',
     deliverables: [
-      'Production-Ready Next.js Codebase',
-      'GSAP / Lenis Motion Engine Integrations',
-      'Headless CMS or Database Connections',
-      '100/100 Core Web Vitals Performance'
+      'Clean, Well-Documented Codebase (Next.js / React)',
+      'CMS or Database Integrations (PostgreSQL / Sanity / Supabase)',
+      'Fast Load Times (Sub-second page speeds)',
+      'Cross-Browser & Cross-Device Compatibility'
     ],
     keyActivities: [
-      'Component-driven TypeScript coding',
-      'GSAP ScrollTrigger scrubbing setup',
-      'Responsive & dark mode engineering',
-      'Core Web Vitals & accessibility audits'
+      'Type-safe frontend development',
+      'API, database, and auth integrations',
+      'Responsive testing across phones, tablets, and laptops',
+      'Performance, security, and accessibility checks'
     ],
     deepDiveDetails: {
-      heading: 'Hardware-Accelerated Engineering',
-      body: 'We optimize scroll handlers with Lenis and GSAP ticker sync so complex WebGL particle effects and pinned scroll timelines maintain a fluid 60fps across all screens.',
-      toolsUsed: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Framer Motion', 'Lenis', 'Vercel']
+      heading: 'Built To Scale Without Headaches',
+      body: 'We write clean, readable code that any good engineer can easily maintain. No messy shortcuts, no heavy bloated libraries—just solid, reliable software built to last.',
+      toolsUsed: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Vercel']
     }
   },
   {
     number: '05',
     duration: 'Ongoing',
     phase: 'LAUNCH & GROW',
-    title: 'Launch, optimize & scale',
-    summary: 'Deployment to edge CDNs, SEO indexation, CRO analytics monitoring, and continuous scaling.',
-    description: 'We orchestrate smooth domain cutovers to Vercel/AWS global CDNs, verify SEO search engine indexing, hook up real-time analytics monitoring, and partner with you for ongoing conversion rate optimizations.',
+    title: 'Smooth Launch & Continuous Support',
+    summary: 'Domain cutover, SEO setup, analytics tracking, and dependable ongoing support.',
+    description: 'We manage your production launch from start to finish—configuring DNS, SSL certificates, search engine verification, and analytics. After launch, we stay by your side for updates, new features, and performance tuning.',
     deliverables: [
-      'Global Edge CDN Production Launch',
-      'Google Search Console & GA4 Setup',
-      'Post-Launch Performance Audit Report',
-      'Ongoing Growth & Optimization Retainer'
+      'Flawless Live Production Deployment',
+      'Google Search Console & Analytics Integration',
+      'Handover Documentation & Complete Code Ownership',
+      'Ongoing Technical Support & Maintenance'
     ],
     keyActivities: [
-      'DNS & SSL domain cutover',
-      'GA4 event tracking verification',
-      'Post-launch stress testing',
-      'Iterative CRO A/B testing'
+      'Live domain, DNS, and SSL deployment',
+      'Analytics and event tracking setup',
+      'Pre-launch and post-launch verification check',
+      'Ongoing feature rollouts and optimization'
     ],
     deepDiveDetails: {
-      heading: 'Compounding Growth After Day One',
-      body: 'Launch is just the beginning. We continuously audit user session recordings, heatmaps, and conversion funnels to deploy monthly iterative updates that scale your revenue.',
-      toolsUsed: ['Vercel Enterprise', 'Cloudflare', 'Ahrefs', 'Mixpanel', 'GA4']
+      heading: 'Partners For The Long Run',
+      body: 'We don’t disappear after launch. We provide full code ownership, help train your team on managing content, and remain available whenever you want to add new capabilities or scale up.',
+      toolsUsed: ['Vercel', 'AWS', 'Cloudflare', 'Google Search Console', 'GA4']
     }
   }
 ];

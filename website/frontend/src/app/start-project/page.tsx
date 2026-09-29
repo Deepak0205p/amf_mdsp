@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import confetti from 'canvas-confetti';
@@ -14,6 +14,7 @@ import {
   getDistrictsForState,
   getCountryFieldLabels,
 } from '@/lib/locationValidation';
+import { getDynamicPricingConfig } from '@/lib/dynamicPricing';
 import { INDIA_POSTAL_DATA } from '@/data/stateDistrictPostalData';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
 import { Button } from '@/components/ui/Button';
@@ -41,6 +42,8 @@ import {
   PenTool,
   SlidersHorizontal,
   Loader2,
+  PlusCircle,
+  Edit3,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -65,6 +68,7 @@ export default function StartProjectPage() {
     mode: 'onBlur',
     defaultValues: {
       services: [],
+      customScope: '',
       projectTitle: '',
       projectScope: '',
       targetAudience: '',
@@ -104,18 +108,24 @@ export default function StartProjectPage() {
     { id: 'SEO & Performance', icon: Search },
   ];
 
+  // Dynamic Pricing based on Country, State, and District / Area
+  const dynamicPricing = useMemo(() => {
+    return getDynamicPricingConfig(
+      selectedCountryCode || formData.country || 'IN',
+      formData.state || '',
+      formData.district || ''
+    );
+  }, [selectedCountryCode, formData.country, formData.state, formData.district]);
+
   const [isCustomBudget, setIsCustomBudget] = useState(false);
-  const [customBudgetValue, setCustomBudgetValue] = useState(250000);
+  const [customBudgetValue, setCustomBudgetValue] = useState(dynamicPricing.customDefault);
   const [isCustomTimeline, setIsCustomTimeline] = useState(false);
   const [customTimelineWeeks, setCustomTimelineWeeks] = useState(6);
 
-  const formatINR = (val: number) => {
-    if (val >= 100000) {
-      const lakhs = (val / 100000).toFixed(val % 100000 === 0 ? 0 : 1);
-      return `₹${val.toLocaleString('en-IN')} (~${lakhs} Lakh${Number(lakhs) > 1 ? 's' : ''})`;
-    }
-    return `₹${val.toLocaleString('en-IN')}`;
-  };
+  // Sync custom budget slider default value when location pricing tier changes
+  useEffect(() => {
+    setCustomBudgetValue(dynamicPricing.customDefault);
+  }, [dynamicPricing.customDefault]);
 
   const formatTimelineWeeks = (weeks: number) => {
     if (weeks === 1) return '1 Week (Urgent Sprint)';
@@ -126,12 +136,7 @@ export default function StartProjectPage() {
     return `${months} Month${months > 1 ? 's' : ''} ${rem} Wk${rem > 1 ? 's' : ''}`;
   };
 
-  const budgetRanges = [
-    { range: '₹50,000 - ₹1,50,000', label: 'Starter MVP Sprint' },
-    { range: '₹1,50,000 - ₹4,00,000', label: 'Core Flagship Build' },
-    { range: '₹4,00,000 - ₹10,00,000', label: 'Advanced Enterprise' },
-    { range: '₹10,00,000+', label: 'Custom Scale & Retainer' },
-  ];
+  const budgetRanges = dynamicPricing.budgetRanges;
 
   const timelines = [
     { time: 'Immediate (< 2 weeks)', label: 'Fast-track priority' },
@@ -208,6 +213,18 @@ export default function StartProjectPage() {
       isValid = basicValid && hasAllRequiredFields && customValid;
     } else if (currentStep === 2) {
       isValid = await trigger('services');
+      if (formData.services?.includes('Custom')) {
+        const customText = (formData.customScope || '').trim();
+        if (customText.length < 3) {
+          setError('customScope', {
+            type: 'manual',
+            message: 'Please tell us briefly what you want to build (at least 3 characters)',
+          });
+          isValid = false;
+        } else {
+          clearErrors('customScope');
+        }
+      }
     } else if (currentStep === 3) {
       isValid = await trigger(['budgetRange', 'desiredTimeline']);
     } else if (currentStep === 4) {
@@ -273,16 +290,15 @@ export default function StartProjectPage() {
 
         {/* Header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto space-y-4">
-
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
             Let's Build Something <br />
             <span className="text-white underline decoration-white/30 underline-offset-8">
-              Extraordinary
+              Great Together
             </span>
           </h1>
 
           <p className="text-base sm:text-lg text-paper-400 font-normal leading-relaxed max-w-xl mx-auto">
-            Tell us about your objectives. We will deliver a comprehensive project scope, timeline, and fixed proposal within 24 hours.
+            Tell us about your project below. Our founders will review your requirements and send a clear scope, timeline, and fixed proposal within 24 hours.
           </p>
         </ScrollReveal>
 
@@ -352,11 +368,11 @@ export default function StartProjectPage() {
                 {/* Headline & Thank You */}
                 <div className="space-y-1.5">
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight">
-                    Project Brief Received
+                    Project Details Received
                   </h2>
                   <p className="text-xs sm:text-sm text-foreground/70 max-w-md mx-auto leading-relaxed">
-                    Thank you <strong className="text-white">{formData.fullName || 'there'}</strong>. We have securely logged the brief for{' '}
-                    <strong className="text-white">{formData.companyName || 'your organization'}</strong>.
+                    Thank you <strong className="text-white">{formData.fullName || 'there'}</strong>! We have received your project details for{' '}
+                    <strong className="text-white">{formData.companyName || 'your business'}</strong>. Our founders will review your scope and get in touch within 24 hours.
                   </p>
                 </div>
 
@@ -418,8 +434,8 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Who are we working with?</h2>
-                        <p className="text-xs text-foreground/50 mt-1">Start with basic contact details so we know where to send your proposal.</p>
+                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Tell us about yourself</h2>
+                        <p className="text-xs text-foreground/50 mt-1">Please provide your contact and address details so our founders can get in touch with you.</p>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -611,16 +627,9 @@ export default function StartProjectPage() {
                             transition={{ duration: 0.2 }}
                             className="sm:col-span-1"
                           >
-                            <div className="flex items-center justify-between mb-1.5">
-                              <label className="block text-xs font-mono font-semibold text-white uppercase">
-                                {fieldLabels.postalLabel}
-                              </label>
-                              {selectedCountry && (
-                                <span className="text-[10px] font-mono text-[#a1a1aa] truncate max-w-[180px]">
-                                  {selectedCountry.postalHint}
-                                </span>
-                              )}
-                            </div>
+                            <label className="block text-xs font-mono font-semibold text-white uppercase mb-1.5">
+                              {fieldLabels.postalLabel.replace(/\s*\([^)]*\)/g, '')}
+                            </label>
                             <input
                               {...register('postalCode', {
                                 onChange: () => {
@@ -631,9 +640,9 @@ export default function StartProjectPage() {
                               placeholder={
                                 (selectedCountryCode || formData.country) === 'IN'
                                   ? formData.district
-                                    ? `e.g. ${INDIA_POSTAL_DATA[formData.state]?.districts.find(d => d.name === formData.district)?.prefixes[0] || '482'}001 (6 digits)`
-                                    : 'e.g. 482001 (6 digits)'
-                                  : fieldLabels.postalPlaceholder
+                                    ? `e.g. ${INDIA_POSTAL_DATA[formData.state]?.districts.find(d => d.name === formData.district)?.prefixes[0] || '482'}001`
+                                    : 'e.g. 482001'
+                                  : fieldLabels.postalPlaceholder.replace(/\s*\([^)]*\)/g, '')
                               }
                               className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white uppercase"
                             />
@@ -650,7 +659,7 @@ export default function StartProjectPage() {
                             className="sm:col-span-2"
                           >
                             <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
-                              {fieldLabels.addressLabel}
+                              {fieldLabels.addressLabel.replace(/\s*\([^)]*\)/g, '')}
                             </label>
                             <textarea
                               {...register('fullAddress')}
@@ -670,11 +679,9 @@ export default function StartProjectPage() {
                             transition={{ duration: 0.2 }}
                             className="sm:col-span-2"
                           >
-                            <div className="flex items-center justify-between mb-1.5">
-                              <label className="block text-xs font-mono font-semibold text-white uppercase">
-                                {fieldLabels.phoneLabel}
-                              </label>
-                            </div>
+                            <label className="block text-xs font-mono font-semibold text-white uppercase mb-1.5">
+                              {fieldLabels.phoneLabel.replace(/\s*\([^)]*\)/g, '')}
+                            </label>
                             <div className="flex items-stretch">
                               {/* ISD Badge */}
                               <div className="flex items-center justify-center px-4 border border-r-0 border-[#24262d] bg-[#0e0f12] text-xs font-mono text-white font-bold select-none min-w-[70px]">
@@ -694,15 +701,10 @@ export default function StartProjectPage() {
                                   },
                                 })}
                                 type="tel"
-                                placeholder={fieldLabels.phonePlaceholder}
+                                placeholder={fieldLabels.phonePlaceholder.replace(/\s*\([^)]*\)/g, '')}
                                 className="flex-1 px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white font-mono"
                               />
                             </div>
-                            {selectedCountry && (
-                              <p className="text-[11px] font-mono text-[#71717a] mt-1.5">
-                                Format: <span className="text-[#a1a1aa]">{selectedCountry.mobileHint}</span>
-                              </p>
-                            )}
                             {errors.phone && <p className="text-xs text-rose-500 mt-1">{errors.phone.message}</p>}
                           </motion.div>
                         )}
@@ -721,8 +723,8 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">What capabilities do you need?</h2>
-                        <p className="text-xs text-foreground/50 mt-1">Select one or multiple core capabilities for your build.</p>
+                        <h2 className="text-2xl font-extrabold text-white tracking-tight">What do you want to build?</h2>
+                        <p className="text-xs text-foreground/50 mt-1">Select one or more services you need for your project.</p>
                         {errors.services && (
                           <p className="text-xs text-rose-500 font-semibold mt-1">{errors.services.message}</p>
                         )}
@@ -772,6 +774,89 @@ export default function StartProjectPage() {
                           );
                         })}
                       </div>
+
+                      {/* Custom Option Card */}
+                      <div className="pt-2">
+                        {(() => {
+                          const isCustomSelected = formData.services?.includes('Custom');
+                          return (
+                            <div className="space-y-3">
+                              <div
+                                onClick={() => {
+                                  handleServiceToggle('Custom');
+                                  if (isCustomSelected) {
+                                    clearErrors('customScope');
+                                  }
+                                }}
+                                className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between group overflow-hidden ${isCustomSelected
+                                  ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                                  : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                                  }`}
+                              >
+                                {isCustomSelected && (
+                                  <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                                )}
+
+                                <div className="flex items-center gap-3.5">
+                                  <div
+                                    className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-200 ${isCustomSelected
+                                      ? 'bg-white text-[#09090b] border-white shadow-[0_0_12px_rgba(255,255,255,0.2)]'
+                                      : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white group-hover:border-white/20'
+                                      }`}
+                                  >
+                                    <PlusCircle className="w-4 h-4" />
+                                  </div>
+                                  <span className="text-sm font-bold tracking-tight">Custom</span>
+                                </div>
+
+                                <div className="shrink-0 flex items-center">
+                                  {isCustomSelected ? (
+                                    <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
+                                      <CheckCircle2 className="w-4 h-4 text-[#09090b]" />
+                                    </div>
+                                  ) : (
+                                    <div className="w-5 h-5 rounded-full border border-white/20 group-hover:border-white/40 transition-colors" />
+                                  )}
+                                </div>
+                              </div>
+
+                              {/* Custom Requirement Input Area */}
+                              <AnimatePresence>
+                                {isCustomSelected && (
+                                  <motion.div
+                                    initial={{ opacity: 0, height: 0 }}
+                                    animate={{ opacity: 1, height: 'auto' }}
+                                    exit={{ opacity: 0, height: 0 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-2.5 overflow-hidden shadow-xl"
+                                  >
+                                    <div className="flex items-center justify-between">
+                                      <label className="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                                        <Edit3 className="w-3.5 h-3.5" /> What do you need?
+                                      </label>
+                                    </div>
+                                    <textarea
+                                      {...register('customScope', {
+                                        onChange: (e) => {
+                                          if (errors.customScope && e.target.value.trim().length >= 3) {
+                                            clearErrors('customScope');
+                                          }
+                                        },
+                                      })}
+                                      rows={3}
+                                      placeholder="Describe your custom requirement or what you want us to build..."
+                                      className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#0c0d10] text-sm text-white focus:outline-none focus:border-white resize-none transition-colors"
+                                    />
+                                    {errors.customScope && (
+                                      <p className="text-xs text-rose-500 font-semibold">{errors.customScope.message}</p>
+                                    )}
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
+                            </div>
+                          );
+                        })()}
+                      </div>
                     </motion.div>
                   )}
 
@@ -785,20 +870,14 @@ export default function StartProjectPage() {
                       transition={{ ease: [0.16, 1, 0.3, 1] }}
                       className="space-y-7"
                     >
-                      <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Budget & Target Timeline</h2>
 
-                      </div>
 
                       <div className="space-y-7">
                         {/* Budget Section */}
                         <div className="space-y-3">
-                          <div className="flex items-center justify-between">
-                            <label className="block text-xs font-mono font-semibold text-white uppercase tracking-wider">
-                              Estimated Investment Range
-                            </label>
-
-                          </div>
+                          <label className="block text-xs font-mono font-semibold text-white uppercase tracking-wider">
+                            BUDGET
+                          </label>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {budgetRanges.map((b) => {
@@ -821,7 +900,6 @@ export default function StartProjectPage() {
                                     <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
                                   )}
                                   <span className="block text-sm font-bold text-white tracking-tight">{b.range}</span>
-
                                 </button>
                               );
                             })}
@@ -835,7 +913,7 @@ export default function StartProjectPage() {
                               const next = !isCustomBudget;
                               setIsCustomBudget(next);
                               if (next) {
-                                setValue('budgetRange', `Custom: ${formatINR(customBudgetValue)}`, { shouldValidate: true });
+                                setValue('budgetRange', `Custom: ${dynamicPricing.formatPrice(customBudgetValue)}`, { shouldValidate: true });
                               }
                             }}
                             className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 text-left flex items-center justify-between group overflow-hidden ${isCustomBudget
@@ -848,12 +926,18 @@ export default function StartProjectPage() {
                                 }`}>
                                 <SlidersHorizontal className="w-4 h-4" />
                               </div>
-                              <div>
-                                <span className="text-sm font-bold block">Custom</span>
-
-                              </div>
+                              <span className="text-sm font-bold block">Custom</span>
                             </div>
 
+                            <div className="shrink-0 flex items-center">
+                              {isCustomBudget ? (
+                                <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
+                                  <CheckCircle2 className="w-4 h-4 text-[#09090b]" />
+                                </div>
+                              ) : (
+                                <div className="w-5 h-5 rounded-full border border-white/20 group-hover:border-white/40 transition-colors" />
+                              )}
+                            </div>
                           </button>
 
                           {/* Interactive Budget Slider Drawer */}
@@ -868,26 +952,26 @@ export default function StartProjectPage() {
                                 <div className="flex items-center justify-between">
                                   <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Target Budget</span>
                                   <span className="text-base sm:text-lg font-black font-mono text-white">
-                                    {formatINR(customBudgetValue)}
+                                    {dynamicPricing.formatPrice(customBudgetValue)}
                                   </span>
                                 </div>
                                 <input
                                   type="range"
-                                  min={10000}
-                                  max={2500000}
-                                  step={25000}
+                                  min={dynamicPricing.customMin}
+                                  max={dynamicPricing.customMax}
+                                  step={dynamicPricing.customStep}
                                   value={customBudgetValue}
                                   onChange={(e) => {
                                     const val = Number(e.target.value);
                                     setCustomBudgetValue(val);
-                                    setValue('budgetRange', `Custom: ${formatINR(val)}`, { shouldValidate: true });
+                                    setValue('budgetRange', `Custom: ${dynamicPricing.formatPrice(val)}`, { shouldValidate: true });
                                   }}
                                   className="w-full accent-white cursor-pointer h-2 bg-[#24262d] rounded-lg"
                                 />
                                 <div className="flex justify-between text-[10px] font-mono text-[#71717a]">
-                                  <span>₹10,000 (Min)</span>
-                                  <span>₹10 Lakhs</span>
-                                  <span>₹25 Lakhs+ (Scale)</span>
+                                  <span>{dynamicPricing.sliderLabels.min} (Min)</span>
+                                  <span>{dynamicPricing.sliderLabels.mid}</span>
+                                  <span>{dynamicPricing.sliderLabels.max}</span>
                                 </div>
                               </motion.div>
                             )}
@@ -1066,14 +1150,20 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Review Brief & Submit</h2>
-                        <p className="text-xs text-foreground/50 mt-1">Verify brief details before dispatching to our engineering leadership.</p>
+                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Review Your Details & Submit</h2>
+                        <p className="text-xs text-foreground/50 mt-1">Please double check your details before sending them over to our founders.</p>
                       </div>
 
                       <div className="p-6 rounded-2xl bg-white/[0.03] border border-[#24262d] space-y-4 text-xs font-mono">
                         <div>
                           <span className="font-bold text-white uppercase block">Selected Capabilities:</span>
                           <p className="font-semibold text-white mt-0.5">{formData.services?.join(', ') || 'None selected'}</p>
+                          {formData.customScope && (
+                            <div className="mt-2.5 p-3 rounded-xl bg-white/[0.04] border border-[#24262d] text-white">
+                              <span className="font-bold block text-[10px] uppercase text-[#a1a1aa] font-mono">Custom Requirement:</span>
+                              <p className="mt-1 text-xs text-white/90 font-sans">{formData.customScope}</p>
+                            </div>
+                          )}
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">

@@ -36,131 +36,127 @@ export const servicesData: ServiceDetail[] = [
     slug: 'website-development',
     title: 'Website Development',
     category: 'BUILD',
-    tagline: 'High-performance interactive web apps engineered for speed and conversion.',
-    summary: 'Custom Next.js & React websites built with pixel perfection, GSAP scrollytelling, ultra-fast server response, and headless CMS integrations.',
+    tagline: 'Fast, responsive, custom-built websites designed to convert visitors into clients.',
+    summary: 'We build modern Next.js & React websites from scratch. Clean code, sub-second load times, mobile perfection, and easy content management.',
     heroGraphicType: 'code',
-    overview: 'Our website development team builds high-converting, scrollytelling web experiences. We leverage Next.js App Router, Tailwind CSS, WebGL/Three.js 3D elements, and modern animation engines to craft digital flagships.',
+    overview: 'Your website is the face of your business. We engineer websites that load instantly, work seamlessly on all phones and laptops, and guide your visitors straight toward reaching out or buying. No slow pre-made themes or unnecessary bloat—just solid engineering.',
     whatWeOffer: [
-      { title: 'Interactive Scrollytelling', description: 'Immersive scroll-driven storytelling sequences with GSAP ScrollTrigger and Framer Motion.' },
-      { title: 'Headless Architecture', description: 'Decoupled web apps using Next.js, Sanity, Strapi, or Shopify Storefront APIs for lightning-fast performance.' },
-      { title: 'SEO & Web Vitals Optimization', description: '100/100 Google Lighthouse scores, semantic HTML, automatic structured data, and edge caching.' },
-      { title: 'Responsive & Accessible Design', description: 'WCAG AA compliant interfaces tested across all mobile, tablet, and ultra-wide displays.' }
+      { title: 'Custom Front-End Engineering', description: 'Pixel-perfect, responsive layouts built with modern Next.js, React, and clean CSS.' },
+      { title: 'Easy Content Management', description: 'Simple, intuitive CMS setups (Sanity, Strapi, or headless WordPress) so your team can edit text and images anytime.' },
+      { title: 'Sub-Second Speed & SEO', description: 'Engineered for top Google PageSpeed scores, fast loading even on mobile data, and clean metadata.' },
+      { title: 'Cross-Device Responsiveness', description: 'Tested thoroughly across budget Android phones, iPhones, tablets, and wide desktop screens.' }
     ],
     processSteps: [
-      { step: '01', title: 'Discovery & Architecture', description: 'Mapping technical specifications, system design, and scalable component architecture.' },
-      { step: '02', title: 'Interface & Design System', description: 'Crafting modular UI primitives, cohesive design tokens, and interactive motion prototypes.' },
-      { step: '03', title: 'Engineered Development', description: 'Writing type-safe TypeScript, minimizing bundle footprint, and engineering fluid animations.' },
-      { step: '04', title: 'Testing & Optimization', description: 'Rigorous cross-browser validation, accessibility audits, and sub-second Core Web Vitals tuning.' },
-      { step: '05', title: 'Deployment & Edge Scale', description: 'Automated CI/CD pipelines to AWS/Vercel with multi-region CDN edge caching.' }
+      { step: '01', title: 'Requirements & Architecture', description: 'Understanding your business requirements, target audience, and structuring the pages.' },
+      { step: '02', title: 'Design & Visual Review', description: 'Creating clean UI mockups in Figma and iterating based on your direct feedback.' },
+      { step: '03', title: 'Development & Integrations', description: 'Writing clean TypeScript, hooking up contact forms, databases, and third-party APIs.' },
+      { step: '04', title: 'Speed & Multi-Device Testing', description: 'Checking responsiveness, browser compatibility, and fine-tuning page speed.' },
+      { step: '05', title: 'Domain Launch & Handover', description: 'Connecting your custom domain, setting up SSL certificates, and providing 100% source code access.' }
     ],
     technologies: [
       'Next.js 14/15',
       'TypeScript',
       'Tailwind CSS',
-      'Framer Motion',
-      'GSAP ScrollTrigger',
-      'Three.js / WebGL',
       'React Server Components',
       'PostgreSQL',
       'Prisma ORM',
-      'Redis Cache',
-      'Vercel Edge Network',
+      'Supabase',
+      'Sanity CMS',
+      'Vercel Hosting',
       'AWS CloudFront'
     ],
-    useCases: ['SaaS Marketing Sites', 'Enterprise Flagship Web Apps', 'Creative Agency Portfolios', 'E-commerce Brand Stores'],
-    features: ['Instant Page Transitions', 'Scrollytelling Sequences', 'Dynamic Dark/Light Themes', 'Global CDN Caching'],
+    useCases: ['Startup & Company Websites', 'High-Converting Landing Pages', 'B2B Client Portals', 'Modern E-commerce Stores'],
+    features: ['Sub-Second Page Loads', 'Mobile-First Layouts', 'Dark / Light Mode Support', 'Clean & Maintainable Code'],
     faqs: [
       {
-        question: 'What modern web technologies do you use for development?',
-        answer: 'We build on Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, and GSAP. For compute, persistence, and state, we integrate PostgreSQL, Redis, Vercel Edge Runtime, and AWS infrastructure.'
+        question: 'What technologies do you use to build our website?',
+        answer: 'We primarily build with Next.js, TypeScript, and modern Tailwind CSS. For backend databases and content management, we work with PostgreSQL, Supabase, and headless CMSs like Sanity so you get top-tier speed and scalability.'
       },
       {
-        question: 'How do you guarantee sub-second load times and Core Web Vitals?',
-        answer: 'We use React Server Components to eliminate client-side JavaScript bloat, edge caching with stale-while-revalidate headers, AVIF/WebP image streaming, and dynamic font preloading to achieve sub-0.8s Largest Contentful Paint (LCP).'
+        question: 'How fast will our website load for users in India and globally?',
+        answer: 'We optimize every asset, compress images into modern WebP/AVIF formats, and deploy on global edge networks (Vercel / Cloudflare). Pages typically open in less than a second even on 4G mobile networks.'
       },
       {
-        question: 'Can you integrate headless CMS and third-party APIs?',
-        answer: 'Yes. We frequently connect headless systems like Sanity, Strapi, Contentful, Shopify Storefront API, and custom REST/GraphQL endpoints with automated incremental static regeneration (ISR).'
+        question: 'Can my non-technical team update text and photos later?',
+        answer: 'Yes, absolutely. We integrate user-friendly content dashboards like Sanity or Strapi. You can easily add blog posts, change testimonials, or update prices with zero technical knowledge.'
       },
       {
-        question: 'How long does an end-to-end custom web application take?',
-        answer: 'Typical engagements take between 3 to 7 weeks from architectural discovery and Figma signoff to QA testing, accessibility audits, and edge deployment.'
+        question: 'How long does it take to deliver a custom website?',
+        answer: 'Most standard business websites take between 2 to 4 weeks from initial concept discussion to final live launch on your domain.'
       },
       {
-        question: 'Do interactive 3D WebGL animations compromise mobile battery or performance?',
-        answer: 'No. We implement adaptive GPU detection, low-power fallback render loops, and framerate-clamping techniques to ensure buttery 60fps animations without draining device batteries.'
+        question: 'Who owns the website code and design files once done?',
+        answer: 'You own 100% of the code, designs, and assets. Upon project completion, we hand over the full GitHub repository, Figma source files, and hosting credentials directly to you.'
       },
       {
-        question: 'Who owns the code and IP after project launch?',
-        answer: 'You maintain 100% full legal ownership of the complete Git repository, architecture assets, Figma files, and production deployment configurations upon delivery.'
+        question: 'Do you provide support after the website goes live?',
+        answer: 'Yes. We provide 30 days of complimentary post-launch bug fixing and support, and offer simple monthly maintenance retainers if you need continuous updates.'
       }
     ],
-    statsHighlight: { metric: '99.8%', label: 'Average Core Web Vitals Performance Score' }
+    statsHighlight: { metric: '< 1s', label: 'Average Page Load Time Across Devices' }
   },
   {
     slug: 'mobile-app-development',
     title: 'Mobile App Development',
     category: 'BUILD',
-    tagline: 'Native iOS & Android mobile applications built for seamless touch performance.',
-    summary: 'Cross-platform React Native and native mobile applications with smooth 60fps animations, offline sync, and push notification infrastructure.',
+    tagline: 'Reliable, high-performance iOS & Android mobile apps built for scale.',
+    summary: 'Cross-platform React Native and Flutter apps with smooth animations, offline support, secure authentication, and hassle-free Play Store & App Store launches.',
     heroGraphicType: '3d-mesh',
-    overview: 'We build fluid, consumer-grade and enterprise mobile applications. From intuitive micro-interactions to complex real-time push architectures and offline data syncing.',
+    overview: 'We build fast, dependable mobile apps for iOS and Android. Whether you need a customer-facing marketplace, a delivery tracker, or a team collaboration tool, we handle everything from UI design and backend APIs to app store publishing.',
     whatWeOffer: [
-      { title: 'Cross-Platform React Native', description: 'Single codebase targeting both iOS and Android with near-native performance and shared UI logic.' },
-      { title: 'Native iOS & Android Modules', description: 'Custom Swift and Kotlin modules for hardware access, biometric security, and AR capabilities.' },
-      { title: 'Offline First Synchronization', description: 'Local database caching and background sync to ensure uninterrupted offline user experience.' },
-      { title: 'Push Notification Pipelines', description: 'Segmented automated notification workflows using Firebase and OneSignal integrations.' }
+      { title: 'Cross-Platform React Native Apps', description: 'A single, high-performance codebase powering both iPhone and Android apps, saving you significant time and development cost.' },
+      { title: 'Secure Authentication & Payments', description: 'Smooth OTP sign-ins, Google/Apple login, and seamless payment gateways like Razorpay, Stripe, and UPI.' },
+      { title: 'Offline-First & Fast Sync', description: 'Local database caching so your users can navigate even with patchy network connectivity.' },
+      { title: 'Push Notifications & Tracking', description: 'Automated push notifications via Firebase to keep users engaged and informed in real time.' }
     ],
     processSteps: [
-      { step: '01', title: 'Product Architecture', description: 'Defining mobile user flows, API schemas, and data persistence models.' },
-      { step: '02', title: 'UI/UX Design', description: 'Designing Apple Human Interface and Android Material Design components.' },
-      { step: '03', title: 'Mobile Engineering', description: 'Building modular components with React Native and custom native modules.' },
-      { step: '04', title: 'TestFlight & Beta Testing', description: 'Internal and external beta distribution with crash logging analytics.' },
-      { step: '05', title: 'App Store Submission', description: 'Handling full Apple App Store and Google Play Store review & release process.' }
+      { step: '01', title: 'User Journeys & Scope', description: 'Mapping out user flows, screen blueprints, and backend database architecture.' },
+      { step: '02', title: 'Figma UI/UX Prototypes', description: 'Designing clean mobile screens tailored to both iOS Human Interface and Android standards.' },
+      { step: '03', title: 'Frontend & API Engineering', description: 'Coding the mobile app in React Native, connecting REST/GraphQL APIs, and testing state flow.' },
+      { step: '04', title: 'Beta Testing on Real Devices', description: 'Distributing test builds via TestFlight and APKs to test performance on various phone models.' },
+      { step: '05', title: 'App Store & Play Store Launch', description: 'Taking care of the complete submission guidelines, privacy policies, and store approvals.' }
     ],
     technologies: [
       'React Native',
       'Expo Application Services',
       'TypeScript',
-      'Swift (iOS Native)',
-      'Kotlin (Android Native)',
-      'Firebase Cloud Messaging',
-      'GraphQL & Apollo',
-      'WatermelonDB / SQLite',
-      'Tailwind NativeWind',
-      'Zustand State',
-      'Sentry Crash Analytics',
-      'App Store Connect API'
+      'Firebase FCM',
+      'Razorpay & Stripe APIs',
+      'SQLite / WatermelonDB',
+      'Zustand State Management',
+      'Node.js & FastAPI Backends',
+      'Sentry Error Tracking',
+      'App Store Connect & Google Play Console'
     ],
-    useCases: ['Fintech Mobile Wallets', 'Health & Fitness Trackers', 'On-Demand Marketplaces', 'Social Networking Apps'],
-    features: ['60fps Gesture Animations', 'Biometric Authentication', 'Push Notifications', 'Real-time WebSocket Sync'],
+    useCases: ['E-commerce & Quick Commerce Apps', 'Service Booking & Delivery Platforms', 'Fintech & Wallet Apps', 'Internal Field Force Management'],
+    features: ['Instant OTP & Biometric Login', 'Integrated Indian Payment Gateways', 'Real-time Push Notifications', 'Smooth 60fps Scrolling'],
     faqs: [
       {
-        question: 'Do you submit and manage the Apple App Store and Google Play approvals?',
-        answer: 'Yes. We manage the entire store delivery cycle, including provisioning profiles, privacy nutrition labels, compliance reviews, screenshot generation, and Apple/Google review resolution.'
+        question: 'Do you help get the app published on Google Play Store and Apple App Store?',
+        answer: 'Yes, completely. We help you create and configure developer accounts, prepare screenshots, write store descriptions, ensure privacy compliance, and handle review approvals.'
       },
       {
-        question: 'How does offline mode function when a user has no connection?',
-        answer: 'We build with an offline-first SQLite/WatermelonDB architecture. All mutations and changes queue locally and reconcile automatically with optimistic UI updates once connectivity resumes.'
+        question: 'Why do you recommend React Native instead of two separate native apps?',
+        answer: 'React Native allows a single high-quality codebase for both iOS and Android. It cuts your development time and cost by almost half, while providing near-native speed and a consistent user experience.'
       },
       {
-        question: 'Why React Native instead of two separate native codebases?',
-        answer: 'React Native allows a single unified TypeScript codebase for ~90% of business logic and UI, cutting development and maintenance costs in half while using native Swift/Kotlin bridges for device-specific performance.'
+        question: 'Can you integrate Indian payment gateways like UPI and Razorpay?',
+        answer: 'Yes. We have deep experience integrating Razorpay, Cashfree, PhonePe, Paytm, and Stripe for seamless UPI, credit card, netbanking, and recurring subscription payments.'
       },
       {
-        question: 'How are push notifications and deep linking handled?',
-        answer: 'We wire APNs and FCM via Firebase or OneSignal with universal deep linking support (branch.io or native universal links), enabling users to click notifications and land directly on relevant in-app screens.'
+        question: 'How do you handle testing on different Android phone models?',
+        answer: 'We test across multiple screen sizes and hardware specs—from budget Xiaomi, Realme, and Samsung phones to flagships and iPhones—to make sure the app never lags or crashes.'
       },
       {
-        question: 'What security standards do you apply for mobile financial or health apps?',
-        answer: 'We implement hardware-backed Keychain/Keystore encryption, biometric authentication (FaceID/TouchID), SSL certificate pinning, and code obfuscation to prevent tampering.'
+        question: 'How long does an MVP mobile app usually take?',
+        answer: 'A standard cross-platform MVP app generally takes between 4 to 8 weeks depending on the number of features, API complexity, and third-party integrations.'
       },
       {
-        question: 'How do you monitor app crashes and performance after deployment?',
-        answer: 'We integrate Sentry and Datadog for real-time crash symbolication, performance traces, ANR monitoring, and memory consumption profiling in production.'
+        question: 'What happens if Apple or Google rejects the first submission?',
+        answer: 'App store rejections often come down to minor policy or metadata notes. We diagnose the feedback, update the build or permissions immediately, and re-submit until it is approved at no extra cost.'
       }
     ],
-    statsHighlight: { metric: '4.9★', label: 'Average App Store Rating Across Client Apps' }
+    statsHighlight: { metric: '99.5%', label: 'Crash-Free Session Rate Across Real Devices' }
   },
 
   // --- AI ---
@@ -168,131 +164,126 @@ export const servicesData: ServiceDetail[] = [
     slug: 'ai-agents',
     title: 'AI Agents',
     category: 'AI',
-    tagline: 'Autonomous AI agents that execute complex workflows and customer operations.',
-    summary: 'Custom LLM-powered AI agents equipped with tool-calling capabilities, vector databases, long-term memory, and enterprise API integrations.',
+    tagline: 'Practical AI agents that handle repetitive customer queries and team workflows.',
+    summary: 'Custom AI agents connected to your company data, CRM, and APIs. Capable of understanding customer requests, resolving support queries, and automating tasks 24/7.',
     heroGraphicType: 'neural',
-    overview: 'We engineer autonomous AI agents capable of reasoning, retrieving enterprise domain knowledge, decision-making, and executing complex tasks end-to-end.',
+    overview: 'We build custom AI agents that actually solve business bottlenecks—not gimmicky toys. By connecting secure Large Language Models (LLMs) to your internal documents, databases, and communication channels, your team can resolve queries, qualify leads, and process data on autopilot.',
     whatWeOffer: [
-      { title: 'Custom LLM Agent Architectures', description: 'Tailored agentic frameworks using LangChain, LlamaIndex, and OpenAI/Claude APIs.' },
-      { title: 'Vector RAG Search Systems', description: 'Retrieval Augmented Generation with Pinecone and Qdrant for accurate enterprise document querying.' },
-      { title: 'Tool-Calling & API Integrations', description: 'Agents that safely execute database reads/writes, send emails, process invoices, and interact with CRM software.' },
-      { title: 'Guardrails & Safety Engineering', description: 'Multi-layer safety prompt engineering, evaluation benchmarks, and strict output sanitization.' }
+      { title: 'Custom Knowledge Base (RAG)', description: 'Connect your PDFs, product manuals, FAQs, and Notion docs so the agent answers with exact, truthful company facts.' },
+      { title: 'WhatsApp & Web Support Bots', description: 'Deploy intelligent 24/7 conversational agents directly on WhatsApp, your website, or internal Slack channels.' },
+      { title: 'CRM & API Tool-Calling', description: 'Enable agents to look up order status, create support tickets, schedule appointments, and update databases securely.' },
+      { title: 'Smart Human Escalation', description: 'When a query is complicated or sensitive, the agent gracefully loops in your human support team with the full chat summary.' }
     ],
     processSteps: [
-      { step: '01', title: 'Workflow Audit', description: 'Identifying manual bottleneck processes suited for autonomous agent execution.' },
-      { step: '02', title: 'Knowledge Base Ingestion', description: 'Chunking and indexing internal documentation, logs, and database schemas.' },
-      { step: '03', title: 'Agent Logic & Tooling', description: 'Wiring multi-agent orchestration, tools, and context window management.' },
-      { step: '04', title: 'Benchmark Testing', description: 'Rigorous accuracy, hallucination prevention, and latency optimization benchmarks.' },
-      { step: '05', title: 'Production Deployment', description: 'Deploying agent microservices with monitoring and continuous human-in-the-loop audit logs.' }
+      { step: '01', title: 'Workflow Audit & Use Case', description: 'Identifying high-volume repetitive queries and tasks that eat up your team’s daily hours.' },
+      { step: '02', title: 'Data Cleaning & Indexing', description: 'Structuring your business documents, FAQs, and SOPs into a secure searchable knowledge base.' },
+      { step: '03', title: 'Agent Logic & Tool Integration', description: 'Setting guardrails, response tones, and connecting APIs for live database checks.' },
+      { step: '04', title: 'Accuracy Testing & Edge Cases', description: 'Simulating hundreds of test conversations to ensure answers are accurate and hallucination-free.' },
+      { step: '05', title: 'Deployment & Live Monitoring', description: 'Deploying the agent with live analytics dashboards so you can review real user interactions.' }
     ],
     technologies: [
-      'Python 3.11/3.12',
-      'LangChain & LangGraph',
-      'LlamaIndex',
-      'Pinecone Vector DB',
-      'Qdrant Cloud',
+      'Python & FastAPI',
       'OpenAI GPT-4o',
       'Anthropic Claude 3.5',
-      'FastAPI Microservices',
-      'Redis Caching & Queue',
-      'Docker & Kubernetes',
-      'Guardrails AI',
-      'Arize Phoenix Tracing'
+      'LangChain & LlamaIndex',
+      'Pinecone & Qdrant',
+      'WhatsApp Business API',
+      'PostgreSQL / pgvector',
+      'Docker & AWS',
+      'Slack & Teams APIs'
     ],
-    useCases: ['Autonomous Customer Support Agents', 'Financial Data Extraction Agents', 'Sales Outreach & Lead Qualification', 'Internal Knowledge Copilots'],
-    features: ['Multi-Step Reasoning', 'Vector Search RAG', 'Tool Calling API Integration', 'Human-in-the-loop Escalation'],
+    useCases: ['24/7 WhatsApp Customer Support', 'Automated Lead Qualification', 'Internal Employee Knowledge Copilot', 'E-commerce Order Status Assistants'],
+    features: ['Zero Hallucinations Guarantee', 'WhatsApp & Web Widget Integration', 'Instant Human Handoff', 'Strict Data Privacy'],
     faqs: [
       {
-        question: 'How do you prevent hallucinations and ensure high deterministic precision?',
-        answer: 'We construct strict Retrieval-Augmented Generation (RAG) pipelines with hybrid search (dense semantic vectors + BM25 keyword matching), reciprocal rank fusion, relevance score thresholds, and deterministic verification chains.'
+        question: 'How do you make sure the AI does not give wrong or fake information (hallucinations)?',
+        answer: 'We use Retrieval-Augmented Generation (RAG). The AI is strictly instructed to only answer using verified documents from your database. If it does not find the exact answer in your approved docs, it politely says it doesn’t know and routes to a human.'
       },
       {
-        question: 'Can AI agents securely execute read/write actions on our CRM and database?',
-        answer: 'Yes. Agents utilize scoped tool-calling protocols with OAuth2.0 authentication, granular role-based permissions, automated parameter validation via Pydantic schemas, and audit log generation for every executed query or write.'
+        question: 'Can the AI bot work directly on WhatsApp?',
+        answer: 'Yes! In India and globally, WhatsApp is where business happens. We integrate the AI agent directly with the official WhatsApp Business Cloud API so clients can chat in English or Hindi/Hinglish.'
       },
       {
-        question: 'How is data privacy handled with proprietary enterprise data?',
-        answer: 'We utilize enterprise agreements with zero data retention (ZDR) across OpenAI, Anthropic, and AWS Bedrock. Your internal knowledge base is never used for training foundation models and vector embeddings remain within your VPC.'
+        question: 'Is our company data safe? Will it be used to train OpenAI models?',
+        answer: 'No. We use enterprise API tiers with strict zero data retention policies. Your confidential internal documents, customer chats, and data are never used to train public AI models.'
       },
       {
-        question: 'What happens when an agent encounters an ambiguous or critical edge case?',
-        answer: 'We architect human-in-the-loop (HITL) workflows. When model confidence falls below a configured threshold or an action exceeds risk boundaries, the agent automatically pauses, requests human approval via Slack/Teams, and resumes once approved.'
+        question: 'What happens when a customer asks a complicated question the AI cannot solve?',
+        answer: 'The system has automated human-in-the-loop escalation. The moment the agent detects confusion or an angry customer, it alerts your team via WhatsApp, Slack, or email with a quick summary of the issue.'
       },
       {
-        question: 'How do you benchmark and evaluate agent performance over time?',
-        answer: 'We deploy automated LLM-as-a-judge evals and observability platforms (Langfuse, Arize Phoenix) tracking latency, token spend, ground-truth answer correctness, and tool invocation error rates in real time.'
+        question: 'Can the agent check our live database for tracking orders or bookings?',
+        answer: 'Yes. Through secure tool-calling and API keys, the agent can look up order status, check slot availability, create leads in your CRM, or send verification emails.'
       },
       {
-        question: 'Can agents integrate with on-premise or local open-source models like Llama 3?',
-        answer: 'Yes. In addition to commercial hosted APIs, we support self-hosted vLLM and Ollama deployments on AWS EC2/RunPod for clients with strict data sovereignty mandates.'
+        question: 'How long does it take to build and deploy a working AI agent?',
+        answer: 'A standard knowledge-based support agent takes about 10 to 14 days. More complex agents with multi-system API integrations typically take 3 to 4 weeks.'
       }
     ],
-    statsHighlight: { metric: '85%', label: 'Reduction in Manual Operational Handling Time' }
+    statsHighlight: { metric: '75%+', label: 'Routine Customer Inquiries Resolved Without Human Intervention' }
   },
   {
     slug: 'ai-automation',
     title: 'AI Automation',
     category: 'AI',
-    tagline: 'End-to-end operational AI workflows that scale business output 10x.',
-    summary: 'Automate repetitive document analysis, content pipelines, email processing, and data enrichment using custom AI workflow pipelines.',
+    tagline: 'Connect your software stack and automate repetitive manual work.',
+    summary: 'Eliminate manual data entry, invoice processing, lead qualification, and cross-platform syncs using custom n8n, Make, and Python automation workflows.',
     heroGraphicType: 'neural',
-    overview: 'We connect your existing stack (Zapier, Make, n8n, custom Python scripts) with state-of-the-art AI models to eliminate manual data entry and routine business friction.',
+    overview: 'Most growing businesses lose dozens of hours every week copying data between Excel sheets, CRMs, WhatsApp, and email inboxes. We build custom automations that connect your tools together so your operations run smoothly in the background 24/7.',
     whatWeOffer: [
-      { title: 'Automated Content & Document Pipelines', description: 'Extracting data from PDFs, receipts, legal contracts, and unstructured media.' },
-      { title: 'Smart Email & Lead Routing', description: 'Classifying inbound communications, performing sentiment analysis, and generating tailored draft responses.' },
-      { title: 'Custom n8n & Make Workflows', description: 'Resilient webhooks and automated pipeline orchestration across 500+ SaaS apps.' },
-      { title: 'Data Enrichment & Scoring', description: 'Automatically enriching prospect profiles with firmographic data and intent signals.' }
+      { title: 'Automated Invoice & Document Extraction', description: 'Extract vendor details, amounts, line items, and GST numbers from PDF invoices and push them straight into accounting.' },
+      { title: 'Lead Routing & CRM Sync', description: 'Capture leads from website forms, Google Ads, or Meta ads and automatically push them into WhatsApp and your CRM instantly.' },
+      { title: 'Custom n8n & Make Workflows', description: 'Reliable, cost-effective automation pipelines connecting over 500+ web applications without expensive ongoing tool fees.' },
+      { title: 'Email & WhatsApp Auto-Responders', description: 'Send instant, personalized confirmations, quotation receipts, and follow-up reminders to prospects.' }
     ],
     processSteps: [
-      { step: '01', title: 'Discovery & Mapping', description: 'Analyzing existing manual team workflows and identifying automation opportunities.' },
-      { step: '02', title: 'Pipeline Architecture', description: 'Designing flow diagrams, error handling strategies, and security protocols.' },
-      { step: '03', title: 'Workflow Engineering', description: 'Building custom integrations, prompt chains, and webhook triggers.' },
-      { step: '04', title: 'Integration Testing', description: 'Stress-testing edge cases, payload validation, and failover notifications.' },
-      { step: '05', title: 'Monitoring & Handoff', description: 'Deploying dashboard monitors and training internal team members.' }
+      { step: '01', title: 'Workflow & Friction Audit', description: 'Mapping out where your team wastes time on manual copy-pasting, data entry, and manual follow-ups.' },
+      { step: '02', title: 'Pipeline Blueprint', description: 'Selecting the right triggers, error-handling routines, and data structure schemas.' },
+      { step: '03', title: 'Automation Engineering', description: 'Building custom webhooks, n8n/Make workflows, and Python parsing scripts.' },
+      { step: '04', title: 'Edge-Case & Error Testing', description: 'Stress-testing the pipelines with messy inputs, network dropouts, and duplicate submissions.' },
+      { step: '05', title: 'Deployment & Team Training', description: 'Setting up monitoring alerts and showing your team how to view and manage automated runs.' }
     ],
     technologies: [
-      'n8n Self-Hosted',
-      'Make.com (Integromat)',
+      'n8n (Self-Hosted)',
+      'Make.com',
       'Python Automation Scripts',
-      'OpenAI Batch API',
-      'Supabase Database',
-      'PostgreSQL',
-      'Resend Email API',
-      'HubSpot & Salesforce APIs',
-      'Stripe Webhooks',
-      'AWS Lambda Functions',
-      'Redis Task Queue',
+      'OpenAI Batch & Vision APIs',
+      'PostgreSQL & Supabase',
+      'WhatsApp Business API',
+      'Google Sheets & Airtable',
+      'HubSpot, Zoho & Salesforce APIs',
+      'Razorpay & Stripe Webhooks',
       'Docker Containers'
     ],
-    useCases: ['Automated Lead Qualification', 'Contract & Invoice Parsing', 'Social Content Repurposing', 'Customer Onboarding Sequences'],
-    features: ['Zero Data Entry', 'Real-time Webhook Triggers', 'Automatic Failover Alerts', 'Custom Dashboard Analytics'],
+    useCases: ['GST & Invoice Data Extraction', 'Instant Lead Alerts to WhatsApp/Slack', 'E-commerce Order Sync to Shipping Portals', 'Automated Client Onboarding'],
+    features: ['Zero Manual Data Entry', 'Instant Failure Alerts on WhatsApp', 'Self-Hosted to Avoid Per-Task Fees', 'Full Data Privacy'],
     faqs: [
       {
-        question: 'Will AI automation replace our existing SaaS tools?',
-        answer: 'No. AI automation functions as the connective neural tissue between your existing systems (CRM, ERP, accounting, email). It seamlessly transports and processes data without requiring tool migration.'
+        question: 'Will these automations force us to change our existing tools or software?',
+        answer: 'Not at all. Our automations work in the background connecting the software you already use—like Google Sheets, Zoho, Tally, WhatsApp, or Salesforce. Your team doesn’t need to learn an entirely new software.'
       },
       {
-        question: 'How do you handle API outages or rate limit failures?',
-        answer: 'All mission-critical workflows are architected with exponential backoff retries, dead-letter queues (DLQ), and automated instant alert notifications to Slack/Discord with failure playback logs.'
+        question: 'How do you handle messy or scanned PDF invoices with Indian GST numbers?',
+        answer: 'We use modern vision AI models combined with strict regex checks to read scanned or photographed invoices. We accurately extract GSTIN, HSN codes, invoice dates, and line item totals into your accounting sheets.'
       },
       {
-        question: 'How accurately can AI parse messy PDFs, receipts, and handwritten invoices?',
-        answer: 'We leverage multi-modal vision models (GPT-4o vision, Claude 3.5 Sonnet) combined with regex schema validators and confidence scoring, achieving over 99.2% extraction accuracy on complex scanned documents.'
+        question: 'Why do you often recommend self-hosted n8n over Zapier?',
+        answer: 'Zapier gets very expensive quickly as your task count grows into thousands per month. With self-hosted n8n on a simple $10/month cloud server, you can run hundreds of thousands of automation runs with zero per-task fees.'
       },
       {
-        question: 'Can we self-host our workflow automation infrastructure?',
-        answer: 'Yes. We frequently deploy self-hosted enterprise n8n and Python worker instances on your private AWS, GCP, or Hetzner servers to eliminate per-execution cloud fees and keep data entirely in-house.'
+        question: 'What happens if a third-party website or API goes down temporarily?',
+        answer: 'We build automatic retry mechanisms with error handling. If an external service is temporarily unreachable, the automation pauses, retries, and notifies your team on Slack or WhatsApp if manual attention is ever needed.'
       },
       {
-        question: 'How long does it take to implement a typical automation pipeline?',
-        answer: 'Straightforward integrations take 5-10 business days. Multi-branch enterprise automation pipelines with multi-tier approvals generally launch within 2 to 3 weeks.'
+        question: 'How quickly can an automation workflow be built and deployed?',
+        answer: 'Simple automations (like lead alerts and form routing) are typically live within 3 to 5 business days. Complex multi-step document pipelines usually take 1 to 2 weeks.'
       },
       {
-        question: 'How is maintenance and ongoing workflow monitoring managed?',
-        answer: 'We supply automated health telemetry, error dashboards, and optional monthly SLA support packages to adapt flows whenever third-party APIs update schemas.'
+        question: 'Do we get training on how to use and adjust the automations?',
+        answer: 'Yes. We provide quick Loom video walkthroughs and a live team handover session so your team knows exactly how the flows work and where to check logs.'
       }
     ],
-    statsHighlight: { metric: '10x', label: 'Faster Processing Speed for Complex Workflows' }
+    statsHighlight: { metric: '10x', label: 'Faster Processing Time for Repetitive Data Tasks' }
   },
 
   // --- CREATE ---
@@ -300,390 +291,359 @@ export const servicesData: ServiceDetail[] = [
     slug: 'video-production',
     title: 'Video Production',
     category: 'CREATE',
-    tagline: 'Cinematic brand films, product showreels, and high-converting commercial video.',
-    summary: 'End-to-end video creation from concept scripting, 3D motion graphics, VFX, high-end color grading, to polished final showreels.',
+    tagline: 'High-impact product videos, 3D animations, and social brand showreels.',
+    summary: 'From concept scripting, 3D motion design, and product demo reels to punchy social video ads tailored for Instagram Reels, YouTube, and LinkedIn.',
     heroGraphicType: 'lens',
-    overview: 'We craft cinematic visual content designed to capture attention instantly. Whether it is a 3D product launch reveal, brand showreel, or social ad campaign.',
+    overview: 'People watch before they read. We create sharp, compelling videos and motion graphics that explain your product in seconds, build instant brand credibility, and convert viewers into customers.',
     whatWeOffer: [
-      { title: 'Cinematic Brand Films', description: 'High-production narrative films that communicate brand identity and vision.' },
-      { title: '3D Product Animations', description: 'Hyper-realistic 3D render animations showing product features, mechanics, and design.' },
-      { title: 'Motion Graphics & VFX', description: 'Dynamic typographic motion graphics, UI walkthrough animation, and visual effects.' },
-      { title: 'Social Video Campaigns', description: 'Bite-sized, high-converting video ads tailored for Instagram Reels, TikTok, and YouTube Shorts.' }
+      { title: 'Product Demo & Explainer Videos', description: 'Crisp, easy-to-understand walkthroughs showcasing software features, workflows, and physical hardware.' },
+      { title: '3D Product Renders & Motion Design', description: 'Photorealistic 3D visuals highlighting your physical product’s build quality and sleek design details.' },
+      { title: 'Social Video Ads & Reels', description: 'Fast-paced, hook-driven video creatives formatted for Instagram Reels, YouTube Shorts, and LinkedIn.' },
+      { title: 'Showreels & Company Profiles', description: 'High-energy brand films that present your company’s story, team, and milestones with polish.' }
     ],
     processSteps: [
-      { step: '01', title: 'Creative Brief & Concepting', description: 'Developing narrative treatments, moodboards, and script outlines.' },
-      { step: '02', title: 'Storyboarding & Pre-Viz', description: 'Visualizing key shots, camera angles, and 3D animatics.' },
-      { step: '03', title: 'Production & 3D Render', description: 'Filming studio footage and rendering high-resolution 3D sequences.' },
-      { step: '04', title: 'Post-Production & Audio', description: 'Editing cuts, color grading, sound design, and custom voiceover scoring.' },
-      { step: '05', title: 'Delivery & Formatting', description: 'Exporting multi-aspect ratio video packages optimized for all digital channels.' }
+      { step: '01', title: 'Scripting & Creative Concept', description: 'Writing clear scripts with compelling hooks, key selling points, and visual style ideas.' },
+      { step: '02', title: 'Storyboarding & Styleframes', description: 'Visualizing each scene with sketch storyboards and sample color palettes before production.' },
+      { step: '03', title: 'Motion Graphics & 3D Rendering', description: 'Animating UI screens, 3D elements, typography, and motion transitions.' },
+      { step: '04', title: 'Voiceover & Sound Design', description: 'Pairing engaging voiceovers, sound effects, and licensed background scores.' },
+      { step: '05', title: 'Multi-Format Delivery', description: 'Exporting crisp 4K master files formatted in 16:9 for websites and 9:16 for mobile social feeds.' }
     ],
     technologies: [
-      'Cinema 4D Studio',
-      'Blender 4.x',
-      'DaVinci Resolve Studio',
       'Adobe After Effects',
-      'Adobe Premiere Pro',
-      'Maxon Redshift',
-      'Octane Render Engine',
-      'Unreal Engine 5.4',
-      'Houdini FX',
-      'Substance 3D Painter',
+      'Premiere Pro',
+      'Blender 3D',
+      'Cinema 4D',
+      'DaVinci Resolve',
+      'Figma Motion Specs',
       'Logic Pro Audio',
       'Topaz Video AI'
     ],
-    useCases: ['Product Launch Videos', 'Brand Showreels', 'SaaS App Walkthroughs', 'Commercial Video Ads'],
-    features: ['4K/8K Video Exports', 'Custom Sound Design', 'Photorealistic 3D Renders', 'Multi-Platform Aspect Ratios'],
+    useCases: ['Software Product Demos', 'Hardware & Consumer Brand Reveals', 'Performance Marketing Ads', 'Investor Presentation Videos'],
+    features: ['High-Definition 4K Exports', 'Custom Sound & Voiceover', 'Mobile 9:16 & Desktop 16:9 Formats', 'Fast Turnaround Times'],
     faqs: [
       {
-        question: 'Can you work with existing CAD, STEP, or industrial 3D models?',
-        answer: 'Yes. We ingest industrial CAD formats (STEP, IGES, SolidWorks, OBJ, FBX), perform topology cleanup and UV unwrapping, and apply custom photorealistic PBR materials for high-fidelity product visualization.'
+        question: 'Can you create videos if we do not have raw footage or a camera setup?',
+        answer: 'Yes, absolutely! Most of our tech and product videos are created using 3D renders, clean motion graphics, screen recordings, stock assets, and custom vector typography.'
       },
       {
-        question: 'How long does a cinematic brand or 3D product video take to produce?',
-        answer: 'Standard projects take between 2 to 5 weeks from script approval and 2D/3D animatics to final GPU rendering, audio mastering, and color grading.'
+        question: 'Do you provide professional voiceovers in different accents?',
+        answer: 'Yes. We arrange professional voiceover artists across Indian English, US, UK, and regional Indian languages, perfectly timed to the video animation.'
       },
       {
-        question: 'Do you deliver custom audio design and licensed sound scoring?',
-        answer: 'Yes. Every project includes bespoke sound design, foley work, commercial music licensing, and professional voiceover casting in multiple regional accents.'
+        question: 'How long does it take to produce a 60-second product explainer video?',
+        answer: 'A standard 60-second explainer or product video typically takes about 2 to 3 weeks from script approval to final sound design and rendering.'
       },
       {
-        question: 'In what resolutions and aspect ratios do you export deliverables?',
-        answer: 'We deliver master ProRes 4444 and optimized H.265/MP4 exports in 4K/8K, packaged in 16:9 (web/broadcast), 9:16 (TikTok/Reels), 1:1, and 4:5 social dimensions.'
+        question: 'In what formats will we receive the final video files?',
+        answer: 'We provide full 4K and 1080p MP4 master files, formatted in 16:9 for YouTube and desktop websites, and 9:16 vertical cuts for Instagram Reels, WhatsApp Status, and YouTube Shorts.'
       },
       {
-        question: 'How many review and revision rounds are included in video engagements?',
-        answer: 'We incorporate structured milestone reviews (script, animatic storyboard, 50% render preview, and final grade polish) with Frame.io timecoded collaborative feedback.'
+        question: 'How do review and feedback rounds work?',
+        answer: 'We share private review links where your team can click and leave exact time-stamped comments on specific seconds. We include 2 rounds of revisions at each major stage to ensure you love the final cut.'
       },
       {
-        question: 'Can you create interactive WebGL 3D canvas assets from the video scenes?',
-        answer: 'Yes. We frequently export optimized glTF/GLB models and animation sequences from Blender/Cinema 4D directly into Three.js/React Three Fiber for website integration.'
+        question: 'Who owns the final video files and background music licenses?',
+        answer: 'You receive 100% full commercial ownership of the delivered videos, including full commercial broadcast licenses for all background music and sound effects.'
       }
     ],
-    statsHighlight: { metric: '15M+', label: 'Organic Video Views Generated for Clients' }
+    statsHighlight: { metric: '3x', label: 'Higher Engagement on Landing Pages Featuring Video' }
   },
   {
     slug: 'content-creation',
     title: 'Content Creation',
     category: 'CREATE',
-    tagline: 'Strategic visual and written content that elevates brand authority.',
-    summary: 'High-quality editorial photography, copywriting, graphics, and multi-channel social media content kits designed for digital dominance.',
+    tagline: 'Clear, authentic content that builds trust and drives business conversations.',
+    summary: 'Compelling website copywriting, technical blog posts, social media carousels, and client case studies tailored for founders and growing businesses.',
     heroGraphicType: 'canvas',
-    overview: 'We build content systems that maintain visual consistency and high audience engagement across web, social media, and digital publications.',
+    overview: 'Good content explains what you do clearly and convinces people why they should work with you. We write plain-speaking, persuasive copy and design clean visual graphics that communicate your real business value without generic marketing fluff.',
     whatWeOffer: [
-      { title: 'Editorial Copywriting', description: 'Persuasive landing page copy, technical blog articles, whitepapers, and brand messaging.' },
-      { title: 'Brand Photography', description: 'High-end product, lifestyle, and team photography for digital and print assets.' },
-      { title: 'Social Content Kits', description: 'Curated graphic templates, carousels, and visual posts for monthly brand publishing.' },
-      { title: 'Newsletter & Substack Design', description: 'Custom styled email templates and newsletter graphic assets.' }
+      { title: 'High-Converting Website Copywriting', description: 'Direct, benefit-focused headlines, service overviews, and CTAs that guide visitors to take action.' },
+      { title: 'Case Studies & Success Stories', description: 'In-depth client project write-ups detailing real problems solved, engineering approaches, and measurable results.' },
+      { title: 'LinkedIn & Social Media Kits', description: 'Insightful thought leadership posts, visual carousels, and graphics that establish your company’s authority.' },
+      { title: 'Technical Blogs & Guides', description: 'Well-researched engineering articles that explain complex tech topics simply and attract organic search traffic.' }
     ],
     processSteps: [
-      { step: '01', title: 'Content Strategy', description: 'Defining audience personas, content pillars, and tone of voice guidelines.' },
-      { step: '02', title: 'Production Planning', description: 'Setting content calendars, shot lists, and editorial copy topics.' },
-      { step: '03', title: 'Creation & Shoot', description: 'Photographing assets, writing copy drafts, and designing graphic elements.' },
-      { step: '04', title: 'Review & Refinement', description: 'Collaborative client feedback rounds and copy editing.' },
-      { step: '05', title: 'Distribution Kit', description: 'Packaging ready-to-publish assets grouped by channel.' }
+      { step: '01', title: 'Audience & Tone Alignment', description: 'Learning how your customers speak, what questions they ask, and establishing a natural brand tone.' },
+      { step: '02', title: 'Content Calendar & Outlines', description: 'Planning core topics, article structures, and visual graphic concepts.' },
+      { step: '03', title: 'Writing & Visual Design', description: 'Drafting clear, punchy copy and designing clean, branded visual assets in Figma.' },
+      { step: '04', title: 'Review & Polish', description: 'Refining drafts based on your direct feedback and ensuring all technical details are accurate.' },
+      { step: '05', title: 'Publishing & Delivery', description: 'Delivering formatted Markdown, Google Docs, and ready-to-post social media assets.' }
     ],
     technologies: [
       'Figma Design Suite',
-      'Adobe Lightroom Classic',
-      'Adobe Photoshop',
-      'Adobe InDesign',
-      'Midjourney v6.1 Pro',
-      'Notion Editorial Engine',
+      'Adobe Illustrator',
+      'Notion Content Workspace',
+      'Google Docs Collaboration',
+      'SurferSEO',
       'Grammarly Business',
-      'Clearscope Content SEO',
-      'Buffer & Hootsuite',
-      'Substack & Beehiiv',
-      'Capture One Pro',
       'Canva Enterprise'
     ],
-    useCases: ['Product Brand Photography', 'Technical Blog Publishing', 'Social Media Management', 'Investor Pitch Decks'],
-    features: ['Channel-Specific Sizing', 'Tone-of-Voice Playbook', 'High-Res Asset Library', 'Modular Templates'],
+    useCases: ['Website Relaunches', 'LinkedIn Founder Personal Branding', 'B2B Client Case Studies', 'SEO Technical Content'],
+    features: ['100% Human Written (No AI Fluff)', 'Brand Voice Guidelines', 'Editable Figma Templates', 'Quick Turnaround'],
     faqs: [
       {
-        question: 'Do you offer recurring monthly content retainers?',
-        answer: 'Yes. We offer quarterly and annual content retainers providing a dedicated monthly quota of editorial articles, social visual assets, email newsletters, and motion graphics.'
+        question: 'Is the content written by real humans or generated by AI?',
+        answer: 'Every word is written and researched by real humans. While we use software for grammar checks and SEO research, the actual thoughts, storytelling, and messaging are crafted specifically for your audience.'
       },
       {
-        question: 'How do you ensure copy aligns with our unique brand voice and technical terminology?',
-        answer: 'We develop an exhaustive Tone-of-Voice Playbook and vocabulary matrix during onboarding, detailing technical terminology, persona psychographics, formatting rules, and prohibited clichés.'
+        question: 'How do you understand complex or niche technical subjects?',
+        answer: 'We conduct short 20-minute discovery calls with your team to capture the exact technical nuances, customer pain points, and specific industry terminology before writing.'
       },
       {
-        question: 'Do you coordinate on-site photo and video shoots?',
-        answer: 'Yes. We manage end-to-end production including moodboard curation, shot lists, studio booking, lighting, art direction, and post-production color grading.'
+        question: 'Can you help write case studies from our previous client projects?',
+        answer: 'Yes! Case studies are one of the highest-converting assets for any business. We interview your team or review project logs to structure clear problem-solution-result stories.'
       },
       {
-        question: 'Can you generate SEO-optimized long-form technical articles?',
-        answer: 'Yes. Our technical writers collaborate with SEO analysts using Clearscope and SurferSEO to craft researched, original, authoritative pieces designed to earn organic backlinks and rank for high-intent queries.'
+        question: 'Do you offer monthly content retainers for LinkedIn and blogs?',
+        answer: 'Yes. We offer simple monthly retainers where we deliver a steady batch of researched articles, LinkedIn carousels, and newsletter issues every month.'
       },
       {
-        question: 'Who owns copyright to the images, graphics, and written copy?',
-        answer: 'You retain 100% full commercial copyright ownership of all delivered photography, editorial writing, and design templates immediately upon project milestone completion.'
+        question: 'Do you deliver graphics along with the written copy?',
+        answer: 'Yes. For social posts and blogs, we design clean, custom Figma graphics and visual carousels so your posts stand out on busy feeds.'
       },
       {
-        question: 'How are asset packages formatted for multiple social platforms?',
-        answer: 'All visual deliverables are exported in pixel-optimized aspect ratios (LinkedIn document carousels, Instagram 4:5/9:16, X landscape, and web responsive formats) organized in cloud folders.'
+        question: 'Who owns the copyright to the written content?',
+        answer: 'You own 100% full commercial copyright to all written articles, social posts, and graphics upon delivery.'
       }
     ],
-    statsHighlight: { metric: '3.4x', label: 'Average Social Engagement Increase' }
+    statsHighlight: { metric: '100%', label: 'Human-Written, Researched & Fact-Checked Content' }
   },
   {
     slug: 'ui-ux-design',
     title: 'UI/UX Design',
     category: 'CREATE',
-    tagline: 'Human-centric user interfaces designed for intuitive conversion and beauty.',
-    summary: 'User research, wireframing, interactive Figma design systems, micro-interactions, and usability testing for web & mobile apps.',
+    tagline: 'Clean, intuitive web and mobile interfaces your users will love using.',
+    summary: 'Thoughtful user research, clean wireframes, interactive Figma design systems, and responsive layouts that make complex software simple to navigate.',
     heroGraphicType: 'canvas',
-    overview: 'We create intuitive, elegant design systems that reduce user friction and delight customers at every click and gesture.',
+    overview: 'A good interface doesn’t just look attractive—it makes work effortless. We design digital products and web apps with clear visual hierarchy, simple navigation, and zero unnecessary friction so your users get their job done without getting confused.',
     whatWeOffer: [
-      { title: 'User Research & Journey Mapping', description: 'Analyzing user behavior, pain points, competitor benchmarking, and workflow maps.' },
-      { title: 'Interactive Figma Prototypes', description: 'Clickable high-fidelity prototypes showcasing animation states and flow dynamics.' },
-      { title: 'Design Systems & UI Kits', description: 'Comprehensive design tokens, typography, component libraries, and documentation.' },
-      { title: 'Usability & Accessibility Audits', description: 'User testing sessions, contrast audits, and interface friction reduction.' }
+      { title: 'User Flows & Wireframing', description: 'Mapping out logical user journeys and page layouts to ensure seamless navigation before touching colors.' },
+      { title: 'Modern UI Design in Figma', description: 'Clean, polished screens designed with attention to typography, spacing, contrast, and subtle micro-interactions.' },
+      { title: 'Component Design Systems', description: 'Reusable Figma UI kits with organized color palettes, typography scales, buttons, and form inputs.' },
+      { title: 'Clickable Prototypes', description: 'Interactive prototypes that let you click through the app on your phone or laptop before a single line of code is written.' }
     ],
     processSteps: [
-      { step: '01', title: 'Discovery & Research', description: 'Conducting stakeholder interviews and user persona mapping.' },
-      { step: '02', title: 'Wireframing', description: 'Structuring low-fidelity layouts and information hierarchy.' },
-      { step: '03', title: 'Visual UI Design', description: 'Crafting high-fidelity UI screens, color palettes, and micro-interactions.' },
-      { step: '04', title: 'Prototyping & Testing', description: 'Building interactive Figma prototypes and validating with real users.' },
-      { step: '05', title: 'Handoff to Dev', description: 'Exporting pixel-perfect design specs and dev-ready component libraries.' }
+      { step: '01', title: 'User Research & Goal Setting', description: 'Understanding your user personas, core tasks, and reviewing friction points in current systems.' },
+      { step: '02', title: 'Information Architecture & Wireframes', description: 'Sketching simple layouts and structure to validate user flows early.' },
+      { step: '03', title: 'High-Fidelity Visual Design', description: 'Designing final polished screens in Figma with consistent colors, fonts, and dark/light modes.' },
+      { step: '04', title: 'Interactive Prototype Review', description: 'Testing the screens in a clickable prototype to gather real user feedback.' },
+      { step: '05', title: 'Developer Handoff', description: 'Organizing clean Figma assets, auto-layouts, and token specifications for smooth development.' }
     ],
     technologies: [
       'Figma Enterprise',
-      'Rive Interactive 2D',
-      'Storybook Design Tokens',
-      'Principle for Mac',
-      'Miro Journey Maps',
-      'Lottie Motion JSON',
-      'Maze Usability Analytics',
-      'Hotjar Heatmaps',
+      'Miro Flowcharts',
+      'Whimsical Wireframes',
       'Adobe Illustrator',
-      'Tailwind UI Tokens',
-      'WCAG Accessibility Audits',
-      'Whimsical User Flows'
+      'Tailwind CSS Design Tokens',
+      'Rive & Lottie Animations'
     ],
-    useCases: ['SaaS Product Redesigns', 'Mobile App Interfaces', 'Complex Dashboard Interfaces', 'E-commerce Checkout Flows'],
-    features: ['Tokenized Design Systems', 'Clickable Figma Prototypes', 'Auto-Layout Components', 'Dark/Light Variants'],
+    useCases: ['SaaS Web Dashboards', 'Mobile App Interfaces', 'B2B Admin Portals', 'Customer Onboarding Redesigns'],
+    features: ['Full Auto-Layout Figma Files', 'Reusable Design Tokens', 'Clickable Mobile & Desktop Prototypes', 'Accessibility Tested'],
     faqs: [
       {
-        question: 'Do you deliver complete, editable Figma component files?',
-        answer: 'Yes. You receive full ownership of clean, structured Figma files utilizing auto-layout, nested variants, tokenized design variables (colors, typography, spacing), and documented component states.'
+        question: 'Do we get the full, editable Figma design files?',
+        answer: 'Yes, completely. You get full edit access and ownership of all Figma files, organized with clean auto-layouts, reusable components, and documented color/typography styles.'
       },
       {
-        question: 'How do you validate usability before code engineering begins?',
-        answer: 'We conduct unmoderated and moderated testing sessions using Maze and clickable Figma prototypes, measuring task completion rates, heatmaps, and micro-copy comprehension.'
+        question: 'How do you design for both mobile and desktop screens?',
+        answer: 'We design responsive layouts. For every key screen, we create desktop, tablet, and mobile versions so developers have clear specifications for every screen size.'
       },
       {
-        question: 'Do your design systems support developer handoff with design tokens?',
-        answer: 'Yes. We align Figma variables directly with Tailwind CSS configuration files and Storybook components so engineers can map tokens directly without inspecting individual pixels.'
+        question: 'Can you redesign our existing software without breaking current workflows?',
+        answer: 'Yes. We carefully audit what is currently working for your existing users, identify where they get confused, and systematically modernize the interface without disrupting daily operations.'
       },
       {
-        question: 'Are your designs compliant with accessibility (WCAG) guidelines?',
-        answer: 'All interface screens undergo rigorous WCAG 2.1 AA/AAA contrast, target-size, keyboard navigation, and screen-reader hierarchy audits before design finalization.'
+        question: 'Do you create interactive prototypes we can show investors or test with users?',
+        answer: 'Yes! We link screens into interactive, clickable prototypes in Figma. You can open them on your mobile phone or laptop and experience the app just like the final product.'
       },
       {
-        question: 'Can you design complex data-heavy dashboard tables and charts?',
-        answer: 'Yes. We specialize in B2B SaaS dashboards, financial trading desks, and analytics interfaces with custom data visualization hierarchies, density toggles, and filters.'
+        question: 'How long does a typical UI/UX design sprint take?',
+        answer: 'A standard website or 10-15 screen MVP app design usually takes between 2 to 4 weeks, including feedback and revision cycles.'
       },
       {
-        question: 'How many distinct design concept directions do you explore?',
-        answer: 'We typically explore 2 to 3 foundational mood and layout directions during the wireframing/exploration phase before committing to a singular, cohesive design system.'
+        question: 'How do you ensure developers can build what you design?',
+        answer: 'Because our agency has both designers and developers working together, we design with real code constraints in mind—using standard 8px grid systems and Tailwind CSS color tokens.'
       }
     ],
-    statsHighlight: { metric: '+142%', label: 'Average User Conversion Lift Post-Redesign' }
+    statsHighlight: { metric: '2-4 Wks', label: 'Average Time From Concept to Developer-Ready Figma Files' }
   },
   {
     slug: 'branding',
     title: 'Branding',
     category: 'CREATE',
-    tagline: 'Unforgettable brand identities engineered for category leadership.',
-    summary: 'Strategic identity design including logo systems, visual assets, brand voice, typography, color palettes, and comprehensive brand guidelines.',
+    tagline: 'Distinct brand identities that make your company instantly memorable.',
+    summary: 'Strategic logo design, cohesive color palettes, typography systems, social templates, and clear brand guidelines that establish trust from day one.',
     heroGraphicType: 'brand',
-    overview: 'We build visual and verbal brand systems that make your company instantly recognizable, authoritative, and magnetic to high-value clients.',
+    overview: 'Your brand is the reputation that precedes you. We design timeless, professional visual identities that help you look credible, stand out in crowded markets, and attract higher-paying clients with confidence.',
     whatWeOffer: [
-      { title: 'Brand Strategy & Positioning', description: 'Defining your core narrative, value proposition, market positioning, and target personas.' },
-      { title: 'Visual Identity & Logo Systems', description: 'Crafting responsive logo suites, marks, typography hierarchy, and color palettes.' },
-      { title: 'Brand Guidelines Playbook', description: 'Comprehensive digital guidelines covering usage rules, layout grids, and brand assets.' },
-      { title: 'Physical & Digital Collateral', description: 'Packaging design, business cards, swag kits, pitch decks, and social media banners.' }
+      { title: 'Logo System & Mark', description: 'Versatile primary logos, secondary marks, and favicons crafted for clear visibility on both mobile screens and print.' },
+      { title: 'Color Palette & Typography', description: 'Curated color codes (HEX, RGB, CMYK) and commercial typography pairings that reflect your company’s personality.' },
+      { title: 'Brand Guidelines Playbook', description: 'A practical, easy-to-follow guide showing your team how to use logos, fonts, colors, and imagery consistently.' },
+      { title: 'Business & Social Collateral', description: 'Business card layouts, letterheads, social media banners, presentation pitch decks, and brand templates.' }
     ],
     processSteps: [
-      { step: '01', title: 'Brand Discovery', description: 'Uncovering brand positioning, competitive landscape, and key attributes.' },
-      { step: '02', title: 'Concept Directions', description: 'Exploring 3 distinct visual directions with logo marks and moodboards.' },
-      { step: '03', title: 'Identity Refinement', description: 'Polishing the chosen concept into a complete visual identity system.' },
-      { step: '04', title: 'Brand Guidelines', description: 'Documenting typography, colors, iconography, and usage guidelines.' },
-      { step: '05', title: 'Asset Package Delivery', description: 'Exporting vector logo suites, social templates, and print files.' }
+      { step: '01', title: 'Brand Discovery & Positioning', description: 'Discussing your vision, target audience, competitors, and what makes your business unique.' },
+      { step: '02', title: 'Creative Concept Exploration', description: 'Presenting 2 to 3 distinct visual directions with moodboards and logo mark concepts.' },
+      { step: '03', title: 'Refinement & Selection', description: 'Taking your chosen direction and perfecting every curve, spacing, and font pairing.' },
+      { step: '04', title: 'Collateral & Templates', description: 'Designing practical marketing collateral, business cards, pitch decks, and social banners.' },
+      { step: '05', title: 'Final Handover & Asset Delivery', description: 'Packaging all vector source files, exports, and digital brand guideline PDFs.' }
     ],
     technologies: [
-      'Adobe Illustrator Vector',
-      'Figma Brand Systems',
-      'Glyphs Type Foundry',
-      'Adobe InDesign',
+      'Adobe Illustrator',
+      'Figma Brand Suite',
       'Adobe Photoshop',
-      'Cinema 4D Brand Mockups',
-      'Blender 3D Logos',
-      'Pantone Color Matching',
-      'Typeface Licensing',
-      'Print Production Pre-press',
-      'Pitch Deck Studio',
-      'Notion Brand Hub'
+      'Adobe InDesign',
+      'Pitch & Google Slides',
+      'Font Foundry Licensing'
     ],
-    useCases: ['Startup Brand Launches', 'Enterprise Rebranding', 'Product Sub-branding', 'Category Positioning'],
-    features: ['Vector Responsive Logos', 'Digital Brand Guidelines', 'Color Palette Systems', 'Custom Typography Pairing'],
+    useCases: ['New Company & Startup Launches', 'Modernizing Established Brands', 'Product Sub-Branding', 'Investor Pitch Deck Polish'],
+    features: ['High-Res Vector Formats (.AI, .SVG)', 'Digital Brand Guideline PDF', 'Print-Ready Formats', 'Social Media Starter Kit'],
     faqs: [
       {
-        question: 'What source files are included in the final brand package delivery?',
-        answer: 'We deliver complete vector master files (.AI, .EPS, .SVG), digital exports (.PNG, .WebP with transparency), favicon packages, print-ready pre-press PDFs, and web-ready font licenses.'
+        question: 'What file formats will we receive in the final branding package?',
+        answer: 'You will receive full master vector files (.AI, .EPS, .SVG), transparent high-resolution PNGs, web-optimized WebPs, favicons, and print-ready CMYK PDFs.'
       },
       {
-        question: 'What is included in the Brand Guidelines Playbook?',
-        answer: 'A comprehensive 40+ page interactive digital guidelines portal documenting logo clearance, clearspace rules, secondary color formulas (HEX, RGB, CMYK, Pantone), typographic scales, photographic style guides, and incorrect usage examples.'
+        question: 'How many different logo options do you show us initially?',
+        answer: 'We present 2 to 3 distinct concept directions, each with its own moodboard, logo mark, and typography pairing, so you can choose the approach that best fits your vision.'
       },
       {
-        question: 'Can you help us secure trademark registration for the new logo and name?',
-        answer: 'We conduct preliminary reverse image searches and trademark clearance scans. We deliver files compliant with USPTO/international IP registry standards and coordinate with your legal counsel.'
+        question: 'What is included in the Brand Guidelines document?',
+        answer: 'A clear, practical guide showing minimum logo sizes, spacing rules, color codes (HEX, RGB, CMYK), font pairings, photo style examples, and common mistakes to avoid.'
       },
       {
-        question: 'How long does a full brand identity process take?',
-        answer: 'Our identity sprints take 3 to 6 weeks from initial brand strategy workshop to concept exploration, refinement rounds, and collateral production.'
+        question: 'Can you also design our investor pitch deck and business cards?',
+        answer: 'Yes! We create customizable pitch deck templates in Google Slides or Figma, along with professional business cards, letterheads, and email signature designs.'
       },
       {
-        question: 'Do you design custom typography or wordmarks?',
-        answer: 'Yes. We craft bespoke custom-drawn letterforms, logotypes, and ligature sets using Glyphs and vector Bézier curves to guarantee distinct brand defensibility.'
+        question: 'How long does a complete branding project take?',
+        answer: 'A full brand identity package typically takes between 2 to 4 weeks from initial briefing to final asset package delivery.'
       },
       {
-        question: 'Can you design pitch decks and investor presentation templates?',
-        answer: 'Yes. We produce editable Figma, Keynote, and Google Slides investor decks formatted with custom infographics, charts, and slide layout templates.'
+        question: 'Who owns the copyright to the final logo and brand designs?',
+        answer: 'You own 100% full commercial copyright to your logo and brand assets upon project completion. You can freely register them as trademarks.'
       }
     ],
-    statsHighlight: { metric: '100%', label: 'Custom Vector Identity Ownership' }
+    statsHighlight: { metric: '100%', label: 'Full Commercial Copyright Ownership Transferred to You' }
   },
   {
     slug: 'digital-marketing',
     title: 'Digital Marketing',
     category: 'CREATE',
-    tagline: 'Data-driven growth strategies that acquire and retain high-value customers.',
-    summary: 'Paid acquisition campaigns (Google, Meta, LinkedIn), conversion rate optimization (CRO), funnel automation, and growth analytics.',
+    tagline: 'Practical, performance-focused growth campaigns that bring real business leads.',
+    summary: 'Targeted Google Ads, Meta (Instagram & Facebook) campaigns, LinkedIn B2B outreach, and landing page optimization focused on genuine ROI.',
     heroGraphicType: '3d-mesh',
-    overview: 'We engineer multi-channel digital growth engines. We combine creative ad production with rigorous audience targeting, multivariate testing, and revenue tracking.',
+    overview: 'Marketing is only useful if it brings paying customers. We don’t chase vanity likes or empty impressions. We create targeted ad campaigns and high-converting landing pages that put your offer directly in front of people actively looking for your solutions.',
     whatWeOffer: [
-      { title: 'Paid Media Campaigns', description: 'Managing targeted ad campaigns across Meta, Google Search/Display, LinkedIn, and X.' },
-      { title: 'Conversion Rate Optimization (CRO)', description: 'A/B testing landing pages, checkout flows, and micro-copy to maximize revenue conversion.' },
-      { title: 'Growth Analytics & Dashboards', description: 'Setting up GA4, Mixpanel, and custom attribution dashboards for real-time ROI visibility.' },
-      { title: 'Retargeting & Lifecycle Marketing', description: 'Automated email retargeting, SMS flows, and churn reduction campaigns.' }
+      { title: 'Google Search & Display Ads', description: 'Capture high-intent prospects searching for your services on Google with cost-efficient keyword bidding.' },
+      { title: 'Meta Ads (Instagram & Facebook)', description: 'Eye-catching image and video ads targeted at your ideal customer demographics and interests.' },
+      { title: 'Landing Page & Conversion Optimization', description: 'Designing focused landing pages that convert ad clicks into genuine phone calls, form fills, and WhatsApp chats.' },
+      { title: 'Transparent Performance Dashboards', description: 'Simple, real-time dashboards showing exactly how much was spent, cost per lead, and revenue generated.' }
     ],
     processSteps: [
-      { step: '01', title: 'Audit & Benchmark', description: 'Analyzing current marketing metrics, ad accounts, and conversion funnels.' },
-      { step: '02', title: 'Growth Strategy', description: 'Defining target CAC, ROAS benchmarks, ad creative angles, and budget allocation.' },
-      { step: '03', title: 'Ad Creative & Launch', description: 'Designing high-converting ad imagery, video copy, and launching campaigns.' },
-      { step: '04', title: 'Daily Optimization', description: 'Auditing keyword bids, audience exclusions, creative fatigue, and landing page conversions.' },
-      { step: '05', title: 'Scale & Reporting', description: 'Scaling budget on winning channels and delivering weekly performance reports.' }
+      { step: '01', title: 'Account & Competitor Audit', description: 'Reviewing past ad performance, competitor strategies, and setting realistic cost-per-lead targets.' },
+      { step: '02', title: 'Audience & Offer Strategy', description: 'Defining specific target audiences, compelling offers, and high-intent keyword lists.' },
+      { step: '03', title: 'Ad Creative & Landing Page Build', description: 'Writing punchy ad copy, designing visual creatives, and setting up conversion tracking pixels.' },
+      { step: '04', title: 'Campaign Launch & Daily Monitoring', description: 'Monitoring search terms, negative keywords, click-through rates, and daily ad spend.' },
+      { step: '05', title: 'Weekly Reporting & Scaling', description: 'Doubling down on winning ad sets, turning off poor performers, and sharing clear weekly reports.' }
     ],
     technologies: [
-      'Google Ads & Search 360',
+      'Google Ads & Search Console',
       'Meta Ads Manager',
       'LinkedIn Campaign Manager',
       'Google Analytics 4 (GA4)',
-      'Mixpanel Behavioral Analytics',
-      'Klaviyo Email & SMS',
-      'TripleWhale Attribution',
-      'Hotjar & Clarity Heatmaps',
-      'PostHog Product Analytics',
-      'Server-Side GTM Tracking',
       'Looker Studio Dashboards',
-      'Unbounce & Webflow Landing Pages'
+      'Server-Side Meta CAPI',
+      'Hotjar & Microsoft Clarity'
     ],
-    useCases: ['B2B Lead Generation', 'E-commerce Revenue Scaling', 'SaaS Free-Trial Signups', 'Product Launch Campaigns'],
-    features: ['Multi-Touch Attribution', 'A/B Creative Testing', 'Real-time ROI Tracking', 'Automated Email Flows'],
+    useCases: ['B2B Qualified Lead Generation', 'Local Service Business Inquiries', 'E-commerce Sales Growth', 'New Product Launch Visibility'],
+    features: ['Daily Bid Optimization', 'Conversion Pixel Setup', 'Custom Lead Dashboards', 'No Lock-In Long Term Contracts'],
     faqs: [
       {
-        question: 'What is the recommended minimum ad budget to test profitably?',
-        answer: 'We recommend an initial media spend budget of $3,000 to $10,000 per month. This provides sufficient conversion velocity for ad network machine-learning algorithms to optimize targeting and generate statistical significance.'
+        question: 'What is a reasonable starting monthly ad budget?',
+        answer: 'For Google or Meta ads in India, an initial ad spend budget of ₹30,000 to ₹75,000/month (or $1,000 - $2,500/month for international markets) is a healthy starting point to gather clear data and generate qualified inquiries.'
       },
       {
-        question: 'How do you combat iOS tracking restrictions and cookie degradation?',
-        answer: 'We implement server-side Google Tag Manager, Meta Conversions API (CAPI), and first-party attribution modeling via TripleWhale to capture 95%+ of purchase events without relying on third-party browser cookies.'
+        question: 'Who pays for the actual advertising spend on Google and Meta?',
+        answer: 'You pay Google and Meta directly through your own credit card or corporate account. You always retain complete ownership and transparency over your billing and ad accounts.'
       },
       {
-        question: 'Who produces the creative ad assets (copy, imagery, video)?',
-        answer: 'Our in-house creative team produces all ad copy variants, motion hooks, UGC-style video creatives, and stat-driven carousels, refreshing creatives bi-weekly to prevent fatigue.'
+        question: 'How quickly can we expect to start receiving leads?',
+        answer: 'Search campaigns on Google can begin generating inquiries within 3 to 7 days of going live. Over the first month, we refine keywords and negative lists to bring the cost per lead down steadily.'
       },
       {
-        question: 'How frequently will we receive performance reports?',
-        answer: 'You receive live 24/7 access to a custom Looker Studio dashboard tracking ROAS, CAC, CPA, and pipeline attribution, alongside weekly written syncs and bi-weekly strategic review calls.'
+        question: 'Do you create the ad banners, copy, and videos?',
+        answer: 'Yes! Our in-house creative team handles the ad copy, graphic design banners, and short video creatives so you don’t have to hire separate freelancers.'
       },
       {
-        question: 'Do you manage conversion rate optimization (CRO) on our landing pages?',
-        answer: 'Yes. Paid traffic is only half the battle. We continually A/B test headlines, value propositions, form friction, social proof placement, and CTA buttons to maximize visitor-to-customer conversion.'
+        question: 'How do we track if leads are actually genuine?',
+        answer: 'We configure conversion tracking right into your forms, phone calls, and WhatsApp buttons. You can see exactly which keyword or ad brought each inquiry in your weekly report.'
       },
       {
-        question: 'What contract terms do you require for growth marketing?',
-        answer: 'We operate on transparent 90-day initial validation sprints followed by month-to-month retainer agreements with zero lock-in contracts.'
+        question: 'Are we locked into long-term contracts?',
+        answer: 'No. We work on simple month-to-month retainers after an initial 60-day sprint. You can pause or adjust your campaign anytime based on your business seasonality.'
       }
     ],
-    statsHighlight: { metric: '4.2x', label: 'Average Return On Ad Spend (ROAS)' }
+    statsHighlight: { metric: '3.8x', label: 'Average Return On Ad Spend Across Campaigns' }
   },
   {
     slug: 'seo',
     title: 'SEO (Search Engine Optimization)',
     category: 'CREATE',
-    tagline: 'Dominate organic search rankings and drive sustainable long-term traffic.',
-    summary: 'Technical SEO audits, programmatic content creation, high-authority backlink outreach, and keyword dominance strategies.',
+    tagline: 'Rank higher on Google and build reliable, organic traffic that lasts.',
+    summary: 'Technical website SEO, high-intent keyword research, content optimization, and clean link building that brings customers without paying for ads every day.',
     heroGraphicType: 'code',
-    overview: 'We build organic search foundations that compound in value over time. From technical site architecture fixes to high-intent content clusters that outrank competitors.',
+    overview: 'Paid ads stop the moment you stop spending money, but good SEO keeps delivering qualified leads month after month. We fix technical speed and crawl errors on your website and optimize your content so Google naturally ranks your business at the top.',
     whatWeOffer: [
-      { title: 'Technical SEO Audits', description: 'Fixing indexing issues, site speed bottlenecks, canonical tags, and structured schema markup.' },
-      { title: 'Keyword Strategy & Clustering', description: 'Identifying high-intent commercial keywords and mapping them into comprehensive topic clusters.' },
-      { title: 'Programmatic & Editorial Content', description: 'Publishing optimized articles and programmatic landing pages designed for Google top 3 rankings.' },
-      { title: 'Authority Backlink Building', description: 'High-authority digital PR and outreach to earn white-hat contextual backlinks.' }
+      { title: 'Technical SEO & Speed Fixes', description: 'Fixing crawl errors, broken links, sitemaps, mobile usability issues, and Google PageSpeed bottlenecks.' },
+      { title: 'Commercial Keyword Research', description: 'Finding the exact search queries your prospective clients type into Google when they are ready to purchase.' },
+      { title: 'On-Page Content Optimization', description: 'Restructuring your titles, headings, content, and metadata to help search engines understand your authority.' },
+      { title: 'Google Business & Local SEO', description: 'Optimizing your Google Business Profile and local directory listings to rank at the top of local map searches.' }
     ],
     processSteps: [
-      { step: '01', title: 'Comprehensive SEO Audit', description: 'Scraping site pages, identifying indexing errors, site speed issues, and keyword gaps.' },
-      { step: '02', title: 'Technical Remediation', description: 'Implementing schema markup, fixing broken links, and optimizing Core Web Vitals.' },
-      { step: '03', title: 'Content Cluster Planning', description: 'Mapping pillar pages and supporting blog articles around high-intent keywords.' },
-      { step: '04', title: 'Content Production & On-Page SEO', description: 'Writing and publishing SEO-optimized articles with internal link structures.' },
-      { step: '05', title: 'Outreach & Rank Tracking', description: 'Building contextual backlinks and tracking keyword position growth.' }
+      { step: '01', title: 'Complete Site Audit', description: 'Scanning your website for indexation errors, slow pages, duplicate content, and keyword ranking gaps.' },
+      { step: '02', title: 'Technical Remediation', description: 'Implementing schema markup, fixing broken links, and optimizing page load speeds.' },
+      { step: '03', title: 'Keyword & Content Mapping', description: 'Identifying high-value search terms and planning where they should live across your pages.' },
+      { step: '04', title: 'On-Page Optimization', description: 'Rewriting meta tags, structuring H1/H2 headings, and improving internal linking between pages.' },
+      { step: '05', title: 'Rank Tracking & Monthly Growth', description: 'Monitoring keyword positions on Google Search Console and delivering straightforward monthly rank reports.' }
     ],
     technologies: [
-      'Ahrefs Enterprise',
-      'SEMrush Pro',
       'Google Search Console',
+      'Google Analytics 4',
+      'Ahrefs',
+      'SEMrush',
       'Screaming Frog SEO Spider',
-      'SurferSEO NLP Analyzer',
-      'Next.js Metadata & OpenGraph',
-      'JSON-LD Schema Markup',
-      'Sitebulb Crawler',
-      'Clearscope Content Optimization',
-      'Cloudflare Edge Caching',
-      'Google Lighthouse CI',
-      'AccuRanker Keyword Tracker'
+      'Google Lighthouse',
+      'JSON-LD Schema Markup'
     ],
-    useCases: ['Organic Organic Lead Gen', 'Local & National SEO', 'E-commerce Category Ranking', 'Thought Leadership Search'],
-    features: ['Schema Markup Injection', 'Real-time Rank Tracking', 'Automated Sitemap Updates', 'Core Web Vitals Optimization'],
+    useCases: ['High-Intent B2B Lead Gen', 'Local Business Google Maps Ranking', 'E-commerce Category Searches', 'Service Industry Authority'],
+    features: ['100% White-Hat Techniques', 'Structured Schema Markup', 'Google Search Console Integration', 'Monthly Ranking Progress Reports'],
     faqs: [
       {
-        question: 'How long before we observe meaningful organic ranking and traffic growth?',
-        answer: 'Technical fixes (crawling, indexability, structured data, CWV) often yield improvements within 3 to 6 weeks. Core topic authority and competitive keyword rankings typically compound significantly within 3 to 6 months.'
+        question: 'How long does it take for SEO to show measurable results?',
+        answer: 'SEO is a compounding long-term investment. Technical fixes and indexing improvements often show initial movement in 4 to 8 weeks, while solid first-page rankings for competitive keywords typically take 3 to 6 months of steady work.'
       },
       {
-        question: 'How do you handle programmatic SEO and generative AI content guidelines?',
-        answer: 'We adhere strictly to Google Helpful Content Guidelines. Every piece of programmatic or assisted content is grounded in proprietary data, verified by domain experts, and structured with schema markup to deliver genuine user value.'
+        question: 'Do you use safe white-hat SEO techniques that won’t get penalized by Google?',
+        answer: 'Yes, 100%. We only practice ethical white-hat SEO: clean website code, helpful human-written content, proper schema tags, and genuine industry mentions. We never buy spam backlink farms.'
       },
       {
-        question: 'What is included in your technical SEO remediation?',
-        answer: 'We resolve crawl depth problems, canonical issues, duplicate content, broken redirect chains, XML sitemaps, robots.txt directives, Hreflang tags for internationalization, and server response TTFB optimizations.'
+        question: 'What is included in the technical SEO fixes?',
+        answer: 'We resolve slow server response times, fix mobile layout bugs, submit clean XML sitemaps, clean up robots.txt, fix canonical and 404 broken links, and add JSON-LD schema markup.'
       },
       {
-        question: 'How do you execute backlink building without risking Google algorithmic penalties?',
-        answer: 'We practice 100% white-hat digital PR, original industry research studies, thought leadership guest syndication, and editorial outreach. We never purchase PBNs or spam link farms that risk domain penalties.'
+        question: 'Can you help our business rank in Google Local Map 3-pack?',
+        answer: 'Yes. For businesses serving specific cities or regions, Local SEO is critical. We optimize your Google Business Profile, standardize your address/phone citations across directories, and help you gather authentic client reviews.'
       },
       {
-        question: 'Do you implement schema markup for rich snippets in Google search results?',
-        answer: 'Yes. We inject custom JSON-LD schema (FAQPage, Organization, Product, Article, BreadcrumbList, SoftwareApplication) to capture visual rich snippets and increase SERP click-through rates.'
+        question: 'How do we track our keyword ranking improvements?',
+        answer: 'We connect Google Search Console and provide a clear monthly report showing your exact keyword ranking positions, organic impression growth, and website clicks.'
       },
       {
-        question: 'How do we track keyword rankings and attribution?',
-        answer: 'We configure daily rank tracking across mobile and desktop devices via AccuRanker and integrate Google Search Console and GA4 into Looker Studio for clear multi-touch organic conversion attribution.'
+        question: 'Can we stop doing SEO once our website reaches the first page?',
+        answer: 'Search algorithms and competitors are always updating. While top rankings have good staying power, light ongoing maintenance ensures competitors don’t overtake your top positions.'
       }
     ],
-    statsHighlight: { metric: '+310%', label: 'Average Organic Search Growth Within 6 Months' }
+    statsHighlight: { metric: '+280%', label: 'Average Organic Traffic Growth Within 6 Months' }
   }
 ];

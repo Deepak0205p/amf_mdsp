@@ -8,26 +8,26 @@ const serviceCategories = [
   {
     id: 'build',
     label: 'BUILD',
-    title: 'HIGH-FREQUENCY WEB APPLICATIONS',
+    title: 'MODERN WEBSITES & WEB APPS',
     description:
-      'Next.js App Router, WebGL particle physics, and GSAP scrollytelling. Engineered for sub-second load times and award-winning aesthetic precision.',
-    capabilities: ['Custom R3F & WebGL Engines', 'App Router Architecture', 'Performance Optimization', 'Full-Stack Integration'],
+      'High-speed Next.js websites and custom web applications built with clean code, smooth animations, and solid SEO so your brand stands out and converts visitors.',
+    capabilities: ['Next.js 14/15 & React', 'Smooth Interactive Animations', 'Speed & SEO Optimization', 'Full-Stack Database & APIs'],
   },
   {
     id: 'ai',
     label: 'AI AGENTS',
-    title: 'AUTONOMOUS WORKFLOW AGENTS',
+    title: 'AI AGENTS & SMART AUTOMATION',
     description:
-      'Custom LLM agent pipelines, vector RAG search indexers, and autonomous backend execution logic that scale your operations 10x without headcount.',
-    capabilities: ['Multi-Agent Orchestration', 'Vector RAG Infrastructure', 'Custom Tooling & APIs', 'Automated QA & Evaluation'],
+      'Custom AI agents and automated workflows tailored to handle repetitive tasks, customer inquiries, and data operations—saving your team hours every single week.',
+    capabilities: ['Custom AI Agents', 'Workflow & Lead Automation', 'LLM & API Integrations', 'Smart Support & CRM Bots'],
   },
   {
     id: 'create',
     label: 'CREATE',
-    title: 'BRAND & VISUAL IDENTITY SYSTEMS',
+    title: 'BRAND IDENTITY & UI/UX DESIGN',
     description:
-      'Swiss brutalist visual identity, typography systems, and 3D motion design that elevate your brand into an undeniable market leader.',
-    capabilities: ['Brutalist Design Systems', '3D Motion Graphics', 'Design-to-Code Frameworks', 'Interactive Prototypes'],
+      'Clean, modern brand identities and UI/UX design systems crafted to build instant credibility and make your business unforgettable.',
+    capabilities: ['Modern UI/UX Design Systems', 'Logo & Visual Identity', 'Figma Clickable Prototypes', 'Marketing & Social Visuals'],
   },
 ];
 
@@ -42,7 +42,7 @@ export function ServicesPreview() {
         <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h2 className="heading-1 font-medium tracking-tight uppercase text-[#fafafa]">
-              ENGINEERING WITHOUT COMPROMISE
+              WHAT WE CAN BUILD FOR YOU
             </h2>
           </div>
 

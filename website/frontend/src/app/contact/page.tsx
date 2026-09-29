@@ -111,15 +111,14 @@ export default function ContactPage() {
         
         {/* Header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto space-y-4">
-          
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
-            Let's Talk <br />
+            Have a Project in Mind? <br />
             <span className="text-white underline decoration-white/30 underline-offset-8">
-              Possibilities
+              Let's Talk
             </span>
           </h1>
           <p className="text-base sm:text-lg text-paper-400 font-normal leading-relaxed max-w-xl mx-auto">
-            Whether you have a fully scoped project or need exploratory consultation on WebGL, Next.js, or AI agents we are here.
+            Whether you have a specific requirement, want to revamp your website, or explore smart AI automations—we are here to help.
           </p>
         </ScrollReveal>
 
@@ -149,10 +148,10 @@ export default function ContactPage() {
                 {/* Headline & Thank You */}
                 <div className="space-y-1.5">
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight">
-                    Message Dispatched
+                    Message Received
                   </h2>
                   <p className="text-xs sm:text-sm text-foreground/70 max-w-md mx-auto leading-relaxed">
-                    Thank you <strong className="text-white">{formData.name || 'there'}</strong>. We have securely logged your inquiry and our principal director will reply to <strong className="text-white">{formData.email}</strong> within 24 hours.
+                    Thank you <strong className="text-white">{formData.name || 'there'}</strong>! We have received your note. Our founders will review your requirements and reply to <strong className="text-white">{formData.email}</strong> within 24 hours.
                   </p>
                 </div>
 

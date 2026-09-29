@@ -23,21 +23,21 @@ function AnimatedCounter({ target, decimals = 0, prefix = '', suffix = '' }: { t
 
 const metrics = [
   {
-    target: 150,
+    target: 140,
     prefix: '+',
     suffix: '%',
     decimals: 0,
-    label: 'CONVERSION LIFT',
-    subtext: 'AVERAGE POST-LAUNCH LIFT ACROSS CLIENTS',
+    label: 'CONVERSION INCREASE',
+    subtext: 'AVERAGE JUMP IN CLIENT INQUIRIES & LEADS',
     sparkline: 'M0,25 Q30,22 60,18 T120,8 T180,3',
   },
   {
-    target: 99.8,
+    target: 99.4,
     prefix: '',
-    suffix: '',
+    suffix: '%',
     decimals: 1,
-    label: 'PERFORMANCE SCORE',
-    subtext: 'LIGHTHOUSE MOBILE & DESKTOP AVERAGE',
+    label: 'ON-TIME DELIVERY',
+    subtext: 'MILESTONES SHIPPED WITHOUT DELAYS',
     sparkline: 'M0,28 L40,24 L80,12 L120,6 L180,2',
   },
   {
@@ -46,16 +46,16 @@ const metrics = [
     suffix: '+',
     decimals: 0,
     label: 'PROJECTS DELIVERED',
-    subtext: 'SHIPPED ON TIME & FIXED BUDGET',
+    subtext: 'ACROSS STARTUPS, D2C & BUSINESSES',
     sparkline: 'M0,28 L30,22 L60,20 L100,12 L180,4',
   },
   {
-    target: 12,
-    prefix: '',
-    suffix: 'ms',
+    target: 1,
+    prefix: '< ',
+    suffix: 's',
     decimals: 0,
-    label: 'MEDIAN LATENCY',
-    subtext: 'GLOBAL CDN EDGE RESPONSE TIME',
+    label: 'SUB-SECOND SPEED',
+    subtext: 'OPTIMIZED FOR GOOGLE & MOBILE USERS',
     sparkline: 'M0,4 L40,8 L90,14 L140,22 L180,26',
   },
 ];
@@ -66,9 +66,8 @@ export function StatsSection() {
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
         {/* Section Header */}
         <div className="mb-16">
-          
           <h2 className="heading-1 font-medium tracking-tight uppercase text-[#fafafa]">
-            MEASURABLE PERFORMANCE
+            PROVEN TRACK RECORD
           </h2>
         </div>
 

@@ -18,7 +18,7 @@ export function StatementSection() {
               transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
               className="display-lg font-medium tracking-tight uppercase text-[#fafafa]"
             >
-              INTELLIGENCE OPERATIONALIZED
+              BUILT FOR REAL IMPACT
             </motion.h2>
           </div>
 
@@ -31,9 +31,9 @@ export function StatementSection() {
               transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
               className="body-lg text-[#a1a1aa] mb-8"
             >
-              We don&apos;t build generic websites. We engineer high-frequency digital flagships
-              that combine WebGL physics, autonomous AI agent execution, and uncompromising brutalist
-              typography. Every pixel is calculated, every interaction is intentional.
+              We don&apos;t do generic, cookie-cutter templates. We build modern, blazing-fast
+              websites and digital products that tell your story clearly and convert visitors into clients.
+              Clean code, thoughtful design, and zero unnecessary complexity.
             </motion.p>
 
             <motion.div
@@ -44,12 +44,10 @@ export function StatementSection() {
               className="grid grid-cols-2 gap-6 pt-6 border-t border-[#27272a]"
             >
               <div>
-                
-                <span className="text-sm font-medium text-[#fafafa]">ZERO COMPROMISE</span>
+                <span className="text-sm font-medium text-[#fafafa]">ON-TIME DELIVERY</span>
               </div>
               <div>
-                
-                <span className="text-sm font-medium text-[#fafafa]">SUB-100MS LATENCY</span>
+                <span className="text-sm font-medium text-[#fafafa]">CLEAN, SCALABLE CODE</span>
               </div>
             </motion.div>
           </div>
