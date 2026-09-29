@@ -42,22 +42,10 @@ export function Footer() {
             <span className="metadata-sublabel text-[#a1a1aa] block mb-4">CONTACT</span>
             <div className="space-y-2 mb-6">
               <a
-                href="mailto:deepakspatel.dev@gmail.com"
+                href="mailto:amberflow2026@gmail.com"
                 className="body-sm text-[#fafafa] font-mono block hover:text-white transition-colors"
               >
-                deepakspatel.dev@gmail.com
-              </a>
-              <a
-                href="mailto:pawankumar.61214@gmail.com"
-                className="body-sm text-[#fafafa] font-mono block hover:text-white transition-colors"
-              >
-                pawankumar.61214@gmail.com
-              </a>
-              <a
-                href="mailto:amanyadav7046302@gmail.com"
-                className="body-sm text-[#fafafa] font-mono block hover:text-white transition-colors"
-              >
-                amanyadav7046302@gmail.com
+                amberflow2026@gmail.com
               </a>
             </div>
             <p className="body-sm text-[#a1a1aa] mb-6">
