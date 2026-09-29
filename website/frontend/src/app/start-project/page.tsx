@@ -6,6 +6,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import confetti from 'canvas-confetti';
 import { onboardingFormSchema, OnboardingFormData } from '@/lib/validations';
 import { countriesData } from '@/data/countries';
+import {
+  validatePostalCode,
+  validateMobileNumber,
+  cleanMobileInput,
+  getCountryByCode,
+} from '@/lib/locationValidation';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 import { playSound } from '@/lib/sound';
@@ -47,9 +53,12 @@ export default function StartProjectPage() {
     setValue,
     watch,
     trigger,
+    setError,
+    clearErrors,
     formState: { errors },
   } = useForm<OnboardingFormData>({
     resolver: zodResolver(onboardingFormSchema),
+    mode: 'onBlur',
     defaultValues: {
       services: [],
       projectTitle: '',
@@ -71,6 +80,7 @@ export default function StartProjectPage() {
   });
 
   const formData = watch();
+  const selectedCountry = getCountryByCode(selectedCountryCode || formData.country);
 
   const availableServices = [
     { id: 'Website Development', icon: Globe },
@@ -138,7 +148,36 @@ export default function StartProjectPage() {
   const nextStep = async () => {
     let isValid = false;
     if (currentStep === 1) {
-      isValid = await trigger(['fullName', 'email', 'companyName', 'country', 'state', 'fullAddress', 'postalCode', 'phone']);
+      const basicValid = await trigger([
+        'fullName',
+        'email',
+        'companyName',
+        'country',
+        'state',
+        'fullAddress',
+        'postalCode',
+        'phone',
+      ]);
+
+      const currentCountry = watch('country');
+      const currentPostal = watch('postalCode');
+      const currentPhone = watch('phone');
+
+      let customValid = true;
+
+      const postalResult = validatePostalCode(currentCountry, currentPostal);
+      if (!postalResult.isValid) {
+        setError('postalCode', { type: 'manual', message: postalResult.message });
+        customValid = false;
+      }
+
+      const mobileResult = validateMobileNumber(currentCountry, currentPhone);
+      if (!mobileResult.isValid) {
+        setError('phone', { type: 'manual', message: mobileResult.message });
+        customValid = false;
+      }
+
+      isValid = basicValid && customValid;
     } else if (currentStep === 2) {
       isValid = await trigger('services');
     } else if (currentStep === 3) {
@@ -168,9 +207,15 @@ export default function StartProjectPage() {
     setIsSubmitting(true);
 
     try {
+      const currentCountryObj = getCountryByCode(formData.country);
+      const fullPhone = currentCountryObj && !formData.phone.startsWith('+')
+        ? `${currentCountryObj.isdCode} ${formData.phone.trim()}`
+        : formData.phone.trim();
+
       await submitLeadToSheet({
         sheetName: 'project',
         ...formData,
+        phone: fullPhone,
       });
 
       playSound('success');
@@ -403,13 +448,10 @@ export default function StartProjectPage() {
                               onChange: (e) => {
                                 const code = e.target.value;
                                 setSelectedCountryCode(code);
-                                // Reset state when country changes
                                 setValue('state', '', { shouldValidate: false });
-                                // Auto-set ISD code on phone field
-                                const country = countriesData.find((c) => c.code === code);
-                                if (country) {
-                                  setValue('phone', country.isdCode + ' ', { shouldValidate: false });
-                                }
+                                clearErrors(['postalCode', 'phone']);
+                                if (watch('postalCode')) trigger('postalCode');
+                                if (watch('phone')) trigger('phone');
                               },
                             })}
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer"
@@ -450,23 +492,44 @@ export default function StartProjectPage() {
 
                         {/* District */}
                         <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">District <span className="text-[#71717a] font-normal">(optional)</span></label>
+                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
+                            District <span className="text-[#71717a] font-normal">(optional)</span>
+                          </label>
                           <input
                             {...register('district')}
                             type="text"
-                            placeholder="e.g. South Delhi"
+                            placeholder="e.g. South Delhi, Jabalpur..."
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
                           />
                         </div>
 
                         {/* Postal / ZIP Code */}
                         <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Postal / ZIP Code</label>
+                          <div className="flex items-center justify-between mb-1.5">
+                            <label className="block text-xs font-mono font-semibold text-white uppercase">
+                              Postal / ZIP Code
+                            </label>
+                            {selectedCountry && (
+                              <span className="text-[10px] font-mono text-[#a1a1aa] truncate max-w-[180px]">
+                                {selectedCountry.postalHint}
+                              </span>
+                            )}
+                          </div>
                           <input
-                            {...register('postalCode')}
+                            {...register('postalCode', {
+                              onChange: () => {
+                                if (errors.postalCode) trigger('postalCode');
+                              },
+                            })}
                             type="text"
-                            placeholder="110001"
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                            placeholder={
+                              selectedCountry
+                                ? selectedCountry.code === 'IN'
+                                  ? '482001 (6 digits)'
+                                  : `e.g. ${selectedCountry.postalHint}`
+                                : 'Enter postal code'
+                            }
+                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white uppercase"
                           />
                           {errors.postalCode && <p className="text-xs text-rose-500 mt-1">{errors.postalCode.message}</p>}
                         </div>
@@ -487,35 +550,54 @@ export default function StartProjectPage() {
                         <div className="sm:col-span-2 pt-2">
                           <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717a] mb-3 flex items-center gap-2">
                             <span className="w-4 h-px bg-[#71717a]" />
-                            PHONE
+                            PHONE & WHATSAPP
                             <span className="flex-1 h-px bg-[#24262d]" />
                           </div>
                         </div>
 
                         <div className="sm:col-span-2">
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Direct Phone / WhatsApp</label>
+                          <div className="flex items-center justify-between mb-1.5">
+                            <label className="block text-xs font-mono font-semibold text-white uppercase">
+                              Direct Mobile / WhatsApp
+                            </label>
+                            <span className="text-[10px] font-mono text-amber-400 font-semibold tracking-wide">
+                              MOBILE ONLY • NO LANDLINE
+                            </span>
+                          </div>
                           <div className="flex items-stretch">
                             {/* ISD Badge */}
-                            <div className="flex items-center justify-center px-4 border border-r-0 border-[#24262d] bg-[#0e0f12] text-xs font-mono text-[#a1a1aa] select-none min-w-[60px]">
-                              {selectedCountryCode
-                                ? countriesData.find((c) => c.code === selectedCountryCode)?.isdCode || '—'
-                                : '—'}
+                            <div className="flex items-center justify-center px-4 border border-r-0 border-[#24262d] bg-[#0e0f12] text-xs font-mono text-white font-bold select-none min-w-[70px]">
+                              {selectedCountry ? selectedCountry.isdCode : 'ISD'}
                             </div>
                             <input
                               {...register('phone', {
                                 onChange: (e) => {
-                                  e.target.value = e.target.value.replace(/[^0-9+\s\-()]/g, '');
+                                  let val = e.target.value;
+                                  if (selectedCountryCode) {
+                                    val = cleanMobileInput(selectedCountryCode, val);
+                                  } else {
+                                    val = val.replace(/\D/g, '');
+                                  }
+                                  e.target.value = val;
+                                  if (errors.phone) trigger('phone');
                                 },
                               })}
                               type="tel"
                               placeholder={
-                                selectedCountryCode
-                                  ? `${countriesData.find((c) => c.code === selectedCountryCode)?.isdCode || ''} XXXXX XXXXX`
+                                selectedCountry
+                                  ? selectedCountry.code === 'IN'
+                                    ? '98765 43210 (10 digits starting with 6-9)'
+                                    : `Enter ${selectedCountry.mobileDigits}-digit mobile number`
                                   : 'Select country first'
                               }
-                              className="flex-1 px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                              className="flex-1 px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white font-mono"
                             />
                           </div>
+                          {selectedCountry && (
+                            <p className="text-[11px] font-mono text-[#71717a] mt-1.5">
+                              Format: <span className="text-[#a1a1aa]">{selectedCountry.mobileHint}</span>
+                            </p>
+                          )}
                           {errors.phone && <p className="text-xs text-rose-500 mt-1">{errors.phone.message}</p>}
                         </div>
                       </div>
@@ -919,7 +1001,7 @@ export default function StartProjectPage() {
 
                         <div className="flex flex-col text-foreground/60 gap-1">
                           <span>Address: <strong className="text-white">{[formData.fullAddress, formData.district, formData.state, countriesData.find(c => c.code === formData.country)?.name, formData.postalCode].filter(Boolean).join(', ')}</strong></span>
-                          <span>Phone: <strong className="text-white">{formData.phone}</strong></span>
+                          <span>Phone: <strong className="text-white">{countriesData.find(c => c.code === formData.country)?.isdCode} {formData.phone}</strong></span>
                         </div>
                       </div>
                     </motion.div>
