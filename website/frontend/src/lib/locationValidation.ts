@@ -11,6 +11,350 @@ export function getCountryByCode(code: string): CountryData | undefined {
   return countriesData.find((c) => c.code.toUpperCase() === code.toUpperCase());
 }
 
+export interface CountryFieldLabels {
+  stateLabel: string;
+  statePlaceholder: string;
+  districtLabel: string;
+  districtPlaceholder: string;
+  postalLabel: string;
+  postalPlaceholder: string;
+  addressLabel: string;
+  addressPlaceholder: string;
+  phoneLabel: string;
+  phonePlaceholder: string;
+}
+
+/**
+ * Returns localized field labels and placeholders based on selected country.
+ */
+export function getCountryFieldLabels(countryCode: string): CountryFieldLabels {
+  const code = (countryCode || '').toUpperCase();
+
+  switch (code) {
+    case 'IN':
+      return {
+        stateLabel: 'State / Union Territory',
+        statePlaceholder: 'Select State / Union Territory',
+        districtLabel: 'District',
+        districtPlaceholder: 'e.g. Jabalpur, Bhopal, South Delhi, Mumbai...',
+        postalLabel: 'PIN Code (6 digits)',
+        postalPlaceholder: 'e.g. 482001 (6-digit PIN)',
+        addressLabel: 'Full Address (House, Street, Locality)',
+        addressPlaceholder: 'Flat / House No., Building Name, Street / Road, Area / Colony, Landmark...',
+        phoneLabel: 'Mobile Number (WhatsApp)',
+        phonePlaceholder: 'e.g. 98765 43210 (10 digits starting with 6, 7, 8, 9)',
+      };
+
+    case 'US':
+      return {
+        stateLabel: 'State',
+        statePlaceholder: 'Select State',
+        districtLabel: 'County / City',
+        districtPlaceholder: 'e.g. Los Angeles County, Manhattan, Cook County...',
+        postalLabel: 'ZIP Code',
+        postalPlaceholder: 'e.g. 90210 (5 digits) or 90210-1234',
+        addressLabel: 'Street Address',
+        addressPlaceholder: 'Street address, Apartment, Suite, Unit, Building, Floor...',
+        phoneLabel: 'Direct Mobile Number',
+        phonePlaceholder: 'e.g. 415 555 2671 (10-digit mobile)',
+      };
+
+    case 'GB':
+      return {
+        stateLabel: 'Country / Region',
+        statePlaceholder: 'Select Country / Region (England, Scotland...)',
+        districtLabel: 'Borough / County / City',
+        districtPlaceholder: 'e.g. Westminster, Camden, Greater Manchester...',
+        postalLabel: 'Postcode',
+        postalPlaceholder: 'e.g. SW1A 1AA or EC1A 1BB',
+        addressLabel: 'Address Line',
+        addressPlaceholder: 'Building name / number, Street, Locality...',
+        phoneLabel: 'Mobile Number',
+        phonePlaceholder: 'e.g. 7911 123456 (10 digits starting with 7)',
+      };
+
+    case 'CA':
+      return {
+        stateLabel: 'Province / Territory',
+        statePlaceholder: 'Select Province / Territory',
+        districtLabel: 'Municipality / City',
+        districtPlaceholder: 'e.g. Toronto, Vancouver, Montreal...',
+        postalLabel: 'Postal Code',
+        postalPlaceholder: 'e.g. K1A 0B1 (A1A 1A1 format)',
+        addressLabel: 'Street Address',
+        addressPlaceholder: 'Street number and name, Unit, Suite...',
+        phoneLabel: 'Mobile Number',
+        phonePlaceholder: 'e.g. 416 555 0199 (10-digit mobile)',
+      };
+
+    case 'AU':
+      return {
+        stateLabel: 'State / Territory',
+        statePlaceholder: 'Select State / Territory',
+        districtLabel: 'City / Suburb / Local Area',
+        districtPlaceholder: 'e.g. City of Sydney, Melbourne, Brisbane...',
+        postalLabel: 'Postcode',
+        postalPlaceholder: 'e.g. 2000 (4 digits)',
+        addressLabel: 'Street Address',
+        addressPlaceholder: 'Unit / House number, Street name, Suburb...',
+        phoneLabel: 'Mobile Number',
+        phonePlaceholder: 'e.g. 412 345 678 (9 digits starting with 4)',
+      };
+
+    case 'AE':
+      return {
+        stateLabel: 'Emirate',
+        statePlaceholder: 'Select Emirate (Dubai, Abu Dhabi...)',
+        districtLabel: 'Area / Community / City',
+        districtPlaceholder: 'e.g. Downtown Dubai, Business Bay, Marina, Al Reem...',
+        postalLabel: 'PO Box / Postal Code',
+        postalPlaceholder: 'e.g. 00000 or PO Box number',
+        addressLabel: 'Address / Building Name',
+        addressPlaceholder: 'Building / Tower, Villa, Street, Community / Area...',
+        phoneLabel: 'Mobile Number',
+        phonePlaceholder: 'e.g. 50 123 4567 (9 digits starting with 5)',
+      };
+
+    case 'DE':
+      return {
+        stateLabel: 'Bundesland (State)',
+        statePlaceholder: 'Select Bundesland',
+        districtLabel: 'Stadt / Landkreis (City / District)',
+        districtPlaceholder: 'e.g. Berlin, Munich, Frankfurt, Hamburg...',
+        postalLabel: 'Postleitzahl (PLZ)',
+        postalPlaceholder: 'e.g. 10115 (5 digits)',
+        addressLabel: 'Straße und Hausnummer',
+        addressPlaceholder: 'Street name, house number, apartment / floor...',
+        phoneLabel: 'Handynummer (Mobile)',
+        phonePlaceholder: 'e.g. 151 12345678 (Mobile only)',
+      };
+
+    case 'FR':
+      return {
+        stateLabel: 'Région',
+        statePlaceholder: 'Select Region',
+        districtLabel: 'Département / Ville (City)',
+        districtPlaceholder: 'e.g. Paris, Lyon, Marseille, Bordeaux...',
+        postalLabel: 'Code Postal',
+        postalPlaceholder: 'e.g. 75001 (5 digits)',
+        addressLabel: 'Adresse complète',
+        addressPlaceholder: 'Numéro et nom de rue, bâtiment, appartement...',
+        phoneLabel: 'Numéro de portable',
+        phonePlaceholder: 'e.g. 6 12 34 56 78 (9 digits starting with 6 or 7)',
+      };
+
+    case 'JP':
+      return {
+        stateLabel: 'Prefecture (都道府県)',
+        statePlaceholder: 'Select Prefecture',
+        districtLabel: 'City / Ward / Town (市区町村)',
+        districtPlaceholder: 'e.g. Shinjuku-ku, Shibuya-ku, Chiyoda-ku...',
+        postalLabel: 'Postal Code (〒 郵便番号)',
+        postalPlaceholder: 'e.g. 100-0001 (7 digits)',
+        addressLabel: 'Street Address & Building (番地・建物名)',
+        addressPlaceholder: 'Chome, ban, go, building name, room number...',
+        phoneLabel: 'Mobile Number (携帯電話)',
+        phonePlaceholder: 'e.g. 90 1234 5678 (10 digits starting with 70, 80, 90)',
+      };
+
+    case 'SG':
+      return {
+        stateLabel: 'Region',
+        statePlaceholder: 'Singapore',
+        districtLabel: 'Planning Area / Town',
+        districtPlaceholder: 'e.g. Central, Jurong, Tampines, Orchard...',
+        postalLabel: 'Postal Code (6 digits)',
+        postalPlaceholder: 'e.g. 238801 (6-digit postal code)',
+        addressLabel: 'Full Address',
+        addressPlaceholder: 'Block, Street name, Unit / Floor (#00-00)...',
+        phoneLabel: 'Mobile Number',
+        phonePlaceholder: 'e.g. 9123 4567 (8 digits starting with 8 or 9)',
+      };
+
+    case 'SA':
+      return {
+        stateLabel: 'Province / Region (المنطقة)',
+        statePlaceholder: 'Select Province',
+        districtLabel: 'City / Governorate (المدينة)',
+        districtPlaceholder: 'e.g. Riyadh, Jeddah, Dammam, Mecca...',
+        postalLabel: 'Postal Code (الرمز البريدي)',
+        postalPlaceholder: 'e.g. 12211 (5 digits)',
+        addressLabel: 'National Address / Building',
+        addressPlaceholder: 'Building number, Street name, District, Additional number...',
+        phoneLabel: 'Mobile Number',
+        phonePlaceholder: 'e.g. 50 123 4567 (9 digits starting with 5)',
+      };
+
+    case 'IT':
+      return {
+        stateLabel: 'Regione (Region)',
+        statePlaceholder: 'Select Regione',
+        districtLabel: 'Provincia / Città',
+        districtPlaceholder: 'e.g. Roma, Milano, Napoli, Torino...',
+        postalLabel: 'CAP (Codice Postale)',
+        postalPlaceholder: 'e.g. 00118 (5 digits)',
+        addressLabel: 'Indirizzo e Numero Civico',
+        addressPlaceholder: 'Via / Piazza, civico, interno, piano...',
+        phoneLabel: 'Numero di Cellulare',
+        phonePlaceholder: 'e.g. 320 1234567 (10 digits starting with 3)',
+      };
+
+    case 'ES':
+      return {
+        stateLabel: 'Comunidad Autónoma / Provincia',
+        statePlaceholder: 'Select Comunidad',
+        districtLabel: 'Ciudad / Municipio',
+        districtPlaceholder: 'e.g. Madrid, Barcelona, Valencia, Sevilla...',
+        postalLabel: 'Código Postal',
+        postalPlaceholder: 'e.g. 28001 (5 digits)',
+        addressLabel: 'Dirección Completa',
+        addressPlaceholder: 'Calle, número, piso, puerta, urbanización...',
+        phoneLabel: 'Número de Móvil',
+        phonePlaceholder: 'e.g. 612 345 678 (9 digits starting with 6 or 7)',
+      };
+
+    case 'NL':
+      return {
+        stateLabel: 'Provincie',
+        statePlaceholder: 'Select Provincie',
+        districtLabel: 'Gemeente / Stad',
+        districtPlaceholder: 'e.g. Amsterdam, Rotterdam, Den Haag, Utrecht...',
+        postalLabel: 'Postcode',
+        postalPlaceholder: 'e.g. 1012 AB (4 digits + 2 letters)',
+        addressLabel: 'Straat en Huisnummer',
+        addressPlaceholder: 'Straatnaam, huisnummer, toevoeging...',
+        phoneLabel: 'Mobiel Nummer',
+        phonePlaceholder: 'e.g. 6 12345678 (9 digits starting with 6)',
+      };
+
+    case 'BR':
+      return {
+        stateLabel: 'Estado (UF)',
+        statePlaceholder: 'Select Estado',
+        districtLabel: 'Município / Cidade',
+        districtPlaceholder: 'e.g. São Paulo, Rio de Janeiro, Curitiba...',
+        postalLabel: 'CEP (Código de Endereçamento)',
+        postalPlaceholder: 'e.g. 01310-100 (8 digits)',
+        addressLabel: 'Endereço Completo',
+        addressPlaceholder: 'Rua / Avenida, número, complemento, bairro...',
+        phoneLabel: 'Celular (WhatsApp)',
+        phonePlaceholder: 'e.g. 11 98765-4321 (11 digits)',
+      };
+
+    case 'MX':
+      return {
+        stateLabel: 'Estado',
+        statePlaceholder: 'Select Estado',
+        districtLabel: 'Municipio / Alcaldía',
+        districtPlaceholder: 'e.g. Miguel Hidalgo, Guadalajara, Monterrey...',
+        postalLabel: 'Código Postal',
+        postalPlaceholder: 'e.g. 06000 (5 digits)',
+        addressLabel: 'Calle y Número Exterior/Interior',
+        addressPlaceholder: 'Calle, número exterior/interior, colonia...',
+        phoneLabel: 'Número Celular',
+        phonePlaceholder: 'e.g. 55 1234 5678 (10 digits)',
+      };
+
+    case 'NZ':
+      return {
+        stateLabel: 'Region',
+        statePlaceholder: 'Select Region',
+        districtLabel: 'District / City',
+        districtPlaceholder: 'e.g. Auckland, Wellington, Christchurch...',
+        postalLabel: 'Postcode',
+        postalPlaceholder: 'e.g. 1010 (4 digits)',
+        addressLabel: 'Street Address',
+        addressPlaceholder: 'Flat / Unit, Street number and name, Suburb...',
+        phoneLabel: 'Mobile Number',
+        phonePlaceholder: 'e.g. 21 123 4567 (8-10 digits starting with 2)',
+      };
+
+    case 'PK':
+      return {
+        stateLabel: 'Province',
+        statePlaceholder: 'Select Province',
+        districtLabel: 'District / City',
+        districtPlaceholder: 'e.g. Lahore, Karachi, Islamabad, Rawalpindi...',
+        postalLabel: 'Postal / PIN Code',
+        postalPlaceholder: 'e.g. 54000 (5 digits)',
+        addressLabel: 'Full Street Address',
+        addressPlaceholder: 'House / Plot No., Street, Sector / Area, Landmark...',
+        phoneLabel: 'Mobile Number (WhatsApp)',
+        phonePlaceholder: 'e.g. 300 1234567 (10 digits starting with 3)',
+      };
+
+    case 'BD':
+      return {
+        stateLabel: 'Division',
+        statePlaceholder: 'Select Division',
+        districtLabel: 'District / Zila',
+        districtPlaceholder: 'e.g. Dhaka, Chittagong, Sylhet, Rajshahi...',
+        postalLabel: 'Postal Code',
+        postalPlaceholder: 'e.g. 1205 (4 digits)',
+        addressLabel: 'Full Street Address',
+        addressPlaceholder: 'House / Holding No., Road No., Area / Block...',
+        phoneLabel: 'Mobile Number (WhatsApp)',
+        phonePlaceholder: 'e.g. 1712 345678 (10 digits starting with 1)',
+      };
+
+    case 'ZA':
+      return {
+        stateLabel: 'Province',
+        statePlaceholder: 'Select Province',
+        districtLabel: 'Municipality / City',
+        districtPlaceholder: 'e.g. Johannesburg, Cape Town, Durban, Pretoria...',
+        postalLabel: 'Postal Code',
+        postalPlaceholder: 'e.g. 2000 (4 digits)',
+        addressLabel: 'Physical Address',
+        addressPlaceholder: 'Street number and name, Suburb, City...',
+        phoneLabel: 'Mobile Number',
+        phonePlaceholder: 'e.g. 82 123 4567 (9 digits starting with 6, 7, or 8)',
+      };
+
+    case 'CH':
+      return {
+        stateLabel: 'Kanton (Canton)',
+        statePlaceholder: 'Select Canton',
+        districtLabel: 'Bezirk / Ort (City / District)',
+        districtPlaceholder: 'e.g. Zurich, Geneva, Basel, Bern, Lausanne...',
+        postalLabel: 'PLZ / NPA',
+        postalPlaceholder: 'e.g. 8001 (4 digits)',
+        addressLabel: 'Strasse und Hausnummer',
+        addressPlaceholder: 'Street name, house number, apartment...',
+        phoneLabel: 'Handynummer (Mobile)',
+        phonePlaceholder: 'e.g. 78 123 45 67 (9 digits starting with 7)',
+      };
+
+    case 'IE':
+      return {
+        stateLabel: 'County',
+        statePlaceholder: 'Select County',
+        districtLabel: 'City / Town / Area',
+        districtPlaceholder: 'e.g. Dublin 2, Cork, Galway, Limerick...',
+        postalLabel: 'Eircode (Routing Key + Unique)',
+        postalPlaceholder: 'e.g. D02 X285',
+        addressLabel: 'Street Address',
+        addressPlaceholder: 'Premises name / number, Street, Locality...',
+        phoneLabel: 'Mobile Number',
+        phonePlaceholder: 'e.g. 87 123 4567 (9 digits starting with 8)',
+      };
+
+    default:
+      return {
+        stateLabel: 'State / Province / Region',
+        statePlaceholder: 'Select State / Region',
+        districtLabel: 'District / City',
+        districtPlaceholder: 'e.g. City or District name',
+        postalLabel: 'Postal / ZIP Code',
+        postalPlaceholder: 'e.g. Postal or ZIP code',
+        addressLabel: 'Full Street Address',
+        addressPlaceholder: 'House / Building No., Street name, Locality...',
+        phoneLabel: 'Direct Mobile / WhatsApp',
+        phonePlaceholder: 'Enter mobile number',
+      };
+  }
+}
+
 /**
  * Returns a list of districts for the given country and state.
  */

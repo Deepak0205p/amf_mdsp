@@ -12,6 +12,7 @@ import {
   cleanMobileInput,
   getCountryByCode,
   getDistrictsForState,
+  getCountryFieldLabels,
 } from '@/lib/locationValidation';
 import { INDIA_POSTAL_DATA } from '@/data/stateDistrictPostalData';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
@@ -85,6 +86,12 @@ export default function StartProjectPage() {
   const formData = watch();
   const selectedCountry = getCountryByCode(selectedCountryCode || formData.country);
   const availableDistricts = getDistrictsForState(selectedCountryCode || formData.country, formData.state);
+  const fieldLabels = getCountryFieldLabels(selectedCountryCode || formData.country);
+
+  const isCountrySelected = Boolean(selectedCountryCode || formData.country);
+  const isStateSelected = isCountrySelected && Boolean(formData.state);
+  const isDistrictSelected = isStateSelected && Boolean(formData.district && formData.district.trim().length > 0);
+  const isAddressStageUnlocked = isDistrictSelected || Boolean(formData.postalCode) || Boolean(formData.fullAddress) || Boolean(formData.phone);
 
   const availableServices = [
     { id: 'Website Development', icon: Globe },
@@ -152,39 +159,53 @@ export default function StartProjectPage() {
   const nextStep = async () => {
     let isValid = false;
     if (currentStep === 1) {
-      const basicValid = await trigger([
-        'fullName',
-        'email',
-        'companyName',
-        'country',
-        'state',
-        'district',
-        'fullAddress',
-        'postalCode',
-        'phone',
-      ]);
-
       const currentCountry = watch('country');
       const currentState = watch('state');
       const currentDistrict = watch('district');
       const currentPostal = watch('postalCode');
       const currentPhone = watch('phone');
 
+      const fieldsToTrigger: (keyof OnboardingFormData)[] = ['fullName', 'email', 'companyName', 'country'];
+      if (currentCountry) {
+        fieldsToTrigger.push('state');
+        if (currentState) {
+          fieldsToTrigger.push('district');
+          if (currentDistrict) {
+            fieldsToTrigger.push('postalCode', 'fullAddress', 'phone');
+          }
+        }
+      }
+
+      const basicValid = await trigger(fieldsToTrigger);
+
+      const hasAllRequiredFields = Boolean(
+        currentCountry &&
+        currentState &&
+        currentDistrict &&
+        currentPostal &&
+        currentPhone &&
+        watch('fullAddress')
+      );
+
       let customValid = true;
 
-      const postalResult = validatePostalCode(currentCountry, currentState, currentDistrict, currentPostal);
-      if (!postalResult.isValid) {
-        setError('postalCode', { type: 'manual', message: postalResult.message });
-        customValid = false;
+      if (currentCountry && currentState && currentDistrict && currentPostal) {
+        const postalResult = validatePostalCode(currentCountry, currentState, currentDistrict, currentPostal);
+        if (!postalResult.isValid) {
+          setError('postalCode', { type: 'manual', message: postalResult.message });
+          customValid = false;
+        }
       }
 
-      const mobileResult = validateMobileNumber(currentCountry, currentPhone);
-      if (!mobileResult.isValid) {
-        setError('phone', { type: 'manual', message: mobileResult.message });
-        customValid = false;
+      if (currentCountry && currentPhone) {
+        const mobileResult = validateMobileNumber(currentCountry, currentPhone);
+        if (!mobileResult.isValid) {
+          setError('phone', { type: 'manual', message: mobileResult.message });
+          customValid = false;
+        }
       }
 
-      isValid = basicValid && customValid;
+      isValid = basicValid && hasAllRequiredFields && customValid;
     } else if (currentStep === 2) {
       isValid = await trigger('services');
     } else if (currentStep === 3) {
@@ -249,10 +270,10 @@ export default function StartProjectPage() {
       <div className="absolute top-28 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-blue-900/10 rounded-full blur-[180px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
-        
+
         {/* Header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto space-y-4">
-          
+
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
             Let's Build Something <br />
             <span className="text-white underline decoration-white/30 underline-offset-8">
@@ -279,24 +300,21 @@ export default function StartProjectPage() {
                   key={stepNum}
                   onClick={() => jumpToStep(stepNum)}
                   disabled={!canClick}
-                  className={`flex-1 flex flex-col items-center group focus:outline-none transition-all ${
-                    canClick ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
-                  }`}
+                  className={`flex-1 flex flex-col items-center group focus:outline-none transition-all ${canClick ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
+                    }`}
                 >
                   <div
-                    className={`w-10 h-10 rounded-2xl flex items-center justify-center font-mono font-bold text-xs transition-all duration-300 ${
-                      isActive
-                        ? 'bg-white text-[#09090b] scale-110 shadow-lg'
-                        : isDone
+                    className={`w-10 h-10 rounded-2xl flex items-center justify-center font-mono font-bold text-xs transition-all duration-300 ${isActive
+                      ? 'bg-white text-[#09090b] scale-110 shadow-lg'
+                      : isDone
                         ? 'bg-emerald-500 text-white'
                         : 'bg-white/[0.04] text-paper-400 border border-[#24262d] group-hover:border-white/30'
-                    }`}
+                      }`}
                   >
                     {isDone ? <CheckCircle2 className="w-5 h-5" /> : stepNum}
                   </div>
-                  <span className={`text-[11px] font-mono mt-2 hidden sm:block uppercase tracking-wider font-semibold ${
-                    isActive ? 'text-white' : isDone ? 'text-white/80' : 'text-foreground/40'
-                  }`}>
+                  <span className={`text-[11px] font-mono mt-2 hidden sm:block uppercase tracking-wider font-semibold ${isActive ? 'text-white' : isDone ? 'text-white/80' : 'text-foreground/40'
+                    }`}>
                     {stepNum === 1 && 'Contact'}
                     {stepNum === 2 && 'Scope'}
                     {stepNum === 3 && 'Budget'}
@@ -388,7 +406,7 @@ export default function StartProjectPage() {
                 }}
               >
                 <AnimatePresence mode="wait">
-                  
+
                   {/* STEP 1: Contact Info */}
                   {currentStep === 1 && (
                     <motion.div
@@ -438,17 +456,11 @@ export default function StartProjectPage() {
                           {errors.companyName && <p className="text-xs text-rose-500 mt-1">{errors.companyName.message}</p>}
                         </div>
 
-                        {/* ── Address Section ── */}
-                        <div className="sm:col-span-2 pt-2">
-                          <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#71717a] mb-3 flex items-center gap-2">
-                            <span className="w-4 h-px bg-[#71717a]" />
-                            ADDRESS
-                            <span className="flex-1 h-px bg-[#24262d]" />
-                          </div>
-                        </div>
+
+
 
                         {/* Country Dropdown */}
-                        <div>
+                        <div className={isCountrySelected ? "sm:col-span-1" : "sm:col-span-2"}>
                           <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Country</label>
                           <select
                             {...register('country', {
@@ -458,6 +470,7 @@ export default function StartProjectPage() {
                                 setValue('country', code, { shouldValidate: true });
                                 setValue('state', '', { shouldValidate: false });
                                 setValue('district', '', { shouldValidate: false });
+                                setValue('postalCode', '', { shouldValidate: false });
                                 setIsManualDistrict(false);
                                 clearErrors(['postalCode', 'phone', 'state', 'district']);
                                 if (watch('postalCode')) trigger('postalCode');
@@ -479,195 +492,220 @@ export default function StartProjectPage() {
                           {errors.country && <p className="text-xs text-rose-500 mt-1">{errors.country.message}</p>}
                         </div>
 
-                        {/* State / Region Dropdown */}
-                        <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">State / Region</label>
-                          <select
-                            {...register('state', {
-                              onChange: (e) => {
-                                const st = e.target.value;
-                                setValue('state', st, { shouldValidate: true });
-                                setValue('district', '', { shouldValidate: false });
-                                setIsManualDistrict(false);
-                                clearErrors(['district', 'postalCode']);
-                                if (watch('postalCode')) trigger('postalCode');
-                              },
-                            })}
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer disabled:opacity-40"
-                            disabled={!selectedCountryCode}
-                            defaultValue=""
+                        {/* State / Region Dropdown (Only appears once country is selected) */}
+                        {isCountrySelected && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="sm:col-span-1"
                           >
-                            <option value="" disabled className="bg-[#141519] text-[#71717a]">
-                              {selectedCountryCode ? 'Select State / Region' : 'Select country first'}
-                            </option>
-                            {(countriesData.find((c) => c.code === selectedCountryCode)?.states || []).map((st) => (
-                              <option key={st} value={st} className="bg-[#141519] text-white">
-                                {st}
-                              </option>
-                            ))}
-                          </select>
-                          {errors.state && <p className="text-xs text-rose-500 mt-1">{errors.state.message}</p>}
-                        </div>
-
-                        {/* District / City (Strictly Required) */}
-                        <div>
-                          <div className="flex items-center justify-between mb-1.5">
-                            <label className="block text-xs font-mono font-semibold text-white uppercase">
-                              District / City
+                            <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
+                              {fieldLabels.stateLabel}
                             </label>
-                            {availableDistricts.length > 0 && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setIsManualDistrict(!isManualDistrict);
-                                  setValue('district', '', { shouldValidate: false });
-                                }}
-                                className="text-[10px] font-mono text-amber-400 hover:text-amber-300 underline underline-offset-2"
-                              >
-                                {isManualDistrict ? 'Choose from list' : '+ Enter manually'}
-                              </button>
-                            )}
-                          </div>
-
-                          {availableDistricts.length > 0 && !isManualDistrict ? (
                             <select
-                              {...register('district', {
+                              {...register('state', {
                                 onChange: (e) => {
-                                  const dist = e.target.value;
-                                  if (dist === '__manual__') {
-                                    setIsManualDistrict(true);
-                                    setValue('district', '', { shouldValidate: false });
-                                  } else {
-                                    setValue('district', dist, { shouldValidate: true });
-                                    if (watch('postalCode')) trigger('postalCode');
-                                  }
+                                  const st = e.target.value;
+                                  setValue('state', st, { shouldValidate: true });
+                                  setValue('district', '', { shouldValidate: false });
+                                  setValue('postalCode', '', { shouldValidate: false });
+                                  setIsManualDistrict(false);
+                                  clearErrors(['district', 'postalCode']);
+                                  if (watch('postalCode')) trigger('postalCode');
                                 },
                               })}
-                              className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer disabled:opacity-40"
-                              disabled={!formData.state}
-                              value={formData.district || ''}
+                              className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer"
+                              defaultValue=""
+                              value={formData.state || ''}
                             >
                               <option value="" disabled className="bg-[#141519] text-[#71717a]">
-                                {formData.state ? 'Select District' : 'Select state first'}
+                                {fieldLabels.statePlaceholder}
                               </option>
-                              {availableDistricts.map((d) => (
-                                <option key={d} value={d} className="bg-[#141519] text-white">
-                                  {d}
+                              {(countriesData.find((c) => c.code === (selectedCountryCode || formData.country))?.states || []).map((st) => (
+                                <option key={st} value={st} className="bg-[#141519] text-white">
+                                  {st}
                                 </option>
                               ))}
-                              <option value="__manual__" className="bg-[#141519] text-amber-400">
-                                + Other District (Enter manually)
-                              </option>
                             </select>
-                          ) : (
+                            {errors.state && <p className="text-xs text-rose-500 mt-1">{errors.state.message}</p>}
+                          </motion.div>
+                        )}
+
+                        {/* District / City (Only appears once state is selected) */}
+                        {isStateSelected && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="sm:col-span-1"
+                          >
+                            <div className="flex items-center justify-between mb-1.5">
+                              <label className="block text-xs font-mono font-semibold text-white uppercase">
+                                {fieldLabels.districtLabel}
+                              </label>
+                              {availableDistricts.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setIsManualDistrict(!isManualDistrict);
+                                    setValue('district', '', { shouldValidate: false });
+                                  }}
+                                  className="text-[10px] font-mono text-amber-400 hover:text-amber-300 underline underline-offset-2"
+                                >
+                                  {isManualDistrict ? 'Choose from list' : '+ Enter manually'}
+                                </button>
+                              )}
+                            </div>
+
+                            {availableDistricts.length > 0 && !isManualDistrict ? (
+                              <select
+                                {...register('district', {
+                                  onChange: (e) => {
+                                    const dist = e.target.value;
+                                    if (dist === '__manual__') {
+                                      setIsManualDistrict(true);
+                                      setValue('district', '', { shouldValidate: false });
+                                    } else {
+                                      setValue('district', dist, { shouldValidate: true });
+                                      if (watch('postalCode')) trigger('postalCode');
+                                    }
+                                  },
+                                })}
+                                className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer"
+                                value={formData.district || ''}
+                              >
+                                <option value="" disabled className="bg-[#141519] text-[#71717a]">
+                                  {fieldLabels.districtPlaceholder}
+                                </option>
+                                {availableDistricts.map((d) => (
+                                  <option key={d} value={d} className="bg-[#141519] text-white">
+                                    {d}
+                                  </option>
+                                ))}
+                                <option value="__manual__" className="bg-[#141519] text-amber-400">
+                                  + Other District (Enter manually)
+                                </option>
+                              </select>
+                            ) : (
+                              <input
+                                {...register('district', {
+                                  onChange: () => {
+                                    if (watch('postalCode')) trigger('postalCode');
+                                  },
+                                })}
+                                type="text"
+                                placeholder={fieldLabels.districtPlaceholder}
+                                className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                              />
+                            )}
+                            {errors.district && <p className="text-xs text-rose-500 mt-1">{errors.district.message}</p>}
+                          </motion.div>
+                        )}
+
+                        {/* Postal / PIN / ZIP Code (Only appears once district is selected/entered) */}
+                        {isAddressStageUnlocked && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="sm:col-span-1"
+                          >
+                            <div className="flex items-center justify-between mb-1.5">
+                              <label className="block text-xs font-mono font-semibold text-white uppercase">
+                                {fieldLabels.postalLabel}
+                              </label>
+                              {selectedCountry && (
+                                <span className="text-[10px] font-mono text-[#a1a1aa] truncate max-w-[180px]">
+                                  {selectedCountry.postalHint}
+                                </span>
+                              )}
+                            </div>
                             <input
-                              {...register('district', {
+                              {...register('postalCode', {
                                 onChange: () => {
-                                  if (watch('postalCode')) trigger('postalCode');
+                                  if (errors.postalCode) trigger('postalCode');
                                 },
                               })}
                               type="text"
                               placeholder={
-                                selectedCountryCode === 'IN'
-                                  ? 'e.g. Jabalpur, Bhopal, Indore...'
-                                  : 'e.g. Los Angeles, Manhattan, London...'
-                              }
-                              className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
-                            />
-                          )}
-                          {errors.district && <p className="text-xs text-rose-500 mt-1">{errors.district.message}</p>}
-                        </div>
-
-                        {/* Postal / ZIP Code */}
-                        <div>
-                          <div className="flex items-center justify-between mb-1.5">
-                            <label className="block text-xs font-mono font-semibold text-white uppercase">
-                              Postal / ZIP Code
-                            </label>
-                            {selectedCountry && (
-                              <span className="text-[10px] font-mono text-[#a1a1aa] truncate max-w-[180px]">
-                                {selectedCountry.postalHint}
-                              </span>
-                            )}
-                          </div>
-                          <input
-                            {...register('postalCode', {
-                              onChange: () => {
-                                if (errors.postalCode) trigger('postalCode');
-                              },
-                            })}
-                            type="text"
-                            placeholder={
-                              selectedCountry
-                                ? selectedCountry.code === 'IN'
+                                (selectedCountryCode || formData.country) === 'IN'
                                   ? formData.district
                                     ? `e.g. ${INDIA_POSTAL_DATA[formData.state]?.districts.find(d => d.name === formData.district)?.prefixes[0] || '482'}001 (6 digits)`
-                                    : '482001 (6 digits)'
-                                  : `e.g. ${selectedCountry.postalHint}`
-                                : 'Enter postal code'
-                            }
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white uppercase"
-                          />
-                          {errors.postalCode && <p className="text-xs text-rose-500 mt-1">{errors.postalCode.message}</p>}
-                        </div>
-
-                        {/* Full Address */}
-                        <div className="sm:col-span-2">
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Full Address</label>
-                          <textarea
-                            {...register('fullAddress')}
-                            rows={2}
-                            placeholder="House / Building No., Street, Locality, Landmark..."
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white resize-none"
-                          />
-                          {errors.fullAddress && <p className="text-xs text-rose-500 mt-1">{errors.fullAddress.message}</p>}
-                        </div>
-
-                        <div className="sm:col-span-2">
-                          <div className="flex items-center justify-between mb-1.5">
-                            <label className="block text-xs font-mono font-semibold text-white uppercase">
-                              Direct Mobile / WhatsApp
-                            </label>
-                            <span className="text-[10px] font-mono text-amber-400 font-semibold tracking-wide">
-                              MOBILE ONLY • NO LANDLINE
-                            </span>
-                          </div>
-                          <div className="flex items-stretch">
-                            {/* ISD Badge */}
-                            <div className="flex items-center justify-center px-4 border border-r-0 border-[#24262d] bg-[#0e0f12] text-xs font-mono text-white font-bold select-none min-w-[70px]">
-                              {selectedCountry ? selectedCountry.isdCode : 'ISD'}
-                            </div>
-                            <input
-                              {...register('phone', {
-                                onChange: (e) => {
-                                  let val = e.target.value;
-                                  if (selectedCountryCode) {
-                                    val = cleanMobileInput(selectedCountryCode, val);
-                                  } else {
-                                    val = val.replace(/\D/g, '');
-                                  }
-                                  e.target.value = val;
-                                  if (errors.phone) trigger('phone');
-                                },
-                              })}
-                              type="tel"
-                              placeholder={
-                                selectedCountry
-                                  ? selectedCountry.code === 'IN'
-                                    ? '98765 43210 (10 digits starting with 6-9)'
-                                    : `Enter ${selectedCountry.mobileDigits}-digit mobile number`
-                                  : 'Select country first'
+                                    : 'e.g. 482001 (6 digits)'
+                                  : fieldLabels.postalPlaceholder
                               }
-                              className="flex-1 px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white font-mono"
+                              className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white uppercase"
                             />
-                          </div>
-                          {selectedCountry && (
-                            <p className="text-[11px] font-mono text-[#71717a] mt-1.5">
-                              Format: <span className="text-[#a1a1aa]">{selectedCountry.mobileHint}</span>
-                            </p>
-                          )}
-                          {errors.phone && <p className="text-xs text-rose-500 mt-1">{errors.phone.message}</p>}
-                        </div>
+                            {errors.postalCode && <p className="text-xs text-rose-500 mt-1">{errors.postalCode.message}</p>}
+                          </motion.div>
+                        )}
+
+                        {/* Full Address (Only appears once district is selected/entered) */}
+                        {isAddressStageUnlocked && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="sm:col-span-2"
+                          >
+                            <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
+                              {fieldLabels.addressLabel}
+                            </label>
+                            <textarea
+                              {...register('fullAddress')}
+                              rows={2}
+                              placeholder={fieldLabels.addressPlaceholder}
+                              className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white resize-none"
+                            />
+                            {errors.fullAddress && <p className="text-xs text-rose-500 mt-1">{errors.fullAddress.message}</p>}
+                          </motion.div>
+                        )}
+
+                        {/* Direct Mobile / WhatsApp (Only appears once district is selected/entered) */}
+                        {isAddressStageUnlocked && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="sm:col-span-2"
+                          >
+                            <div className="flex items-center justify-between mb-1.5">
+                              <label className="block text-xs font-mono font-semibold text-white uppercase">
+                                {fieldLabels.phoneLabel}
+                              </label>
+                            </div>
+                            <div className="flex items-stretch">
+                              {/* ISD Badge */}
+                              <div className="flex items-center justify-center px-4 border border-r-0 border-[#24262d] bg-[#0e0f12] text-xs font-mono text-white font-bold select-none min-w-[70px]">
+                                {selectedCountry ? selectedCountry.isdCode : 'ISD'}
+                              </div>
+                              <input
+                                {...register('phone', {
+                                  onChange: (e) => {
+                                    let val = e.target.value;
+                                    if (selectedCountryCode || formData.country) {
+                                      val = cleanMobileInput(selectedCountryCode || formData.country, val);
+                                    } else {
+                                      val = val.replace(/\D/g, '');
+                                    }
+                                    e.target.value = val;
+                                    if (errors.phone) trigger('phone');
+                                  },
+                                })}
+                                type="tel"
+                                placeholder={fieldLabels.phonePlaceholder}
+                                className="flex-1 px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white font-mono"
+                              />
+                            </div>
+                            {selectedCountry && (
+                              <p className="text-[11px] font-mono text-[#71717a] mt-1.5">
+                                Format: <span className="text-[#a1a1aa]">{selectedCountry.mobileHint}</span>
+                              </p>
+                            )}
+                            {errors.phone && <p className="text-xs text-rose-500 mt-1">{errors.phone.message}</p>}
+                          </motion.div>
+                        )}
                       </div>
                     </motion.div>
                   )}
@@ -699,11 +737,10 @@ export default function StartProjectPage() {
                             <div
                               key={srv.id}
                               onClick={() => handleServiceToggle(srv.id)}
-                              className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between group overflow-hidden ${
-                                isSelected
-                                  ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                                  : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
-                              }`}
+                              className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between group overflow-hidden ${isSelected
+                                ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                                : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                                }`}
                             >
                               {/* Specular highlight when selected */}
                               {isSelected && (
@@ -712,11 +749,10 @@ export default function StartProjectPage() {
 
                               <div className="flex items-center gap-3.5">
                                 <div
-                                  className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-200 ${
-                                    isSelected
-                                      ? 'bg-white text-[#09090b] border-white shadow-[0_0_12px_rgba(255,255,255,0.2)]'
-                                      : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white group-hover:border-white/20'
-                                  }`}
+                                  className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-200 ${isSelected
+                                    ? 'bg-white text-[#09090b] border-white shadow-[0_0_12px_rgba(255,255,255,0.2)]'
+                                    : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white group-hover:border-white/20'
+                                    }`}
                                 >
                                   <Icon className="w-4 h-4" />
                                 </div>
@@ -751,7 +787,7 @@ export default function StartProjectPage() {
                     >
                       <div>
                         <h2 className="text-2xl font-extrabold text-white tracking-tight">Budget & Target Timeline</h2>
-                        
+
                       </div>
 
                       <div className="space-y-7">
@@ -761,7 +797,7 @@ export default function StartProjectPage() {
                             <label className="block text-xs font-mono font-semibold text-white uppercase tracking-wider">
                               Estimated Investment Range
                             </label>
-                            
+
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -776,17 +812,16 @@ export default function StartProjectPage() {
                                     setIsCustomBudget(false);
                                     setValue('budgetRange', b.range, { shouldValidate: true });
                                   }}
-                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 text-left group overflow-hidden ${
-                                    isSelected
-                                      ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                                      : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
-                                  }`}
+                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 text-left group overflow-hidden ${isSelected
+                                    ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                                    : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                                    }`}
                                 >
                                   {isSelected && (
                                     <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
                                   )}
                                   <span className="block text-sm font-bold text-white tracking-tight">{b.range}</span>
-                                  
+
                                 </button>
                               );
                             })}
@@ -803,24 +838,22 @@ export default function StartProjectPage() {
                                 setValue('budgetRange', `Custom: ${formatINR(customBudgetValue)}`, { shouldValidate: true });
                               }
                             }}
-                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 text-left flex items-center justify-between group overflow-hidden ${
-                              isCustomBudget
-                                ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                                : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
-                            }`}
+                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 text-left flex items-center justify-between group overflow-hidden ${isCustomBudget
+                              ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                              : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                              }`}
                           >
                             <div className="flex items-center gap-3.5">
-                              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
-                                isCustomBudget ? 'bg-white text-[#09090b] border-white' : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white'
-                              }`}>
+                              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isCustomBudget ? 'bg-white text-[#09090b] border-white' : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white'
+                                }`}>
                                 <SlidersHorizontal className="w-4 h-4" />
                               </div>
                               <div>
                                 <span className="text-sm font-bold block">Custom</span>
-                                
+
                               </div>
                             </div>
-                            
+
                           </button>
 
                           {/* Interactive Budget Slider Drawer */}
@@ -871,7 +904,7 @@ export default function StartProjectPage() {
                             <label className="block text-xs font-mono font-semibold text-white uppercase tracking-wider">
                               Timeline
                             </label>
-                            
+
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -886,17 +919,16 @@ export default function StartProjectPage() {
                                     setIsCustomTimeline(false);
                                     setValue('desiredTimeline', t.time, { shouldValidate: true });
                                   }}
-                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 text-left group overflow-hidden ${
-                                    isSelected
-                                      ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                                      : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
-                                  }`}
+                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 text-left group overflow-hidden ${isSelected
+                                    ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                                    : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                                    }`}
                                 >
                                   {isSelected && (
                                     <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
                                   )}
                                   <span className="block text-sm font-bold text-white tracking-tight">{t.time}</span>
-                                  
+
                                 </button>
                               );
                             })}
@@ -913,24 +945,22 @@ export default function StartProjectPage() {
                                 setValue('desiredTimeline', `Custom: ${formatTimelineWeeks(customTimelineWeeks)}`, { shouldValidate: true });
                               }
                             }}
-                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 text-left flex items-center justify-between group overflow-hidden ${
-                              isCustomTimeline
-                                ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                                : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
-                            }`}
+                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 text-left flex items-center justify-between group overflow-hidden ${isCustomTimeline
+                              ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
+                              : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                              }`}
                           >
                             <div className="flex items-center gap-3.5">
-                              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
-                                isCustomTimeline ? 'bg-white text-[#09090b] border-white' : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white'
-                              }`}>
+                              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isCustomTimeline ? 'bg-white text-[#09090b] border-white' : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white'
+                                }`}>
                                 <SlidersHorizontal className="w-4 h-4" />
                               </div>
                               <div>
                                 <span className="text-sm font-bold block">Custom</span>
-                                
+
                               </div>
                             </div>
-                            
+
                           </button>
 
                           {/* Interactive Timeline Slider Drawer */}
@@ -944,7 +974,7 @@ export default function StartProjectPage() {
                               >
                                 <div className="flex items-center justify-between">
                                   <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Target Timeline</span>
-                                  
+
                                 </div>
                                 <input
                                   type="range"
@@ -1119,7 +1149,7 @@ export default function StartProjectPage() {
             )}
           </div>
 
-          
+
 
         </div>
 
