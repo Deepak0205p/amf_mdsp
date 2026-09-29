@@ -53,13 +53,24 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.phone.trim()) {
+    const rawPhone = formData.phone.trim();
+    const digits = rawPhone.replace(/\D/g, '');
+
+    if (!rawPhone) {
       setPhoneError('Phone number is required');
       return;
     }
 
-    if (!phoneRegex.test(formData.phone.trim())) {
-      setPhoneError('Please enter a valid phone number (e.g. +91 98765 43210)');
+    if (
+      !phoneRegex.test(rawPhone) ||
+      digits.length < 10 ||
+      digits.length > 15 ||
+      /^(\d)\1+$/.test(digits) ||
+      digits === '1234567890' ||
+      digits === '0123456789' ||
+      digits === '9876543210'
+    ) {
+      setPhoneError('Please enter a valid 10-digit mobile number with country code (e.g. +91 98765 43210)');
       return;
     }
 

@@ -22,9 +22,30 @@ export const onboardingFormSchema = z.object({
     .string()
     .min(1, 'Phone number is required')
     .refine(
-      (val) => /^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{6,15}$/.test(val.trim()),
+      (val) => {
+        const raw = val.trim();
+        // Must match phone character structure
+        if (!/^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{6,15}$/.test(raw)) {
+          return false;
+        }
+        // Extract pure digits
+        const digits = raw.replace(/\D/g, '');
+        // Must contain between 10 and 15 digits (standard E.164 phone length)
+        if (digits.length < 10 || digits.length > 15) {
+          return false;
+        }
+        // Reject all repeated identical digits like '0000000000' or '1111111111'
+        if (/^(\d)\1+$/.test(digits)) {
+          return false;
+        }
+        // Reject trivial ascending/descending sequences like '1234567890' or '9876543210' if matched directly
+        if (digits === '1234567890' || digits === '0123456789' || digits === '9876543210') {
+          return false;
+        }
+        return true;
+      },
       {
-        message: 'Please enter a valid phone number (e.g. +91 98765 43210)',
+        message: 'Please enter a valid 10-digit mobile number with country code (e.g. +91 98765 43210)',
       }
     ),
   referralSource: z.string().optional(),
