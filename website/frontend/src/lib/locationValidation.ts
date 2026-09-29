@@ -1,4 +1,10 @@
 import { countriesData, CountryData } from '@/data/countries';
+import {
+  INDIA_POSTAL_DATA,
+  US_STATE_POSTAL_MAP,
+  CANADA_PROVINCE_POSTAL_MAP,
+  AUSTRALIA_STATE_POSTAL_MAP,
+} from '@/data/stateDistrictPostalData';
 
 export function getCountryByCode(code: string): CountryData | undefined {
   if (!code) return undefined;
@@ -6,10 +12,32 @@ export function getCountryByCode(code: string): CountryData | undefined {
 }
 
 /**
- * Validates postal / PIN / ZIP code strictly based on selected country.
+ * Returns a list of districts for the given country and state.
+ */
+export function getDistrictsForState(countryCode: string, stateName: string): string[] {
+  if (!countryCode || !stateName) return [];
+
+  const cCode = countryCode.toUpperCase();
+  if (cCode === 'IN') {
+    const stateInfo = INDIA_POSTAL_DATA[stateName];
+    if (stateInfo && stateInfo.districts) {
+      return stateInfo.districts.map((d) => d.name);
+    }
+  }
+
+  return [];
+}
+
+/**
+ * Validates postal / PIN / ZIP code strictly:
+ * 1. Country-wise format (6 digits for India, 5 for US, etc.)
+ * 2. State-wise postal circle (e.g. MP PIN must start with 45-48, Delhi with 11)
+ * 3. District-wise sorting circle (e.g. Jabalpur PIN must start with 482, Bhopal with 462)
  */
 export function validatePostalCode(
   countryCode: string,
+  stateName: string,
+  districtName: string,
   postalCode: string
 ): { isValid: boolean; message: string } {
   const trimmed = (postalCode || '').trim();
@@ -19,19 +47,106 @@ export function validatePostalCode(
 
   const country = getCountryByCode(countryCode);
   if (!country) {
-    // If no country or unlisted, generic alphanumeric 3-10 chars
     if (!/^[A-Za-z0-9\s\-]{3,10}$/.test(trimmed)) {
       return { isValid: false, message: 'Please enter a valid postal / ZIP code (3-10 characters)' };
     }
     return { isValid: true, message: '' };
   }
 
-  const regex = new RegExp(country.postalRegex, 'i');
-  if (!regex.test(trimmed)) {
+  // ── Level 1: Country-level format verification ──
+  const countryRegex = new RegExp(country.postalRegex, 'i');
+  if (!countryRegex.test(trimmed)) {
+    // If India with specific state/district context
+    if (country.code === 'IN') {
+      const cleanDistrict = districtName ? ` for ${districtName}` : '';
+      const cleanState = stateName ? `, ${stateName}` : '';
+      return {
+        isValid: false,
+        message: `Invalid PIN code${cleanDistrict}${cleanState}. Indian PIN codes must be exactly 6 digits (e.g. 482001).`,
+      };
+    }
+
     return {
       isValid: false,
       message: `Invalid postal / PIN code for ${country.name}. Format: ${country.postalHint}`,
     };
+  }
+
+  // ── Level 2: State-level postal circle verification ──
+  const cCode = country.code.toUpperCase();
+
+  if (cCode === 'IN' && stateName) {
+    const stateInfo = INDIA_POSTAL_DATA[stateName];
+    if (stateInfo && stateInfo.prefixes && stateInfo.prefixes.length > 0) {
+      const pin2 = trimmed.slice(0, 2);
+      const matchesState = stateInfo.prefixes.some((p) => p === pin2);
+      if (!matchesState) {
+        return {
+          isValid: false,
+          message: `PIN code ${trimmed} does not match ${stateName}. ${stateName} PIN codes start with ${stateInfo.prefixes.join(', ')}.`,
+        };
+      }
+    }
+  } else if (cCode === 'US' && stateName) {
+    const validPrefixes = US_STATE_POSTAL_MAP[stateName];
+    if (validPrefixes && validPrefixes.length > 0) {
+      const zip2 = trimmed.slice(0, 2);
+      const matchesUSState = validPrefixes.some((p) => p === zip2);
+      if (!matchesUSState) {
+        return {
+          isValid: false,
+          message: `ZIP code ${trimmed} does not match ${stateName}. ${stateName} ZIP codes start with ${validPrefixes.join(', ')}.`,
+        };
+      }
+    }
+  } else if (cCode === 'CA' && stateName) {
+    const validLetters = CANADA_PROVINCE_POSTAL_MAP[stateName];
+    if (validLetters && validLetters.length > 0) {
+      const firstLetter = trimmed.charAt(0).toUpperCase();
+      if (!validLetters.includes(firstLetter)) {
+        return {
+          isValid: false,
+          message: `Postal code ${trimmed} does not match ${stateName}. ${stateName} postal codes start with ${validLetters.join(', ')}.`,
+        };
+      }
+    }
+  } else if (cCode === 'AU' && stateName) {
+    const validDigits = AUSTRALIA_STATE_POSTAL_MAP[stateName];
+    if (validDigits && validDigits.length > 0) {
+      const firstDigit = trimmed.charAt(0);
+      if (!validDigits.includes(firstDigit)) {
+        return {
+          isValid: false,
+          message: `Postcode ${trimmed} does not match ${stateName}. ${stateName} postcodes start with ${validDigits.join(', ')}.`,
+        };
+      }
+    }
+  }
+
+  // ── Level 3: District-level postal sorting code verification ──
+  if (cCode === 'IN' && stateName && districtName) {
+    const stateInfo = INDIA_POSTAL_DATA[stateName];
+    if (stateInfo && stateInfo.districts) {
+      // Find district (case-insensitive & handles partial names like "Jabalpur" or "Indore")
+      const lowerDist = districtName.toLowerCase().trim();
+      const districtInfo = stateInfo.districts.find(
+        (d) =>
+          d.name.toLowerCase() === lowerDist ||
+          lowerDist.includes(d.name.toLowerCase()) ||
+          d.name.toLowerCase().includes(lowerDist)
+      );
+
+      if (districtInfo && districtInfo.prefixes && districtInfo.prefixes.length > 0) {
+        const pin3 = trimmed.slice(0, 3);
+        const matchesDistrict = districtInfo.prefixes.some((p) => p === pin3);
+        if (!matchesDistrict) {
+          return {
+            isValid: false,
+            message: `PIN code ${trimmed} does not match ${districtInfo.name} district. ${districtInfo.name} PIN codes start with ${districtInfo.prefixes.join(' or ')} (e.g. ${districtInfo.prefixes[0]}001).`,
+          };
+        }
+      }
+    }
   }
 
   return { isValid: true, message: '' };
@@ -47,15 +162,12 @@ export function cleanMobileInput(countryCode: string, input: string): string {
 
   if (country && country.code !== 'OTHER') {
     const isdDigits = country.isdCode.replace(/\D/g, ''); // e.g. "91"
-    // If input starts with +<isd>, strip it
     if (raw.startsWith('+' + isdDigits)) {
       raw = raw.slice(('+' + isdDigits).length);
     } else if (raw.startsWith(isdDigits) && raw.length > country.mobileDigits) {
-      // If starts with ISD digits without plus (e.g. 919826123456) and total length > mobileDigits
       raw = raw.slice(isdDigits.length);
     }
 
-    // Strip leading 0 if user enters 0 before mobile (e.g. 09826123456)
     if (raw.startsWith('0') && raw.length > country.mobileDigits) {
       raw = raw.slice(1);
     }

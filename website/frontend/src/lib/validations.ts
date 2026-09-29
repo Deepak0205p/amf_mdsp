@@ -21,10 +21,10 @@ export const onboardingFormSchema = z
     email: z.string().email('Please enter a valid email address'),
     companyName: z.string().min(1, 'Company or organization name is required'),
 
-    // Address fields
+    // Address fields - ALL required
     country: z.string().min(1, 'Please select your country'),
     state: z.string().min(1, 'Please select your state / region'),
-    district: z.string().optional(),
+    district: z.string().min(2, 'District / City is required'),
     fullAddress: z.string().min(5, 'Please enter your full address (at least 5 characters)'),
     postalCode: z.string().min(1, 'Postal / ZIP code is required'),
 
@@ -33,9 +33,14 @@ export const onboardingFormSchema = z
     referralSource: z.string().optional(),
   })
   .superRefine((data, ctx) => {
-    // 1. Validate postal / PIN / ZIP code strictly for selected country
+    // 1. Validate postal / PIN / ZIP code strictly for selected country, state, and district
     if (data.country && data.postalCode) {
-      const postalRes = validatePostalCode(data.country, data.postalCode);
+      const postalRes = validatePostalCode(
+        data.country,
+        data.state || '',
+        data.district || '',
+        data.postalCode
+      );
       if (!postalRes.isValid) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,

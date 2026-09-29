@@ -11,7 +11,9 @@ import {
   validateMobileNumber,
   cleanMobileInput,
   getCountryByCode,
+  getDistrictsForState,
 } from '@/lib/locationValidation';
+import { INDIA_POSTAL_DATA } from '@/data/stateDistrictPostalData';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 import { playSound } from '@/lib/sound';
@@ -46,6 +48,7 @@ export default function StartProjectPage() {
   const [maxVisitedStep, setMaxVisitedStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [selectedCountryCode, setSelectedCountryCode] = useState('');
+  const [isManualDistrict, setIsManualDistrict] = useState(false);
 
   const {
     register,
@@ -81,6 +84,7 @@ export default function StartProjectPage() {
 
   const formData = watch();
   const selectedCountry = getCountryByCode(selectedCountryCode || formData.country);
+  const availableDistricts = getDistrictsForState(selectedCountryCode || formData.country, formData.state);
 
   const availableServices = [
     { id: 'Website Development', icon: Globe },
@@ -154,18 +158,21 @@ export default function StartProjectPage() {
         'companyName',
         'country',
         'state',
+        'district',
         'fullAddress',
         'postalCode',
         'phone',
       ]);
 
       const currentCountry = watch('country');
+      const currentState = watch('state');
+      const currentDistrict = watch('district');
       const currentPostal = watch('postalCode');
       const currentPhone = watch('phone');
 
       let customValid = true;
 
-      const postalResult = validatePostalCode(currentCountry, currentPostal);
+      const postalResult = validatePostalCode(currentCountry, currentState, currentDistrict, currentPostal);
       if (!postalResult.isValid) {
         setError('postalCode', { type: 'manual', message: postalResult.message });
         customValid = false;
@@ -448,8 +455,11 @@ export default function StartProjectPage() {
                               onChange: (e) => {
                                 const code = e.target.value;
                                 setSelectedCountryCode(code);
+                                setValue('country', code, { shouldValidate: true });
                                 setValue('state', '', { shouldValidate: false });
-                                clearErrors(['postalCode', 'phone']);
+                                setValue('district', '', { shouldValidate: false });
+                                setIsManualDistrict(false);
+                                clearErrors(['postalCode', 'phone', 'state', 'district']);
                                 if (watch('postalCode')) trigger('postalCode');
                                 if (watch('phone')) trigger('phone');
                               },
@@ -473,7 +483,16 @@ export default function StartProjectPage() {
                         <div>
                           <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">State / Region</label>
                           <select
-                            {...register('state')}
+                            {...register('state', {
+                              onChange: (e) => {
+                                const st = e.target.value;
+                                setValue('state', st, { shouldValidate: true });
+                                setValue('district', '', { shouldValidate: false });
+                                setIsManualDistrict(false);
+                                clearErrors(['district', 'postalCode']);
+                                if (watch('postalCode')) trigger('postalCode');
+                              },
+                            })}
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer disabled:opacity-40"
                             disabled={!selectedCountryCode}
                             defaultValue=""
@@ -490,17 +509,73 @@ export default function StartProjectPage() {
                           {errors.state && <p className="text-xs text-rose-500 mt-1">{errors.state.message}</p>}
                         </div>
 
-                        {/* District */}
+                        {/* District / City (Strictly Required) */}
                         <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
-                            District <span className="text-[#71717a] font-normal">(optional)</span>
-                          </label>
-                          <input
-                            {...register('district')}
-                            type="text"
-                            placeholder="e.g. South Delhi, Jabalpur..."
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
-                          />
+                          <div className="flex items-center justify-between mb-1.5">
+                            <label className="block text-xs font-mono font-semibold text-white uppercase">
+                              District / City
+                            </label>
+                            {availableDistricts.length > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setIsManualDistrict(!isManualDistrict);
+                                  setValue('district', '', { shouldValidate: false });
+                                }}
+                                className="text-[10px] font-mono text-amber-400 hover:text-amber-300 underline underline-offset-2"
+                              >
+                                {isManualDistrict ? 'Choose from list' : '+ Enter manually'}
+                              </button>
+                            )}
+                          </div>
+
+                          {availableDistricts.length > 0 && !isManualDistrict ? (
+                            <select
+                              {...register('district', {
+                                onChange: (e) => {
+                                  const dist = e.target.value;
+                                  if (dist === '__manual__') {
+                                    setIsManualDistrict(true);
+                                    setValue('district', '', { shouldValidate: false });
+                                  } else {
+                                    setValue('district', dist, { shouldValidate: true });
+                                    if (watch('postalCode')) trigger('postalCode');
+                                  }
+                                },
+                              })}
+                              className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer disabled:opacity-40"
+                              disabled={!formData.state}
+                              value={formData.district || ''}
+                            >
+                              <option value="" disabled className="bg-[#141519] text-[#71717a]">
+                                {formData.state ? 'Select District' : 'Select state first'}
+                              </option>
+                              {availableDistricts.map((d) => (
+                                <option key={d} value={d} className="bg-[#141519] text-white">
+                                  {d}
+                                </option>
+                              ))}
+                              <option value="__manual__" className="bg-[#141519] text-amber-400">
+                                + Other District (Enter manually)
+                              </option>
+                            </select>
+                          ) : (
+                            <input
+                              {...register('district', {
+                                onChange: () => {
+                                  if (watch('postalCode')) trigger('postalCode');
+                                },
+                              })}
+                              type="text"
+                              placeholder={
+                                selectedCountryCode === 'IN'
+                                  ? 'e.g. Jabalpur, Bhopal, Indore...'
+                                  : 'e.g. Los Angeles, Manhattan, London...'
+                              }
+                              className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                            />
+                          )}
+                          {errors.district && <p className="text-xs text-rose-500 mt-1">{errors.district.message}</p>}
                         </div>
 
                         {/* Postal / ZIP Code */}
@@ -525,7 +600,9 @@ export default function StartProjectPage() {
                             placeholder={
                               selectedCountry
                                 ? selectedCountry.code === 'IN'
-                                  ? '482001 (6 digits)'
+                                  ? formData.district
+                                    ? `e.g. ${INDIA_POSTAL_DATA[formData.state]?.districts.find(d => d.name === formData.district)?.prefixes[0] || '482'}001 (6 digits)`
+                                    : '482001 (6 digits)'
                                   : `e.g. ${selectedCountry.postalHint}`
                                 : 'Enter postal code'
                             }
