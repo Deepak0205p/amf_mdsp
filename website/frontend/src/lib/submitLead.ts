@@ -7,8 +7,7 @@ export async function submitLeadToSheet(payload: {
   [key: string]: any;
 }) {
   const directUrl =
-    process.env.NEXT_PUBLIC_GOOGLE_SHEETS_WEBAPP_URL ||
-    'https://script.google.com/macros/s/AKfycbxRN3Ov7rStRW2nlNnYkqOEf3o1CzdlJYdW6ic8TiAo6hLGLx7lqlOeh6KFRhfCzuZTeg/exec';
+    process.env.NEXT_PUBLIC_GOOGLE_SHEETS_WEBAPP_URL;
 
   try {
     // Mode no-cors avoids CORS blocking by Google Sheets on static hosting
