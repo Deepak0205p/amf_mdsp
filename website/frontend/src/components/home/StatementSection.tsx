@@ -31,9 +31,9 @@ export function StatementSection() {
               transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
               className="body-lg text-[#a1a1aa] mb-8"
             >
-              We don&apos;t do generic, cookie-cutter templates. We build modern, blazing-fast
-              websites and digital products that tell your story clearly and convert visitors into clients.
-              Clean code, thoughtful design, and zero unnecessary complexity.
+              We don&apos;t build run-of-the-mill static websites. We engineer high-performance,
+              modern digital platforms that present your business with world-class polish and convert visitors into long-term clients.
+              Clean architecture, dependable turnaround times, and complete peace of mind.
             </motion.p>
 
             <motion.div

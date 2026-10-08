@@ -6,19 +6,19 @@ import { motion } from 'framer-motion';
 const values = [
   {
     title: 'BUILT FROM SCRATCH',
-    description: 'No recycled templates or cookie-cutter themes. Every screen is designed custom to match your unique brand identity and business goals.',
+    description: 'No recycled WordPress themes or generic templates. Every single screen is hand-crafted to reflect your brand identity and serve your commercial objectives.',
   },
   {
     title: 'ROCK-SOLID SPEED & CODE',
-    description: 'Fast-loading pages, clean modern code, and responsive design that looks stunning across every phone, tablet, and desktop.',
+    description: 'Sub-second page loading, clean modern code, and fully responsive layouts that perform seamlessly across all mobile handsets, tablets, and desktops.',
   },
   {
     title: 'PRACTICAL AI AUTOMATION',
-    description: 'Smart AI tools and automated workflows that save your team hours every week—no gimmicks, just real business utility.',
+    description: 'Real-world AI tools and custom workflow automations that eliminate repetitive manual work and save your operations team hours each week.',
   },
   {
-    title: 'HONEST COMMUNICATION',
-    description: 'Direct communication with the founders and builders doing the work. Clear milestone updates, transparent timelines, and zero agency runarounds.',
+    title: 'DIRECT FOUNDER ACCESS',
+    description: 'Work directly with the technical founders executing your build. Regular milestone updates, transparent timelines, and prompt communication—zero agency runarounds.',
   },
 ];
 

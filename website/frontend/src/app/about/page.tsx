@@ -45,7 +45,7 @@ export default function AboutPage() {
               Built to Help You Grow
             </h2>
             <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed font-normal">
-              Slow websites, confusing designs, and outdated tech hold great businesses back. Our mission is to build fast, intuitive, and high-converting digital products that help you attract more clients and look world-class.
+              Slow websites, cluttered layouts, and fragile code hold good businesses back. Our mission is to build snappy, intuitive, and high-converting digital products that help you stand out, establish strong credibility, and win more customers.
             </p>
           </motion.div>
 
@@ -54,10 +54,10 @@ export default function AboutPage() {
             className="spotlight-card specular-border-t p-8 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4 shadow-2xl relative overflow-hidden"
           >
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              End-to-End Ownership
+              100% Founder Ownership
             </h2>
             <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed font-normal">
-              We never cut corners or outsource to random third parties. From the first Figma wireframe to the final database index and live server deployment, our founders take complete personal responsibility for your project.
+              We never outsource your critical work to inexperienced third parties. Right from the opening Figma blueprints to high-speed database queries and final server launch, our founding engineers take complete personal responsibility.
             </p>
           </motion.div>
         </div>

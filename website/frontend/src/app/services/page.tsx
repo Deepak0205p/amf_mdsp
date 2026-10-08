@@ -55,12 +55,12 @@ export default function ServicesOverviewPage() {
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.05] text-foreground uppercase">
               Engineered for <br />
               <span className="text-white underline decoration-white/30 underline-offset-8">
-                Category Leaders
+                Ambitious Businesses
               </span>
             </h1>
 
             <p className="mt-6 text-base sm:text-xl text-paper-400 max-w-2xl mx-auto leading-relaxed">
-              Delivers integrated digital execution across scalable web engineering, multi-agent AI automation, and comprehensive brand system bridging high-performance technical infrastructure with modern creative direction.
+              End-to-end digital capabilities across high-speed web engineering, cross-platform mobile apps, AI workflow automations, and modern design systems—delivering reliable tech infrastructure with world-class execution.
             </p>
           </ScrollReveal>
 

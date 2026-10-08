@@ -28,9 +28,9 @@ export interface AgencyInfo {
 
 export const agencyData: AgencyInfo = {
   name: "AMBER FLOW",
-  tagline: "We build digital products and websites that actually grow your business.",
+  tagline: "Custom websites, mobile apps, and practical AI automations that actually help your business grow.",
   description:
-    "Amber Flow is an independent digital studio based in India, working with founders, startups, and growing businesses globally. We build high-speed websites, mobile apps, and custom AI automations with clean code, modern design, and zero unnecessary fluff.",
+    "Amber Flow is an independent digital studio based in India. We partner with founders, business owners, and growing enterprises across India and globally. We build lightning-fast websites, robust mobile apps, and custom AI automations with clean code, modern design, and 100% transparent communication.",
   foundedYear: 2024,
   location: "India • Serving Clients Globally",
   email: "amberflow2026@gmail.com",
@@ -51,22 +51,22 @@ export const agencyData: AgencyInfo = {
   values: [
     {
       title: "Built From Scratch",
-      description: "No generic templates or shortcuts. Every screen, animation, and interaction is designed custom to match your business goals.",
+      description: "No readymade themes or copied templates. Every screen, animation, and flow is crafted custom to suit your business requirements.",
       icon: "Sparkles",
     },
     {
       title: "Clean, Scalable Code",
-      description: "We take immense pride in our engineering. Fast loading speeds, rock-solid TypeScript, and architecture that scales smoothly.",
+      description: "We take immense pride in our engineering. Fast loading speeds, robust TypeScript, and clean architecture that scales effortlessly as you grow.",
       icon: "Code2",
     },
     {
-      title: "Practical AI & Automation",
-      description: "We don't do AI for buzzwords. We build smart workflows and AI agents that actually save your team hours every single day.",
+      title: "Practical AI & Automations",
+      description: "No useless AI gimmicks. We build smart workflows and AI agents that automate routine tasks and save your team real working hours daily.",
       icon: "Cpu",
     },
     {
-      title: "Focused on Results",
-      description: "A good website shouldn't just look impressive—it should bring you qualified leads, build client trust, and drive real revenue.",
+      title: "Focused on Real Business ROI",
+      description: "A great website shouldn't just look fancy—it must build trust, generate qualified inquiries, and drive genuine revenue growth.",
       icon: "TrendingUp",
     },
   ],

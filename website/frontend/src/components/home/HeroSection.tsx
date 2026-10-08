@@ -62,8 +62,8 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="body-lg max-w-2xl text-[#a1a1aa] mb-10"
           >
-            High-speed custom websites, mobile apps, and smart AI automations built for ambitious
-            founders and growing brands. No templates, no fluff—just solid engineering that delivers real business growth.
+            Lightning-fast custom websites, mobile applications, and smart AI automations tailored for ambitious
+            founders and modern Indian &amp; global businesses. No readymade templates, no vague promises—just dependable engineering that brings measurable business results.
           </motion.p>
 
           {/* Action CTAs */}

@@ -10,5 +10,8 @@
     "start": "npm run start --workspace=website/frontend",
     "dev": "npm run dev --workspace=website/frontend",
     "lint": "npm run lint --workspace=website/frontend"
+  },
+  "dependencies": {
+    "ts-interface-checker": "^0.1.13"
   }
 }

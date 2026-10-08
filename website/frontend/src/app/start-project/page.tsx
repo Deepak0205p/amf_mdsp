@@ -298,7 +298,7 @@ export default function StartProjectPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-paper-400 font-normal leading-relaxed max-w-xl mx-auto">
-            Tell us about your project below. Our founders will review your requirements and send a clear scope, timeline, and fixed proposal within 24 hours.
+            Share your project details with us below. Our founding engineers will thoroughly study your requirements and share a transparent scope, timeline, and fixed-price proposal within 24 hours.
           </p>
         </ScrollReveal>
 

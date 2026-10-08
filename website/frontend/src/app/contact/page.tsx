@@ -114,11 +114,11 @@ export default function ContactPage() {
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
             Have a Project in Mind? <br />
             <span className="text-white underline decoration-white/30 underline-offset-8">
-              Let's Talk
+              Let&apos;s Connect
             </span>
           </h1>
           <p className="text-base sm:text-lg text-paper-400 font-normal leading-relaxed max-w-xl mx-auto">
-            Whether you have a specific requirement, want to revamp your website, or explore smart AI automations—we are here to help.
+            Whether you need a brand-new custom website, a cross-platform mobile app, or smart AI workflow automations—we are glad to discuss your requirements.
           </p>
         </ScrollReveal>
 

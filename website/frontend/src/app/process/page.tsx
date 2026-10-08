@@ -32,8 +32,7 @@ export default function ProcessSummaryPage() {
           </h1>
 
           <p className="text-lg sm:text-2xl text-paper-400 max-w-3xl mx-auto leading-relaxed font-normal">
-            Scaling innovation through a proven framework of 140+ enterprise releases.
-Where imaginative design meets flawless technical execution
+            A battle-tested 5-step methodology refined over 45+ successful digital project rollouts. Where creative vision meets disciplined engineering and punctual delivery.
           </p>
 
           <div className="pt-2">

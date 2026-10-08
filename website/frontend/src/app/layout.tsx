@@ -13,7 +13,10 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans', weight: ['400
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
-  title: 'Amber Flow | Custom Websites, Mobile Apps & AI Automation',
+  title: {
+    default: 'AMBER FLOW',
+    template: 'AMBER FLOW',
+  },
   description:
     'Independent digital engineering studio based in India. We design and build fast custom websites, mobile apps, and practical AI automations for ambitious brands worldwide.',
   keywords: [
