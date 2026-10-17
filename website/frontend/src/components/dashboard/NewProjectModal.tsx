@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, FolderPlus, Loader2, X } from 'lucide-react';
-import { SERVICE_OPTIONS, type Project } from '@/lib/projects/types';
+import { SERVICE_OPTIONS, type Project } from '@amberflow/core/projects/types';
 
 interface NewProjectModalProps {
   onClose: () => void;

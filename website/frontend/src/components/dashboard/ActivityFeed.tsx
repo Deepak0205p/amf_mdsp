@@ -12,8 +12,8 @@ import {
   Wallet,
   PenLine,
 } from 'lucide-react';
-import type { ActivityKind } from '@/lib/projects/types';
-import { timeAgo } from '@/lib/projects/types';
+import type { ActivityKind } from '@amberflow/core/projects/types';
+import { timeAgo } from '@amberflow/core/projects/types';
 import { Panel, SectionHeading } from './ui';
 import { cn } from '@/lib/utils';
 

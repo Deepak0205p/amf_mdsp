@@ -8,9 +8,11 @@ export interface PendingOtpRecord {
   otp: string;
   expiresAt: number;
   attempts: number;
+  /** Which flow the code belongs to. Codes are never cross-usable between flows. */
+  purpose?: 'signup' | 'password_reset';
 }
 
-const DATA_DIR = path.join(process.cwd(), '.data');
+const DATA_DIR = path.resolve(process.cwd(), process.env.DATA_DIR || '.data');
 const OTP_FILE = path.join(DATA_DIR, 'pending_otps.json');
 
 function ensureOtpFile() {
@@ -48,17 +50,34 @@ export function savePendingOtp(record: Omit<PendingOtpRecord, 'attempts'>): void
 
 export function verifyAndConsumeOtp(
   email: string,
-  providedOtp: string
+  providedOtp: string,
+  purpose: 'signup' | 'password_reset' = 'signup'
 ): { success: boolean; error?: string; record?: PendingOtpRecord } {
   const records = readOtps();
   const normalizedEmail = email.toLowerCase().trim();
   const index = records.findIndex((r) => r.email.toLowerCase() === normalizedEmail);
 
   if (index === -1) {
-    return { success: false, error: 'No verification request found for this email. Please sign up again.' };
+    return {
+      success: false,
+      error:
+        purpose === 'password_reset'
+          ? 'No password reset request found for this email. Please request a new code.'
+          : 'No verification request found for this email. Please sign up again.',
+    };
   }
 
   const record = records[index];
+
+  // Purpose match: a signup code can never be used to reset a password and
+  // vice versa. Records without a purpose default to signup (legacy records).
+  const recordPurpose = record.purpose ?? 'signup';
+  if (recordPurpose !== purpose) {
+    return {
+      success: false,
+      error: 'This code is not valid for the requested action. Please request a new one.',
+    };
+  }
 
   if (Date.now() > record.expiresAt) {
     records.splice(index, 1);

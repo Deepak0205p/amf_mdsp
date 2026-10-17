@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { clearAuthCookie } from '@/lib/auth/jwt';
+import { clearAuthCookie } from '@amberflow/core/auth/jwt';
 
 export async function POST() {
   const response = NextResponse.json({

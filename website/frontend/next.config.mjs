@@ -5,6 +5,8 @@ const nextConfig = {
   ...(process.env.STATIC_EXPORT === '1' ? { output: 'export' } : {}),
   poweredByHeader: false,
   reactStrictMode: true,
+  // Shared workspace package compiled by Next (raw TS sources).
+  transpilePackages: ['@amberflow/core'],
   images: {
     unoptimized: true,
     remotePatterns: [

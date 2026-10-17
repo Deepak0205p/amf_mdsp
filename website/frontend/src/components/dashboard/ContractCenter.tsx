@@ -9,9 +9,9 @@ import {
   PenLine,
   ShieldCheck,
 } from 'lucide-react';
-import type { Contract, Project } from '@/lib/projects/types';
-import { formatDate, formatMoney, timeAgo } from '@/lib/projects/types';
-import { downloadSignedContract } from '@/lib/projects/signedCopy';
+import type { Contract, Project } from '@amberflow/core/projects/types';
+import { formatDate, formatMoney, timeAgo } from '@amberflow/core/projects/types';
+import { downloadSignedContract } from '@amberflow/core/projects/signedCopy';
 import { Panel, Pill, SectionHeading, Tone } from './ui';
 import { cn } from '@/lib/utils';
 

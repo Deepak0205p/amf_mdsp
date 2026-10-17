@@ -291,7 +291,7 @@ export default function StartProjectPage() {
         {/* Header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto space-y-4">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
-            Let's Build Something <br />
+            Let&apos;s Build Something <br />
             <span className="text-white underline decoration-white/30 underline-offset-8">
               Great Together
             </span>

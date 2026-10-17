@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
-import { getFirestoreDb } from '@/lib/firebase/admin';
+import { randomUUID } from 'crypto';
+import { getFirestoreDb } from '../firebase/admin';
+import type { Viewer } from '../auth/guards';
 import type {
   ActivityEvent,
   Contract,
@@ -10,18 +12,13 @@ import type {
 } from './types';
 
 const COLLECTION = 'projects';
-const DATA_DIR = path.join(process.cwd(), '.data');
+const DATA_DIR = path.resolve(process.cwd(), process.env.DATA_DIR || '.data');
 const PROJECTS_FILE = path.join(DATA_DIR, 'projects.json');
 
-export interface Viewer {
-  userId: string;
-  email: string;
-  name: string;
-  role: string;
-}
+export type { Viewer } from '../auth/guards';
 
 export function makeId(prefix: string): string {
-  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  return `${prefix}_${randomUUID()}`;
 }
 
 /* ------------------------------------------------------------------ */

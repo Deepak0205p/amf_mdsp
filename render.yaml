@@ -1,9 +1,26 @@
 services:
-  # Node web service — required for live API routes (auth, client dashboard, contract e-signing).
-  # For a static-only build instead, build with STATIC_EXPORT=1 and publish the `out` directory.
+  # 1) Main site + user portal (amberflow.space) — Node runtime required for live API routes
+  #    (auth, client dashboard, contract e-signing). For a static-only build instead, build
+  #    with STATIC_EXPORT=1 and publish the `out` directory.
   - type: web
     name: digital-creative-agency
     runtime: node
     buildCommand: npm install && npm run build
     startCommand: npm run start
     healthCheckPath: /login
+    envVars:
+      # firebase-admin v14 requires Node >= 22
+      - key: NODE_VERSION
+        value: 22
+
+  # 2) Admin + Employee portal (e.g. portal.amberflow.space) — team-only workspace:
+  #    leads inbox, proposals, documents, e-sign management, tasks, invoices.
+  - type: web
+    name: amberflow-portal
+    runtime: node
+    buildCommand: npm install && npm run build:portal
+    startCommand: npm run start --workspace=website/portal
+    healthCheckPath: /portal/login
+    envVars:
+      - key: NODE_VERSION
+        value: 22

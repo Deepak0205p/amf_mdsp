@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { findUserByEmail, verifyUserPassword, toSafeUser } from '@/lib/auth/userStore';
-import { createToken, setAuthCookie } from '@/lib/auth/jwt';
+import { findUserByEmail, verifyUserPassword, toSafeUser } from '@amberflow/core/auth/userStore';
+import { createToken, setAuthCookie } from '@amberflow/core/auth/jwt';
 
 const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
@@ -34,6 +34,27 @@ export async function POST(request: Request) {
         { error: 'Invalid email or password' },
         { status: 401 }
       );
+    }
+
+    if (user.status === 'locked') {
+      return NextResponse.json(
+        {
+          error: 'Your account has been locked. Please contact support at amberflow2026@gmail.com.',
+          locked: true,
+        },
+        { status: 403 }
+      );
+    }
+
+    // Staff accounts (admin/employee) sign in on the team portal, not the
+    // client site — no main-site session is issued for them.
+    if (user.role === 'employee' || user.role === 'admin') {
+      const portalUrl = process.env.NEXT_PUBLIC_PORTAL_URL || 'https://portal.amberflow.space';
+      return NextResponse.json({
+        staff: true,
+        redirectTo: `${portalUrl}/portal/login`,
+        message: 'Staff accounts sign in at the Amber Flow team portal.',
+      });
     }
 
     const safeUser = toSafeUser(user);

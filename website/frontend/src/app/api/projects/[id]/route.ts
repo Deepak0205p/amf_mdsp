@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { getProjectForViewer, updateMilestoneStatus } from '@/lib/projects/projectStore';
-import { requireViewer } from '@/lib/projects/viewer';
+import { getProjectForViewer, updateMilestoneStatus } from '@amberflow/core/projects/projectStore';
+import { checkViewer, guardFailureResponse } from '@amberflow/core/auth/guards';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,8 +13,9 @@ const patchSchema = z.object({
 
 export async function GET(_request: Request, { params }: { params: { id: string } }) {
   try {
-    const viewer = await requireViewer();
-    if (!viewer) return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
+    const guard = await checkViewer();
+    if (!guard.ok) return guardFailureResponse(guard.reason);
+    const viewer = guard.viewer;
 
     const project = await getProjectForViewer(params.id, viewer);
     if (!project) return NextResponse.json({ error: 'Project not found.' }, { status: 404 });
@@ -28,8 +29,9 @@ export async function GET(_request: Request, { params }: { params: { id: string 
 
 export async function PATCH(request: Request, { params }: { params: { id: string } }) {
   try {
-    const viewer = await requireViewer();
-    if (!viewer) return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
+    const guard = await checkViewer();
+    if (!guard.ok) return guardFailureResponse(guard.reason);
+    const viewer = guard.viewer;
 
     const json = await request.json();
     const parsed = patchSchema.safeParse(json);

@@ -20,7 +20,7 @@ export function FinalCTA() {
           transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="display-lg font-medium tracking-tight uppercase text-[#fafafa] max-w-4xl mx-auto mb-5"
         >
-          LET'S BUILD SOMETHING GREAT TOGETHER
+          LET&apos;S BUILD SOMETHING GREAT TOGETHER
         </motion.h2>
 
         <motion.p

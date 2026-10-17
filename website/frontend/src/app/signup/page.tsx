@@ -147,24 +147,9 @@ export default function SignupPage() {
         throw new Error(data.error || 'Verification failed');
       }
 
-      // Also ensure client-side Firestore document is written with user details
-      try {
-        const { doc, setDoc } = await import('firebase/firestore');
-        const { db } = await import('@/lib/firebase/client');
-        if (data.user) {
-          await setDoc(doc(db, 'users', data.user.id), {
-            id: data.user.id,
-            name: data.user.name,
-            email: data.user.email,
-            role: data.user.role || 'user',
-            emailVerified: true,
-            createdAt: data.user.createdAt || new Date().toISOString(),
-          });
-          console.log('[Firestore Client] Successfully written user to Firestore users collection!');
-        }
-      } catch (clientErr) {
-        console.warn('[Firestore Client Write Notice]:', clientErr);
-      }
+      // NOTE: No client-side Firestore writes — the server persists users to
+      // Firestore via the Admin SDK in /api/auth/verify-otp, and client
+      // database access is locked down by firestore.rules.
 
       await refreshUser();
       router.push('/dashboard');
@@ -399,7 +384,7 @@ export default function SignupPage() {
                 onClick={handleResendOtp}
                 className="text-xs text-[#a1a1aa] hover:text-white transition-colors underline underline-offset-4 disabled:opacity-50"
               >
-                Didn't receive code? Resend OTP
+                Didn&apos;t receive code? Resend OTP
               </button>
             </div>
           </form>

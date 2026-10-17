@@ -14,9 +14,9 @@ import {
   Signature,
   X,
 } from 'lucide-react';
-import type { Contract, Project } from '@/lib/projects/types';
-import { formatDate, formatMoney } from '@/lib/projects/types';
-import { downloadSignedContract } from '@/lib/projects/signedCopy';
+import type { Contract, Project } from '@amberflow/core/projects/types';
+import { formatDate, formatMoney } from '@amberflow/core/projects/types';
+import { downloadSignedContract } from '@amberflow/core/projects/signedCopy';
 import { Pill, Tone } from './ui';
 
 type Method = 'draw' | 'type';

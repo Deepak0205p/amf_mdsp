@@ -16,8 +16,8 @@ import {
   Terminal,
   Wallet,
 } from 'lucide-react';
-import type { Contract, Milestone, Project } from '@/lib/projects/types';
-import { daysUntil, formatMoney, timeAgo } from '@/lib/projects/types';
+import type { Contract, Milestone, Project } from '@amberflow/core/projects/types';
+import { daysUntil, formatMoney, timeAgo } from '@amberflow/core/projects/types';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { StatStrip, type Metric } from '@/components/dashboard/StatStrip';
 import { ProjectCard } from '@/components/dashboard/ProjectCard';

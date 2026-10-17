@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { signContract } from '@/lib/projects/projectStore';
-import { requireViewer } from '@/lib/projects/viewer';
+import { signContract } from '@amberflow/core/projects/projectStore';
+import { checkViewer, guardFailureResponse } from '@amberflow/core/auth/guards';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,8 +21,9 @@ function clientIp(request: Request): string | undefined {
 
 export async function POST(request: Request, { params }: { params: { id: string } }) {
   try {
-    const viewer = await requireViewer();
-    if (!viewer) return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
+    const guard = await checkViewer();
+    if (!guard.ok) return guardFailureResponse(guard.reason);
+    const viewer = guard.viewer;
 
     const json = await request.json();
     const parsed = signSchema.safeParse(json);

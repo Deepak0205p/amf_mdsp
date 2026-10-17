@@ -16,8 +16,8 @@ import {
   PlayCircle,
   Users,
 } from 'lucide-react';
-import type { Contract, Milestone, Project } from '@/lib/projects/types';
-import { daysUntil, formatDate, formatMoney, timeAgo } from '@/lib/projects/types';
+import type { Contract, Milestone, Project } from '@amberflow/core/projects/types';
+import { daysUntil, formatDate, formatMoney, timeAgo } from '@amberflow/core/projects/types';
 import { Pill, Panel, ProgressBar, SectionHeading, Tone } from './ui';
 import { cn } from '@/lib/utils';
 

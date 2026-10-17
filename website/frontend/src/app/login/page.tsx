@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import { Lock } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -14,10 +15,14 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [locked, setLocked] = useState<string | null>(null);
+  const [staffNotice, setStaffNotice] = useState<{ message: string; redirectTo: string } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setLocked(null);
+    setStaffNotice(null);
     setLoading(true);
 
     try {
@@ -30,7 +35,20 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (!res.ok) {
+        if (data?.locked) {
+          setLocked(data.error || 'Your account has been locked.');
+          return;
+        }
         throw new Error(data.error || 'Invalid email or password');
+      }
+
+      // Staff accounts are pointed to the team portal (no main-site session).
+      if (data?.staff) {
+        setStaffNotice({
+          redirectTo: data.redirectTo,
+          message: data.message || 'Staff accounts sign in at the Amber Flow team portal.',
+        });
+        return;
       }
 
       await refreshUser();
@@ -42,6 +60,33 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
+
+  if (locked) {
+    return (
+      <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-24 pb-12 bg-[#09090b]">
+        <div className="w-full max-w-md bg-[#141519] border border-[#24262d] rounded-xl p-6 sm:p-7 text-center">
+          <div className="mx-auto mb-4 h-12 w-12 rounded-full border border-red-900/60 bg-red-950/30 flex items-center justify-center">
+            <Lock className="h-5 w-5 text-red-400" />
+          </div>
+          <h1 className="text-lg font-semibold text-white tracking-tight mb-2">Account locked</h1>
+          <p className="text-xs text-[#a1a1aa] leading-relaxed mb-6">{locked}</p>
+          <a
+            href="mailto:amberflow2026@gmail.com?subject=Account%20locked%20-%20support%20request"
+            className="block w-full py-2.5 px-4 rounded-lg bg-white text-black text-xs font-medium hover:bg-[#e4e4e7] transition-colors mb-3"
+          >
+            Contact support
+          </a>
+          <button
+            type="button"
+            onClick={() => setLocked(null)}
+            className="text-xs text-[#a1a1aa] hover:text-white transition-colors"
+          >
+            ← Back to sign in
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-24 pb-12 bg-[#09090b]">
@@ -63,6 +108,19 @@ export default function LoginPage() {
         {error && (
           <div className="mb-5 p-3 rounded bg-red-950/30 border border-red-900/50 text-red-300 text-xs">
             {error}
+          </div>
+        )}
+
+        {/* Staff redirect notice (admin/employee accounts) */}
+        {staffNotice && (
+          <div className="mb-5 p-3.5 rounded-lg bg-[#0d0e12] border border-[#3f3f46] text-xs text-[#d4d4d8]">
+            <p className="mb-2.5">{staffNotice.message}</p>
+            <a
+              href={staffNotice.redirectTo}
+              className="inline-block px-3 py-1.5 rounded bg-white text-black text-[11px] font-medium hover:bg-[#e4e4e7] transition-colors"
+            >
+              Open team portal →
+            </a>
           </div>
         )}
 

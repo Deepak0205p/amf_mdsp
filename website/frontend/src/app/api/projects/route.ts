@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { findUserByEmail } from '@/lib/auth/userStore';
+import { findUserByEmail } from '@amberflow/core/auth/userStore';
 import {
   buildActivityFeed,
   createProject,
   filterProjectsForViewer,
   readAllProjects,
-} from '@/lib/projects/projectStore';
-import { requireViewer } from '@/lib/projects/viewer';
+} from '@amberflow/core/projects/projectStore';
+import { checkViewer, guardFailureResponse } from '@amberflow/core/auth/guards';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,10 +33,9 @@ const createProjectSchema = z.object({
 
 export async function GET() {
   try {
-    const viewer = await requireViewer();
-    if (!viewer) {
-      return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
-    }
+    const guard = await checkViewer();
+    if (!guard.ok) return guardFailureResponse(guard.reason);
+    const viewer = guard.viewer;
 
     const all = await readAllProjects();
     const projects = filterProjectsForViewer(all, viewer);
@@ -51,8 +50,9 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const viewer = await requireViewer();
-    if (!viewer) return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
+    const guard = await checkViewer();
+    if (!guard.ok) return guardFailureResponse(guard.reason);
+    const viewer = guard.viewer;
     if (viewer.role !== 'admin') {
       return NextResponse.json({ error: 'Admin access required to create projects.' }, { status: 403 });
     }
