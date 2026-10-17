@@ -2,24 +2,22 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { agencyData } from '@/data/agency';
-import { teamData, careersData } from '@/data/team';
+import { teamData } from '@/data/team';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 import { FinalCTA } from '@/components/home/FinalCTA';
-import { Sparkles, ArrowRight, Code2, Cpu, Palette, Award, ShieldCheck, Globe, Users, Terminal, Zap, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function AboutPage() {
   return (
-    <div className="pt-28 pb-16 relative bg-[#08090b] ambient-glow-top overflow-hidden min-h-screen">
+    <div className="pt-20 pb-10 relative bg-[#08090b]  overflow-hidden min-h-screen">
       {/* Blueprint Grid Overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
+      
 
       {/* Ambient Spotlight */}
-      <div className="absolute top-28 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-blue-900/10 rounded-full blur-[180px] pointer-events-none" />
+      
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
         
         {/* Story & Mission Hero */}
         <ScrollReveal className="text-center max-w-4xl mx-auto space-y-6">
@@ -39,7 +37,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <motion.div
             whileHover={{ y: -4 }}
-            className="spotlight-card specular-border-t p-8 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4 shadow-2xl relative overflow-hidden"
+            className="spotlight-card specular-border-t p-8 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4  relative overflow-hidden"
           >
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Built to Help You Grow
@@ -51,7 +49,7 @@ export default function AboutPage() {
 
           <motion.div
             whileHover={{ y: -4 }}
-            className="spotlight-card specular-border-t p-8 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4 shadow-2xl relative overflow-hidden"
+            className="spotlight-card specular-border-t p-8 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-4  relative overflow-hidden"
           >
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               100% Founder Ownership
@@ -68,7 +66,7 @@ export default function AboutPage() {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight uppercase">
               Meet our team
             </h2>
-            <p className="text-xs text-foreground/50 font-mono">Founders and specialists in Web engineering, UI/UX design, AI automations, and growth</p>
+            <p className="text-xs text-foreground/50 font-mono">The founding team — web engineering, UI/UX design, AI automations, and growth</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -77,10 +75,10 @@ export default function AboutPage() {
                 key={member.name}
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className="group spotlight-card specular-border-t p-6 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-5 text-center shadow-xl relative overflow-hidden"
+                className="group spotlight-card specular-border-t p-6 bg-[#141519] border border-[#24262d] transition-all duration-300 space-y-5 text-center  relative overflow-hidden"
               >
                 {/* Avatar / Monogram */}
-                <div className="relative w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.08)]">
+                <div className="relative w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-white/20 ">
                   {member.avatar ? (
                     <Image src={member.avatar} alt={member.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="96px" />
                   ) : (

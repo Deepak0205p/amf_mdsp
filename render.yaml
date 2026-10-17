@@ -1,5 +1,9 @@
 services:
-  - type: static
+  # Node web service — required for live API routes (auth, client dashboard, contract e-signing).
+  # For a static-only build instead, build with STATIC_EXPORT=1 and publish the `out` directory.
+  - type: web
     name: digital-creative-agency
-    buildCommand: npm run build
-    publishDir: out
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /login

@@ -70,7 +70,7 @@ export default function ContactPage() {
       digits === '0123456789' ||
       digits === '9876543210'
     ) {
-      setPhoneError('Please enter a valid 10-digit mobile number with country code (e.g. +91 98765 43210)');
+      setPhoneError('Please enter a valid 10-digit mobile number with country code (e.g. +91 98XXXX XXXXX)');
       return;
     }
 
@@ -100,14 +100,14 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="pt-28 pb-16 relative bg-[#08090b] ambient-glow-top overflow-hidden min-h-screen">
+    <div className="pt-20 pb-10 relative bg-[#08090b]  overflow-hidden min-h-screen">
       {/* Blueprint Grid Overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
+      
 
       {/* Ambient Spotlight */}
-      <div className="absolute top-28 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-blue-900/10 rounded-full blur-[180px] pointer-events-none" />
+      
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
         
         {/* Header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto space-y-4">
@@ -125,7 +125,7 @@ export default function ContactPage() {
         {/* Centered Main Form Container */}
         <div className="max-w-3xl mx-auto w-full space-y-8">
           
-          <div className="p-6 sm:p-10 rounded-3xl bg-[#141519] border border-[#24262d] shadow-2xl relative">
+          <div className="p-6 sm:p-10 rounded-3xl bg-[#141519] border border-[#24262d]  relative">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
@@ -203,7 +203,7 @@ export default function ContactPage() {
                           }}
                           className={`p-3 rounded-xl border text-left transition-all duration-200 flex items-center gap-2.5 group ${
                             isSelected
-                              ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_20px_rgba(255,255,255,0.06)]'
+                              ? 'border-white bg-[#1a1b22] text-white '
                               : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
                           }`}
                         >
@@ -228,7 +228,7 @@ export default function ContactPage() {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Alex Mercer"
+                      placeholder="Your full name"
                       className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#101114] text-sm text-white focus:outline-none focus:border-white"
                     />
                   </div>
@@ -258,7 +258,7 @@ export default function ContactPage() {
                       setFormData({ ...formData, phone: cleaned });
                       if (phoneError) setPhoneError('');
                     }}
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 98XXXX XXXXX"
                     className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#101114] text-sm text-white focus:outline-none focus:border-white"
                   />
                   {phoneError && <p className="text-xs text-rose-500 mt-1">{phoneError}</p>}

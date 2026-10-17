@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 export function StatementSection() {
   return (
-    <section className="py-24 md:py-32 bg-[#09090b] border-t border-[#27272a]">
+    <section className="py-12 md:py-16 bg-[#09090b] border-t border-[#27272a]">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
         {/* Asymmetric 7/5 Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -31,8 +31,7 @@ export function StatementSection() {
               transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
               className="body-lg text-[#a1a1aa] mb-8"
             >
-              We don&apos;t build run-of-the-mill static websites. We engineer high-performance,
-              modern digital platforms that present your business with world-class polish and convert visitors into long-term clients.
+              Amber Flow delivers custom high-performance digital platforms that present your business with world-class polish and convert visitors into long-term clients.
               Clean architecture, dependable turnaround times, and complete peace of mind.
             </motion.p>
 

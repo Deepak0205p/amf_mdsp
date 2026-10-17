@@ -41,14 +41,14 @@ export default function ServicesOverviewPage() {
       : servicesData.filter((s) => s.category === activeCategory);
 
   return (
-    <div className="pt-28 pb-16 relative bg-[#08090b] ambient-glow-top overflow-hidden min-h-screen">
+    <div className="pt-20 pb-10 relative bg-[#08090b]  overflow-hidden min-h-screen">
       {/* Blueprint Grid Overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
+      
 
       {/* Ambient Spotlight */}
-      <div className="absolute top-28 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-blue-900/10 rounded-full blur-[180px] pointer-events-none" />
+      
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
         {/* Main Hero Header */}
         <div className="text-center max-w-4xl mx-auto space-y-6">
           <ScrollReveal>
@@ -113,7 +113,7 @@ export default function ServicesOverviewPage() {
                   key={service.slug}
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                  className="group spotlight-card specular-border-t relative flex flex-col justify-between p-6 sm:p-7 bg-[#141519] border border-[#24262d] transition-all duration-300 shadow-xl overflow-hidden"
+                  className="group spotlight-card specular-border-t relative flex flex-col justify-between p-6 sm:p-7 bg-[#141519] border border-[#24262d] transition-all duration-300  overflow-hidden"
                   data-cursor="SERVICE"
                 >
                   <div className="space-y-4">

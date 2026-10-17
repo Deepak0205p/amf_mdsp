@@ -30,16 +30,16 @@ const processSteps = [
     title: 'LAUNCH & OPTIMIZATION',
     
     description:
-      'Global CDN deployment, Core Web Vitals audit, Lighthouse 99+ optimization, and post-launch iteration.',
+      'Global CDN deployment, Core Web Vitals audit, performance optimization, and post-launch iteration.',
   },
 ];
 
 export function ProcessTimeline() {
   return (
-    <section className="py-24 md:py-32 bg-[#08090b] border-t border-[#24262d] relative">
+    <section className="py-12 md:py-16 bg-[#08090b] border-t border-[#24262d] relative">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
         {/* Section Header */}
-        <div className="mb-16">
+        <div className="mb-8">
           
           <h2 className="heading-1 font-medium tracking-tight uppercase text-[#fafafa]">
             FROM BLUEPRINT TO DEPLOYMENT

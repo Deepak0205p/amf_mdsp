@@ -36,10 +36,10 @@ export function ServicesPreview() {
   const currentCategory = serviceCategories.find((c) => c.id === activeTab)!;
 
   return (
-    <section className="py-20 md:py-24 bg-[#09090b] border-t border-[#27272a]">
+    <section className="py-12 md:py-16 bg-[#09090b] border-t border-[#27272a]">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
         {/* Section Header */}
-        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h2 className="heading-1 font-medium tracking-tight uppercase text-[#fafafa]">
               WHAT WE CAN BUILD FOR YOU

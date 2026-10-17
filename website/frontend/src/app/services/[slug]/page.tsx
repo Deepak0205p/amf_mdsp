@@ -77,8 +77,8 @@ export default async function IndividualServicePage({ params }: ServicePageProps
         {/* Overview & Core Deliverables Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
-          {/* Left Column: Strategic Overview (Vertically Centered) */}
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
+          {/* Left Column: Strategic Overview */}
+          <div className="lg:col-span-5 flex flex-col justify-center space-y-5">
             <div className="space-y-3">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 Why Visionary Brands Partner With Us for {service.title}
@@ -87,24 +87,10 @@ export default async function IndividualServicePage({ params }: ServicePageProps
                 {service.overview}
               </p>
             </div>
-            
-            <div className="relative overflow-hidden rounded-2xl bg-[#141519] border border-[#24262d] p-6 sm:p-7 transition-all duration-300 hover:border-white/20">
-              {/* Subtle top specular border highlight */}
-              <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-              <div className="space-y-1.5 relative z-10">
-                <span className="text-4xl sm:text-5xl font-mono font-bold tracking-tight text-white tabular-nums block">
-                  {service.statsHighlight.metric}
-                </span>
-                <p className="text-[11px] font-mono tracking-widest text-[#a1a1aa] uppercase">
-                  {service.statsHighlight.label}
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Key Deliverables Grid */}
-          <div className="lg:col-span-6 relative overflow-hidden rounded-2xl bg-[#141519] border border-[#24262d] p-5 sm:p-6 space-y-4">
+          <div className="lg:col-span-7 relative overflow-hidden rounded-2xl bg-[#141519] border border-[#24262d] p-5 sm:p-6 space-y-4">
             {/* Top specular border highlight */}
             <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 

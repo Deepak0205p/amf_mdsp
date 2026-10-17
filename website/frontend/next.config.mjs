@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Enable static export in production build mode for Render hosting, while allowing HMR in dev mode
-  ...(process.env.NODE_ENV === 'production' ? { output: 'export' } : {}),
+  // Server build (Node host) so API routes — auth, live dashboard, e-sign — run at request time.
+  // Set STATIC_EXPORT=1 to emit a static `out/` build for static-only hosting (API routes won't work there).
+  ...(process.env.STATIC_EXPORT === '1' ? { output: 'export' } : {}),
   poweredByHeader: false,
   reactStrictMode: true,
   images: {

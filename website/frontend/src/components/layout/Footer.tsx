@@ -5,9 +5,9 @@ import Link from 'next/link';
 
 export function Footer() {
   return (
-    <footer className="bg-[#08090b] specular-border-t py-16 text-[#fafafa]">
+    <footer className="bg-[#08090b] specular-border-t py-10 text-[#fafafa]">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[#24262d]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#24262d]">
           {/* Brand Info (5 cols) */}
           <div className="md:col-span-5">
             <Link href="/" className="text-xl font-bold tracking-[0.2em] uppercase text-[#fafafa] block mb-4">
@@ -55,9 +55,16 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-[#a1a1aa]">
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-[#a1a1aa]">
           <span>© {new Date().getFullYear()} AMBER FLOW STUDIO. ALL RIGHTS RESERVED.</span>
-
+          <div className="flex items-center gap-6">
+            <Link href="/terms" className="hover:text-white transition-colors">
+              TERMS
+            </Link>
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              PRIVACY
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

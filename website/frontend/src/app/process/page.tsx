@@ -13,14 +13,14 @@ export default function ProcessSummaryPage() {
   const icons = [Compass, Layers, Palette, Code2, Rocket];
 
   return (
-    <div className="pt-28 pb-16 relative bg-[#08090b] ambient-glow-top overflow-hidden min-h-screen">
+    <div className="pt-20 pb-10 relative bg-[#08090b]  overflow-hidden min-h-screen">
       {/* Blueprint Grid Overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
+      
 
       {/* Ambient Spotlights */}
-      <div className="absolute top-28 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-blue-900/10 rounded-full blur-[180px] pointer-events-none" />
+      
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
         
         {/* Header */}
         <ScrollReveal className="text-center max-w-4xl mx-auto space-y-6">
@@ -32,7 +32,7 @@ export default function ProcessSummaryPage() {
           </h1>
 
           <p className="text-lg sm:text-2xl text-paper-400 max-w-3xl mx-auto leading-relaxed font-normal">
-            A battle-tested 5-step methodology refined over 45+ successful digital project rollouts. Where creative vision meets disciplined engineering and punctual delivery.
+            A disciplined 5-step methodology that takes projects from first call to launch — clear scope, weekly updates, and delivery dates we actually hit.
           </p>
 
           <div className="pt-2">

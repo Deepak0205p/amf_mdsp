@@ -4,13 +4,15 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '@/context/AuthContext';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { user } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,6 +76,23 @@ export function Navbar() {
 
         {/* Desktop Action CTA */}
         <div className="hidden lg:flex items-center gap-4">
+          {user ? (
+            <Link
+              href="/dashboard"
+              className="flex items-center gap-2 py-1.5 px-3 rounded-md bg-[#141519] border border-[#24262d] hover:border-white/40 text-[11px] font-mono uppercase tracking-[0.15em] text-[#fafafa] transition-all"
+            >
+              <User className="w-3.5 h-3.5 text-emerald-400" />
+              <span>{user.name.split(' ')[0]}</span>
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              className="text-[11px] font-mono uppercase tracking-[0.15em] text-[#a1a1aa] hover:text-[#fafafa] transition-colors px-2 py-1"
+            >
+              SIGN IN
+            </Link>
+          )}
+
           <Button href="/start-project" variant="primary" size="sm">
             START A PROJECT →
           </Button>
@@ -126,7 +145,27 @@ export function Navbar() {
               })}
             </div>
 
-            <div className="pt-6 border-t border-[#27272a]">
+            <div className="pt-6 border-t border-[#27272a] space-y-3">
+              {user ? (
+                <Link
+                  href="/dashboard"
+                  className="w-full py-3 px-4 rounded-lg bg-[#141519] border border-[#24262d] text-white flex items-center justify-between text-sm font-mono uppercase tracking-wider"
+                >
+                  <span className="flex items-center gap-2">
+                    <User className="w-4 h-4 text-emerald-400" />
+                    {user.name}
+                  </span>
+                  <span className="text-xs text-[#a1a1aa]">Dashboard →</span>
+                </Link>
+              ) : (
+                <Link
+                  href="/login"
+                  className="w-full py-3 px-4 rounded-lg bg-[#141519] border border-[#24262d] text-white flex items-center justify-center text-sm font-mono uppercase tracking-wider"
+                >
+                  SIGN IN TO PORTAL
+                </Link>
+              )}
+
               <Button href="/start-project" variant="primary" size="lg" className="w-full justify-center">
                 START A PROJECT →
               </Button>

@@ -24,10 +24,6 @@ export interface ServiceDetail {
     question: string;
     answer: string;
   }[];
-  statsHighlight: {
-    metric: string;
-    label: string;
-  };
 }
 
 export const servicesData: ServiceDetail[] = [
@@ -93,7 +89,6 @@ export const servicesData: ServiceDetail[] = [
         answer: 'Yes. We provide 30 days of complimentary post-launch bug fixing and support, and offer simple monthly maintenance retainers if you need continuous updates.'
       }
     ],
-    statsHighlight: { metric: '< 1s', label: 'Average Page Load Time Across Devices' }
   },
   {
     slug: 'mobile-app-development',
@@ -156,7 +151,6 @@ export const servicesData: ServiceDetail[] = [
         answer: 'App store rejections often come down to minor policy or metadata notes. We diagnose the feedback, update the build or permissions immediately, and re-submit until it is approved at no extra cost.'
       }
     ],
-    statsHighlight: { metric: '99.5%', label: 'Crash-Free Session Rate Across Real Devices' }
   },
 
   // --- AI ---
@@ -193,7 +187,7 @@ export const servicesData: ServiceDetail[] = [
       'Slack & Teams APIs'
     ],
     useCases: ['24/7 WhatsApp Customer Support', 'Automated Lead Qualification', 'Internal Employee Knowledge Copilot', 'E-commerce Order Status Assistants'],
-    features: ['Zero Hallucinations Guarantee', 'WhatsApp & Web Widget Integration', 'Instant Human Handoff', 'Strict Data Privacy'],
+    features: ['Grounded, Document-Backed Answers', 'WhatsApp & Web Widget Integration', 'Instant Human Handoff', 'Strict Data Privacy'],
     faqs: [
       {
         question: 'How do you make sure the AI does not give wrong or fake information (hallucinations)?',
@@ -220,7 +214,6 @@ export const servicesData: ServiceDetail[] = [
         answer: 'A standard knowledge-based support agent takes about 10 to 14 days. More complex agents with multi-system API integrations typically take 3 to 4 weeks.'
       }
     ],
-    statsHighlight: { metric: '75%+', label: 'Routine Customer Inquiries Resolved Without Human Intervention' }
   },
   {
     slug: 'ai-automation',
@@ -283,7 +276,6 @@ export const servicesData: ServiceDetail[] = [
         answer: 'Yes. We provide quick Loom video walkthroughs and a live team handover session so your team knows exactly how the flows work and where to check logs.'
       }
     ],
-    statsHighlight: { metric: '10x', label: 'Faster Processing Time for Repetitive Data Tasks' }
   },
 
   // --- CREATE ---
@@ -346,7 +338,6 @@ export const servicesData: ServiceDetail[] = [
         answer: 'You receive 100% full commercial ownership of the delivered videos, including full commercial broadcast licenses for all background music and sound effects.'
       }
     ],
-    statsHighlight: { metric: '3x', label: 'Higher Engagement on Landing Pages Featuring Video' }
   },
   {
     slug: 'content-creation',
@@ -406,7 +397,6 @@ export const servicesData: ServiceDetail[] = [
         answer: 'You own 100% full commercial copyright to all written articles, social posts, and graphics upon delivery.'
       }
     ],
-    statsHighlight: { metric: '100%', label: 'Human-Written, Researched & Fact-Checked Content' }
   },
   {
     slug: 'ui-ux-design',
@@ -465,7 +455,6 @@ export const servicesData: ServiceDetail[] = [
         answer: 'Because our agency has both designers and developers working together, we design with real code constraints in mind—using standard 8px grid systems and Tailwind CSS color tokens.'
       }
     ],
-    statsHighlight: { metric: '2-4 Wks', label: 'Average Time From Concept to Developer-Ready Figma Files' }
   },
   {
     slug: 'branding',
@@ -524,7 +513,6 @@ export const servicesData: ServiceDetail[] = [
         answer: 'You own 100% full commercial copyright to your logo and brand assets upon project completion. You can freely register them as trademarks.'
       }
     ],
-    statsHighlight: { metric: '100%', label: 'Full Commercial Copyright Ownership Transferred to You' }
   },
   {
     slug: 'digital-marketing',
@@ -584,7 +572,6 @@ export const servicesData: ServiceDetail[] = [
         answer: 'No. We work on simple month-to-month retainers after an initial 60-day sprint. You can pause or adjust your campaign anytime based on your business seasonality.'
       }
     ],
-    statsHighlight: { metric: '3.8x', label: 'Average Return On Ad Spend Across Campaigns' }
   },
   {
     slug: 'seo',
@@ -644,6 +631,5 @@ export const servicesData: ServiceDetail[] = [
         answer: 'Search algorithms and competitors are always updating. While top rankings have good staying power, light ongoing maintenance ensures competitors don’t overtake your top positions.'
       }
     ],
-    statsHighlight: { metric: '+280%', label: 'Average Organic Traffic Growth Within 6 Months' }
   }
 ];

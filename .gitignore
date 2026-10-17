@@ -48,3 +48,6 @@ yarn-error.log*
 .vercel
 test.css
 
+# local runtime data stores (users, projects)
+.data/
+

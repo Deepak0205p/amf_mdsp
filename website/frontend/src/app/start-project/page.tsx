@@ -279,12 +279,12 @@ export default function StartProjectPage() {
   };
 
   return (
-    <div className="pt-28 pb-16 relative bg-[#08090b] ambient-glow-top overflow-hidden min-h-screen">
+    <div className="pt-20 pb-10 relative bg-[#08090b]  overflow-hidden min-h-screen">
       {/* Blueprint Grid Overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
+      
 
       {/* Ambient Spotlight */}
-      <div className="absolute top-28 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-blue-900/10 rounded-full blur-[180px] pointer-events-none" />
+      
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
 
@@ -321,7 +321,7 @@ export default function StartProjectPage() {
                 >
                   <div
                     className={`w-10 h-10 rounded-2xl flex items-center justify-center font-mono font-bold text-xs transition-all duration-300 ${isActive
-                      ? 'bg-white text-[#09090b] scale-110 shadow-lg'
+                      ? 'bg-white text-[#09090b] scale-110 '
                       : isDone
                         ? 'bg-emerald-500 text-white'
                         : 'bg-white/[0.04] text-paper-400 border border-[#24262d] group-hover:border-white/30'
@@ -345,7 +345,7 @@ export default function StartProjectPage() {
 
         {/* Centered Main Form Container */}
         <div className="max-w-3xl mx-auto w-full">
-          <div className="p-6 sm:p-10 rounded-3xl bg-[#141519] border border-[#24262d] shadow-2xl relative">
+          <div className="p-6 sm:p-10 rounded-3xl bg-[#141519] border border-[#24262d]  relative">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
@@ -444,7 +444,7 @@ export default function StartProjectPage() {
                           <input
                             {...register('fullName')}
                             type="text"
-                            placeholder="Raj Kumar"
+                            placeholder="Your full name"
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
                           />
                           {errors.fullName && <p className="text-xs text-rose-500 mt-1">{errors.fullName.message}</p>}
@@ -466,7 +466,7 @@ export default function StartProjectPage() {
                           <input
                             {...register('companyName')}
                             type="text"
-                            placeholder="Acme Corp"
+                            placeholder="Your company (optional)"
                             className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
                           />
                           {errors.companyName && <p className="text-xs text-rose-500 mt-1">{errors.companyName.message}</p>}
@@ -828,7 +828,7 @@ export default function StartProjectPage() {
                                     animate={{ opacity: 1, height: 'auto' }}
                                     exit={{ opacity: 0, height: 0 }}
                                     transition={{ duration: 0.2 }}
-                                    className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-2.5 overflow-hidden shadow-xl"
+                                    className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-2.5 overflow-hidden "
                                   >
                                     <div className="flex items-center justify-between">
                                       <label className="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
@@ -947,7 +947,7 @@ export default function StartProjectPage() {
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
                                 exit={{ opacity: 0, height: 0 }}
-                                className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-3.5 shadow-xl overflow-hidden"
+                                className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-3.5  overflow-hidden"
                               >
                                 <div className="flex items-center justify-between">
                                   <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Target Budget</span>
@@ -1054,7 +1054,7 @@ export default function StartProjectPage() {
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
                                 exit={{ opacity: 0, height: 0 }}
-                                className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-3.5 shadow-xl overflow-hidden"
+                                className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-3.5  overflow-hidden"
                               >
                                 <div className="flex items-center justify-between">
                                   <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Target Timeline</span>

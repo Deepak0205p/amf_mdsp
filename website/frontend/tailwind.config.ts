@@ -49,11 +49,14 @@ const config: Config = {
         sans: ['var(--font-sans)', 'Geist', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'Geist Mono', 'JetBrains Mono', 'monospace'],
       },
-      transitionTimingFunction: {
-        studio: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      keyframes: {
+        'origin-shimmer': {
+          '0%': { backgroundPosition: '200% 0' },
+          '100%': { backgroundPosition: '-200% 0' },
+        },
       },
-      borderRadius: {
-        none: '0px',
+      animation: {
+        'origin-shimmer': 'origin-shimmer 2.5s infinite linear',
       },
     },
   },

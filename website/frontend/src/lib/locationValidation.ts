@@ -42,7 +42,7 @@ export function getCountryFieldLabels(countryCode: string): CountryFieldLabels {
         addressLabel: 'Full Address (House, Street, Locality)',
         addressPlaceholder: 'Flat / House No., Building Name, Street / Road, Area / Colony, Landmark...',
         phoneLabel: 'Mobile Number (WhatsApp)',
-        phonePlaceholder: 'e.g. 98765 43210 (10 digits starting with 6, 7, 8, 9)',
+        phonePlaceholder: 'e.g. 98XXXX XXXXX (10 digits starting with 6, 7, 8, 9)',
       };
 
     case 'US':

@@ -2,23 +2,8 @@ export interface AgencyInfo {
   name: string;
   tagline: string;
   description: string;
-  foundedYear: number;
   location: string;
   email: string;
-  phone: string;
-  socials: {
-    twitter: string;
-    github: string;
-    linkedin: string;
-    instagram: string;
-    dribbble: string;
-  };
-  stats: {
-    projectsCompleted: number;
-    awardsWon: number;
-    clientSatisfactionRate: number;
-    teamMembers: number;
-  };
   values: {
     title: string;
     description: string;
@@ -31,23 +16,8 @@ export const agencyData: AgencyInfo = {
   tagline: "Custom websites, mobile apps, and practical AI automations that actually help your business grow.",
   description:
     "Amber Flow is an independent digital studio based in India. We partner with founders, business owners, and growing enterprises across India and globally. We build lightning-fast websites, robust mobile apps, and custom AI automations with clean code, modern design, and 100% transparent communication.",
-  foundedYear: 2024,
   location: "India • Serving Clients Globally",
   email: "amberflow2026@gmail.com",
-  phone: "+91 98765 43210",
-  socials: {
-    twitter: "https://twitter.com",
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
-    instagram: "https://instagram.com",
-    dribbble: "https://dribbble.com",
-  },
-  stats: {
-    projectsCompleted: 48,
-    awardsWon: 12,
-    clientSatisfactionRate: 99.2,
-    teamMembers: 8,
-  },
   values: [
     {
       title: "Built From Scratch",

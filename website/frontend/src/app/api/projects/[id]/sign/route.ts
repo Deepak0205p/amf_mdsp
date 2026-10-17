@@ -1,0 +1,60 @@
+import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import { signContract } from '@/lib/projects/projectStore';
+import { requireViewer } from '@/lib/projects/viewer';
+
+export const dynamic = 'force-dynamic';
+
+const signSchema = z.object({
+  contractId: z.string().min(1),
+  method: z.enum(['draw', 'type']),
+  signatureValue: z.string().min(1, 'Signature is required').max(200000),
+  signedBy: z.string().trim().min(2, 'Please enter your full name').max(120),
+  consent: z.string().trim().min(10, 'Consent confirmation is required'),
+});
+
+function clientIp(request: Request): string | undefined {
+  const forwarded = request.headers.get('x-forwarded-for');
+  if (forwarded) return forwarded.split(',')[0]?.trim();
+  return request.headers.get('x-real-ip') || undefined;
+}
+
+export async function POST(request: Request, { params }: { params: { id: string } }) {
+  try {
+    const viewer = await requireViewer();
+    if (!viewer) return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
+
+    const json = await request.json();
+    const parsed = signSchema.safeParse(json);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.errors[0]?.message || 'Invalid signature payload.' },
+        { status: 400 }
+      );
+    }
+
+    const result = await signContract({
+      projectId: params.id,
+      contractId: parsed.data.contractId,
+      viewer,
+      method: parsed.data.method,
+      signatureValue: parsed.data.signatureValue,
+      signedBy: parsed.data.signedBy,
+      consent: parsed.data.consent,
+      ip: clientIp(request),
+      userAgent: request.headers.get('user-agent') || undefined,
+    });
+
+    if ('error' in result) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
+    }
+
+    return NextResponse.json(
+      { project: result.project, contract: result.contract },
+      { status: 200 }
+    );
+  } catch (error) {
+    console.error('Contract signing error:', error);
+    return NextResponse.json({ error: 'Failed to sign contract.' }, { status: 500 });
+  }
+}
