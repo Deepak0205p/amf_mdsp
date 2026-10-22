@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { Lock } from 'lucide-react';
+import { Lock, ArrowUpRight } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -42,7 +42,6 @@ export default function LoginPage() {
         throw new Error(data.error || 'Invalid email or password');
       }
 
-      // Staff accounts are pointed to the team portal (no main-site session).
       if (data?.staff) {
         setStaffNotice({
           redirectTo: data.redirectTo,
@@ -63,23 +62,23 @@ export default function LoginPage() {
 
   if (locked) {
     return (
-      <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-24 pb-12 bg-[#09090b]">
-        <div className="w-full max-w-md bg-[#141519] border border-[#24262d] rounded-xl p-6 sm:p-7 text-center">
-          <div className="mx-auto mb-4 h-12 w-12 rounded-full border border-red-900/60 bg-red-950/30 flex items-center justify-center">
-            <Lock className="h-5 w-5 text-red-400" />
+      <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-24 pb-12 bg-[#F8EEE8]">
+        <div className="w-full max-w-md bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-8 text-center shadow-sm">
+          <div className="mx-auto mb-4 h-12 w-12 rounded-full border border-red-200 bg-red-100 flex items-center justify-center">
+            <Lock className="h-5 w-5 text-red-600" />
           </div>
-          <h1 className="text-lg font-semibold text-white tracking-tight mb-2">Account locked</h1>
-          <p className="text-xs text-[#a1a1aa] leading-relaxed mb-6">{locked}</p>
+          <h1 className="text-xl font-bold uppercase text-[#333333] tracking-tight mb-2">Account locked</h1>
+          <p className="text-xs text-[#333333]/80 leading-relaxed mb-6">{locked}</p>
           <a
             href="mailto:amberflow2026@gmail.com?subject=Account%20locked%20-%20support%20request"
-            className="block w-full py-2.5 px-4 rounded-lg bg-white text-black text-xs font-medium hover:bg-[#e4e4e7] transition-colors mb-3"
+            className="two26-btn-orange w-full justify-center mb-3"
           >
-            Contact support
+            Contact Support
           </a>
           <button
             type="button"
             onClick={() => setLocked(null)}
-            className="text-xs text-[#a1a1aa] hover:text-white transition-colors"
+            className="text-xs text-[#333333]/70 hover:text-[#333333] transition-colors"
           >
             ← Back to sign in
           </button>
@@ -89,37 +88,34 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-24 pb-12 bg-[#09090b]">
-      <div className="w-full max-w-md bg-[#141519] border border-[#24262d] rounded-xl p-6 sm:p-7 shadow-none">
-        {/* Simple Brand Header */}
-        <div className="mb-5 text-center">
-          <Link href="/" className="text-xs font-bold tracking-[0.2em] uppercase text-white inline-block mb-2">
-            AMBER FLOW
-          </Link>
-          <h1 className="text-lg font-semibold text-white tracking-tight">
-            Log in to your account
+    <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-28 pb-16 bg-[#F8EEE8] text-[#333333]">
+      <div className="w-full max-w-md bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-8 sm:p-10 shadow-sm">
+        {/* Two26 Brand Header */}
+        <div className="mb-8 text-center">
+          <span className="two26-tag mb-3">Client Portal</span>
+          <h1 className="text-3xl font-extrabold uppercase text-[#333333] tracking-tight">
+            Sign In
           </h1>
-          <p className="text-xs text-[#a1a1aa] mt-1">
-            Welcome back. Please enter your details.
+          <p className="text-xs text-[#333333]/70 mt-2 font-normal">
+            Access your active projects, contracts, and invoices.
           </p>
         </div>
 
-        {/* Error message */}
         {error && (
-          <div className="mb-5 p-3 rounded bg-red-950/30 border border-red-900/50 text-red-300 text-xs">
+          <div className="mb-6 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
             {error}
           </div>
         )}
 
-        {/* Staff redirect notice (admin/employee accounts) */}
         {staffNotice && (
-          <div className="mb-5 p-3.5 rounded-lg bg-[#0d0e12] border border-[#3f3f46] text-xs text-[#d4d4d8]">
-            <p className="mb-2.5">{staffNotice.message}</p>
+          <div className="mb-6 p-4 rounded-2xl bg-[#ECEAE5] border border-[#333333]/15 text-xs text-[#333333]">
+            <p className="mb-3">{staffNotice.message}</p>
             <a
               href={staffNotice.redirectTo}
-              className="inline-block px-3 py-1.5 rounded bg-white text-black text-[11px] font-medium hover:bg-[#e4e4e7] transition-colors"
+              className="two26-btn !py-1.5 !px-4 text-xs inline-flex items-center gap-1.5"
             >
-              Open team portal →
+              <span>Open Team Portal</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
         )}
@@ -127,7 +123,7 @@ export default function LoginPage() {
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#d4d4d8] mb-1.5 text-left">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#333333]/80 mb-2 text-left">
               Work Email
             </label>
             <input
@@ -136,56 +132,48 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="w-full px-3.5 py-2.5 bg-[#08090b] border border-[#27272a] rounded-lg text-sm text-white placeholder-[#71717a] focus:outline-none focus:border-white transition-colors"
+              className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333/70] focus:outline-none focus:border-[#FF5400] transition-colors"
             />
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-medium text-[#d4d4d8]">
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#333333]/80 text-left">
                 Password
               </label>
               <Link
                 href="/forgot-password"
-                className="text-[11px] text-[#a1a1aa] hover:text-white transition-colors"
+                className="text-[11px] font-mono uppercase tracking-wider text-[#FF5400] hover:underline"
               >
-                Forgot password?
+                Forgot?
               </Link>
             </div>
-            <div className="relative">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full px-3.5 py-2.5 pr-12 bg-[#08090b] border border-[#27272a] rounded-lg text-sm text-white placeholder-[#71717a] focus:outline-none focus:border-white transition-colors"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-[#a1a1aa] hover:text-white transition-colors"
-              >
-                {showPassword ? 'Hide' : 'Show'}
-              </button>
-            </div>
+            <input
+              type={showPassword ? 'text' : 'password'}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333/70] focus:outline-none focus:border-[#FF5400] transition-colors"
+            />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-2.5 px-4 rounded-lg bg-white text-black text-xs font-medium hover:bg-[#e4e4e7] active:bg-[#d4d4d8] transition-colors disabled:opacity-50 cursor-pointer"
+            className="two26-btn-orange w-full justify-center !py-3.5 mt-2 shadow-sm disabled:opacity-50"
           >
-            {loading ? 'Signing in...' : 'Sign in'}
+            <span>{loading ? 'Verifying...' : 'Sign In to Dashboard'}</span>
+            <ArrowUpRight className="w-4 h-4" />
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-[#a1a1aa]">
-          Don&apos;t have an account?{' '}
-          <Link href="/signup" className="text-white hover:underline">
-            Sign up
+        <div className="mt-8 pt-6 border-t border-[#333333]/12 text-center text-xs text-[#333333]/70">
+          <span>Don&apos;t have a project yet? </span>
+          <Link href="/start-project" className="font-bold text-[#FF5400] hover:underline uppercase font-mono tracking-wider">
+            Start Here →
           </Link>
-        </p>
+        </div>
       </div>
     </div>
   );

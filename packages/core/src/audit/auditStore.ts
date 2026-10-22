@@ -20,12 +20,12 @@ export interface AuditRecord extends AuditEntry {
   at: string;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), process.env.DATA_DIR || '.data');
+const DATA_DIR = path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.DATA_DIR || '.data');
 const AUDIT_FILE = path.join(DATA_DIR, 'audit.json');
 
 function appendLocal(record: AuditRecord): void {
   try {
-    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (!fs.existsSync(/*turbopackIgnore: true*/ DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
     const existing: AuditRecord[] = fs.existsSync(AUDIT_FILE)
       ? JSON.parse(fs.readFileSync(AUDIT_FILE, 'utf-8') || '[]')
       : [];

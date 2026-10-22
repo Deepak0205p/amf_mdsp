@@ -1,0 +1,29 @@
+/* ============================================================
+   Footer motion helpers.
+
+   .lineMask is the reveal mask for the closing statement.
+   The reference relies on `overflow: hidden` masks, but our
+   closing line is set in a condensed display face whose
+   `ch` metric does not always match the real glyph widths —
+   a hard horizontal clip could cut the last glyph off.
+   `clip-path: inset(0 -100% 0 -100%)` clips VERTICALLY to the
+   line box (so the masked line is fully hidden before the
+   reveal) while leaving horizontal overflow untouched.
+   ============================================================ */
+
+.lineMask {
+  position: relative;
+  display: block;
+  clip-path: inset(0 -100% 0 -100%);
+  /* a little slack for descenders, neutralised by the margins */
+  padding-top: 0.1em;
+  padding-bottom: 0.1em;
+  margin-top: -0.1em;
+  margin-bottom: -0.1em;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+  will-change: transform;
+}

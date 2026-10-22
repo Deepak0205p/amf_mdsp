@@ -22,14 +22,25 @@ function fmt(value?: string): string {
   });
 }
 
+function isValidPngDataUrl(value: string): boolean {
+  return /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(value);
+}
+
 export function buildSignedContractHtml(project: Project, contract: Contract): string {
   const signature = contract.signature;
-  const signatureBlock =
-    !signature
-      ? '<p class="muted">Not signed yet.</p>'
-      : signature.method === 'draw'
-        ? `<img class="sig-img" src="${signature.value}" alt="Signature" />`
-        : `<p class="sig-text">${escapeHtml(signature.value)}</p>`;
+  let signatureBlock = '<p class="muted">Not signed yet.</p>';
+
+  if (signature) {
+    if (signature.method === 'draw') {
+      if (isValidPngDataUrl(signature.value)) {
+        signatureBlock = `<img class="sig-img" src="${signature.value}" alt="Signature" />`;
+      } else {
+        signatureBlock = '<p class="muted">[Invalid or unsafe signature image format]</p>';
+      }
+    } else {
+      signatureBlock = `<p class="sig-text">${escapeHtml(signature.value)}</p>`;
+    }
+  }
 
   const clauses = contract.clauses
     .map((clause, i) => `<li><strong>${i + 1}.</strong> ${escapeHtml(clause)}</li>`)

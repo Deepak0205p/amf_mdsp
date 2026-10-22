@@ -1,0 +1,306 @@
+/* Winding-path services list — mirrors the reference "THIS IS OUR THING" treatment.
+   Desktop (lg+): entries absolutely placed along a scroll-drawn orange SVG path.
+   Mobile: collapses to a clean vertical stacked list over a faint winding line. */
+
+.stage {
+  position: relative;
+  width: 100%;
+}
+
+/* ---------- Path layers ---------- */
+
+.pathWrapDesktop {
+  display: none;
+}
+
+.pathWrapMobile {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.pathSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Orange "start/end" caps on the desktop path (reference's blockhole detail) */
+.endpoint {
+  display: none;
+}
+
+/* ---------- Entries (vertical list — mobile default) ---------- */
+
+.list {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0;
+}
+
+.rowItem {
+  display: flex;
+  width: 100%;
+}
+
+.entry {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  width: 100%;
+  text-decoration: none;
+}
+
+.entryAlt {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.name {
+  font-family: 'Mdnichrometest', Impact, 'Arial Black', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ff5400;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  font-size: 2rem;
+  max-width: 100%;
+}
+
+.entrySm .name {
+  font-size: 1.55rem;
+}
+
+/* Icon chip between the two words */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid #ff5400;
+  background: #fdf8f5;
+  box-shadow: 0 6px 16px rgba(255, 84, 0, 0.16);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.chipIcon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: #ff5400;
+  transition: color 0.3s ease;
+}
+
+.entry:hover .chip {
+  background: #ff5400;
+  transform: scale(1.06);
+}
+
+.entry:hover .chipIcon {
+  color: #fdf8f5;
+}
+
+/* Small index number above each entry */
+.num {
+  position: absolute;
+  top: -1.75rem;
+  left: 0;
+  font-family: 'Neuemontreal', Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: rgba(51, 51, 51, 0.55);
+}
+
+.entryAlt .num {
+  left: auto;
+  right: 0;
+}
+
+/* Description bubble (pops in with rotation like the reference) */
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 22rem;
+  margin-top: 1.1rem;
+  background: #fdf8f5;
+  border: 1px solid #ff5400;
+  border-radius: 1.75rem;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  transform-origin: center;
+}
+
+.bubbleText {
+  font-family: 'Neuemontreal', Arial, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: rgba(51, 51, 51, 0.92);
+}
+
+.bubbleMeta {
+  font-family: 'Neuemontreal', Arial, sans-serif;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ff5400;
+}
+
+/* ---------- Desktop: winding path layout ---------- */
+
+@media (min-width: 1024px) {
+  .stage {
+    /* Taller stage = more room between rows, so the description bubble under
+       each title never collides with the next service name. */
+    aspect-ratio: 1 / 1.95;
+  }
+
+  .pathWrapDesktop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .pathWrapMobile {
+    display: none;
+  }
+
+  .endpoint {
+    display: block;
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #ff5400;
+    border: 2px solid #000000;
+    box-shadow: 4px 3px 0 rgba(0, 0, 0, 0.18);
+    transform: translateX(-50%);
+  }
+
+  .list {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+  }
+
+  .rowItem {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--ty, 50%);
+    display: block;
+    height: 0;
+    transform: translateY(-50%);
+  }
+
+  .entry,
+  .entryAlt {
+    position: absolute;
+    top: 50%;
+    left: var(--wpd, 50%);
+    /* Three equal columns with the icon chip in the middle one — that puts the
+       chip exactly on the path waypoint, so the orange curve always threads
+       the icon between the two words instead of striking through them. */
+    width: min(52rem, 86vw);
+    display: grid;
+    /* --chip-w is measured at runtime so the collapsing icon chip never
+       re-flows the two display words around it. */
+    grid-template-columns: minmax(0, 1fr) var(--chip-w, auto) minmax(0, 1fr);
+    align-items: center;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+
+  .nameStart {
+    justify-self: end;
+    padding-right: 0.35em;
+  }
+
+  .nameEnd {
+    justify-self: start;
+    padding-left: 0.35em;
+  }
+
+  .name {
+    font-size: clamp(1.9rem, 3.5vw, 3.4rem);
+    /* Cream ring on the glyphs: the thick orange curve runs behind the display
+       words, and this keeps them crisp where it crosses (same trick the
+       process timeline uses). */
+    -webkit-text-stroke: 0.05em #f8eee8;
+  }
+
+  .entrySm .name {
+    font-size: clamp(1.35rem, 2.5vw, 2.35rem);
+  }
+
+  .chip {
+    width: 3.4rem;
+    height: 3.4rem;
+    /* The chip animates its own width 0 → natural — centring it inside the
+       locked grid column keeps the grow-from-centre behaviour. */
+    justify-self: center;
+  }
+
+  .chipIcon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .num {
+    top: -2.1rem;
+    font-size: 0.8rem;
+  }
+
+  .bubble {
+    /* Hangs BELOW the title, centred on the icon chip, so it never covers the
+       display type of this or the next service. */
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 50%;
+    right: auto;
+    /* Centred with a margin (not a transform) so the GSAP pop-in — which
+       owns `transform` for scale/rotation — cannot shift it sideways. */
+    margin-left: -7.5rem;
+    transform: none;
+    width: 15rem;
+    max-width: 15rem;
+    margin-top: 0;
+    border-radius: 1.25rem;
+    padding: 0.8rem 1.15rem;
+  }
+
+  .bubbleText {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .chipIcon {
+    transition: none;
+  }
+}

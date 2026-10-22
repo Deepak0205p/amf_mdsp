@@ -1,0 +1,723 @@
+/* ============================================================
+   Shared design-system classes for the HOME page rebuild.
+   Mirrors the reference studio design language:
+   huge condensed uppercase display type (Mdnichrometest /
+   Mdnichrometest Dark), pill tags, orange accents, generous
+   cream whitespace, infinite marquees.
+   ============================================================ */
+
+/* ---------- Fluid display type scale (em-based like reference) ---------- */
+
+.displayHero {
+  font-family: 'Mdnichrometest', Impact, 'Arial Black', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(3.1rem, 10.6vw, 9.2rem);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+}
+
+.displaySection {
+  font-family: 'Mdnichrometest Dark', 'Mdnichrometest', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.35rem, 6.8vw, 6.25rem);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+}
+
+.displayPara {
+  font-family: 'Mdnichrometest Dark', 'Mdnichrometest', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.65rem, 5.2vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+
+.displayService {
+  font-family: 'Mdnichrometest Dark', 'Mdnichrometest', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.9rem, 5.6vw, 5rem);
+  line-height: 0.8;
+}
+
+.displayMedium {
+  font-family: 'Mdnichrometest Dark', 'Mdnichrometest', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.35rem, 2.7vw, 2.5rem);
+  line-height: 1.06;
+}
+
+.displaySmall {
+  font-family: 'Mdnichrometest Dark', 'Mdnichrometest', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+  line-height: 0.95;
+}
+
+.displayFooterLine {
+  font-family: 'Mdnichrometest Dark', 'Mdnichrometest', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.6vw, 2.35rem);
+  line-height: 1.08;
+}
+
+.eyebrow {
+  font-family: 'Neuemontreal', Arial, sans-serif;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: clamp(0.7rem, 1.05vw, 1.05rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Pills ---------- */
+
+.pillBase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65em 1.5em;
+  border-radius: 100px;
+  font-family: 'Neuemontreal', Arial, sans-serif;
+  font-weight: 500;
+  font-size: clamp(0.75rem, 1vw, 1rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.pillBlack {
+  background-color: #000000;
+  color: #f9e2e1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.pillOrange {
+  background-color: #ff5400;
+  color: #f9e2e1;
+  box-shadow: 0 4px 12px rgba(255, 84, 0, 0.14);
+}
+
+/* ---------- Marquee ----------
+   Driven by GSAP (reference two26.studio `.showcase-slider`):
+   a single flex track translated on the GSAP ticker, with a
+   proximity "inverse scale" per item (0.95 at centre -> 1 at the sides).
+   ------------------------------------------------------------------ */
+
+.marqueeViewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+}
+
+.marqueeTrack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  flex-shrink: 0;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.marqueeSet {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marqueeItem {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ---------- Hero visual band ---------- */
+
+.heroBand {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 44vw, 640px);
+  overflow: hidden;
+  background:
+    radial-gradient(58% 72% at 76% 30%, rgba(255, 84, 0, 0.34) 0%, rgba(255, 84, 0, 0) 62%),
+    radial-gradient(52% 62% at 18% 74%, rgba(255, 84, 0, 0.2) 0%, rgba(255, 84, 0, 0) 60%),
+    linear-gradient(180deg, #f9e2e1 0%, #fae3e2 55%, #f8eee8 100%);
+}
+
+/* Fine dot texture so the band reads as a deliberate surface, not a blur. */
+.heroBand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(51, 51, 51, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(72% 72% at 50% 50%, #000 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(72% 72% at 50% 50%, #000 20%, transparent 100%);
+  opacity: 0.55;
+}
+
+.bandBlob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  will-change: transform;
+}
+
+.blobOne {
+  width: 42%;
+  padding-bottom: 42%;
+  background: rgba(255, 84, 0, 0.38);
+  top: -12%;
+  right: -6%;
+  animation: blobDrift 17s ease-in-out infinite alternate;
+}
+
+.blobTwo {
+  width: 34%;
+  padding-bottom: 34%;
+  background: rgba(249, 226, 225, 0.75);
+  bottom: -22%;
+  left: 4%;
+  animation: blobDrift 21s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes blobDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-7%, 9%, 0) scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bandBlob {
+    animation: none;
+  }
+}
+
+/* SVG ribbon marquee text */
+.ribbonText {
+  font-family: 'Mdnichrometest', Impact, 'Arial Black', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+/* ---------- Project cover art ---------- */
+
+.projectCard {
+  position: relative;
+  width: 100%;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* Clip-mask wrapper that performs the reference's card reveal
+   (inset 42.5% -> 0% + 3D tilt on the inner card). */
+.projectCardClipMask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+  transform-style: preserve-3d;
+  will-change: clip-path;
+}
+
+/* Two stacked brush strokes (reference `.project-img-svg` + masked hover layer). */
+.projectBrush {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.projectBrushForeground {
+  z-index: 2;
+}
+
+.projectBrushMasked {
+  z-index: 3;
+}
+
+.projectFgBrush {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  will-change: stroke-dashoffset, stroke-width;
+}
+
+.projectMaskBrush {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  will-change: stroke-dashoffset, stroke-width;
+}
+
+.projectGhostMonogram {
+  font-family: 'Mdnichrometest', Impact, 'Arial Black', sans-serif;
+  font-weight: 700;
+  fill: rgba(255, 255, 255, 0.22);
+  letter-spacing: -0.03em;
+}
+
+/* Reference `.project-line` masked line reveal (projects-end block). */
+.projectLineMask {
+  display: block;
+  overflow: hidden;
+}
+
+.projectLine {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.projectCover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projectCard:hover .projectCover {
+  transform: scale(1.05);
+}
+
+.coverGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(248, 238, 232, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(248, 238, 232, 0.14) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(70% 70% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000 30%, transparent 100%);
+}
+
+.coverMonogram {
+  font-family: 'Mdnichrometest', Impact, 'Arial Black', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(4.5rem, 11vw, 10rem);
+  line-height: 0.8;
+  color: rgba(248, 238, 232, 0.92);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projectCard:hover .coverMonogram {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+/* ---------- Circle CTA (big orange circular button) ---------- */
+
+.circleCta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(140px, 17vw, 220px);
+  height: clamp(140px, 17vw, 220px);
+  border-radius: 50%;
+  background-color: #ff5400;
+  color: #fdf8f5;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Black fill circle that wipes over the button on hover
+   (reference `.cta-btn-fill-hover`, scaled 10x). */
+.circleCtaFill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background-color: #000000;
+  transform: scale(0);
+  transform-origin: center center;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.circleCtaInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.5rem;
+  text-align: center;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.circleCtaContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ---------- Accordion (FAQ thin-rule rows) ---------- */
+
+.faqAnswerWrap {
+  overflow: hidden;
+  height: 0;
+  will-change: height, transform;
+  transform-origin: left center;
+}
+
+.faqAnswerInner {
+  overflow: hidden;
+}
+
+.faqIconPlus {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Hover state for the question row (reference `.question-block` cursor/hover). */
+.faqRow {
+  position: relative;
+}
+
+.faqIconCircle {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease,
+    background-color 0.3s ease, color 0.3s ease;
+}
+
+.faqRow:hover .faqIconCircle {
+  transform: scale(1.08);
+  border-color: rgba(255, 84, 0, 0.6);
+}
+
+/* ---------- Footer texture ---------- */
+
+.footerTexture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: radial-gradient(rgba(253, 248, 245, 0.85) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 55%, #000 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%, #000 100%);
+}
+
+.footerOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(180deg, rgba(247, 98, 4, 0) 0%, rgba(196, 60, 0, 0.55) 100%);
+}
+
+/* ---------- Section head (eyebrow absolute top-left like reference) ---------- */
+
+.sectionHead {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 clamp(1rem, 1.4vw, 1.4rem);
+}
+
+.sectionEyebrowCorner {
+  position: absolute;
+  top: 0.25rem;
+  left: clamp(1rem, 1.6vw, 1.6rem);
+  color: #000000;
+}
+
+@media (max-width: 767px) {
+  .sectionEyebrowCorner {
+    position: static;
+  }
+
+  .sectionHead {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+/* ---------- Nav squiggle hover fill ---------- */
+
+.navPill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25em;
+  padding-left: 1.25em;
+  padding-right: 1.125em;
+  border-radius: 100px;
+  background-color: #fdf8f5;
+  color: #000000;
+  font-family: 'Neuemontreal', Arial, sans-serif;
+  font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+  font-weight: 500;
+  transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
+}
+
+.navPill:hover {
+  background-color: #000000;
+  color: #f9e2e1;
+  transform: translateY(-1px);
+}
+
+.navPillActive {
+  background-color: #000000;
+  color: #f9e2e1;
+}
+
+/* ---------- Service icon chip ---------- */
+
+.svcRow {
+  position: relative;
+  width: 100%;
+}
+
+.svcIconChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(48px, 6.4vw, 104px);
+  height: clamp(48px, 6.4vw, 104px);
+  border-radius: 32%;
+  background-color: #fdf8f5;
+  border: 1px solid rgba(255, 84, 0, 0.6);
+  color: #ff5400;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.svcIconChip > svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svcRow:hover .svcIconChip {
+  background-color: #ff5400;
+  color: #fdf8f5;
+}
+
+.svcRow:hover .svcIconChip > svg {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.svcBubble {
+  display: inline-block;
+  max-width: 18em;
+  padding: 0.75em 1.25em;
+  border: 1px solid #ff5400;
+  border-radius: 100px;
+  background-color: #fdf8f5;
+  color: #333333;
+  font-family: 'Neuemontreal', Arial, sans-serif;
+  font-size: clamp(0.7rem, 0.95vw, 0.9rem);
+  font-weight: 500;
+  line-height: 1.25;
+  transform: rotate(-5deg);
+  box-shadow: 0 6px 18px rgba(255, 84, 0, 0.1);
+}
+
+/* ---------- Initials avatar chip ---------- */
+
+.initialsChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(64px, 7.5vw, 120px);
+  height: clamp(64px, 7.5vw, 120px);
+  border-radius: 50%;
+  background-color: #f9e2e1;
+  border: 1px solid rgba(255, 84, 0, 0.5);
+  color: #ff5400;
+  font-family: 'Mdnichrometest Dark', 'Mdnichrometest', Impact, sans-serif;
+  font-size: clamp(1.2rem, 2.2vw, 2rem);
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* ---------- Logo chip (projects) ---------- */
+
+.logoChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(44px, 4.6vw, 76px);
+  height: clamp(44px, 4.6vw, 76px);
+  border-radius: 50%;
+  background-color: #f9e2e1;
+  border: 1px solid rgba(255, 84, 0, 0.45);
+  color: #ff5400;
+  font-family: 'Mdnichrometest Dark', 'Mdnichrometest', Impact, sans-serif;
+  font-size: clamp(0.9rem, 1.4vw, 1.35rem);
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projectCard:hover .logoChip {
+  transform: rotate(-10deg) scale(1.06);
+}
+
+/* ---------- Orange round arrow button ---------- */
+
+.arrowCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(42px, 3.6em, 60px);
+  height: clamp(42px, 3.6em, 60px);
+  border-radius: 50%;
+  background-color: #ff5400;
+  color: #fdf8f5;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.projectCard:hover .arrowCircle {
+  transform: scale(1.08);
+  background-color: #000000;
+}
+
+/* ---------- Thin rule rows (process / faq) ---------- */
+
+.ruleRow {
+  border-top: 1px solid rgba(51, 51, 51, 0.22);
+  transition: border-color 0.3s ease;
+}
+
+.ruleRow:hover {
+  border-color: rgba(255, 84, 0, 0.65);
+}
+
+/* ---------- Decorative squiggles ---------- */
+
+.squiggle path {
+  stroke: #ff5400;
+  /* The reference draws these loops at roughly 16px on screen — thinner than
+     a 26px stroke, which used to swallow the headline. */
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* ---------- Process timeline rows ---------- */
+
+.processRow {
+  position: relative;
+}
+
+.processRule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(51, 51, 51, 0.22);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.processRow:hover .processRule {
+  background-color: rgba(255, 84, 0, 0.65);
+}
+
+.processTitleMask {
+  display: block;
+  overflow: hidden;
+}
+
+.processTitleLine {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.processNumber {
+  will-change: transform, opacity;
+}
+
+.processDesc {
+  will-change: transform, opacity;
+}
+
+/* ---------- Testimonials stack ---------- */
+
+.testimonialStage {
+  position: relative;
+  display: grid;
+  width: 100%;
+}
+
+.testimonialLayer {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.testimonialQuote {
+  will-change: transform, opacity;
+}
+
+.testimonialAttrib {
+  will-change: transform, opacity;
+}
+
+/* ---------- Final CTA heading (masked line reveal) ---------- */
+
+.ctaLineMask {
+  display: block;
+  overflow: hidden;
+}
+
+.ctaLine {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* ---------- Generic masked line reveal ---------- */
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform, opacity;
+}
+

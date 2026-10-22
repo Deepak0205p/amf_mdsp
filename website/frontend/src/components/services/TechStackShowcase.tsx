@@ -1,19 +1,17 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { 
+import gsap from 'gsap';
+import {
   Code2, 
   Cpu, 
   Database, 
   Globe, 
   Layers, 
-  Sparkles, 
   Terminal, 
-  Zap, 
   Box, 
   Atom,
-  Server,
   Cloud,
   Smartphone,
   Video,
@@ -22,9 +20,9 @@ import {
   BarChart3,
   Flame,
   Shield,
-  Palette,
   Workflow
 } from 'lucide-react';
+import { SectionHeading } from './SectionHeading';
 
 interface TechStackShowcaseProps {
   technologies: string[];
@@ -92,77 +90,162 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
+      staggerChildren: 0.05,
       delayChildren: 0.1,
     },
   },
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 16, scale: 0.95 },
+  hidden: { opacity: 0, y: 14 },
   visible: { 
     opacity: 1, 
     y: 0, 
-    scale: 1,
-    transition: { type: 'spring', damping: 20, stiffness: 120 }
+    transition: { type: 'spring', damping: 22, stiffness: 130 }
   },
 };
 
+/**
+ * The reference's "what we do" pill fill — the orange squiggle that draws
+ * itself behind a pill on hover (two26.studio `.do-cms--pill` / `.do-pill-fill`).
+ */
+const SQUIGGLE_PATH =
+  'M275.442 89.5C275.442 89.5 315.942 46.9995 298.942 28C263.713 -11.373 199.942 117 178.442 89.5C159.869 65.7436 223.442 40.9995 209.942 19C185.09 -21.5005 106.942 115 83.9422 89.5C64.5454 67.9953 122.442 36.4999 106.942 19C80.2505 -11.1362 41.4424 89.5 14.4422 64.5C-2.00465 49.2716 32.4422 10 32.4422 10';
+
 export const TechStackShowcase: React.FC<TechStackShowcaseProps> = ({ technologies }) => {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  /* Reference hover: the squiggle draws in (strokeDashoffset → 0) while the
+     stroke grows from 0 to 200 over 0.95s / power2.inOut. */
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    const cleanupFns: Array<() => void> = [];
+
+    const ctx = gsap.context(() => {
+      const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-tech-card]'));
+
+      cards.forEach((card) => {
+        const path = card.querySelector<SVGPathElement>('[data-tech-fill-path]');
+        if (!path) return;
+
+        const length = path.getTotalLength ? path.getTotalLength() : 1000;
+        path.style.strokeDasharray = `${length} ${length}`;
+        path.style.strokeDashoffset = `${length}`;
+        gsap.set(path, { strokeWidth: 0 });
+
+        const tl = gsap.timeline({ paused: true });
+        tl.to(
+          path,
+          {
+            strokeDashoffset: 0,
+            strokeWidth: 200,
+            duration: 0.95,
+            ease: 'power2.inOut',
+          },
+          0
+        );
+
+        const handleEnter = () => tl.timeScale(1).play();
+        const handleLeave = () => tl.timeScale(1.1).reverse();
+
+        card.addEventListener('mouseenter', handleEnter);
+        card.addEventListener('mouseleave', handleLeave);
+
+        cleanupFns.push(() => {
+          card.removeEventListener('mouseenter', handleEnter);
+          card.removeEventListener('mouseleave', handleLeave);
+          tl.kill();
+        });
+      });
+    }, root);
+
+    return () => {
+      cleanupFns.forEach((fn) => fn());
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <div className="space-y-6 pt-2">
-      {/* Section Header */}
-      <div className="border-b border-[#24262d] pb-4">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase">
-          Technologies & Infrastructure Stack
-        </h2>
-        <p className="text-xs sm:text-sm text-[#a1a1aa] mt-1 font-normal">
+    <div ref={rootRef} className="pt-2">
+      {/* Section Header — eyebrow + display heading + thin rule */}
+      <div className="border-b border-studio-charcoal/15 pb-6 mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <div>
+          <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-4">
+            Toolbox
+          </span>
+          <h2>
+            <SectionHeading
+              className="font-nichrome uppercase text-studio-charcoal leading-[0.92] tracking-[-0.02em] text-[clamp(1.8rem,3.8vw,3rem)]"
+              lineClassName="text-studio-charcoal"
+            >
+              Technologies &amp; Infrastructure Stack
+            </SectionHeading>
+          </h2>
+        </div>
+        <p className="font-montreal text-xs sm:text-sm text-studio-charcoal/70 leading-relaxed max-w-xs">
           Battle-tested engineering tooling, frameworks, and cloud infrastructure powering this capability.
         </p>
       </div>
 
-      {/* Modern Bento-style Animated Tech Cards Grid */}
-      <motion.div
+      {/* Rounded pill-tag cards grid */}
+      <motion.ul
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-50px' }}
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"
+        viewport={{ once: true, margin: '-60px' }}
+        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 list-none m-0 p-0"
       >
         {technologies.map((tech) => {
           const meta = getTechMeta(tech);
           const Icon = meta.icon;
 
           return (
-            <motion.div
+            <motion.li
               key={tech}
               variants={cardVariants}
-              whileHover={{ 
-                y: -3, 
-                scale: 1.02,
-                transition: { type: 'spring', stiffness: 400, damping: 17 } 
-              }}
-              className="group relative overflow-hidden rounded-2xl bg-[#141519] border border-[#24262d] p-3.5 flex items-center gap-3 transition-colors duration-300 hover:border-white/30 cursor-default"
+              whileHover={{ y: -3, transition: { type: 'spring', stiffness: 400, damping: 17 } }}
+              data-tech-card
+              className="group relative flex items-center gap-3 rounded-2xl overflow-hidden border border-studio-charcoal/12 bg-studio-pill px-4 py-3.5 transition-colors duration-300 hover:border-studio-orange"
             >
-              {/* Subtle top specular border highlight */}
-              <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
+              {/* Reference squiggle fill — draws in on hover */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
+              >
+                <svg
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 314 104"
+                  preserveAspectRatio="none"
+                  fill="none"
+                >
+                  <path
+                    data-tech-fill-path
+                    d={SQUIGGLE_PATH}
+                    stroke="#FF5400"
+                    strokeWidth="200"
+                    strokeLinecap="round"
+                    /* Hidden until GSAP measures the real path length. */
+                    style={{ strokeWidth: 0, strokeDasharray: 2000, strokeDashoffset: 2000 }}
+                  />
+                </svg>
+              </span>
 
-              {/* Hover gradient glow */}
-              <div className="absolute -right-6 -top-6 w-20 h-20 bg-white/[0.03] group-hover:bg-white/[0.08] rounded-full blur-xl pointer-events-none transition-all duration-300" />
-
-              {/* Icon on left */}
-              <div className="w-9 h-9 shrink-0 rounded-lg bg-white/[0.04] border border-[#24262d] flex items-center justify-center text-white/70 group-hover:text-white group-hover:border-white/20 transition-all duration-300 relative z-10">
+              <span className="relative z-10 w-9 h-9 shrink-0 rounded-full bg-studio-cream border border-studio-orange/40 text-studio-orange flex items-center justify-center transition-colors duration-300 group-hover:bg-studio-orange group-hover:text-studio-cream group-hover:border-studio-orange">
                 <Icon className="w-4 h-4" />
-              </div>
-
-              {/* Tech Name beside the icon */}
-              <p className="text-sm font-semibold text-white tracking-tight group-hover:text-white relative z-10 leading-tight">
+              </span>
+              <p className="relative z-10 font-montreal text-sm font-medium text-studio-charcoal tracking-tight leading-tight m-0 transition-colors duration-300 group-hover:text-studio-cream">
                 {tech}
               </p>
-            </motion.div>
+            </motion.li>
           );
         })}
-      </motion.div>
+      </motion.ul>
     </div>
   );
 };

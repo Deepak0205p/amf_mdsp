@@ -1,0 +1,302 @@
+/* ------------------------------------------------------------------
+   Contact / Start-Project shared styles
+   Mirrors the reference studio's contact overlay design language:
+   staggered display lines, ribbon decor, pill controls.
+------------------------------------------------------------------- */
+
+/* Staggered horizontal offsets for multi-line display headlines.
+   The lines step to the right as they stack — the reference's
+   "want to / start / a new / project?" diagonal. The values are clamped so a
+   long word can never be pushed past the container edge. */
+.offsetLeft {
+  transform: translateX(clamp(0.75rem, 2.2vw, 0.34em));
+}
+
+.offsetRight {
+  transform: translateX(clamp(1.5rem, 4.4vw, 0.68em));
+}
+
+/* Decorative ribbon graphic — gentle float, bottom-anchored feel */
+.decor {
+  animation: decorFloat 7s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* The wrapper pops in with GSAP (hidden until then). */
+.decorWrap {
+  opacity: 0;
+}
+
+@keyframes decorFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-1.2deg);
+  }
+}
+
+/* Range sliders (custom budget / timeline) */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 100px;
+  background: rgba(51, 51, 51, 0.15);
+  outline: none;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ff5400;
+  border: 3px solid #fdf8f5;
+  box-shadow: 0 2px 8px rgba(255, 84, 0, 0.35);
+  cursor: pointer;
+}
+
+.range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ff5400;
+  border: 3px solid #fdf8f5;
+  box-shadow: 0 2px 8px rgba(255, 84, 0, 0.35);
+  cursor: pointer;
+}
+
+.range:focus-visible {
+  outline: 2px solid #ff5400;
+  outline-offset: 4px;
+}
+
+/* Small helper text under form fields */
+.formHint {
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================================
+   REFERENCE REVEAL PRIMITIVES
+   The reference splits its headings into lines / characters and lifts them
+   in from behind a mask. These classes carry the initial (hidden) state so
+   nothing flashes before GSAP takes over — the reduced-motion block at the
+   bottom of this file keeps every word fully visible.
+   ========================================================================= */
+
+.revealMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.revealMaskInline {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.revealLine {
+  display: inline-block;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+/* Kinetic heading characters (reference `.contact-heading-char`). */
+.contactChar {
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+/* Kinetic email characters (reference `.contact-email-char`). */
+.emailChar {
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+/* Reference pill pop (opacity 0, scale 0.4, y 20). */
+.revealPill {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ------------------------------------------------------------ OVERLAY WIPE --
+   The reference contact overlay OPENS with a giant orange stroke sweeping
+   across the screen (`.contact-transition`, stroke-width 1600) and CLOSES by
+   retracting it. The contact page uses that same serpentine stroke as its
+   reveal: the orange curtain is on screen first and pulls away. */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+.wipeSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Social / elsewhere links row — hidden until GSAP slides it in. */
+.socialNav {
+  opacity: 0;
+}
+
+/* Studio meta blocks — hidden until GSAP slides them in. */
+.metaBlock {
+  opacity: 0;
+}
+
+/* The studio-meta arrow circle: visible on small screens, hidden until
+   hover on desktop (the same resting state GSAP animates from). */
+.metaArrow {
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 640px) {
+  .metaArrow {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------- CONTACT ROW -
+   Hover treatment: the value shifts, the orange arrow circle scales in and
+   the row's rule darkens while an orange rule draws across it. */
+.rowRoot {
+  position: relative;
+  /* Hidden until GSAP slides the row in (see the reduced-motion block). */
+  opacity: 0;
+}
+
+.rowUnderline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: #ff5400;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.rowValue {
+  transition: color 0.3s ease;
+  will-change: transform;
+}
+
+.rowArrow {
+  /* Visible on small screens, hidden until hover on desktop — the same
+     resting state GSAP animates from. */
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 640px) {
+  .rowArrow {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- FORM -----
+   Focus treatment: the label lifts and an orange ring draws across the
+   field. */
+.fieldRoot {
+  position: relative;
+}
+
+.fieldRule {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ff5400;
+  border-radius: 999px;
+  opacity: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* The message box is a rounded rectangle, not a pill. */
+.fieldRuleArea {
+  border-radius: 1.5rem;
+}
+
+.fieldLabel {
+  transition: color 0.3s ease;
+  will-change: transform;
+}
+
+/* Magnetic submit button (reference `.cta-btn`): orange fill wipe, looping
+   arrow bounce, magnetic follow + elastic return. */
+.ctaFill {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -1.375rem;
+  border-radius: 999px;
+  background-color: #ff5400;
+  transform-origin: center center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ctaLabel {
+  position: relative;
+  z-index: 10;
+}
+
+.ctaArrow {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background-color: #ff5400;
+  color: #fdf8f5;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor {
+    animation: none;
+  }
+
+  .revealLine,
+  .contactChar,
+  .emailChar,
+  .revealPill,
+  .rowRoot,
+  .socialNav,
+  .metaBlock,
+  .decorWrap {
+    opacity: 1;
+  }
+
+  .wipe {
+    display: none;
+  }
+}
+

@@ -1,178 +1,217 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Button } from '@/components/ui/Button';
-import { Menu, X, ArrowUpRight, User } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import gsap from 'gsap';
 import { useAuth } from '@/context/AuthContext';
+import { MagneticCta } from '@/components/ui/MagneticCta';
+import { StrokeNavLink } from '@/components/ui/StrokeNavLink';
+import styles from '@/components/home/home.module.css';
+
+const NAV_LINKS = [
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+  { href: '/process', label: 'Process' },
+  { href: '/contact', label: 'Contact' },
+];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const { user } = useAuth();
+  const drawerListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 15);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close the drawer whenever the route changes
   useEffect(() => {
-    setMobileMenuOpen(false);
-    if (typeof document !== 'undefined') {
-      document.title = 'Amber Flow';
-    }
+    setMenuOpen(false);
   }, [pathname]);
 
-  const navLinks = [
-    { name: 'HOME', href: '/' },
-    { name: 'SERVICES', href: '/services' },
-    { name: 'ABOUT', href: '/about' },
-    { name: 'PROCESS', href: '/process' },
-  ];
+  // Lock body scroll while the mobile drawer is open
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [menuOpen]);
+
+  // Kinetic hover for the mobile drawer links (slide + colour, reference feel)
+  useEffect(() => {
+    const container = drawerListRef.current;
+    if (!container) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const links = Array.from(container.querySelectorAll<HTMLElement>('[data-drawer-link]'));
+    const cleanups: Array<() => void> = [];
+
+    links.forEach((link) => {
+      const handleEnter = () => {
+        gsap.to(link, {
+          x: 12,
+          duration: 0.4,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        });
+      };
+      const handleLeave = () => {
+        gsap.to(link, {
+          x: 0,
+          duration: 0.7,
+          ease: 'elastic.out(1, 0.35)',
+          overwrite: 'auto',
+        });
+      };
+
+      link.addEventListener('mouseenter', handleEnter);
+      link.addEventListener('mouseleave', handleLeave);
+      cleanups.push(() => {
+        link.removeEventListener('mouseenter', handleEnter);
+        link.removeEventListener('mouseleave', handleLeave);
+        gsap.killTweensOf(link);
+      });
+    });
+
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#08090b]/85 backdrop-blur-md specular-border-b'
-          : 'bg-transparent border-b border-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        scrolled || menuOpen
+          ? 'bg-[#F8EEE8]/90 backdrop-blur-md border-b border-[#333333]/10'
+          : 'bg-transparent'
       }`}
     >
-      <div className="max-w-[1400px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between">
-        {/* Brand Logo */}
-        <div className="flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-2 group focus:outline-none">
-            <span className="text-sm font-bold tracking-[0.2em] uppercase text-[#fafafa] group-hover:text-[#a1a1aa] transition-colors">
-              AMBER FLOW
-            </span>
-          </Link>
-        </div>
-
-        {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => {
-            const isActive =
-              pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
-
-            return (
-              <Link
-                key={link.name}
+      <nav
+        aria-label="Main"
+        className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-4 py-4 sm:px-6 sm:py-5 lg:px-8"
+      >
+        {/* Left: pill links (desktop) / hamburger (mobile) */}
+        <div className="flex items-center gap-2 lg:min-w-[17.25em]">
+          <div className="hidden items-center gap-2 md:flex">
+            {NAV_LINKS.map((link) => (
+              <StrokeNavLink
+                key={link.href}
                 href={link.href}
-                className={`text-[11px] font-mono uppercase tracking-[0.15em] transition-colors ${
-                  isActive ? 'text-[#fafafa] font-bold' : 'text-[#a1a1aa] hover:text-[#fafafa]'
-                }`}
+                active={pathname === link.href}
+                aria-current={pathname === link.href ? 'page' : undefined}
               >
-                {link.name}
-              </Link>
-            );
-          })}
-        </nav>
+                {link.label}
+              </StrokeNavLink>
+            ))}
+          </div>
 
-        {/* Desktop Action CTA */}
-        <div className="hidden lg:flex items-center gap-4">
-          {user ? (
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-2 py-1.5 px-3 rounded-md bg-[#141519] border border-[#24262d] hover:border-white/40 text-[11px] font-mono uppercase tracking-[0.15em] text-[#fafafa] transition-all"
-            >
-              <User className="w-3.5 h-3.5 text-emerald-400" />
-              <span>{user.name.split(' ')[0]}</span>
-            </Link>
-          ) : (
-            <Link
-              href="/login"
-              className="text-[11px] font-mono uppercase tracking-[0.15em] text-[#a1a1aa] hover:text-[#fafafa] transition-colors px-2 py-1"
-            >
-              SIGN IN
-            </Link>
-          )}
-
-          <Button href="/start-project" variant="primary" size="sm">
-            START A PROJECT →
-          </Button>
-        </div>
-
-        {/* Mobile Menu Toggle Button */}
-        <div className="flex lg:hidden items-center">
+          {/* Mobile: reference-style bordered toggle */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-[#fafafa] focus:outline-none"
-            aria-label="Toggle Navigation"
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-[6px] border-2 border-[#FF5400] bg-[#F9E2E1] text-[#FF5400] transition-colors hover:bg-[#FF5400] hover:text-[#F9E2E1] md:hidden"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
+
+        {/* Center: wordmark */}
+        <Link
+          href="/"
+          aria-label="Amber Flow — home"
+          className="absolute left-1/2 -translate-x-1/2"
+        >
+          <span className="font-nichrome text-lg uppercase tracking-normal text-[#FF5400] sm:text-2xl lg:text-[1.75rem]">
+            Amber&nbsp;Flow
+          </span>
+        </Link>
+
+        {/* Right: availability + CTA pill */}
+        <div className="hidden items-center gap-6 md:flex lg:min-w-[17.25em] lg:justify-end">
+          <p className="hidden max-w-[7.5em] text-[0.8rem] font-medium leading-[1.2] text-[#333333] lg:block">
+            Monday–Friday
+            <br />
+            10:00 – 17:00 IST
+          </p>
+          {user ? (
+            <StrokeNavLink
+              href="/dashboard"
+              active={pathname === '/dashboard'}
+              aria-current={pathname === '/dashboard' ? 'page' : undefined}
+            >
+              Dashboard
+            </StrokeNavLink>
+          ) : (
+            <MagneticCta href="/contact" label="Let's Talk" />
+          )}
+        </div>
+
+        {/* Mobile right: compact CTA when logged out */}
+        <div className="md:hidden">
+          {!user && <MagneticCta href="/contact" label="Let's Talk" />}
+          {user && (
+            <Link href="/dashboard" className={styles.navPill}>
+              Dashboard
+            </Link>
+          )}
+        </div>
+      </nav>
+
+      {/* Mobile drawer */}
+      <div
+        className={`overflow-hidden border-t border-[#333333]/10 bg-[#F8EEE8] transition-[max-height,opacity] duration-[400ms] ease-out md:hidden ${
+          menuOpen ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0'
+        }`}
+        aria-hidden={!menuOpen}
+      >
+        <div ref={drawerListRef} className="flex flex-col gap-1 px-6 py-6">
+          {NAV_LINKS.map((link, i) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              data-drawer-link=""
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={() => setMenuOpen(false)}
+              className={`font-nichrome text-3xl uppercase leading-none tracking-normal text-[#333333] transition-colors hover:text-[#FF5400] motion-reduce:transition-none ${
+                pathname === link.href ? 'text-[#FF5400]' : ''
+              }`}
+              style={{
+                transitionDelay: menuOpen ? `${80 + i * 55}ms` : '0ms',
+              }}
+            >
+              {link.label}
+            </Link>
+          ))}
+          {user && (
+            <Link
+              href="/dashboard"
+              data-drawer-link=""
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={() => setMenuOpen(false)}
+              className="font-nichrome text-3xl uppercase leading-none tracking-normal text-[#333333] transition-colors hover:text-[#FF5400] motion-reduce:transition-none"
+            >
+              Dashboard
+            </Link>
+          )}
+          <div className="mt-4">
+            <MagneticCta href="/contact" label="Let's Talk" />
+          </div>
+          <p className="pt-5 text-xs font-medium uppercase tracking-wider text-[#333333]/60">
+            Monday–Friday 10:00 – 17:00 IST
+          </p>
+        </div>
       </div>
-
-      {/* Full-Screen Mobile Navigation Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="fixed inset-0 top-16 z-[999] lg:hidden bg-[#09090b] flex flex-col justify-between p-6 sm:p-10 border-t border-[#27272a]"
-          >
-            <div className="space-y-4 pt-4">
-              {navLinks.map((link, idx) => {
-                const isActive = pathname === link.href;
-                return (
-                  <motion.div
-                    key={link.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05, duration: 0.25 }}
-                    className="border-b border-[#27272a] pb-4"
-                  >
-                    <Link
-                      href={link.href}
-                      className={`text-3xl font-bold uppercase tracking-tight flex items-center justify-between ${
-                        isActive ? 'text-[#fafafa]' : 'text-[#a1a1aa] hover:text-[#fafafa]'
-                      }`}
-                    >
-                      <span>{link.name}</span>
-                      <ArrowUpRight className="w-6 h-6 text-[#a1a1aa]" />
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            <div className="pt-6 border-t border-[#27272a] space-y-3">
-              {user ? (
-                <Link
-                  href="/dashboard"
-                  className="w-full py-3 px-4 rounded-lg bg-[#141519] border border-[#24262d] text-white flex items-center justify-between text-sm font-mono uppercase tracking-wider"
-                >
-                  <span className="flex items-center gap-2">
-                    <User className="w-4 h-4 text-emerald-400" />
-                    {user.name}
-                  </span>
-                  <span className="text-xs text-[#a1a1aa]">Dashboard →</span>
-                </Link>
-              ) : (
-                <Link
-                  href="/login"
-                  className="w-full py-3 px-4 rounded-lg bg-[#141519] border border-[#24262d] text-white flex items-center justify-center text-sm font-mono uppercase tracking-wider"
-                >
-                  SIGN IN TO PORTAL
-                </Link>
-              )}
-
-              <Button href="/start-project" variant="primary" size="lg" className="w-full justify-center">
-                START A PROJECT →
-              </Button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

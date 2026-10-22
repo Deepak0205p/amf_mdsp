@@ -1,0 +1,81 @@
+/* ============================================================
+   Stroke nav link — reference (two26.studio) `.navbar-link-btn`.
+
+   The pill keeps the site look (#FDF8F5 background, #333333
+   text, 8px/24px padding, 100px radius, 14px font) while the
+   reference's squiggle stroke is drawn behind the label on hover.
+
+   Reference values:
+     .navbar-link-btn  padding 8px 24px, radius 100px
+     .navlink-text     z-index 1 (above the stroke)
+     .stroke-fill      z-index 0, absolute inset 0
+     .stroke-fill-code color brand-primary (#FF5400)
+   ============================================================ */
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  border-radius: 100px;
+  background-color: #fdf8f5;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.1;
+  overflow: hidden;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.link:hover {
+  background-color: #000000;
+  color: #f9e2e1;
+}
+
+.link:focus-visible {
+  outline: 2px solid #ff5400;
+  outline-offset: 3px;
+}
+
+.linkActive,
+.linkActive:hover {
+  background-color: #000000;
+  color: #f9e2e1;
+}
+
+/* Squiggle layer — behind the label, never intercepts the pointer. */
+.stroke {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  color: #ff5400;
+  pointer-events: none;
+}
+
+.stroke svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

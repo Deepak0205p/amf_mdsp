@@ -12,11 +12,13 @@ export interface PendingOtpRecord {
   purpose?: 'signup' | 'password_reset';
 }
 
-const DATA_DIR = path.resolve(process.cwd(), process.env.DATA_DIR || '.data');
+// The data directory is a runtime location (env override), so it must not be
+// statically traced — see the turbopackIgnore comments below.
+const DATA_DIR = path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.DATA_DIR || '.data');
 const OTP_FILE = path.join(DATA_DIR, 'pending_otps.json');
 
 function ensureOtpFile() {
-  if (!fs.existsSync(DATA_DIR)) {
+  if (!fs.existsSync(/*turbopackIgnore: true*/ DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
   if (!fs.existsSync(OTP_FILE)) {

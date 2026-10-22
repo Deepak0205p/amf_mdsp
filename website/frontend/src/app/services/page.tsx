@@ -1,167 +1,297 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { servicesData, ServiceCategory } from '@/data/services';
-import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
-import { Button } from '@/components/ui/Button';
+import { ArrowUpRight, Layers, Shapes, ListChecks } from 'lucide-react';
+import { ServicesPath } from '@/components/services/ServicesPath';
+import { ServiceFAQ } from '@/components/services/ServiceFAQ';
+import { SectionHeading } from '@/components/services/SectionHeading';
 import { FinalCTA } from '@/components/home/FinalCTA';
-import {
-  Layers,
-  Cpu,
-  Palette,
-  ArrowRight,
-  CheckCircle2,
-  Terminal,
-  Zap,
-  ShieldCheck,
-  Sparkles,
-  LucideIcon,
-  ArrowUpRight,
-} from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Footer } from '@/components/layout/Footer';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const categories: {
   id: ServiceCategory | 'ALL';
   label: string;
-  icon: LucideIcon;
 }[] = [
-  { id: 'ALL', label: 'All Capabilities', icon: Layers },
-  { id: 'BUILD', label: 'Engineering & Apps', icon: Layers },
-  { id: 'AI', label: 'AI & Autonomous Agents', icon: Cpu },
-  { id: 'CREATE', label: 'Design & Visual Systems', icon: Palette },
+  { id: 'ALL', label: 'All Capabilities' },
+  { id: 'BUILD', label: 'Engineering & Apps' },
+  { id: 'AI', label: 'AI & Autonomous Agents' },
+  { id: 'CREATE', label: 'Design & Visual Systems' },
+];
+
+/* The five stages every capability in @/data/services.ts follows, in order. */
+const roadmapStages: { num: string; label: string }[] = [
+  { num: '01', label: 'Discover' },
+  { num: '02', label: 'Blueprint' },
+  { num: '03', label: 'Build' },
+  { num: '04', label: 'Test & Refine' },
+  { num: '05', label: 'Launch & Handover' },
 ];
 
 export default function ServicesOverviewPage() {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'ALL'>('ALL');
+  const filterRef = useRef<HTMLDivElement>(null);
 
-  const filteredServices =
-    activeCategory === 'ALL'
-      ? servicesData
-      : servicesData.filter((s) => s.category === activeCategory);
+  const filteredServices = useMemo(
+    () =>
+      activeCategory === 'ALL'
+        ? servicesData
+        : servicesData.filter((s) => s.category === activeCategory),
+    [activeCategory],
+  );
+
+  /* Unique technologies across every service — used for the full-bleed marquee */
+  const techMarquee = useMemo(
+    () => Array.from(new Set(servicesData.flatMap((s) => s.technologies))).slice(0, 22),
+    [],
+  );
+
+  /* One representative question per capability, linking to the full service FAQ */
+  const faqItems = useMemo(
+    () =>
+      servicesData
+        .filter((s) => s.faqs && s.faqs.length > 0)
+        .map((s) => ({
+          question: s.faqs[0].question,
+          answer: s.faqs[0].answer,
+          href: `/services/${s.slug}`,
+        })),
+    [],
+  );
+
+  const disciplineCount = useMemo(() => new Set(servicesData.map((s) => s.category)).size, []);
+  const stepsPerService = servicesData[0]?.processSteps.length ?? 5;
+
+  const stats = [
+    { icon: Layers, value: String(servicesData.length).padStart(2, '0'), label: 'Capabilities' },
+    { icon: Shapes, value: String(disciplineCount).padStart(2, '0'), label: 'Disciplines' },
+    { icon: ListChecks, value: String(stepsPerService).padStart(2, '0'), label: 'Steps Per Project' },
+  ];
+
+  /* Filter pills pop in like the reference's black hero tags
+     (opacity 0 → 1, scale 0.4 → 1, y 20 → 0, 0.55s, stagger 0.1,
+     back.out(2.5)). */
+  useEffect(() => {
+    const filter = filterRef.current;
+    if (!filter) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      const pills = Array.from(filter.querySelectorAll<HTMLElement>('[data-filter-pill]'));
+      if (!pills.length) return;
+
+      gsap.set(pills, {
+        opacity: 0,
+        scale: 0.4,
+        y: 20,
+        transformOrigin: 'center center',
+      });
+
+      gsap.to(pills, {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'back.out(2.5)',
+        scrollTrigger: {
+          trigger: filter,
+          start: 'top 92%',
+          toggleActions: 'play none none none',
+          invalidateOnRefresh: true,
+        },
+      });
+    }, filter);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div className="pt-20 pb-10 relative bg-[#08090b]  overflow-hidden min-h-screen">
-      {/* Blueprint Grid Overlay */}
-      
+    <div className="bg-studio-cream min-h-screen text-studio-charcoal">
+      <div className=" services-content\>
+        {/* ============ HERO — tiny eyebrow + huge display headline + intro ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-32 sm:pt-44 pb-14 sm:pb-20 border-b border-studio-charcoal/15">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+            <span className="two26-pill-tag">Our Capabilities</span>
+            <span className="font-montreal text-xs uppercase tracking-[0.2em] text-studio-charcoal/60">
+              No Funny Business • Pure Craft
+            </span>
+          </div>
 
-      {/* Ambient Spotlight */}
-      
+          <h1 className="mb-8">
+            <SectionHeading
+              className="block display-hero text-studio-orange select-none"
+              lineClassName="text-studio-orange"
+            >
+              Everything
+            </SectionHeading>
+            <SectionHeading
+              className="block display-hero select-none"
+              lineClassName="text-studio-charcoal"
+              ghost
+              ghostClassName="text-studio-orange"
+            >
+              We Do
+            </SectionHeading>
+          </h1>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
-        {/* Main Hero Header */}
-        <div className="text-center max-w-4xl mx-auto space-y-6">
-          <ScrollReveal>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.05] text-foreground uppercase">
-              Engineered for <br />
-              <span className="text-white underline decoration-white/30 underline-offset-8">
-                Ambitious Businesses
-              </span>
-            </h1>
+          <p className="max-w-2xl font-montreal text-base sm:text-lg text-studio-charcoal/85 leading-relaxed">
+            End-to-end digital capabilities across high-speed web engineering, cross-platform mobile apps, AI workflow
+            automations, and modern design systems—delivering reliable tech infrastructure with world-class execution.
+          </p>
 
-            <p className="mt-6 text-base sm:text-xl text-paper-400 max-w-2xl mx-auto leading-relaxed">
-              End-to-end digital capabilities across high-speed web engineering, cross-platform mobile apps, AI workflow automations, and modern design systems—delivering reliable tech infrastructure with world-class execution.
-            </p>
-          </ScrollReveal>
-
-          {/* Interactive Category Filter Pills */}
-          <ScrollReveal delay={0.15}>
-            <div className="flex flex-wrap justify-center gap-3 pt-4">
-              {categories.map((cat) => {
-                const Icon = cat.icon;
-                const isActive = activeCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setActiveCategory(cat.id)}
-                    className="relative flex items-center gap-2 px-5 py-2.5 text-xs sm:text-[13px] font-semibold transition-all duration-300 overflow-hidden rounded-none"
-                    style={{
-                      background: isActive ? '#141519' : 'rgba(255,255,255,0.03)',
-                      border: isActive ? '1px solid rgba(255,255,255,0.4)' : '1px solid rgba(255,255,255,0.08)',
-                      color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.5)',
-                    }}
-                  >
-                    <Icon className="w-4 h-4 text-white" />
-                    <span>{cat.label}</span>
-                    {isActive && (
-                      <motion.span
-                        layoutId="services-cat-indicator"
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-white"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </ScrollReveal>
-        </div>
-
-        {/* Services Cards Grid */}
-        <AnimatePresence mode="popLayout">
-          <motion.div
-            key={activeCategory}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.3 }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-7"
+          {/* Category filter pills — black pill tags from the reference system */}
+          <div
+            ref={filterRef}
+            className="flex flex-wrap gap-3 mt-12 pt-8 border-t border-studio-charcoal/12"
+            role="group"
+            aria-label="Filter services by discipline"
           >
-            {filteredServices.map((service) => {
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat.id;
               return (
-                <motion.div
-                  key={service.slug}
-                  whileHover={{ y: -4 }}
-                  transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                  className="group spotlight-card specular-border-t relative flex flex-col justify-between p-6 sm:p-7 bg-[#141519] border border-[#24262d] transition-all duration-300  overflow-hidden"
-                  data-cursor="SERVICE"
+                <button
+                  key={cat.id}
+                  data-filter-pill
+                  onClick={() => setActiveCategory(cat.id)}
+                  aria-pressed={isActive}
+                  className={`px-5 py-2 rounded-full font-montreal text-xs uppercase tracking-[0.15em] font-medium transition-all duration-300 ${
+                    isActive
+                      ? 'bg-black text-studio-pink shadow-[0_4px_12px_rgba(0,0,0,0.08)]'
+                      : 'bg-studio-pill text-studio-charcoal border border-studio-charcoal/25 hover:border-studio-charcoal'
+                  }`}
                 >
-                  <div className="space-y-4">
-                    {/* Title & Overview */}
-                    <div className="space-y-3.5">
-                      <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight group-hover:text-white transition-colors uppercase">
-                        {service.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed font-normal">
-                        {service.overview}
-                      </p>
-                    </div>
-
-                    {/* Deliverables Checklist */}
-                    <div className="space-y-2 pt-1">
-                      <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-white">
-                        EXPERTISE:
-                      </h4>
-                      <div className="space-y-2">
-                        {service.whatWeOffer.slice(0, 3).map((item, i) => (
-                          <div key={i} className="flex items-start gap-2.5 text-xs text-foreground/80">
-                            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
-                            <span className="leading-snug">
-                              <strong className="text-white font-semibold">{item.title}:</strong> {item.description}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card Footer: CTA without top divider and with tighter spacing */}
-                  <div className="pt-5 flex items-center justify-start">
-                    <Button href={`/services/${service.slug}`} variant="primary" size="sm">
-                      Explore Capability <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
-                    </Button>
-                  </div>
-                </motion.div>
+                  {cat.label}
+                </button>
               );
             })}
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        </section>
 
-        {/* Global Conversion Anchor */}
-        <div className="pt-12">
-          <FinalCTA />
+        {/* ============ SERVICES — winding orange path with display entries ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-20 sm:pt-28" aria-label="All services">
+          <div className="text-center mb-14 sm:mb-20">
+            <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-5">
+              Our Services
+            </span>
+            <h2>
+              <SectionHeading
+                className="font-nichrome uppercase text-studio-charcoal leading-[0.9] tracking-[-0.02em] text-[clamp(2.6rem,6vw,5rem)]"
+                lineClassName="text-studio-charcoal"
+              >
+                The Full Lineup
+              </SectionHeading>
+            </h2>
+          </div>
+
+          {/* key remounts the path when filters change so the scroll animation re-measures */}
+          <ServicesPath key={activeCategory} services={filteredServices} />
+        </section>
+
+        {/* ============ FULL-BLEED TECH MARQUEE ============ */}
+        <section className="mt-24 sm:mt-32 border-y border-studio-charcoal/15 bg-studio-pink/40 py-5 overflow-hidden" aria-label="Technologies we work with">
+          <div className="flex whitespace-nowrap animate-marquee motion-reduce:animate-none">
+            {[0, 1].map((half) => (
+              <div key={half} className="flex shrink-0 items-center" aria-hidden={half === 1}>
+                {techMarquee.map((tech) => (
+                  <span
+                    key={`${half}-${tech}`}
+                    className="font-nichrome uppercase text-xl sm:text-2xl text-studio-charcoal px-6 flex items-center gap-6"
+                  >
+                    <span>{tech}</span>
+                    <span className="text-studio-orange" aria-hidden="true">
+                      •
+                    </span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ============ PROCESS TEASER + STATS ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-5">
+                How We Work
+              </span>
+              <h2 className="font-nichrome uppercase text-studio-charcoal leading-[0.9] tracking-[-0.02em] text-[clamp(2.2rem,4.6vw,3.8rem)] mb-6">
+                From Brief<br />To Launch
+              </h2>
+              <p className="font-montreal text-sm sm:text-base text-studio-charcoal/80 leading-relaxed max-w-md mb-8">
+                Every capability follows the same clear roadmap, so you always know what is happening next — and what
+                comes after it.
+              </p>
+              <Link href="/process" className="group inline-flex items-center gap-4">
+                <span className="w-12 h-12 rounded-full bg-studio-orange text-studio-cream flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                  <ArrowUpRight className="w-5 h-5" />
+                </span>
+                <span className="font-montreal text-xs uppercase tracking-[0.16em] font-medium">
+                  Explore Our Process
+                </span>
+              </Link>
+            </div>
+
+            <div className="lg:col-span-7">
+              {/* Roadmap stages — thin rules + orange numerals */}
+              <ol className="list-none m-0 p-0 border-b border-studio-charcoal/15">
+                {roadmapStages.map((stage) => (
+                  <li
+                    key={stage.num}
+                    className="border-t border-studio-charcoal/15 py-5 flex items-baseline gap-6 sm:gap-10"
+                  >
+                    <span className="font-nichrome text-studio-orange text-2xl sm:text-3xl w-14 shrink-0">
+                      {stage.num}
+                    </span>
+                    <span className="font-nichrome uppercase text-studio-charcoal text-xl sm:text-2xl tracking-[-0.01em]">
+                      {stage.label}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              {/* Stats strip — derived from the services data */}
+              <div className="grid grid-cols-3 gap-4 mt-10">
+                {stats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-2xl border border-studio-charcoal/12 bg-studio-pill p-5 sm:p-6"
+                  >
+                    <stat.icon className="w-4 h-4 text-studio-orange mb-4" aria-hidden="true" />
+                    <p className="font-nichrome text-studio-charcoal text-3xl sm:text-4xl leading-none mb-2 m-0">
+                      {stat.value}
+                    </p>
+                    <p className="font-montreal text-[11px] uppercase tracking-[0.14em] text-studio-charcoal/60 m-0">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============ FAQ — reference thin-rule accordion ============ */}
+        <div className="border-t border-studio-charcoal/15">
+          <ServiceFAQ
+            faqs={faqItems}
+            eyebrow="Frequently Asked Questions"
+            heading="Your Questions, Our Answers"
+          />
         </div>
+
+        <FinalCTA />
       </div>
+      <Footer />
     </div>
   );
 }

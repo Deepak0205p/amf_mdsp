@@ -36,11 +36,11 @@ export type SafeUser = Omit<User, 'passwordHash'>;
 // development both apps can point at the same directory (DATA_DIR=../../.data)
 // so role/lock changes made in one app are instantly visible to the other —
 // in production Firestore is the shared source of truth.
-const DATA_DIR = path.resolve(process.cwd(), process.env.DATA_DIR || '.data');
+const DATA_DIR = path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.DATA_DIR || '.data');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 
 function ensureDataFile() {
-  if (!fs.existsSync(DATA_DIR)) {
+  if (!fs.existsSync(/*turbopackIgnore: true*/ DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
   if (!fs.existsSync(USERS_FILE)) {

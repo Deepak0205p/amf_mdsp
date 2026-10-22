@@ -40,9 +40,24 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
 
+    // The display fonts (Mdnichrome / Neue Montreal) swap in after first
+    // paint, which changes every section height. Without a refresh, the scroll
+    // reveals would be measured against the fallback metrics and could stay
+    // hidden — so refresh once the fonts are ready and once the page is loaded.
+    const refresh = () => ScrollTrigger.refresh();
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(refresh).catch(() => {});
+    }
+    if (document.readyState === 'complete') {
+      refresh();
+    } else {
+      window.addEventListener('load', refresh, { once: true });
+    }
+
     return () => {
       lenis.destroy();
       gsap.ticker.remove(updateTicker);
+      window.removeEventListener('load', refresh);
     };
   }, []);
 

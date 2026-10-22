@@ -4,13 +4,14 @@ import { findUserById, toSafeUser, updateUserStatus } from '@amberflow/core/auth
 import { logAudit } from '@amberflow/core/audit/auditStore';
 import { emailShell, sendEmail } from '@amberflow/core/email/mailer';
 
-export async function POST(request: Request, { params }: { params: { id: string } }) {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const guard = await checkRole('admin');
     if (!guard.ok) return guardFailureResponse(guard.reason);
     const { viewer } = guard;
 
-    const target = await findUserById(params.id);
+    const { id } = await params;
+    const target = await findUserById(id);
     if (!target) {
       return NextResponse.json({ error: 'User not found.' }, { status: 404 });
     }

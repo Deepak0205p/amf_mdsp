@@ -1,19 +1,25 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import { servicesData } from '@/data/services';
-import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
-import { Button } from '@/components/ui/Button';
-import { FinalCTA } from '@/components/home/FinalCTA';
-// Animated tech stack showcase
-import { TechStackShowcase } from '@/components/services/TechStackShowcase';
+import { servicesData, ServiceCategory } from '@/data/services';
+import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 import { ServiceFAQ } from '@/components/services/ServiceFAQ';
-import { ArrowRight } from 'lucide-react';
+import { SectionHeading } from '@/components/services/SectionHeading';
+import { TechStackShowcase } from '@/components/services/TechStackShowcase';
+import { FinalCTA } from '@/components/home/FinalCTA';
+import { Footer } from '@/components/layout/Footer';
 
 interface ServicePageProps {
   params: Promise<{
     slug: string;
   }>;
 }
+
+const CATEGORY_LABELS: Record<ServiceCategory, string> = {
+  BUILD: 'Engineering & Apps',
+  AI: 'AI & Autonomous Agents',
+  CREATE: 'Design & Visual Systems',
+};
 
 export function generateStaticParams() {
   return servicesData.map((service) => ({
@@ -27,7 +33,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
   if (!service) return { title: 'Amber Flow' };
 
   return {
-    title: 'Amber Flow',
+    title: `${service.title} — Amber Flow`,
     description: service.tagline,
   };
 }
@@ -40,129 +46,229 @@ export default async function IndividualServicePage({ params }: ServicePageProps
     notFound();
   }
 
-  const categoryColor =
-    service.category === 'BUILD'
-      ? '#FF4D2E'
-      : service.category === 'AI'
-      ? '#06B6D4'
-      : '#10B981';
+  const currentIndex = servicesData.findIndex((s) => s.slug === service.slug);
+  const prevService = servicesData[(currentIndex - 1 + servicesData.length) % servicesData.length];
+  const nextService = servicesData[(currentIndex + 1) % servicesData.length];
 
   return (
-    <div className="pt-28 pb-16 relative bg-[#08090b] ambient-glow-top overflow-hidden min-h-screen">
-      {/* Blueprint Grid Overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
+    <div className="bg-studio-cream min-h-screen text-studio-charcoal">
+      <div>
+        {/* ============ HERO — eyebrow + huge display service name + intro ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-32 sm:pt-44 pb-14 sm:pb-20 border-b border-studio-charcoal/15">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+            <span className="two26-pill-tag">{CATEGORY_LABELS[service.category]} • Capability</span>
+            <Link
+              href="/services"
+              className="group inline-flex items-center gap-2 font-montreal text-xs uppercase tracking-[0.2em] text-studio-charcoal/70 hover:text-studio-orange transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to All Services</span>
+            </Link>
+          </div>
 
-      {/* Ambient Spotlight */}
-      <div className="absolute top-28 left-1/2 -translate-x-1/2 w-[850px] h-[450px] pointer-events-none rounded-full blur-[160px] opacity-25 bg-blue-900/10" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
-        
-        {/* Service Hero Header */}
-        <ScrollReveal className="text-center max-w-4xl mx-auto space-y-6">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
-            {service.title}
+          <h1 className="mb-8 select-none">
+            <SectionHeading
+              className="font-nichrome uppercase text-studio-charcoal leading-[0.88] tracking-[-0.03em] text-[clamp(2.4rem,7vw,6rem)]"
+              lineClassName="text-studio-charcoal"
+              ghost
+              ghostClassName="text-studio-orange"
+            >
+              {service.title}
+            </SectionHeading>
           </h1>
 
-          <p className="text-lg sm:text-2xl text-paper-400 max-w-3xl mx-auto leading-relaxed font-normal">
-            {service.tagline}
-          </p>
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+            <p className="max-w-2xl font-montreal text-lg sm:text-xl text-studio-charcoal/85 leading-relaxed">
+              {service.tagline}
+            </p>
 
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <Button href="/start-project" variant="primary" size="lg">
-              Book {service.title} <ArrowRight className="w-4 h-4 ml-1" />
-            </Button>
+            {/* Orange circular CTA — reference's circular arrow button */}
+            <Link href="/start-project" className="group inline-flex items-center gap-4 shrink-0">
+              <span className="w-14 h-14 rounded-full bg-studio-orange text-studio-cream flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <ArrowUpRight className="w-6 h-6" />
+              </span>
+              <span className="font-montreal text-xs uppercase tracking-[0.16em] font-medium">
+                Start a Project
+              </span>
+            </Link>
           </div>
-        </ScrollReveal>
+        </section>
 
-        {/* Overview & Core Deliverables Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          {/* Left Column: Strategic Overview */}
-          <div className="lg:col-span-5 flex flex-col justify-center space-y-5">
-            <div className="space-y-3">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Why Visionary Brands Partner With Us for {service.title}
+        {/* ============ STATEMENT BLOCK — big pull quote ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-16 sm:pt-24">
+          <blockquote className="rounded-[2rem] sm:rounded-[3rem] bg-studio-pink px-8 sm:px-16 py-14 sm:py-20 m-0">
+            <span
+              className="block font-nichrome text-studio-orange text-5xl sm:text-6xl leading-none mb-4"
+              aria-hidden="true"
+            >
+              “
+            </span>
+            <SectionHeading
+              className="font-montreal font-medium text-studio-charcoal leading-[1.25] text-[clamp(1.5rem,3.4vw,2.75rem)] max-w-4xl"
+              lineClassName="text-studio-charcoal"
+            >
+              {service.tagline}
+            </SectionHeading>
+          </blockquote>
+        </section>
+
+        {/* ============ OVERVIEW & DELIVERABLES ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28 border-b border-studio-charcoal/15">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-5">
+                Strategic Overview
+              </span>
+              <h2 className="font-nichrome uppercase text-studio-charcoal leading-[0.9] tracking-[-0.02em] text-[clamp(1.9rem,3.8vw,3.2rem)] mb-6">
+                Why this matters for your growth
               </h2>
-              <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed font-normal">
+              <p className="font-montreal text-sm sm:text-base text-studio-charcoal/80 leading-relaxed">
                 {service.overview}
               </p>
             </div>
-          </div>
 
-          {/* Right Column: Key Deliverables Grid */}
-          <div className="lg:col-span-7 relative overflow-hidden rounded-2xl bg-[#141519] border border-[#24262d] p-5 sm:p-6 space-y-4">
-            {/* Top specular border highlight */}
-            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-            <div className="flex items-center justify-between pb-3 border-b border-[#24262d]">
-              <h3 className="text-base sm:text-lg font-bold text-white tracking-wider uppercase">
-                Expertise
-              </h3>
-             
-            </div>
-
-            <div className="divide-y divide-[#24262d]/60">
-              {service.whatWeOffer.map((item, idx) => (
-                <div 
-                  key={idx} 
-                  className="group py-3 first:pt-0 last:pb-0 transition-colors"
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="w-2 h-2 rounded-full bg-white/70 group-hover:bg-white group-hover:scale-125 transition-all mt-1.5 flex-shrink-0" />
-                    <div className="space-y-0.5 flex-1">
-                      <h4 className="text-sm font-semibold text-white tracking-tight group-hover:text-white transition-colors">
-                        {item.title}
-                      </h4>
-                      <p className="text-xs text-[#a1a1aa] leading-relaxed font-normal">
-                        {item.description}
-                      </p>
-                    </div>
+            <div className="lg:col-span-7">
+              <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-5">
+                Core Deliverables
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {service.whatWeOffer.map((offer, idx) => (
+                  <div
+                    key={offer.title}
+                    className="rounded-2xl bg-studio-pill border border-studio-charcoal/12 p-6 sm:p-7 transition-colors duration-300 hover:border-studio-orange"
+                  >
+                    <span className="font-montreal text-[11px] tracking-[0.16em] text-studio-orange font-medium block mb-4">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="font-montreal font-bold uppercase text-studio-charcoal text-sm tracking-wide mb-2 m-0">
+                      {offer.title}
+                    </h3>
+                    <p className="font-montreal text-xs text-studio-charcoal/75 leading-relaxed m-0">
+                      {offer.description}
+                    </p>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Execution Step-by-Step */}
-        <div className="space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight uppercase">
-              W o r k f l o w
+        {/* ============ PROCESS ROADMAP — thin rules + big orange numerals ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28 border-b border-studio-charcoal/15">
+          <div className="mb-12 sm:mb-16">
+            <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-5">
+              Step by Step
+            </span>
+            <h2 className="font-nichrome uppercase text-studio-charcoal leading-[0.9] tracking-[-0.02em] text-[clamp(2.2rem,4.8vw,4rem)]">
+              Execution Roadmap
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {service.processSteps.map((step, idx) => (
-              <div
+          <ol className="list-none m-0 p-0 border-b border-studio-charcoal/15">
+            {service.processSteps.map((step) => (
+              <li
                 key={step.step}
-                className="group p-5 rounded-2xl bg-[#141519] border border-[#24262d] hover:border-white/40 transition-all duration-300 space-y-3 relative overflow-hidden"
+                className="border-t border-studio-charcoal/15 py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-12 gap-x-8 gap-y-3 items-baseline"
               >
-                
-                <h3 className="text-sm font-bold text-white group-hover:text-white/80 transition-colors">
+                <span className="font-nichrome text-studio-orange text-3xl sm:text-4xl sm:col-span-2 leading-none">
+                  {step.step}
+                </span>
+                <h3 className="font-nichrome uppercase text-studio-charcoal text-xl sm:text-2xl tracking-[-0.01em] leading-tight sm:col-span-4 m-0">
                   {step.title}
                 </h3>
-                <p className="text-xs text-[#a1a1aa] leading-relaxed font-normal">
+                <p className="font-montreal text-sm text-studio-charcoal/75 leading-relaxed sm:col-span-6 m-0">
                   {step.description}
                 </p>
-              </div>
+              </li>
             ))}
+          </ol>
+        </section>
+
+        {/* ============ USE CASES & FEATURES — pill tags ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28 border-b border-studio-charcoal/15">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
+            <div>
+              <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-6">
+                Built For
+              </span>
+              <ul className="flex flex-wrap gap-3 list-none m-0 p-0">
+                {service.useCases.map((useCase) => (
+                  <li
+                    key={useCase}
+                    className="px-5 py-2.5 rounded-full bg-studio-pill border border-studio-charcoal/20 font-montreal text-xs sm:text-sm text-studio-charcoal"
+                  >
+                    {useCase}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-6">
+                Standout Features
+              </span>
+              <ul className="flex flex-wrap gap-3 list-none m-0 p-0">
+                {service.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="px-5 py-2.5 rounded-full bg-black text-studio-pink font-montreal text-xs sm:text-sm shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
+                  >
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
+        </section>
+
+        {/* ============ TECH STACK ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28 border-b border-studio-charcoal/15">
+          <TechStackShowcase technologies={service.technologies} />
+        </section>
+
+        {/* ============ FAQ ============ */}
+        <div className="border-b border-studio-charcoal/15">
+          <ServiceFAQ
+            faqs={service.faqs}
+            eyebrow="Frequently Asked Questions"
+            heading={`Questions About ${service.title}`}
+          />
         </div>
 
-        {/* Technologies & Tools Showcase */}
-        <TechStackShowcase technologies={service.technologies} />
+        {/* ============ PREV / NEXT SERVICE NAVIGATION ============ */}
+        <nav aria-label="Service navigation" className="max-w-[1400px] mx-auto px-6 sm:px-10 py-16 sm:py-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <Link
+              href={`/services/${prevService.slug}`}
+              className="group rounded-3xl border border-studio-charcoal/12 bg-studio-pill p-7 sm:p-9 transition-colors duration-300 hover:border-studio-orange"
+            >
+              <span className="inline-flex items-center gap-2 font-montreal text-[11px] uppercase tracking-[0.18em] text-studio-charcoal/60 mb-5">
+                <ArrowLeft className="w-3.5 h-3.5 text-studio-orange" />
+                Previous
+              </span>
+              <p className="font-nichrome uppercase text-studio-charcoal leading-[0.92] tracking-[-0.01em] text-[clamp(1.5rem,3vw,2.4rem)] m-0">
+                {prevService.title}
+              </p>
+            </Link>
 
-        {/* FAQs */}
-        <ServiceFAQ faqs={service.faqs} />
+            <Link
+              href={`/services/${nextService.slug}`}
+              className="group rounded-3xl border border-studio-charcoal/12 bg-studio-pill p-7 sm:p-9 sm:text-right transition-colors duration-300 hover:border-studio-orange"
+            >
+              <span className="inline-flex items-center gap-2 font-montreal text-[11px] uppercase tracking-[0.18em] text-studio-charcoal/60 mb-5 sm:flex sm:justify-end sm:w-full">
+                <span>Next</span>
+                <ArrowRight className="w-3.5 h-3.5 text-studio-orange" />
+              </span>
+              <p className="font-nichrome uppercase text-studio-charcoal leading-[0.92] tracking-[-0.01em] text-[clamp(1.5rem,3vw,2.4rem)] m-0">
+                {nextService.title}
+              </p>
+            </Link>
+          </div>
+        </nav>
 
-        {/* Final Conversion CTA */}
-        <div className="pt-6">
-          <FinalCTA />
-        </div>
-
+        <FinalCTA />
       </div>
+      <Footer />
     </div>
   );
 }
-

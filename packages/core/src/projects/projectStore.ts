@@ -12,7 +12,7 @@ import type {
 } from './types';
 
 const COLLECTION = 'projects';
-const DATA_DIR = path.resolve(process.cwd(), process.env.DATA_DIR || '.data');
+const DATA_DIR = path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.DATA_DIR || '.data');
 const PROJECTS_FILE = path.join(DATA_DIR, 'projects.json');
 
 export type { Viewer } from '../auth/guards';
@@ -26,7 +26,7 @@ export function makeId(prefix: string): string {
 /* ------------------------------------------------------------------ */
 
 function ensureDataFile() {
-  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (!fs.existsSync(/*turbopackIgnore: true*/ DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   if (!fs.existsSync(PROJECTS_FILE)) {
     fs.writeFileSync(PROJECTS_FILE, JSON.stringify([], null, 2), 'utf-8');
   }

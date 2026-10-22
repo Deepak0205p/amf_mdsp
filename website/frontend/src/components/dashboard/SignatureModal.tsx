@@ -198,7 +198,7 @@ export function SignatureModal({ project, contract, onClose, onSigned }: Signatu
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         className="fixed inset-0 z-[90] flex items-start sm:items-center justify-center overflow-y-auto bg-black/75 backdrop-blur-sm px-4 py-8"
-        onMouseDown={(e) => {
+        onMouseDown={(e: React.MouseEvent<HTMLDivElement>) => {
           if (e.target === e.currentTarget && !submitting) onClose();
         }}
         role="dialog"

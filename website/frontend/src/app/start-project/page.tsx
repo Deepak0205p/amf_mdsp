@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import confetti from 'canvas-confetti';
+import gsap from 'gsap';
 import { onboardingFormSchema, OnboardingFormData } from '@/lib/validations';
 import { countriesData } from '@/data/countries';
 import {
@@ -17,7 +19,8 @@ import {
 import { getDynamicPricingConfig } from '@/lib/dynamicPricing';
 import { INDIA_POSTAL_DATA } from '@/data/stateDistrictPostalData';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
-import { Button } from '@/components/ui/Button';
+import { ContactHero } from '@/components/contact/ContactHero';
+import styles from '@/components/contact/contact.module.css';
 import { playSound } from '@/lib/sound';
 import { submitLeadToSheet } from '@/lib/submitLead';
 import {
@@ -44,8 +47,21 @@ import {
   Loader2,
   PlusCircle,
   Edit3,
+  ChevronDown,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
+
+/* Reference-style field primitives (cream/pink palette, pill fields,
+   tiny uppercase labels) — pure styling; all register()/hooks untouched. */
+const INPUT_CLS =
+  'w-full rounded-full border border-studio-charcoal/20 bg-studio-cream px-5 py-3.5 text-sm text-studio-charcoal placeholder:text-studio-charcoal/35 transition-colors duration-200 focus:border-studio-orange focus:outline-none focus:ring-2 focus:ring-studio-orange/25';
+const TEXTAREA_CLS =
+  'w-full rounded-3xl border border-studio-charcoal/20 bg-studio-cream px-5 py-3.5 text-sm text-studio-charcoal placeholder:text-studio-charcoal/35 transition-colors duration-200 focus:border-studio-orange focus:outline-none focus:ring-2 focus:ring-studio-orange/25';
+const SELECT_CLS =
+  'w-full appearance-none rounded-full border border-studio-charcoal/20 bg-studio-cream px-5 py-3.5 pr-12 text-sm text-studio-charcoal transition-colors duration-200 focus:border-studio-orange focus:outline-none focus:ring-2 focus:ring-studio-orange/25 cursor-pointer';
+const LABEL_CLS =
+  'mb-2 block text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/60';
+const ERR_CLS = 'mt-1.5 block text-xs font-medium text-studio-orange';
 
 export default function StartProjectPage() {
   const [currentStep, setCurrentStep] = useState(1);
@@ -53,6 +69,14 @@ export default function StartProjectPage() {
   const [submitted, setSubmitted] = useState(false);
   const [selectedCountryCode, setSelectedCountryCode] = useState('');
   const [isManualDistrict, setIsManualDistrict] = useState(false);
+
+  /* --- Reference motion refs (stepper, panel reveal, option cards) ------ */
+  const stepperRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const wizardRef = useRef<HTMLDivElement>(null);
+  const panelRevealCleanup = useRef<(() => void) | null>(null);
+  const badgeCleanup = useRef<(() => void) | null>(null);
+  const previousSelection = useRef<string>('');
 
   const {
     register,
@@ -278,74 +302,374 @@ export default function StartProjectPage() {
     }
   };
 
+  /* ======================================================================
+     REFERENCE MOTION
+     Every value below comes from the reference studio (two26.studio):
+       • progress rule  — draws in (scaleX 0 → step / 5, 0.6s, power2.out)
+       • step pill      — pops in (opacity 0, scale 0.4, y 20 → 1, 0,
+                         0.55s, back.out(2.5))
+       • panel content  — masked line reveal (y 115% → 0%, 0.8s,
+                         stagger 0.1, back.out(1.6)) + paragraph lines
+                         (0.65s, stagger 0.08, back.out(1.4))
+       • review rows    — slide in (y 15 → 0, 0.7s, stagger 0.08,
+                         back.out(1.5))
+       • option cards   — hover lift + check pop (scale 0 → 1, 0.45s,
+                         back.out(2.5)) + icon pop (back.out(2))
+       • success badge  — pops in (scale 0 → 1, 0.7s, back.out(2.5))
+     ====================================================================== */
+
+  const prefersReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // A. The progress rule draws in.
+  useEffect(() => {
+    const fill = progressRef.current;
+    if (!fill) return undefined;
+
+    const target = currentStep / 5;
+
+    if (prefersReducedMotion()) {
+      gsap.set(fill, { scaleX: target, transformOrigin: 'left center' });
+      return undefined;
+    }
+
+    gsap.set(fill, { transformOrigin: 'left center' });
+    const tween = gsap.to(fill, {
+      scaleX: target,
+      duration: 0.6,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    });
+
+    return () => {
+      tween.kill();
+    };
+  }, [currentStep]);
+
+  // B. The active step pill pops in.
+  useEffect(() => {
+    const stepper = stepperRef.current;
+    if (!stepper) return undefined;
+    if (prefersReducedMotion()) return undefined;
+
+    const active = stepper.querySelector<HTMLElement>('[data-step-active="true"]');
+    if (!active) return undefined;
+
+    const tween = gsap.fromTo(
+      active,
+      { opacity: 0, scale: 0.4, y: 20 },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.55,
+        ease: 'back.out(2.5)',
+        transformOrigin: 'center center',
+        overwrite: 'auto',
+      },
+    );
+
+    return () => {
+      tween.kill();
+    };
+  }, [currentStep]);
+
+  // C. Option cards lift on hover.
+  useEffect(() => {
+    const wizard = wizardRef.current;
+    if (!wizard) return undefined;
+    if (prefersReducedMotion()) return undefined;
+
+    const handleOver = (event: Event) => {
+      const target = event.target as HTMLElement | null;
+      const card = target?.closest<HTMLElement>('[data-option-card]');
+      if (!card || !wizard.contains(card)) return;
+      gsap.to(card, { y: -4, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+    };
+
+    const handleOut = (event: Event) => {
+      const pointerEvent = event as PointerEvent;
+      const target = pointerEvent.target as HTMLElement | null;
+      const card = target?.closest<HTMLElement>('[data-option-card]');
+      if (!card || !wizard.contains(card)) return;
+      const related = pointerEvent.relatedTarget as Node | null;
+      if (related && card.contains(related)) return;
+      gsap.to(card, { y: 0, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+    };
+
+    wizard.addEventListener('pointerover', handleOver);
+    wizard.addEventListener('pointerout', handleOut);
+
+    return () => {
+      wizard.removeEventListener('pointerover', handleOver);
+      wizard.removeEventListener('pointerout', handleOut);
+    };
+  }, []);
+
+  // D. Newly selected option cards pop their check mark in.
+  useEffect(() => {
+    const wizard = wizardRef.current;
+    if (!wizard) return undefined;
+    if (prefersReducedMotion()) return undefined;
+
+    const services = (formData.services || []).map((service) => `service:${service}`);
+    const budget = formData.budgetRange
+      ? formData.budgetRange.startsWith('Custom:')
+        ? 'budget:__custom__'
+        : `budget:${formData.budgetRange}`
+      : '';
+    const timeline = formData.desiredTimeline
+      ? formData.desiredTimeline.startsWith('Custom:')
+        ? 'timeline:__custom__'
+        : `timeline:${formData.desiredTimeline}`
+      : '';
+
+    const selection = [...services, budget, timeline].filter(Boolean);
+    const key = selection.join('|');
+    if (key === previousSelection.current) return undefined;
+
+    const previous = new Set(previousSelection.current ? previousSelection.current.split('|') : []);
+    previousSelection.current = key;
+
+    selection.forEach((entry) => {
+      if (previous.has(entry)) return;
+
+      const card = wizard.querySelector<HTMLElement>(`[data-option-key="${CSS.escape(entry)}"]`);
+      if (!card) return;
+
+      const check = card.querySelector<HTMLElement>('[data-option-check]');
+      if (check) {
+        gsap.fromTo(
+          check,
+          { scale: 0, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.45,
+            ease: 'back.out(2.5)',
+            transformOrigin: 'center center',
+            overwrite: 'auto',
+          },
+        );
+
+        const icon = check.querySelector<HTMLElement>('[data-option-check-icon]');
+        if (icon) {
+          gsap.fromTo(
+            icon,
+            { scale: 0.4, rotation: -6 },
+            {
+              scale: 1,
+              rotation: 0,
+              duration: 0.4,
+              ease: 'back.out(2)',
+              transformOrigin: 'center center',
+              overwrite: 'auto',
+            },
+          );
+        }
+      } else {
+        gsap.fromTo(
+          card,
+          { scale: 0.98 },
+          {
+            scale: 1,
+            duration: 0.45,
+            ease: 'back.out(2.5)',
+            transformOrigin: 'center center',
+            overwrite: 'auto',
+          },
+        );
+      }
+    });
+  }, [formData.services, formData.budgetRange, formData.desiredTimeline]);
+
+  // E. The step panel reveals its masked lines (and the review rows).
+  const handlePanelRef = useCallback((node: HTMLDivElement | null) => {
+    // Unmounts are ignored on purpose: React may detach the old panel and
+    // attach the new one in either order, and the reveal must never be
+    // cancelled by the outgoing panel's cleanup.
+    if (!node) return;
+
+    panelRevealCleanup.current?.();
+    panelRevealCleanup.current = null;
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const lines = node.querySelectorAll<HTMLElement>('[data-step-line]');
+      if (lines.length) {
+        gsap.set(lines, { y: '115%', opacity: 0 });
+        gsap.to(lines, {
+          y: '0%',
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'back.out(1.6)',
+        });
+      }
+
+      const paras = node.querySelectorAll<HTMLElement>('[data-step-para]');
+      if (paras.length) {
+        gsap.set(paras, { y: '115%', opacity: 0 });
+        gsap.to(paras, {
+          y: '0%',
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'back.out(1.4)',
+          delay: 0.12,
+        });
+      }
+
+      const rows = node.querySelectorAll<HTMLElement>('[data-review-row]');
+      if (rows.length) {
+        gsap.set(rows, { opacity: 0, y: 15 });
+        gsap.to(rows, {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'back.out(1.5)',
+        });
+      }
+    }, node);
+
+    panelRevealCleanup.current = () => ctx.revert();
+  }, []);
+
+  // F. The success badge pops in.
+  const handleBadgeRef = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return;
+
+    badgeCleanup.current?.();
+    badgeCleanup.current = null;
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        node,
+        { scale: 0, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.7,
+          ease: 'back.out(2.5)',
+          transformOrigin: 'center center',
+        },
+      );
+
+      const icon = node.querySelector<HTMLElement>('[data-success-icon]');
+      if (icon) {
+        gsap.fromTo(
+          icon,
+          { scale: 0.4, rotation: -8 },
+          {
+            scale: 1,
+            rotation: 0,
+            duration: 0.5,
+            ease: 'back.out(2)',
+            transformOrigin: 'center center',
+          },
+        );
+      }
+    }, node);
+
+    badgeCleanup.current = () => ctx.revert();
+  }, []);
+
+  // Clean up the pending reveals when the page unmounts.
+  useEffect(
+    () => () => {
+      panelRevealCleanup.current?.();
+      badgeCleanup.current?.();
+    },
+    [],
+  );
+
   return (
-    <div className="pt-20 pb-10 relative bg-[#08090b]  overflow-hidden min-h-screen">
-      {/* Blueprint Grid Overlay */}
-      
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen overflow-hidden bg-studio-cream pb-16 pt-28 text-studio-charcoal sm:pt-32">
+        <div className="mx-auto max-w-[1100px] space-y-12 px-6 sm:px-10 relative z-10">
 
-      {/* Ambient Spotlight */}
-      
+        {/* Header — reference-style hero: tiny eyebrow + giant multi-line display headline */}
+        <ContactHero
+          eyebrow="Start a Project"
+          lines={[
+            { text: "LET'S", tone: 'orange' },
+            { text: 'BUILD', tone: 'orange', offset: 'left' },
+            { text: 'SOMETHING', tone: 'charcoal', offset: 'right' },
+          ]}
+          subline="great together"
+          mode="lines"
+        />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
-
-        {/* Header */}
-        <ScrollReveal className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.05] uppercase">
-            Let&apos;s Build Something <br />
-            <span className="text-white underline decoration-white/30 underline-offset-8">
-              Great Together
-            </span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-paper-400 font-normal leading-relaxed max-w-xl mx-auto">
+        <ScrollReveal className="max-w-xl space-y-3">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-studio-charcoal/60">
+            Project Brief
+          </p>
+          <p className="text-base leading-relaxed text-studio-charcoal/80 sm:text-lg">
             Share your project details with us below. Our founding engineers will thoroughly study your requirements and share a transparent scope, timeline, and fixed-price proposal within 24 hours.
           </p>
         </ScrollReveal>
 
-        {/* Step Indicator Bar */}
+        {/* Step Indicator Bar — thin progress rule + black-pill steps with orange accent */}
         {!submitted && (
-          <div className="flex items-center justify-between gap-2 max-w-3xl mx-auto px-2">
-            {[1, 2, 3, 4, 5].map((stepNum) => {
-              const isActive = stepNum === currentStep;
-              const isDone = stepNum < currentStep;
-              const canClick = stepNum <= maxVisitedStep;
+          <div className="max-w-3xl mx-auto space-y-4" ref={stepperRef}>
+            <div className="h-px w-full bg-studio-charcoal/15" aria-hidden="true">
+              {/* Reference progress rule — it draws in (scaleX 0 → step / 5). */}
+              <div
+                ref={progressRef}
+                className="h-px w-full origin-left bg-studio-orange"
+                style={{ transform: 'scaleX(0)' }}
+              />
+            </div>
+            <ol className="flex flex-wrap items-center justify-center gap-2 sm:justify-between">
+              {[1, 2, 3, 4, 5].map((stepNum) => {
+                const isActive = stepNum === currentStep;
+                const isDone = stepNum < currentStep;
+                const canClick = stepNum <= maxVisitedStep;
+                const stepLabel =
+                  stepNum === 1 ? 'Contact' : stepNum === 2 ? 'Scope' : stepNum === 3 ? 'Budget' : stepNum === 4 ? 'Vision' : 'Review';
 
-              return (
-                <button
-                  type="button"
-                  key={stepNum}
-                  onClick={() => jumpToStep(stepNum)}
-                  disabled={!canClick}
-                  className={`flex-1 flex flex-col items-center group focus:outline-none transition-all ${canClick ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
-                    }`}
-                >
-                  <div
-                    className={`w-10 h-10 rounded-2xl flex items-center justify-center font-mono font-bold text-xs transition-all duration-300 ${isActive
-                      ? 'bg-white text-[#09090b] scale-110 '
-                      : isDone
-                        ? 'bg-emerald-500 text-white'
-                        : 'bg-white/[0.04] text-paper-400 border border-[#24262d] group-hover:border-white/30'
-                      }`}
-                  >
-                    {isDone ? <CheckCircle2 className="w-5 h-5" /> : stepNum}
-                  </div>
-                  <span className={`text-[11px] font-mono mt-2 hidden sm:block uppercase tracking-wider font-semibold ${isActive ? 'text-white' : isDone ? 'text-white/80' : 'text-foreground/40'
-                    }`}>
-                    {stepNum === 1 && 'Contact'}
-                    {stepNum === 2 && 'Scope'}
-                    {stepNum === 3 && 'Budget'}
-                    {stepNum === 4 && 'Vision'}
-                    {stepNum === 5 && 'Review'}
-                  </span>
-                </button>
-              );
-            })}
+                return (
+                  <li key={stepNum} className="min-w-[104px] flex-1">
+                    <button
+                      type="button"
+                      onClick={() => jumpToStep(stepNum)}
+                      disabled={!canClick}
+                      aria-current={isActive ? 'step' : undefined}
+                      aria-label={`Step ${stepNum}: ${stepLabel}`}
+                      data-step-pill
+                      data-step-active={isActive ? 'true' : undefined}
+                      className={`flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] transition-[color,background-color,border-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isActive
+                        ? 'border-studio-charcoal bg-studio-charcoal text-studio-pink shadow-[0_8px_20px_rgba(51,51,51,0.18)]'
+                        : isDone
+                          ? 'border-studio-charcoal/15 bg-studio-pink text-studio-charcoal hover:border-studio-charcoal/40'
+                          : canClick
+                            ? 'border-studio-charcoal/15 bg-transparent text-studio-charcoal/60 hover:border-studio-charcoal/40 hover:text-studio-charcoal'
+                            : 'border-studio-charcoal/10 bg-transparent text-studio-charcoal/30 cursor-not-allowed'
+                        }`}
+                    >
+                      {isDone ? (
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-studio-orange" aria-hidden="true" />
+                      ) : (
+                        <span
+                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${isActive ? 'bg-studio-orange' : 'bg-studio-charcoal/30'}`}
+                          aria-hidden="true"
+                        />
+                      )}
+                      {stepLabel}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         )}
 
         {/* Centered Main Form Container */}
-        <div className="max-w-3xl mx-auto w-full">
-          <div className="p-6 sm:p-10 rounded-3xl bg-[#141519] border border-[#24262d]  relative">
+        <div className="max-w-3xl mx-auto w-full" ref={wizardRef}>
+          <div className="p-6 sm:p-10 rounded-3xl border border-studio-charcoal/15 bg-studio-pill relative">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
@@ -353,59 +677,66 @@ export default function StartProjectPage() {
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="text-center py-2 sm:py-5 space-y-5"
               >
-                {/* Compact Verified Badge matching studio palette */}
-                <div className="relative w-16 h-16 mx-auto flex items-center justify-center">
-                  <div className="absolute inset-0 rounded-full bg-white/[0.08] blur-xl" />
+                {/* Verified Badge matching studio palette */}
+                <div ref={handleBadgeRef} className="relative w-16 h-16 mx-auto flex items-center justify-center">
+                  <div className="absolute inset-0 rounded-full bg-studio-orange/10 blur-xl" />
                   <div
-                    className="absolute inset-0 rounded-full border border-dashed border-white/25 animate-spin"
+                    className="absolute inset-0 rounded-full border border-dashed border-studio-orange/40 animate-spin motion-reduce:animate-none"
                     style={{ animationDuration: '24s' }}
                   />
-                  <div className="relative w-13 h-13 rounded-full bg-gradient-to-b from-[#24262f] to-[#121316] border border-white/30 flex items-center justify-center shadow-[0_0_24px_rgba(255,255,255,0.12)]">
-                    <CheckCircle2 className="w-7 h-7 text-white" />
+                  <div className="relative w-14 h-14 rounded-full bg-studio-orange flex items-center justify-center shadow-[0_10px_28px_rgba(255,84,0,0.3)]">
+                    <CheckCircle2 className="w-7 h-7 text-white" data-success-icon />
                   </div>
                 </div>
 
                 {/* Headline & Thank You */}
-                <div className="space-y-1.5">
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight">
+                <div className="space-y-2">
+                  <h2 className="display-hero text-[clamp(1.6rem,4.5vw,2.75rem)] leading-[0.95] text-studio-orange">
                     Project Details Received
                   </h2>
-                  <p className="text-xs sm:text-sm text-foreground/70 max-w-md mx-auto leading-relaxed">
-                    Thank you <strong className="text-white">{formData.fullName || 'there'}</strong>! We have received your project details for{' '}
-                    <strong className="text-white">{formData.companyName || 'your business'}</strong>. Our founders will review your scope and get in touch within 24 hours.
+                  <p className="text-xs sm:text-sm text-studio-charcoal/75 max-w-md mx-auto leading-relaxed">
+                    Thank you <strong className="text-studio-charcoal">{formData.fullName || 'there'}</strong>! We have received your project details for{' '}
+                    <strong className="text-studio-charcoal">{formData.companyName || 'your business'}</strong>. Our founders will review your scope and get in touch within 24 hours.
                   </p>
                 </div>
 
-                {/* Compact Snapshot Card */}
-                <div className="p-4 rounded-xl bg-white/[0.03] border border-[#24262d] max-w-md mx-auto text-left space-y-2.5 font-mono text-xs">
-                  <div className="flex items-center justify-between border-b border-[#24262d] pb-2">
-                    <span className="text-[#71717a] text-[10px] uppercase tracking-wider">RESPONSE WINDOW</span>
-                    <span className="text-white font-bold text-[11px]">&lt; 24 Hours</span>
+                {/* Compact Snapshot Card — label + value row system */}
+                <div className="max-w-md mx-auto rounded-3xl border border-studio-charcoal/15 bg-studio-cream text-left">
+                  <div className="flex items-center justify-between gap-4 border-b border-studio-charcoal/10 px-5 py-3.5">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-studio-charcoal/55">RESPONSE WINDOW</span>
+                    <span className="text-[11px] font-bold text-studio-charcoal">&lt; 24 Hours</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-3 pt-0.5">
-                    <div>
-                      <span className="text-[#71717a] text-[10px] uppercase block">SERVICES</span>
-                      <span className="text-white font-medium truncate block text-xs">
-                        {formData.services?.length ? `${formData.services.length} Capabilities` : 'General Scope'}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[#71717a] text-[10px] uppercase block">TARGET BUDGET</span>
-                      <span className="text-white font-bold truncate block text-xs">
-                        {formData.budgetRange || 'Bespoke Quote'}
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between gap-4 border-b border-studio-charcoal/10 px-5 py-3.5">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-studio-charcoal/55">SERVICES</span>
+                    <span className="truncate text-xs font-semibold text-studio-charcoal">
+                      {formData.services?.length ? `${formData.services.length} Capabilities` : 'General Scope'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 px-5 py-3.5">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-studio-charcoal/55">TARGET BUDGET</span>
+                    <span className="truncate text-xs font-bold text-studio-charcoal">
+                      {formData.budgetRange || 'Bespoke Quote'}
+                    </span>
                   </div>
                 </div>
 
                 {/* CTAs */}
                 <div className="pt-1 flex flex-col sm:flex-row justify-center gap-3 max-w-xs mx-auto">
-                  <Button href="/" variant="primary" size="sm" className="w-full sm:w-auto">
-                    Return to Home
-                  </Button>
-                  <Button href="/services" variant="secondary" size="sm" className="w-full sm:w-auto">
+                  <Link
+                    href="/"
+                    className="two26-btn-talk group w-full justify-between !py-2 sm:w-auto"
+                  >
+                    <span>Return to Home</span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-studio-orange text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  </Link>
+                  <Link
+                    href="/services"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-studio-charcoal/25 px-5 py-3 text-sm font-medium text-studio-charcoal transition-colors duration-300 hover:border-studio-charcoal hover:bg-studio-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange sm:w-auto"
+                  >
                     Explore Services
-                  </Button>
+                  </Link>
                 </div>
               </motion.div>
             ) : (
@@ -427,6 +758,7 @@ export default function StartProjectPage() {
                   {currentStep === 1 && (
                     <motion.div
                       key="step1"
+                      ref={handlePanelRef}
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -20 }}
@@ -434,42 +766,53 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Tell us about yourself</h2>
-                        <p className="text-xs text-foreground/50 mt-1">Please provide your contact and address details so our founders can get in touch with you.</p>
+                        <h2 className="display-hero text-[clamp(1.5rem,3.5vw,2.25rem)] leading-[0.95] text-studio-charcoal">
+                          <span className={styles.revealMask}>
+                            <span className={styles.revealLine} data-step-line>Tell us about yourself</span>
+                          </span>
+                        </h2>
+                        <p className="mt-2 text-xs leading-relaxed text-studio-charcoal/60 sm:text-sm">
+                          <span className={styles.revealMask}>
+                            <span className={styles.revealLine} data-step-para>Please provide your contact and address details so our founders can get in touch with you.</span>
+                          </span>
+                        </p>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Full Name</label>
+                          <label htmlFor="sp-fullName" className={LABEL_CLS}>Full Name</label>
                           <input
                             {...register('fullName')}
+                            id="sp-fullName"
                             type="text"
                             placeholder="Your full name"
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                            className={INPUT_CLS}
                           />
-                          {errors.fullName && <p className="text-xs text-rose-500 mt-1">{errors.fullName.message}</p>}
+                          {errors.fullName && <p className={ERR_CLS}>{errors.fullName.message}</p>}
                         </div>
 
                         <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Email</label>
+                          <label htmlFor="sp-email" className={LABEL_CLS}>Email</label>
                           <input
                             {...register('email')}
+                            id="sp-email"
                             type="email"
-                            placeholder="rajk@company.com"
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                            placeholder="you@company.com"
+                            className={INPUT_CLS}
                           />
-                          {errors.email && <p className="text-xs text-rose-500 mt-1">{errors.email.message}</p>}
+                          {errors.email && <p className={ERR_CLS}>{errors.email.message}</p>}
                         </div>
 
                         <div className="sm:col-span-2">
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Company</label>
+                          <label htmlFor="sp-companyName" className={LABEL_CLS}>Company</label>
                           <input
                             {...register('companyName')}
+                            id="sp-companyName"
                             type="text"
                             placeholder="Your company (optional)"
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                            className={INPUT_CLS}
                           />
-                          {errors.companyName && <p className="text-xs text-rose-500 mt-1">{errors.companyName.message}</p>}
+                          {errors.companyName && <p className={ERR_CLS}>{errors.companyName.message}</p>}
                         </div>
 
 
@@ -477,35 +820,39 @@ export default function StartProjectPage() {
 
                         {/* Country Dropdown */}
                         <div className={isCountrySelected ? "sm:col-span-1" : "sm:col-span-2"}>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">Country</label>
-                          <select
-                            {...register('country', {
-                              onChange: (e) => {
-                                const code = e.target.value;
-                                setSelectedCountryCode(code);
-                                setValue('country', code, { shouldValidate: true });
-                                setValue('state', '', { shouldValidate: false });
-                                setValue('district', '', { shouldValidate: false });
-                                setValue('postalCode', '', { shouldValidate: false });
-                                setIsManualDistrict(false);
-                                clearErrors(['postalCode', 'phone', 'state', 'district']);
-                                if (watch('postalCode')) trigger('postalCode');
-                                if (watch('phone')) trigger('phone');
-                              },
-                            })}
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer"
-                            defaultValue=""
-                          >
-                            <option value="" disabled className="bg-[#141519] text-[#71717a]">
-                              Select Country
-                            </option>
-                            {countriesData.map((c) => (
-                              <option key={c.code} value={c.code} className="bg-[#141519] text-white">
-                                {c.name} ({c.isdCode})
+                          <label htmlFor="sp-country" className={LABEL_CLS}>Country</label>
+                          <div className="relative">
+                            <select
+                              {...register('country', {
+                                onChange: (e) => {
+                                  const code = e.target.value;
+                                  setSelectedCountryCode(code);
+                                  setValue('country', code, { shouldValidate: true });
+                                  setValue('state', '', { shouldValidate: false });
+                                  setValue('district', '', { shouldValidate: false });
+                                  setValue('postalCode', '', { shouldValidate: false });
+                                  setIsManualDistrict(false);
+                                  clearErrors(['postalCode', 'phone', 'state', 'district']);
+                                  if (watch('postalCode')) trigger('postalCode');
+                                  if (watch('phone')) trigger('phone');
+                                },
+                              })}
+                              id="sp-country"
+                              className={SELECT_CLS}
+                              defaultValue=""
+                            >
+                              <option value="" disabled className="bg-studio-cream text-studio-charcoal/50">
+                                Select Country
                               </option>
-                            ))}
-                          </select>
-                          {errors.country && <p className="text-xs text-rose-500 mt-1">{errors.country.message}</p>}
+                              {countriesData.map((c) => (
+                                <option key={c.code} value={c.code} className="bg-studio-cream text-studio-charcoal">
+                                  {c.name} ({c.isdCode})
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-studio-charcoal/45" aria-hidden="true" />
+                          </div>
+                          {errors.country && <p className={ERR_CLS}>{errors.country.message}</p>}
                         </div>
 
                         {/* State / Region Dropdown (Only appears once country is selected) */}
@@ -516,35 +863,39 @@ export default function StartProjectPage() {
                             transition={{ duration: 0.2 }}
                             className="sm:col-span-1"
                           >
-                            <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
+                            <label htmlFor="sp-state" className={LABEL_CLS}>
                               {fieldLabels.stateLabel}
                             </label>
-                            <select
-                              {...register('state', {
-                                onChange: (e) => {
-                                  const st = e.target.value;
-                                  setValue('state', st, { shouldValidate: true });
-                                  setValue('district', '', { shouldValidate: false });
-                                  setValue('postalCode', '', { shouldValidate: false });
-                                  setIsManualDistrict(false);
-                                  clearErrors(['district', 'postalCode']);
-                                  if (watch('postalCode')) trigger('postalCode');
-                                },
-                              })}
-                              className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer"
-                              defaultValue=""
-                              value={formData.state || ''}
-                            >
-                              <option value="" disabled className="bg-[#141519] text-[#71717a]">
-                                {fieldLabels.statePlaceholder}
-                              </option>
-                              {(countriesData.find((c) => c.code === (selectedCountryCode || formData.country))?.states || []).map((st) => (
-                                <option key={st} value={st} className="bg-[#141519] text-white">
-                                  {st}
+                            <div className="relative">
+                              <select
+                                {...register('state', {
+                                  onChange: (e) => {
+                                    const st = e.target.value;
+                                    setValue('state', st, { shouldValidate: true });
+                                    setValue('district', '', { shouldValidate: false });
+                                    setValue('postalCode', '', { shouldValidate: false });
+                                    setIsManualDistrict(false);
+                                    clearErrors(['district', 'postalCode']);
+                                    if (watch('postalCode')) trigger('postalCode');
+                                  },
+                                })}
+                                id="sp-state"
+                                className={SELECT_CLS}
+                                defaultValue=""
+                                value={formData.state || ''}
+                              >
+                                <option value="" disabled className="bg-studio-cream text-studio-charcoal/50">
+                                  {fieldLabels.statePlaceholder}
                                 </option>
-                              ))}
-                            </select>
-                            {errors.state && <p className="text-xs text-rose-500 mt-1">{errors.state.message}</p>}
+                                {(countriesData.find((c) => c.code === (selectedCountryCode || formData.country))?.states || []).map((st) => (
+                                  <option key={st} value={st} className="bg-studio-cream text-studio-charcoal">
+                                    {st}
+                                  </option>
+                                ))}
+                              </select>
+                              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-studio-charcoal/45" aria-hidden="true" />
+                            </div>
+                            {errors.state && <p className={ERR_CLS}>{errors.state.message}</p>}
                           </motion.div>
                         )}
 
@@ -556,8 +907,8 @@ export default function StartProjectPage() {
                             transition={{ duration: 0.2 }}
                             className="sm:col-span-1"
                           >
-                            <div className="flex items-center justify-between mb-1.5">
-                              <label className="block text-xs font-mono font-semibold text-white uppercase">
+                            <div className="flex items-center justify-between gap-3 mb-2">
+                              <label htmlFor="sp-district" className={LABEL_CLS}>
                                 {fieldLabels.districtLabel}
                               </label>
                               {availableDistricts.length > 0 && (
@@ -567,7 +918,7 @@ export default function StartProjectPage() {
                                     setIsManualDistrict(!isManualDistrict);
                                     setValue('district', '', { shouldValidate: false });
                                   }}
-                                  className="text-[10px] font-mono text-amber-400 hover:text-amber-300 underline underline-offset-2"
+                                  className="shrink-0 text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-studio-orange underline underline-offset-2 hover:text-studio-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange"
                                 >
                                   {isManualDistrict ? 'Choose from list' : '+ Enter manually'}
                                 </button>
@@ -575,34 +926,38 @@ export default function StartProjectPage() {
                             </div>
 
                             {availableDistricts.length > 0 && !isManualDistrict ? (
-                              <select
-                                {...register('district', {
-                                  onChange: (e) => {
-                                    const dist = e.target.value;
-                                    if (dist === '__manual__') {
-                                      setIsManualDistrict(true);
-                                      setValue('district', '', { shouldValidate: false });
-                                    } else {
-                                      setValue('district', dist, { shouldValidate: true });
-                                      if (watch('postalCode')) trigger('postalCode');
-                                    }
-                                  },
-                                })}
-                                className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white appearance-none cursor-pointer"
-                                value={formData.district || ''}
-                              >
-                                <option value="" disabled className="bg-[#141519] text-[#71717a]">
-                                  {fieldLabels.districtPlaceholder}
-                                </option>
-                                {availableDistricts.map((d) => (
-                                  <option key={d} value={d} className="bg-[#141519] text-white">
-                                    {d}
+                              <div className="relative">
+                                <select
+                                  {...register('district', {
+                                    onChange: (e) => {
+                                      const dist = e.target.value;
+                                      if (dist === '__manual__') {
+                                        setIsManualDistrict(true);
+                                        setValue('district', '', { shouldValidate: false });
+                                      } else {
+                                        setValue('district', dist, { shouldValidate: true });
+                                        if (watch('postalCode')) trigger('postalCode');
+                                      }
+                                    },
+                                  })}
+                                  id="sp-district"
+                                  className={SELECT_CLS}
+                                  value={formData.district || ''}
+                                >
+                                  <option value="" disabled className="bg-studio-cream text-studio-charcoal/50">
+                                    {fieldLabels.districtPlaceholder}
                                   </option>
-                                ))}
-                                <option value="__manual__" className="bg-[#141519] text-amber-400">
-                                  + Other District (Enter manually)
-                                </option>
-                              </select>
+                                  {availableDistricts.map((d) => (
+                                    <option key={d} value={d} className="bg-studio-cream text-studio-charcoal">
+                                      {d}
+                                    </option>
+                                  ))}
+                                  <option value="__manual__" className="bg-studio-cream text-studio-orange">
+                                    + Other District (Enter manually)
+                                  </option>
+                                </select>
+                                <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-studio-charcoal/45" aria-hidden="true" />
+                              </div>
                             ) : (
                               <input
                                 {...register('district', {
@@ -610,12 +965,13 @@ export default function StartProjectPage() {
                                     if (watch('postalCode')) trigger('postalCode');
                                   },
                                 })}
+                                id="sp-district"
                                 type="text"
                                 placeholder={fieldLabels.districtPlaceholder}
-                                className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                                className={INPUT_CLS}
                               />
                             )}
-                            {errors.district && <p className="text-xs text-rose-500 mt-1">{errors.district.message}</p>}
+                            {errors.district && <p className={ERR_CLS}>{errors.district.message}</p>}
                           </motion.div>
                         )}
 
@@ -627,7 +983,7 @@ export default function StartProjectPage() {
                             transition={{ duration: 0.2 }}
                             className="sm:col-span-1"
                           >
-                            <label className="block text-xs font-mono font-semibold text-white uppercase mb-1.5">
+                            <label htmlFor="sp-postalCode" className={LABEL_CLS}>
                               {fieldLabels.postalLabel.replace(/\s*\([^)]*\)/g, '')}
                             </label>
                             <input
@@ -636,6 +992,7 @@ export default function StartProjectPage() {
                                   if (errors.postalCode) trigger('postalCode');
                                 },
                               })}
+                              id="sp-postalCode"
                               type="text"
                               placeholder={
                                 (selectedCountryCode || formData.country) === 'IN'
@@ -644,9 +1001,9 @@ export default function StartProjectPage() {
                                     : 'e.g. 482001'
                                   : fieldLabels.postalPlaceholder.replace(/\s*\([^)]*\)/g, '')
                               }
-                              className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white uppercase"
+                              className={`${INPUT_CLS} uppercase`}
                             />
-                            {errors.postalCode && <p className="text-xs text-rose-500 mt-1">{errors.postalCode.message}</p>}
+                            {errors.postalCode && <p className={ERR_CLS}>{errors.postalCode.message}</p>}
                           </motion.div>
                         )}
 
@@ -658,16 +1015,17 @@ export default function StartProjectPage() {
                             transition={{ duration: 0.2 }}
                             className="sm:col-span-2"
                           >
-                            <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
+                            <label htmlFor="sp-fullAddress" className={LABEL_CLS}>
                               {fieldLabels.addressLabel.replace(/\s*\([^)]*\)/g, '')}
                             </label>
                             <textarea
                               {...register('fullAddress')}
+                              id="sp-fullAddress"
                               rows={2}
                               placeholder={fieldLabels.addressPlaceholder}
-                              className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white resize-none"
+                              className={`${TEXTAREA_CLS} resize-none`}
                             />
-                            {errors.fullAddress && <p className="text-xs text-rose-500 mt-1">{errors.fullAddress.message}</p>}
+                            {errors.fullAddress && <p className={ERR_CLS}>{errors.fullAddress.message}</p>}
                           </motion.div>
                         )}
 
@@ -679,12 +1037,12 @@ export default function StartProjectPage() {
                             transition={{ duration: 0.2 }}
                             className="sm:col-span-2"
                           >
-                            <label className="block text-xs font-mono font-semibold text-white uppercase mb-1.5">
+                            <label htmlFor="sp-phone" className={LABEL_CLS}>
                               {fieldLabels.phoneLabel.replace(/\s*\([^)]*\)/g, '')}
                             </label>
                             <div className="flex items-stretch">
                               {/* ISD Badge */}
-                              <div className="flex items-center justify-center px-4 border border-r-0 border-[#24262d] bg-[#0e0f12] text-xs font-mono text-white font-bold select-none min-w-[70px]">
+                              <div className="flex shrink-0 items-center justify-center rounded-l-full border border-r-0 border-studio-charcoal/20 bg-studio-pink px-4 text-xs font-mono font-bold text-studio-charcoal select-none min-w-[70px]">
                                 {selectedCountry ? selectedCountry.isdCode : 'ISD'}
                               </div>
                               <input
@@ -700,12 +1058,13 @@ export default function StartProjectPage() {
                                     if (errors.phone) trigger('phone');
                                   },
                                 })}
+                                id="sp-phone"
                                 type="tel"
                                 placeholder={fieldLabels.phonePlaceholder.replace(/\s*\([^)]*\)/g, '')}
-                                className="flex-1 px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white font-mono"
+                                className={`${INPUT_CLS} flex-1 rounded-l-none rounded-r-full border-l-0 font-mono`}
                               />
                             </div>
-                            {errors.phone && <p className="text-xs text-rose-500 mt-1">{errors.phone.message}</p>}
+                            {errors.phone && <p className={ERR_CLS}>{errors.phone.message}</p>}
                           </motion.div>
                         )}
                       </div>
@@ -716,6 +1075,7 @@ export default function StartProjectPage() {
                   {currentStep === 2 && (
                     <motion.div
                       key="step2"
+                      ref={handlePanelRef}
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -20 }}
@@ -723,10 +1083,18 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">What do you want to build?</h2>
-                        <p className="text-xs text-foreground/50 mt-1">Select one or more services you need for your project.</p>
+                        <h2 className="display-hero text-[clamp(1.5rem,3.5vw,2.25rem)] leading-[0.95] text-studio-charcoal">
+                          <span className={styles.revealMask}>
+                            <span className={styles.revealLine} data-step-line>What do you want to build?</span>
+                          </span>
+                        </h2>
+                        <p className="mt-2 text-xs leading-relaxed text-studio-charcoal/60 sm:text-sm">
+                          <span className={styles.revealMask}>
+                            <span className={styles.revealLine} data-step-para>Select one or more services you need for your project.</span>
+                          </span>
+                        </p>
                         {errors.services && (
-                          <p className="text-xs text-rose-500 font-semibold mt-1">{errors.services.message}</p>
+                          <p className="mt-2 text-xs font-semibold text-studio-orange" role="alert">{errors.services.message}</p>
                         )}
                       </div>
 
@@ -738,22 +1106,33 @@ export default function StartProjectPage() {
                           return (
                             <div
                               key={srv.id}
+                              role="button"
+                              tabIndex={0}
+                              aria-pressed={isSelected}
+                              data-option-card
+                              data-option-key={`service:${srv.id}`}
                               onClick={() => handleServiceToggle(srv.id)}
-                              className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between group overflow-hidden ${isSelected
-                                ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                                : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  handleServiceToggle(srv.id);
+                                }
+                              }}
+                              className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isSelected
+                                ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
+                                : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                                 }`}
                             >
-                              {/* Specular highlight when selected */}
+                              {/* Accent highlight when selected */}
                               {isSelected && (
-                                <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                                <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-studio-orange/60 to-transparent" />
                               )}
 
                               <div className="flex items-center gap-3.5">
                                 <div
-                                  className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-200 ${isSelected
-                                    ? 'bg-white text-[#09090b] border-white shadow-[0_0_12px_rgba(255,255,255,0.2)]'
-                                    : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white group-hover:border-white/20'
+                                  className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-[color,background-color,border-color,box-shadow] duration-200 ${isSelected
+                                    ? 'bg-studio-charcoal text-studio-pink border-studio-charcoal shadow-[0_0_12px_rgba(51,51,51,0.18)]'
+                                    : 'bg-white/70 border-studio-charcoal/15 text-studio-charcoal/50 group-hover:text-studio-charcoal group-hover:border-studio-charcoal/40'
                                     }`}
                                 >
                                   <Icon className="w-4 h-4" />
@@ -763,11 +1142,11 @@ export default function StartProjectPage() {
 
                               <div className="shrink-0 flex items-center">
                                 {isSelected ? (
-                                  <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
-                                    <CheckCircle2 className="w-4 h-4 text-[#09090b]" />
+                                  <div className="w-5 h-5 rounded-full bg-studio-orange flex items-center justify-center" data-option-check>
+                                    <CheckCircle2 className="w-4 h-4 text-white" data-option-check-icon />
                                   </div>
                                 ) : (
-                                  <div className="w-5 h-5 rounded-full border border-white/20 group-hover:border-white/40 transition-colors" />
+                                  <div className="w-5 h-5 rounded-full border border-studio-charcoal/25 group-hover:border-studio-charcoal/60 transition-colors" />
                                 )}
                               </div>
                             </div>
@@ -782,26 +1161,40 @@ export default function StartProjectPage() {
                           return (
                             <div className="space-y-3">
                               <div
+                                role="button"
+                                tabIndex={0}
+                                aria-pressed={isCustomSelected}
+                                data-option-card
+                                data-option-key="service:Custom"
                                 onClick={() => {
                                   handleServiceToggle('Custom');
                                   if (isCustomSelected) {
                                     clearErrors('customScope');
                                   }
                                 }}
-                                className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between group overflow-hidden ${isCustomSelected
-                                  ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                                  : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    handleServiceToggle('Custom');
+                                    if (isCustomSelected) {
+                                      clearErrors('customScope');
+                                    }
+                                  }
+                                }}
+                                className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isCustomSelected
+                                  ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
+                                  : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                                   }`}
                               >
                                 {isCustomSelected && (
-                                  <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                                  <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-studio-orange/60 to-transparent" />
                                 )}
 
                                 <div className="flex items-center gap-3.5">
                                   <div
-                                    className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-200 ${isCustomSelected
-                                      ? 'bg-white text-[#09090b] border-white shadow-[0_0_12px_rgba(255,255,255,0.2)]'
-                                      : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white group-hover:border-white/20'
+                                    className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-[color,background-color,border-color,box-shadow] duration-200 ${isCustomSelected
+                                      ? 'bg-studio-charcoal text-studio-pink border-studio-charcoal shadow-[0_0_12px_rgba(51,51,51,0.18)]'
+                                      : 'bg-white/70 border-studio-charcoal/15 text-studio-charcoal/50 group-hover:text-studio-charcoal group-hover:border-studio-charcoal/40'
                                       }`}
                                   >
                                     <PlusCircle className="w-4 h-4" />
@@ -811,11 +1204,11 @@ export default function StartProjectPage() {
 
                                 <div className="shrink-0 flex items-center">
                                   {isCustomSelected ? (
-                                    <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
-                                      <CheckCircle2 className="w-4 h-4 text-[#09090b]" />
+                                    <div className="w-5 h-5 rounded-full bg-studio-orange flex items-center justify-center" data-option-check>
+                                      <CheckCircle2 className="w-4 h-4 text-white" data-option-check-icon />
                                     </div>
                                   ) : (
-                                    <div className="w-5 h-5 rounded-full border border-white/20 group-hover:border-white/40 transition-colors" />
+                                    <div className="w-5 h-5 rounded-full border border-studio-charcoal/25 group-hover:border-studio-charcoal/60 transition-colors" />
                                   )}
                                 </div>
                               </div>
@@ -828,11 +1221,11 @@ export default function StartProjectPage() {
                                     animate={{ opacity: 1, height: 'auto' }}
                                     exit={{ opacity: 0, height: 0 }}
                                     transition={{ duration: 0.2 }}
-                                    className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-2.5 overflow-hidden "
+                                    className="p-5 rounded-3xl bg-studio-cream border border-studio-charcoal/15 space-y-2.5 overflow-hidden "
                                   >
                                     <div className="flex items-center justify-between">
-                                      <label className="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                                        <Edit3 className="w-3.5 h-3.5" /> What do you need?
+                                      <label htmlFor="sp-customScope" className="text-[10px] font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em] flex items-center gap-1.5">
+                                        <Edit3 className="w-3.5 h-3.5 text-studio-orange" aria-hidden="true" /> What do you need?
                                       </label>
                                     </div>
                                     <textarea
@@ -843,12 +1236,13 @@ export default function StartProjectPage() {
                                           }
                                         },
                                       })}
+                                      id="sp-customScope"
                                       rows={3}
                                       placeholder="Describe your custom requirement or what you want us to build..."
-                                      className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#0c0d10] text-sm text-white focus:outline-none focus:border-white resize-none transition-colors"
+                                      className={`${TEXTAREA_CLS} resize-none`}
                                     />
                                     {errors.customScope && (
-                                      <p className="text-xs text-rose-500 font-semibold">{errors.customScope.message}</p>
+                                      <p className={ERR_CLS} role="alert">{errors.customScope.message}</p>
                                     )}
                                   </motion.div>
                                 )}
@@ -864,6 +1258,7 @@ export default function StartProjectPage() {
                   {currentStep === 3 && (
                     <motion.div
                       key="step3"
+                      ref={handlePanelRef}
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -20 }}
@@ -875,7 +1270,7 @@ export default function StartProjectPage() {
                       <div className="space-y-7">
                         {/* Budget Section */}
                         <div className="space-y-3">
-                          <label className="block text-xs font-mono font-semibold text-white uppercase tracking-wider">
+                          <label className="block text-[10px] font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">
                             BUDGET
                           </label>
 
@@ -886,20 +1281,23 @@ export default function StartProjectPage() {
                                 <button
                                   type="button"
                                   key={b.range}
+                                  aria-pressed={isSelected}
+                                  data-option-card
+                                  data-option-key={`budget:${b.range}`}
                                   onClick={() => {
                                     playSound('click');
                                     setIsCustomBudget(false);
                                     setValue('budgetRange', b.range, { shouldValidate: true });
                                   }}
-                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 text-left group overflow-hidden ${isSelected
-                                    ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                                    : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isSelected
+                                    ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
+                                    : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                                     }`}
                                 >
                                   {isSelected && (
-                                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-studio-orange/60 to-transparent" />
                                   )}
-                                  <span className="block text-sm font-bold text-white tracking-tight">{b.range}</span>
+                                  <span className="block text-sm font-bold text-studio-charcoal tracking-tight">{b.range}</span>
                                 </button>
                               );
                             })}
@@ -908,6 +1306,9 @@ export default function StartProjectPage() {
                           {/* Custom Budget Slider Trigger */}
                           <button
                             type="button"
+                            aria-pressed={isCustomBudget}
+                            data-option-card
+                            data-option-key="budget:__custom__"
                             onClick={() => {
                               playSound('click');
                               const next = !isCustomBudget;
@@ -916,13 +1317,13 @@ export default function StartProjectPage() {
                                 setValue('budgetRange', `Custom: ${dynamicPricing.formatPrice(customBudgetValue)}`, { shouldValidate: true });
                               }
                             }}
-                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 text-left flex items-center justify-between group overflow-hidden ${isCustomBudget
-                              ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                              : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isCustomBudget
+                              ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
+                              : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                               }`}
                           >
                             <div className="flex items-center gap-3.5">
-                              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isCustomBudget ? 'bg-white text-[#09090b] border-white' : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white'
+                              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isCustomBudget ? 'bg-studio-charcoal text-studio-pink border-studio-charcoal' : 'bg-white/70 border-studio-charcoal/15 text-studio-charcoal/50 group-hover:text-studio-charcoal group-hover:border-studio-charcoal/40'
                                 }`}>
                                 <SlidersHorizontal className="w-4 h-4" />
                               </div>
@@ -931,11 +1332,11 @@ export default function StartProjectPage() {
 
                             <div className="shrink-0 flex items-center">
                               {isCustomBudget ? (
-                                <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
-                                  <CheckCircle2 className="w-4 h-4 text-[#09090b]" />
+                                <div className="w-5 h-5 rounded-full bg-studio-orange flex items-center justify-center" data-option-check>
+                                  <CheckCircle2 className="w-4 h-4 text-white" data-option-check-icon />
                                 </div>
                               ) : (
-                                <div className="w-5 h-5 rounded-full border border-white/20 group-hover:border-white/40 transition-colors" />
+                                <div className="w-5 h-5 rounded-full border border-studio-charcoal/25 group-hover:border-studio-charcoal/60 transition-colors" />
                               )}
                             </div>
                           </button>
@@ -947,16 +1348,17 @@ export default function StartProjectPage() {
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
                                 exit={{ opacity: 0, height: 0 }}
-                                className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-3.5  overflow-hidden"
+                                className="p-5 rounded-3xl bg-studio-cream border border-studio-charcoal/15 space-y-3.5  overflow-hidden"
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Target Budget</span>
-                                  <span className="text-base sm:text-lg font-black font-mono text-white">
+                                  <span className="text-[10px] font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">Target Budget</span>
+                                  <span className="text-base sm:text-lg font-black font-mono text-studio-charcoal">
                                     {dynamicPricing.formatPrice(customBudgetValue)}
                                   </span>
                                 </div>
                                 <input
                                   type="range"
+                                  aria-label="Target budget"
                                   min={dynamicPricing.customMin}
                                   max={dynamicPricing.customMax}
                                   step={dynamicPricing.customStep}
@@ -966,9 +1368,9 @@ export default function StartProjectPage() {
                                     setCustomBudgetValue(val);
                                     setValue('budgetRange', `Custom: ${dynamicPricing.formatPrice(val)}`, { shouldValidate: true });
                                   }}
-                                  className="w-full accent-white cursor-pointer h-2 bg-[#24262d] rounded-lg"
+                                  className={styles.range}
                                 />
-                                <div className="flex justify-between text-[10px] font-mono text-[#71717a]">
+                                <div className="flex justify-between text-[10px] font-mono text-studio-charcoal/45">
                                   <span>{dynamicPricing.sliderLabels.min} (Min)</span>
                                   <span>{dynamicPricing.sliderLabels.mid}</span>
                                   <span>{dynamicPricing.sliderLabels.max}</span>
@@ -978,14 +1380,14 @@ export default function StartProjectPage() {
                           </AnimatePresence>
 
                           {errors.budgetRange && (
-                            <p className="text-xs text-rose-500 mt-1">{errors.budgetRange.message}</p>
+                            <p className={ERR_CLS} role="alert">{errors.budgetRange.message}</p>
                           )}
                         </div>
 
                         {/* Timeline Section */}
                         <div className="space-y-3 pt-2">
                           <div className="flex items-center justify-between">
-                            <label className="block text-xs font-mono font-semibold text-white uppercase tracking-wider">
+                            <label className="block text-[10px] font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">
                               Timeline
                             </label>
 
@@ -998,21 +1400,24 @@ export default function StartProjectPage() {
                                 <button
                                   type="button"
                                   key={t.time}
+                                  aria-pressed={isSelected}
+                                  data-option-card
+                                  data-option-key={`timeline:${t.time}`}
                                   onClick={() => {
                                     playSound('click');
                                     setIsCustomTimeline(false);
                                     setValue('desiredTimeline', t.time, { shouldValidate: true });
                                   }}
-                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-all duration-200 text-left group overflow-hidden ${isSelected
-                                    ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                                    : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isSelected
+                                    ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
+                                    : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                                     }`}
                                 >
                                   {isSelected && (
-                                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-studio-orange/60 to-transparent" />
                                   )}
-                                  <span className="block text-sm font-bold text-white tracking-tight">{t.time}</span>
-
+                                  <span className="block text-sm font-bold text-studio-charcoal tracking-tight">{t.time}</span>
+                                  <span className="mt-0.5 block text-[11px] text-studio-charcoal/55">{t.label}</span>
                                 </button>
                               );
                             })}
@@ -1021,6 +1426,9 @@ export default function StartProjectPage() {
                           {/* Custom Timeline Slider Trigger */}
                           <button
                             type="button"
+                            aria-pressed={isCustomTimeline}
+                            data-option-card
+                            data-option-key="timeline:__custom__"
                             onClick={() => {
                               playSound('click');
                               const next = !isCustomTimeline;
@@ -1029,13 +1437,13 @@ export default function StartProjectPage() {
                                 setValue('desiredTimeline', `Custom: ${formatTimelineWeeks(customTimelineWeeks)}`, { shouldValidate: true });
                               }
                             }}
-                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 text-left flex items-center justify-between group overflow-hidden ${isCustomTimeline
-                              ? 'border-white bg-[#1a1b22] text-white shadow-[0_0_24px_rgba(255,255,255,0.06)]'
-                              : 'border-[#24262d] bg-[#101114] text-foreground/75 hover:border-white/25 hover:bg-[#141519]'
+                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isCustomTimeline
+                              ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
+                              : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                               }`}
                           >
                             <div className="flex items-center gap-3.5">
-                              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isCustomTimeline ? 'bg-white text-[#09090b] border-white' : 'bg-white/[0.04] border-white/10 text-foreground/50 group-hover:text-white'
+                              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${isCustomTimeline ? 'bg-studio-charcoal text-studio-pink border-studio-charcoal' : 'bg-white/70 border-studio-charcoal/15 text-studio-charcoal/50 group-hover:text-studio-charcoal group-hover:border-studio-charcoal/40'
                                 }`}>
                                 <SlidersHorizontal className="w-4 h-4" />
                               </div>
@@ -1045,6 +1453,15 @@ export default function StartProjectPage() {
                               </div>
                             </div>
 
+                            <div className="shrink-0 flex items-center">
+                              {isCustomTimeline ? (
+                                <div className="w-5 h-5 rounded-full bg-studio-orange flex items-center justify-center" data-option-check>
+                                  <CheckCircle2 className="w-4 h-4 text-white" data-option-check-icon />
+                                </div>
+                              ) : (
+                                <div className="w-5 h-5 rounded-full border border-studio-charcoal/25 group-hover:border-studio-charcoal/60 transition-colors" />
+                              )}
+                            </div>
                           </button>
 
                           {/* Interactive Timeline Slider Drawer */}
@@ -1054,14 +1471,17 @@ export default function StartProjectPage() {
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
                                 exit={{ opacity: 0, height: 0 }}
-                                className="p-5 rounded-2xl bg-[#141519] border border-white/20 space-y-3.5  overflow-hidden"
+                                className="p-5 rounded-3xl bg-studio-cream border border-studio-charcoal/15 space-y-3.5  overflow-hidden"
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">Target Timeline</span>
-
+                                  <span className="text-[10px] font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">Target Timeline</span>
+                                  <span className="text-base sm:text-lg font-black font-mono text-studio-charcoal">
+                                    {formatTimelineWeeks(customTimelineWeeks)}
+                                  </span>
                                 </div>
                                 <input
                                   type="range"
+                                  aria-label="Target timeline in weeks"
                                   min={1}
                                   max={24}
                                   step={1}
@@ -1071,9 +1491,9 @@ export default function StartProjectPage() {
                                     setCustomTimelineWeeks(val);
                                     setValue('desiredTimeline', `Custom: ${formatTimelineWeeks(val)}`, { shouldValidate: true });
                                   }}
-                                  className="w-full accent-white cursor-pointer h-2 bg-[#24262d] rounded-lg"
+                                  className={styles.range}
                                 />
-                                <div className="flex justify-between text-[10px] font-mono text-[#71717a]">
+                                <div className="flex justify-between text-[10px] font-mono text-studio-charcoal/45">
                                   <span>1 Week (Urgent)</span>
                                   <span>12 Weeks (3 Mo)</span>
                                   <span>24 Weeks (6 Mo)</span>
@@ -1083,7 +1503,7 @@ export default function StartProjectPage() {
                           </AnimatePresence>
 
                           {errors.desiredTimeline && (
-                            <p className="text-xs text-rose-500 mt-1">{errors.desiredTimeline.message}</p>
+                            <p className={ERR_CLS} role="alert">{errors.desiredTimeline.message}</p>
                           )}
                         </div>
                       </div>
@@ -1094,6 +1514,7 @@ export default function StartProjectPage() {
                   {currentStep === 4 && (
                     <motion.div
                       key="step4"
+                      ref={handlePanelRef}
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -20 }}
@@ -1101,38 +1522,48 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Project Details</h2>
-                        <p className="text-xs text-foreground/50 mt-1">Share project objectives, features, and reference links.</p>
+                        <h2 className="display-hero text-[clamp(1.5rem,3.5vw,2.25rem)] leading-[0.95] text-studio-charcoal">
+                          <span className={styles.revealMask}>
+                            <span className={styles.revealLine} data-step-line>Project Details</span>
+                          </span>
+                        </h2>
+                        <p className="mt-2 text-xs leading-relaxed text-studio-charcoal/60 sm:text-sm">
+                          <span className={styles.revealMask}>
+                            <span className={styles.revealLine} data-step-para>Share project objectives, features, and reference links.</span>
+                          </span>
+                        </p>
                       </div>
 
                       <div className="space-y-4">
                         <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
+                          <label htmlFor="sp-projectTitle" className={LABEL_CLS}>
                             Title
                           </label>
                           <input
                             {...register('projectTitle')}
+                            id="sp-projectTitle"
                             type="text"
                             placeholder="e.g. Amber Flow Website Redesign"
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                            className={INPUT_CLS}
                           />
                           {errors.projectTitle && (
-                            <p className="text-xs text-rose-500 mt-1">{errors.projectTitle.message}</p>
+                            <p className={ERR_CLS} role="alert">{errors.projectTitle.message}</p>
                           )}
                         </div>
 
                         <div>
-                          <label className="block text-xs font-mono font-semibold text-white mb-1.5 uppercase">
+                          <label htmlFor="sp-projectScope" className={LABEL_CLS}>
                             Description
                           </label>
                           <textarea
                             {...register('projectScope')}
+                            id="sp-projectScope"
                             rows={4}
                             placeholder="Describe main objectives, required animations/integrations, and target launch criteria..."
-                            className="w-full px-4 py-3 rounded-none border border-[#24262d] bg-[#141519] text-sm text-white focus:outline-none focus:border-white"
+                            className={TEXTAREA_CLS}
                           />
                           {errors.projectScope && (
-                            <p className="text-xs text-rose-500 mt-1">{errors.projectScope.message}</p>
+                            <p className={ERR_CLS} role="alert">{errors.projectScope.message}</p>
                           )}
                         </div>
                       </div>
@@ -1143,6 +1574,7 @@ export default function StartProjectPage() {
                   {currentStep === 5 && (
                     <motion.div
                       key="step5"
+                      ref={handlePanelRef}
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -20 }}
@@ -1150,46 +1582,65 @@ export default function StartProjectPage() {
                       className="space-y-6"
                     >
                       <div>
-                        <h2 className="text-2xl font-extrabold text-white tracking-tight">Review Your Details & Submit</h2>
-                        <p className="text-xs text-foreground/50 mt-1">Please double check your details before sending them over to our founders.</p>
+                        <h2 className="display-hero text-[clamp(1.5rem,3.5vw,2.25rem)] leading-[0.95] text-studio-charcoal">
+                          <span className={styles.revealMask}>
+                            <span className={styles.revealLine} data-step-line>Review Your Details &amp; Submit</span>
+                          </span>
+                        </h2>
+                        <p className="mt-2 text-xs leading-relaxed text-studio-charcoal/60 sm:text-sm">
+                          <span className={styles.revealMask}>
+                            <span className={styles.revealLine} data-step-para>Please double check your details before sending them over to our founders.</span>
+                          </span>
+                        </p>
                       </div>
 
-                      <div className="p-6 rounded-2xl bg-white/[0.03] border border-[#24262d] space-y-4 text-xs font-mono">
-                        <div>
-                          <span className="font-bold text-white uppercase block">Selected Capabilities:</span>
-                          <p className="font-semibold text-white mt-0.5">{formData.services?.join(', ') || 'None selected'}</p>
+                      <div className="rounded-3xl border border-studio-charcoal/15 bg-studio-cream divide-y divide-studio-charcoal/10">
+                        <div className="p-5" data-review-row>
+                          <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                            <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Selected Capabilities</span>
+                            <p className="flex-1 text-sm font-semibold text-studio-charcoal sm:text-right">{formData.services?.join(', ') || 'None selected'}</p>
+                          </div>
                           {formData.customScope && (
-                            <div className="mt-2.5 p-3 rounded-xl bg-white/[0.04] border border-[#24262d] text-white">
-                              <span className="font-bold block text-[10px] uppercase text-[#a1a1aa] font-mono">Custom Requirement:</span>
-                              <p className="mt-1 text-xs text-white/90 font-sans">{formData.customScope}</p>
+                            <div className="mt-3 rounded-2xl bg-studio-pink p-4">
+                              <span className="font-bold block text-[10px] uppercase tracking-[0.2em] text-studio-charcoal/60 font-mono">Custom Requirement</span>
+                              <p className="mt-1 text-xs leading-relaxed text-studio-charcoal/85">{formData.customScope}</p>
                             </div>
                           )}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
-                          <div>
-                            <span className="font-bold text-white uppercase block">Project Title:</span>
-                            <p className="font-semibold text-white mt-0.5">{formData.projectTitle || 'Untitled'}</p>
-                          </div>
-                          <div>
-                            <span className="font-bold text-white uppercase block">Budget & Timeline:</span>
-                            <p className="font-semibold text-white mt-0.5">{formData.budgetRange || 'Not set'} • {formData.desiredTimeline || 'Not set'}</p>
-                          </div>
+                        <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Project Title</span>
+                          <p className="flex-1 text-sm font-semibold text-studio-charcoal sm:text-right">{formData.projectTitle || 'Untitled'}</p>
                         </div>
 
-                        <div>
-                          <span className="font-bold text-white uppercase block">Scope Summary:</span>
-                          <p className="text-[#a1a1aa] mt-0.5 font-sans text-xs">{formData.projectScope || 'No detailed scope provided.'}</p>
+                        <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Budget &amp; Timeline</span>
+                          <p className="flex-1 text-sm font-semibold text-studio-charcoal sm:text-right">{formData.budgetRange || 'Not set'} • {formData.desiredTimeline || 'Not set'}</p>
                         </div>
 
-                        <div className="pt-3 border-t border-[#24262d] flex flex-col sm:flex-row justify-between text-foreground/60 gap-2">
-                          <span>Contact: <strong className="text-white">{formData.fullName}</strong> ({formData.email})</span>
-                          <span>Company: <strong className="text-white">{formData.companyName}</strong></span>
+                        <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Scope Summary</span>
+                          <p className="flex-1 text-xs leading-relaxed text-studio-charcoal/75 sm:text-right">{formData.projectScope || 'No detailed scope provided.'}</p>
                         </div>
 
-                        <div className="flex flex-col text-foreground/60 gap-1">
-                          <span>Address: <strong className="text-white">{[formData.fullAddress, formData.district, formData.state, countriesData.find(c => c.code === formData.country)?.name, formData.postalCode].filter(Boolean).join(', ')}</strong></span>
-                          <span>Phone: <strong className="text-white">{countriesData.find(c => c.code === formData.country)?.isdCode} {formData.phone}</strong></span>
+                        <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Contact</span>
+                          <p className="flex-1 text-sm text-studio-charcoal sm:text-right"><strong>{formData.fullName}</strong> ({formData.email})</p>
+                        </div>
+
+                        <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Company</span>
+                          <p className="flex-1 text-sm text-studio-charcoal sm:text-right"><strong>{formData.companyName}</strong></p>
+                        </div>
+
+                        <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Address</span>
+                          <p className="flex-1 text-sm text-studio-charcoal sm:text-right">{[formData.fullAddress, formData.district, formData.state, countriesData.find(c => c.code === formData.country)?.name, formData.postalCode].filter(Boolean).join(', ')}</p>
+                        </div>
+
+                        <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Phone</span>
+                          <p className="flex-1 text-sm font-mono text-studio-charcoal sm:text-right">{countriesData.find(c => c.code === formData.country)?.isdCode} {formData.phone}</p>
                         </div>
                       </div>
                     </motion.div>
@@ -1199,51 +1650,63 @@ export default function StartProjectPage() {
 
                 {/* Error Banner */}
                 {submitError && (
-                  <div className="mt-4 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-mono">
+                  <div role="alert" className="mt-4 rounded-2xl border border-studio-orange/30 bg-studio-pink px-4 py-3 text-xs font-medium text-studio-charcoal">
                     {submitError}
                   </div>
                 )}
 
                 {/* Wizard Nav Controls */}
-                <div className="mt-8 pt-5 border-t border-[#24262d] flex items-center justify-between">
+                <div className="mt-8 pt-5 border-t border-studio-charcoal/15 flex items-center justify-between">
                   {currentStep > 1 ? (
                     <button
                       type="button"
                       onClick={prevStep}
                       disabled={isSubmitting}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-foreground/60 hover:text-white p-2 rounded-lg transition-colors disabled:opacity-50"
+                      className="group inline-flex items-center gap-2 rounded-full border border-studio-charcoal/20 px-4 py-2.5 text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-studio-charcoal/70 transition-colors duration-300 hover:border-studio-charcoal hover:text-studio-charcoal disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange"
                     >
-                      <ArrowLeft className="w-4 h-4" /> Back
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-studio-charcoal text-studio-pink transition-transform duration-300 group-hover:-translate-x-0.5" aria-hidden="true">
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                      </span>
+                      Back
                     </button>
                   ) : <div />}
 
                   {currentStep < 5 ? (
-                    <Button type="button" onClick={nextStep} variant="primary" size="md">
-                      Next Step <ArrowRight className="w-4 h-4 ml-1" />
-                    </Button>
+                    <button
+                      type="button"
+                      onClick={nextStep}
+                      disabled={isSubmitting}
+                      className="two26-btn-talk group disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange"
+                    >
+                      <span>Next Step</span>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-studio-orange text-white transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
+                    </button>
                   ) : (
-                    <Button type="submit" variant="primary" size="md" disabled={isSubmitting}>
-                      {isSubmitting ? (
-                        <>
-                          Submitting Brief... <Loader2 className="w-4 h-4 ml-1 animate-spin" />
-                        </>
-                      ) : (
-                        <>
-                          Submit Brief <Send className="w-4 h-4 ml-1" />
-                        </>
-                      )}
-                    </Button>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="two26-btn-talk group disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange"
+                    >
+                      <span>{isSubmitting ? 'Submitting Brief...' : 'Submit Brief'}</span>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-studio-orange text-white transition-transform duration-300 group-hover:rotate-45" aria-hidden="true">
+                        {isSubmitting ? (
+                          <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />
+                        ) : (
+                          <Send className="h-4 w-4" />
+                        )}
+                      </span>
+                    </button>
                   )}
                 </div>
               </form>
             )}
           </div>
 
-
-
         </div>
-
       </div>
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

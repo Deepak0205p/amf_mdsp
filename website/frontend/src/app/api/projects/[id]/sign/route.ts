@@ -11,7 +11,18 @@ const signSchema = z.object({
   signatureValue: z.string().min(1, 'Signature is required').max(200000),
   signedBy: z.string().trim().min(2, 'Please enter your full name').max(120),
   consent: z.string().trim().min(10, 'Consent confirmation is required'),
-});
+}).refine(
+  (data) => {
+    if (data.method === 'draw') {
+      return /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(data.signatureValue);
+    }
+    return true;
+  },
+  {
+    message: 'Drawn signatures must be a valid PNG data URL.',
+    path: ['signatureValue'],
+  }
+);
 
 function clientIp(request: Request): string | undefined {
   const forwarded = request.headers.get('x-forwarded-for');
@@ -19,12 +30,13 @@ function clientIp(request: Request): string | undefined {
   return request.headers.get('x-real-ip') || undefined;
 }
 
-export async function POST(request: Request, { params }: { params: { id: string } }) {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const guard = await checkViewer();
     if (!guard.ok) return guardFailureResponse(guard.reason);
     const viewer = guard.viewer;
 
+    const { id } = await params;
     const json = await request.json();
     const parsed = signSchema.safeParse(json);
     if (!parsed.success) {
@@ -35,7 +47,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
     }
 
     const result = await signContract({
-      projectId: params.id,
+      projectId: id,
       contractId: parsed.data.contractId,
       viewer,
       method: parsed.data.method,

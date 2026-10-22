@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  allowedDevOrigins: ['192.168.0.106', 'localhost', '127.0.0.1', '192.168.0.*'],
   // Admin + employee portal — always a Node service (auth APIs, sheet sync, documents).
   poweredByHeader: false,
   reactStrictMode: true,

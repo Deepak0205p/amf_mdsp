@@ -294,7 +294,7 @@ export default function SignupPage() {
                   <Link
                     href="/terms"
                     target="_blank"
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e: React.MouseEvent<HTMLAnchorElement>) => e.stopPropagation()}
                     className="text-white underline underline-offset-2 hover:text-[#e4e4e7]"
                   >
                     Terms of Service
@@ -316,7 +316,7 @@ export default function SignupPage() {
                   <Link
                     href="/privacy"
                     target="_blank"
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e: React.MouseEvent<HTMLAnchorElement>) => e.stopPropagation()}
                     className="text-white underline underline-offset-2 hover:text-[#e4e4e7]"
                   >
                     Privacy Policy

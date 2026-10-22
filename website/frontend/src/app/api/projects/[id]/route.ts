@@ -11,13 +11,14 @@ const patchSchema = z.object({
   status: z.enum(['completed', 'in_progress', 'pending', 'blocked']),
 });
 
-export async function GET(_request: Request, { params }: { params: { id: string } }) {
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const guard = await checkViewer();
     if (!guard.ok) return guardFailureResponse(guard.reason);
     const viewer = guard.viewer;
 
-    const project = await getProjectForViewer(params.id, viewer);
+    const { id } = await params;
+    const project = await getProjectForViewer(id, viewer);
     if (!project) return NextResponse.json({ error: 'Project not found.' }, { status: 404 });
 
     return NextResponse.json({ project }, { status: 200 });
@@ -27,12 +28,13 @@ export async function GET(_request: Request, { params }: { params: { id: string 
   }
 }
 
-export async function PATCH(request: Request, { params }: { params: { id: string } }) {
+export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const guard = await checkViewer();
     if (!guard.ok) return guardFailureResponse(guard.reason);
     const viewer = guard.viewer;
 
+    const { id } = await params;
     const json = await request.json();
     const parsed = patchSchema.safeParse(json);
     if (!parsed.success) {
@@ -40,7 +42,7 @@ export async function PATCH(request: Request, { params }: { params: { id: string
     }
 
     const result = await updateMilestoneStatus(
-      params.id,
+      id,
       viewer,
       parsed.data.milestoneId,
       parsed.data.status

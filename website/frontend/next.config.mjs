@@ -1,8 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  allowedDevOrigins: ['192.168.0.106', 'localhost', '127.0.0.1', '192.168.0.*'],
   // Server build (Node host) so API routes — auth, live dashboard, e-sign — run at request time.
   // Set STATIC_EXPORT=1 to emit a static `out/` build for static-only hosting (API routes won't work there).
   ...(process.env.STATIC_EXPORT === '1' ? { output: 'export' } : {}),
+  // Next 16 auto-generates an AGENTS.md for AI agents — not wanted in this repo.
+  agentRules: false,
   poweredByHeader: false,
   reactStrictMode: true,
   // Shared workspace package compiled by Next (raw TS sources).

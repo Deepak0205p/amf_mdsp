@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { SmoothScrollProvider } from '@/components/layout/SmoothScrollProvider';
 import { Navbar } from '@/components/layout/Navbar';
 import { CustomCursor } from '@/components/ui/CustomCursor';
@@ -51,19 +50,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${mono.variable}`}>
-      <body className="bg-[#09090b] text-[#fafafa] font-sans min-h-screen flex flex-col antialiased selection:bg-[#fafafa]/15 selection:text-[#fafafa]">
-        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
-          <AuthProvider>
-            <SmoothScrollProvider>
-              <LoadingScreen />
-              <GrainOverlay />
-              <CustomCursor />
-              <Navbar />
-              <main className="flex-grow flex flex-col">{children}</main>
-            </SmoothScrollProvider>
-          </AuthProvider>
-        </ThemeProvider>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+      <body className="bg-[#F8EEE8] text-[#333333] font-sans min-h-screen flex flex-col antialiased selection:bg-[#FF5400] selection:text-white">
+        <AuthProvider>
+          <SmoothScrollProvider>
+            <LoadingScreen />
+            <GrainOverlay />
+            <CustomCursor />
+            <Navbar />
+            <main className="flex-grow flex flex-col">{children}</main>
+          </SmoothScrollProvider>
+        </AuthProvider>
       </body>
     </html>
   );
