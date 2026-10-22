@@ -116,7 +116,7 @@ export default function ServicesOverviewPage() {
 
   return (
     <div className="bg-studio-cream min-h-screen text-studio-charcoal">
-      <div className=" services-content\>
+      <div className="services-content">
         {/* ============ HERO — tiny eyebrow + huge display headline + intro ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-32 sm:pt-44 pb-14 sm:pb-20 border-b border-studio-charcoal/15">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
