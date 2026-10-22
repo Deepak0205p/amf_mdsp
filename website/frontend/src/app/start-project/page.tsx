@@ -20,6 +20,7 @@ import { getDynamicPricingConfig } from '@/lib/dynamicPricing';
 import { INDIA_POSTAL_DATA } from '@/data/stateDistrictPostalData';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
 import { ContactHero } from '@/components/contact/ContactHero';
+import { CustomSelect } from '@/components/ui/CustomSelect';
 import styles from '@/components/contact/contact.module.css';
 import { playSound } from '@/lib/sound';
 import { submitLeadToSheet } from '@/lib/submitLead';
@@ -821,37 +822,26 @@ export default function StartProjectPage() {
                         {/* Country Dropdown */}
                         <div className={isCountrySelected ? "sm:col-span-1" : "sm:col-span-2"}>
                           <label htmlFor="sp-country" className={LABEL_CLS}>Country</label>
-                          <div className="relative">
-                            <select
-                              {...register('country', {
-                                onChange: (e) => {
-                                  const code = e.target.value;
-                                  setSelectedCountryCode(code);
-                                  setValue('country', code, { shouldValidate: true });
-                                  setValue('state', '', { shouldValidate: false });
-                                  setValue('district', '', { shouldValidate: false });
-                                  setValue('postalCode', '', { shouldValidate: false });
-                                  setIsManualDistrict(false);
-                                  clearErrors(['postalCode', 'phone', 'state', 'district']);
-                                  if (watch('postalCode')) trigger('postalCode');
-                                  if (watch('phone')) trigger('phone');
-                                },
-                              })}
-                              id="sp-country"
-                              className={SELECT_CLS}
-                              defaultValue=""
-                            >
-                              <option value="" disabled className="bg-studio-cream text-studio-charcoal/50">
-                                Select Country
-                              </option>
-                              {countriesData.map((c) => (
-                                <option key={c.code} value={c.code} className="bg-studio-cream text-studio-charcoal">
-                                  {c.name} ({c.isdCode})
-                                </option>
-                              ))}
-                            </select>
-                            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-studio-charcoal/45" aria-hidden="true" />
-                          </div>
+                          <CustomSelect
+                            id="sp-country"
+                            value={formData.country || ''}
+                            placeholder="Select Country"
+                            options={countriesData.map((c) => ({
+                              value: c.code,
+                              label: `${c.name} (${c.isdCode})`,
+                            }))}
+                            onChange={(code) => {
+                              setSelectedCountryCode(code);
+                              setValue('country', code, { shouldValidate: true });
+                              setValue('state', '', { shouldValidate: false });
+                              setValue('district', '', { shouldValidate: false });
+                              setValue('postalCode', '', { shouldValidate: false });
+                              setIsManualDistrict(false);
+                              clearErrors(['postalCode', 'phone', 'state', 'district']);
+                              if (watch('postalCode')) trigger('postalCode');
+                              if (watch('phone')) trigger('phone');
+                            }}
+                          />
                           {errors.country && <p className={ERR_CLS}>{errors.country.message}</p>}
                         </div>
 
@@ -866,35 +856,23 @@ export default function StartProjectPage() {
                             <label htmlFor="sp-state" className={LABEL_CLS}>
                               {fieldLabels.stateLabel}
                             </label>
-                            <div className="relative">
-                              <select
-                                {...register('state', {
-                                  onChange: (e) => {
-                                    const st = e.target.value;
-                                    setValue('state', st, { shouldValidate: true });
-                                    setValue('district', '', { shouldValidate: false });
-                                    setValue('postalCode', '', { shouldValidate: false });
-                                    setIsManualDistrict(false);
-                                    clearErrors(['district', 'postalCode']);
-                                    if (watch('postalCode')) trigger('postalCode');
-                                  },
-                                })}
-                                id="sp-state"
-                                className={SELECT_CLS}
-                                defaultValue=""
-                                value={formData.state || ''}
-                              >
-                                <option value="" disabled className="bg-studio-cream text-studio-charcoal/50">
-                                  {fieldLabels.statePlaceholder}
-                                </option>
-                                {(countriesData.find((c) => c.code === (selectedCountryCode || formData.country))?.states || []).map((st) => (
-                                  <option key={st} value={st} className="bg-studio-cream text-studio-charcoal">
-                                    {st}
-                                  </option>
-                                ))}
-                              </select>
-                              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-studio-charcoal/45" aria-hidden="true" />
-                            </div>
+                            <CustomSelect
+                              id="sp-state"
+                              value={formData.state || ''}
+                              placeholder={fieldLabels.statePlaceholder}
+                              options={(countriesData.find((c) => c.code === (selectedCountryCode || formData.country))?.states || []).map((st) => ({
+                                value: st,
+                                label: st,
+                              }))}
+                              onChange={(st) => {
+                                setValue('state', st, { shouldValidate: true });
+                                setValue('district', '', { shouldValidate: false });
+                                setValue('postalCode', '', { shouldValidate: false });
+                                setIsManualDistrict(false);
+                                clearErrors(['district', 'postalCode']);
+                                if (watch('postalCode')) trigger('postalCode');
+                              }}
+                            />
                             {errors.state && <p className={ERR_CLS}>{errors.state.message}</p>}
                           </motion.div>
                         )}
@@ -926,38 +904,24 @@ export default function StartProjectPage() {
                             </div>
 
                             {availableDistricts.length > 0 && !isManualDistrict ? (
-                              <div className="relative">
-                                <select
-                                  {...register('district', {
-                                    onChange: (e) => {
-                                      const dist = e.target.value;
-                                      if (dist === '__manual__') {
-                                        setIsManualDistrict(true);
-                                        setValue('district', '', { shouldValidate: false });
-                                      } else {
-                                        setValue('district', dist, { shouldValidate: true });
-                                        if (watch('postalCode')) trigger('postalCode');
-                                      }
-                                    },
-                                  })}
-                                  id="sp-district"
-                                  className={SELECT_CLS}
-                                  value={formData.district || ''}
-                                >
-                                  <option value="" disabled className="bg-studio-cream text-studio-charcoal/50">
-                                    {fieldLabels.districtPlaceholder}
-                                  </option>
-                                  {availableDistricts.map((d) => (
-                                    <option key={d} value={d} className="bg-studio-cream text-studio-charcoal">
-                                      {d}
-                                    </option>
-                                  ))}
-                                  <option value="__manual__" className="bg-studio-cream text-studio-orange">
-                                    + Other District (Enter manually)
-                                  </option>
-                                </select>
-                                <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-studio-charcoal/45" aria-hidden="true" />
-                              </div>
+                              <CustomSelect
+                                id="sp-district"
+                                value={formData.district || ''}
+                                placeholder={fieldLabels.districtPlaceholder}
+                                options={[
+                                  ...availableDistricts.map((d) => ({ value: d, label: d })),
+                                  { value: '__manual__', label: '+ Other District (Enter manually)', isAction: true },
+                                ]}
+                                onChange={(dist) => {
+                                  if (dist === '__manual__') {
+                                    setIsManualDistrict(true);
+                                    setValue('district', '', { shouldValidate: false });
+                                  } else {
+                                    setValue('district', dist, { shouldValidate: true });
+                                    if (watch('postalCode')) trigger('postalCode');
+                                  }
+                                }}
+                              />
                             ) : (
                               <input
                                 {...register('district', {

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, FolderPlus, Loader2, X } from 'lucide-react';
 import { SERVICE_OPTIONS, type Project } from '@amberflow/core/projects/types';
+import { CustomSelect } from '@/components/ui/CustomSelect';
 
 interface NewProjectModalProps {
   onClose: () => void;
@@ -173,13 +174,12 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
             <div className="grid sm:grid-cols-2 gap-4">
               <label className={labelCls}>
                 Service
-                <select value={service} onChange={(e) => setService(e.target.value)} className={inputCls}>
-                  {SERVICE_OPTIONS.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
+                <CustomSelect
+                  value={service}
+                  onChange={(val) => setService(val)}
+                  options={SERVICE_OPTIONS.map((opt) => ({ value: opt, label: opt }))}
+                  className="mt-1"
+                />
               </label>
               <div className="grid grid-cols-3 gap-2">
                 <label className={labelCls + ' col-span-2'}>
@@ -195,13 +195,12 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
                 </label>
                 <label className={labelCls}>
                   Cur.
-                  <select value={currency} onChange={(e) => setCurrency(e.target.value)} className={inputCls}>
-                    {['INR', 'USD', 'EUR', 'GBP', 'AED'].map((code) => (
-                      <option key={code} value={code}>
-                        {code}
-                      </option>
-                    ))}
-                  </select>
+                  <CustomSelect
+                    value={currency}
+                    onChange={(val) => setCurrency(val)}
+                    options={['INR', 'USD', 'EUR', 'GBP', 'AED'].map((c) => ({ value: c, label: c }))}
+                    className="mt-1"
+                  />
                 </label>
               </div>
             </div>
