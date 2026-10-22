@@ -7,9 +7,7 @@ export function CustomCursor() {
   const [isHovered, setIsHovered] = useState(false);
   const [hoverText, setHoverText] = useState('');
   const [isVisible, setIsVisible] = useState(false);
-
-  const dotRef = useRef<HTMLDivElement>(null);
-  const followerRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (
@@ -22,17 +20,12 @@ export function CustomCursor() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
-    const dot = dotRef.current;
-    const follower = followerRef.current;
-    if (!dot || !follower) return;
+    const cursor = cursorRef.current;
+    if (!cursor) return;
 
-    // Direct QuickSetters for instantaneous 1:1 hardware mouse sync
-    const setDotX = gsap.quickSetter(dot, 'x', 'px');
-    const setDotY = gsap.quickSetter(dot, 'y', 'px');
-
-    // QuickTo for high-performance, responsive trailing ring
-    const setFollowerX = gsap.quickTo(follower, 'x', { duration: 0.18, ease: 'power2.out' });
-    const setFollowerY = gsap.quickTo(follower, 'y', { duration: 0.18, ease: 'power2.out' });
+    // Instant 1:1 hardware mouse tracking without lag
+    const setX = gsap.quickSetter(cursor, 'x', 'px');
+    const setY = gsap.quickSetter(cursor, 'y', 'px');
 
     let hasMoved = false;
 
@@ -40,13 +33,10 @@ export function CustomCursor() {
       if (!hasMoved) {
         hasMoved = true;
         setIsVisible(true);
-        // Position instantly on first move without animating from 0,0
-        gsap.set([dot, follower], { x: e.clientX, y: e.clientY });
+        gsap.set(cursor, { x: e.clientX, y: e.clientY });
       }
-      setDotX(e.clientX);
-      setDotY(e.clientY);
-      setFollowerX(e.clientX);
-      setFollowerY(e.clientY);
+      setX(e.clientX);
+      setY(e.clientY);
     };
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -90,30 +80,21 @@ export function CustomCursor() {
 
   return (
     <div
-      className={`pointer-events-none fixed inset-0 z-[99999] overflow-hidden transition-opacity duration-300 ${
-        isVisible ? 'opacity-100' : 'opacity-0'
+      ref={cursorRef}
+      style={{
+        transform: 'translate(-50%, -50%)',
+      }}
+      className={`fixed top-0 left-0 pointer-events-none z-[99998] rounded-full transition-all duration-150 flex items-center justify-center font-mono text-[9px] uppercase tracking-wider font-bold will-change-transform ${
+        !isVisible ? 'opacity-0' : 'opacity-100'
+      } ${
+        isHovered
+          ? hoverText
+            ? 'w-16 h-16 bg-[#FF5400] text-white shadow-lg'
+            : 'w-10 h-10 bg-white/20 backdrop-blur-sm border border-white/40'
+          : 'w-3 h-3 bg-[#FF5400]'
       }`}
-      aria-hidden="true"
     >
-      {/* 1. Real-time Point Dot (1:1 with real mouse pointer with zero lag) */}
-      <div
-        ref={dotRef}
-        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#FF5400] will-change-transform"
-      />
-
-      {/* 2. Responsive Follower Ring / Interactive Pill */}
-      <div
-        ref={followerRef}
-        className={`fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center font-mono text-[9px] uppercase tracking-wider font-bold transition-[width,height,background-color,border-color] duration-200 will-change-transform ${
-          isHovered
-            ? hoverText
-              ? 'w-16 h-16 bg-[#FF5400] text-white shadow-xl'
-              : 'w-11 h-11 bg-[#FF5400]/15 border border-[#FF5400]/50 scale-110'
-            : 'w-8 h-8 border border-[#FF5400]/30'
-        }`}
-      >
-        {hoverText && <span className="truncate px-1">{hoverText}</span>}
-      </div>
+      {hoverText && <span>{hoverText}</span>}
     </div>
   );
 }
