@@ -15,7 +15,7 @@ export function Panel({
   return (
     <div
       className={cn(
-        'spotlight-card specular-border-t bg-[#141519] border border-[#24262d] rounded-xl',
+        'bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl shadow-sm',
         padded && 'p-5 sm:p-6',
         className
       )}
@@ -37,16 +37,16 @@ export function SectionHeading({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-[#24262d] pb-4">
+    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-[#333333]/12 pb-4">
       <div className="flex items-center gap-3 min-w-0">
         {icon && (
-          <div className="w-9 h-9 rounded-lg bg-[#08090b] border border-[#24262d] flex items-center justify-center text-white shrink-0">
+          <div className="w-9 h-9 rounded-2xl bg-[#F9E2E1] border border-[#333333]/15 flex items-center justify-center text-[#FF5400] shrink-0">
             {icon}
           </div>
         )}
         <div className="min-w-0">
-          <h3 className="text-[13px] font-bold text-white uppercase tracking-wider">{title}</h3>
-          {subtitle && <p className="text-[11px] font-mono text-[#71717a]">{subtitle}</p>}
+          <h3 className="text-sm font-extrabold text-[#333333] uppercase tracking-wider">{title}</h3>
+          {subtitle && <p className="text-[11px] font-mono text-[#333333]/65">{subtitle}</p>}
         </div>
       </div>
       {action && <div className="shrink-0">{action}</div>}
@@ -57,12 +57,12 @@ export function SectionHeading({
 export type Tone = 'emerald' | 'amber' | 'red' | 'blue' | 'zinc' | 'violet';
 
 const TONE_STYLES: Record<Tone, string> = {
-  emerald: 'bg-emerald-950/60 border-emerald-800/60 text-emerald-300',
-  amber: 'bg-amber-950/60 border-amber-800/60 text-amber-300',
-  red: 'bg-red-950/60 border-red-800/60 text-red-300',
-  blue: 'bg-blue-950/60 border-blue-800/60 text-blue-300',
-  violet: 'bg-violet-950/60 border-violet-800/60 text-violet-300',
-  zinc: 'bg-white/5 border-white/10 text-[#a1a1aa]',
+  emerald: 'bg-[#E6F4EC] border-[#1A7F4B]/30 text-[#1A7F4B]',
+  amber: 'bg-[#FEF3E2] border-[#C96A00]/30 text-[#C96A00]',
+  red: 'bg-[#FDECEB] border-[#C92A2A]/30 text-[#C92A2A]',
+  blue: 'bg-[#E7F1FB] border-[#1D63B8]/30 text-[#1D63B8]',
+  violet: 'bg-[#F9E2E1] border-[#FF5400]/30 text-[#FF5400]',
+  zinc: 'bg-[#F8EEE8] border-[#333333]/18 text-[#333333]/80',
 };
 
 export function Pill({
@@ -79,7 +79,7 @@ export function Pill({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono text-[10px] uppercase tracking-wider whitespace-nowrap',
+        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono text-[10px] font-semibold uppercase tracking-wider whitespace-nowrap',
         TONE_STYLES[tone],
         className
       )}
@@ -100,16 +100,16 @@ export function ProgressBar({
   className?: string;
 }) {
   const barColor = {
-    emerald: 'bg-emerald-400',
-    amber: 'bg-amber-400',
-    red: 'bg-red-400',
-    blue: 'bg-blue-400',
-    violet: 'bg-violet-400',
-    zinc: 'bg-white/70',
+    emerald: 'bg-[#1A7F4B]',
+    amber: 'bg-[#C96A00]',
+    red: 'bg-[#C92A2A]',
+    blue: 'bg-[#1D63B8]',
+    violet: 'bg-[#FF5400]',
+    zinc: 'bg-[#333333]',
   }[tone];
 
   return (
-    <div className={cn('h-1.5 w-full rounded-full bg-[#08090b] border border-[#24262d] overflow-hidden', className)}>
+    <div className={cn('h-2 w-full rounded-full bg-[#F8EEE8] border border-[#333333]/15 overflow-hidden', className)}>
       <div
         className={cn('h-full rounded-full transition-[width] duration-700 ease-out', barColor)}
         style={{ width: `${Math.max(2, Math.min(100, value))}%` }}
@@ -121,8 +121,8 @@ export function ProgressBar({
 export function MetaRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3 font-mono text-[11px]">
-      <span className="text-[#71717a] uppercase tracking-wider">{label}</span>
-      <span className="text-white text-right">{value}</span>
+      <span className="text-[#333333]/65 uppercase tracking-wider">{label}</span>
+      <span className="text-[#333333] font-semibold text-right">{value}</span>
     </div>
   );
 }

@@ -11,7 +11,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "npm run build --workspace=website/frontend && node copy-out.js",
+    "build": "npm run build --workspace=website/frontend",
     "build:portal": "npm run build --workspace=website/portal",
     "start": "npm run start --workspace=website/frontend",
     "dev": "npm run dev --workspace=website/frontend",
@@ -19,8 +19,7 @@
     "lint": "npm run lint --workspace=website/frontend",
     "lint:portal": "npm run lint --workspace=website/portal",
     "seed": "node packages/core/scripts/seed.mjs",
-    "seed:local": "node packages/core/scripts/seed-local-fixtures.mjs",
-    "test:phase2": "node packages/core/scripts/phase2-matrix.mjs"
+    "test": "npx --yes tsx --test packages/core/src/core.test.ts"
   },
   "dependencies": {
     "ts-interface-checker": "^0.1.13"

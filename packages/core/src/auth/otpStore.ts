@@ -1,5 +1,4 @@
-import fs from 'fs';
-import path from 'path';
+import { readJsonStore, writeJsonStore } from '../utils/dataDir';
 
 export interface PendingOtpRecord {
   email: string;
@@ -12,33 +11,14 @@ export interface PendingOtpRecord {
   purpose?: 'signup' | 'password_reset';
 }
 
-// The data directory is a runtime location (env override), so it must not be
-// statically traced — see the turbopackIgnore comments below.
-const DATA_DIR = path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.DATA_DIR || '.data');
-const OTP_FILE = path.join(DATA_DIR, 'pending_otps.json');
-
-function ensureOtpFile() {
-  if (!fs.existsSync(/*turbopackIgnore: true*/ DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(OTP_FILE)) {
-    fs.writeFileSync(OTP_FILE, JSON.stringify([], null, 2), 'utf-8');
-  }
-}
+const OTP_FILE = 'pending_otps.json';
 
 function readOtps(): PendingOtpRecord[] {
-  ensureOtpFile();
-  try {
-    const raw = fs.readFileSync(OTP_FILE, 'utf-8');
-    return JSON.parse(raw || '[]');
-  } catch {
-    return [];
-  }
+  return readJsonStore<PendingOtpRecord[]>(OTP_FILE, []);
 }
 
 function writeOtps(records: PendingOtpRecord[]): void {
-  ensureOtpFile();
-  fs.writeFileSync(OTP_FILE, JSON.stringify(records, null, 2), 'utf-8');
+  writeJsonStore(OTP_FILE, records);
 }
 
 export function savePendingOtp(record: Omit<PendingOtpRecord, 'attempts'>): void {
@@ -71,8 +51,6 @@ export function verifyAndConsumeOtp(
 
   const record = records[index];
 
-  // Purpose match: a signup code can never be used to reset a password and
-  // vice versa. Records without a purpose default to signup (legacy records).
   const recordPurpose = record.purpose ?? 'signup';
   if (recordPurpose !== purpose) {
     return {
@@ -99,7 +77,6 @@ export function verifyAndConsumeOtp(
     return { success: false, error: `Invalid code. ${5 - record.attempts} attempts remaining.` };
   }
 
-  // Success - remove consumed OTP
   records.splice(index, 1);
   writeOtps(records);
 

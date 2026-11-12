@@ -12,8 +12,8 @@ interface NewProjectModalProps {
 }
 
 const inputCls =
-  'mt-1.5 w-full bg-[#08090b] border border-[#24262d] rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-[#52525b] focus:border-white/40 focus:outline-none';
-const labelCls = 'block font-mono text-[10px] uppercase tracking-[0.16em] text-[#71717a]';
+  'mt-1.5 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333] placeholder:text-[#333333]/45 focus:border-[#FF5400] focus:outline-none';
+const labelCls = 'block font-mono text-[10px] uppercase tracking-[0.16em] text-[#333333]/75';
 
 function today(offsetDays = 0): string {
   return new Date(Date.now() + offsetDays * 86400000).toISOString().slice(0, 10);
@@ -98,7 +98,7 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[90] flex items-start sm:items-center justify-center overflow-y-auto bg-black/75 backdrop-blur-sm px-4 py-8"
+        className="fixed inset-0 z-[90] flex items-start sm:items-center justify-center overflow-y-auto bg-[#333333]/60 backdrop-blur-sm px-4 py-8"
         onMouseDown={(e: React.MouseEvent<HTMLDivElement>) => {
           if (e.target === e.currentTarget && !submitting) onClose();
         }}
@@ -111,18 +111,18 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.985 }}
           transition={{ duration: 0.26, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="w-full max-w-2xl bg-[#141519] border border-[#24262d] rounded-xl overflow-hidden shadow-2xl"
+          className="w-full max-w-2xl bg-[#FDF8F5] border border-[#333333]/20 rounded-3xl overflow-hidden shadow-2xl text-[#333333]"
         >
-          <div className="flex items-start justify-between gap-4 px-5 sm:px-7 py-5 border-b border-[#24262d] bg-[#0e0f13]">
+          <div className="flex items-start justify-between gap-4 px-5 sm:px-7 py-5 border-b border-[#333333]/12 bg-[#F8EEE8]">
             <div className="flex items-start gap-3">
-              <span className="w-10 h-10 rounded-lg bg-[#08090b] border border-[#24262d] flex items-center justify-center text-white shrink-0">
+              <span className="w-10 h-10 rounded-2xl bg-[#F9E2E1] border border-[#FF5400]/30 flex items-center justify-center text-[#FF5400] shrink-0">
                 <FolderPlus className="w-5 h-5" />
               </span>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#71717a]">Admin workspace</p>
-                <h2 className="text-base sm:text-lg font-semibold text-white">Create client project</h2>
-                <p className="text-[12px] text-[#71717a] mt-0.5">
-                  The client sees progress, deliverables and an e-signable contract instantly.
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#333333]/65">Studio Workspace</p>
+                <h2 className="text-lg font-extrabold uppercase text-[#333333]">Create Client Project</h2>
+                <p className="text-[12px] text-[#333333]/75 mt-0.5">
+                  The client sees progress, deliverables, and an e-signable contract immediately.
                 </p>
               </div>
             </div>
@@ -130,7 +130,7 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
               onClick={onClose}
               disabled={submitting}
               aria-label="Close"
-              className="w-8 h-8 rounded-lg border border-[#24262d] text-[#a1a1aa] hover:text-white hover:border-white/30 flex items-center justify-center transition-colors shrink-0"
+              className="w-8 h-8 rounded-full border border-[#333333]/20 text-[#333333] hover:border-[#FF5400] hover:text-[#FF5400] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -139,7 +139,7 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
           <form onSubmit={submit} className="px-5 sm:px-7 py-5 space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <label className={labelCls}>
-                Client name
+                Client Name
                 <input
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
@@ -148,7 +148,7 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
                 />
               </label>
               <label className={labelCls}>
-                Client email *
+                Client Email *
                 <input
                   type="email"
                   required
@@ -161,7 +161,7 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
             </div>
 
             <label className={labelCls}>
-              Project title *
+              Project Title *
               <input
                 required
                 value={title}
@@ -207,7 +207,7 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
 
             <div className="grid sm:grid-cols-3 gap-4">
               <label className={labelCls}>
-                Start date
+                Start Date
                 <input
                   type="date"
                   value={startDate}
@@ -216,7 +216,7 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
                 />
               </label>
               <label className={labelCls}>
-                Target date
+                Target Date
                 <input
                   type="date"
                   value={targetDate}
@@ -256,20 +256,20 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
               />
             </label>
 
-            <label className="flex items-start gap-3 rounded-lg border border-[#24262d] bg-[#08090b] p-3.5 cursor-pointer">
+            <label className="flex items-start gap-3 rounded-2xl border border-[#333333]/15 bg-[#F8EEE8] p-3.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={withContract}
                 onChange={(e) => setWithContract(e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-emerald-500 shrink-0"
+                className="mt-0.5 w-4 h-4 accent-[#FF5400] shrink-0"
               />
-              <span className="text-[13px] leading-relaxed text-[#a1a1aa]">
+              <span className="text-[13px] leading-relaxed text-[#333333]/85">
                 Generate a Master Service Agreement for e-signature (value = budget, payable on the milestone schedule).
               </span>
             </label>
 
             {error && (
-              <div className="flex items-start gap-2 rounded-lg border border-red-800/60 bg-red-950/50 px-3.5 py-2.5 text-red-300 text-[13px]">
+              <div className="flex items-start gap-2 rounded-2xl border border-[#C92A2A]/30 bg-[#FDECEB] px-3.5 py-2.5 text-[#C92A2A] text-[13px]">
                 <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -280,21 +280,21 @@ export function NewProjectModal({ onClose, onCreated }: NewProjectModalProps) {
                 type="button"
                 onClick={onClose}
                 disabled={submitting}
-                className="py-2.5 px-5 rounded-lg bg-[#08090b] border border-[#24262d] text-[#a1a1aa] hover:text-white hover:border-white/30 font-mono text-xs uppercase tracking-wider transition-all disabled:opacity-50"
+                className="py-2.5 px-5 rounded-full bg-[#F8EEE8] border border-[#333333]/20 text-[#333333] hover:border-[#333333] font-mono text-xs uppercase tracking-wider transition-all disabled:opacity-50 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="py-2.5 px-6 rounded-lg bg-white text-black font-semibold text-xs uppercase tracking-[0.15em] hover:bg-neutral-200 transition-all flex items-center gap-2 disabled:opacity-40"
+                className="two26-btn-orange !py-2.5 !px-6 text-xs flex items-center gap-2 disabled:opacity-40 cursor-pointer"
               >
                 {submitting ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" /> Creating…
                   </>
                 ) : (
-                  'Create project'
+                  'Create Project'
                 )}
               </button>
             </div>

@@ -2,23 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root, .dark {
-    --background: #08090b;
-    --foreground: #fafafa;
-    --surface: #141519;
-    --surface-elevated: #1e2026;
-    --border: #24262d;
-    --border-subtle: #1a1c22;
-    --muted: #a1a1aa;
-    --success: #10b981;
-    --warning: #f59e0b;
-    --danger: #ef4444;
-    --accent-blue: #3b82f6;
-  }
+@font-face {
+  font-family: 'MDNichromeTest';
+  src: url('/fonts/MDNichromeTest-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MDNichromeTest';
+  src: url('/fonts/MDNichromeTest-Dark.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NeueMontreal';
+  src: url('/fonts/NeueMontreal-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NeueMontreal';
+  src: url('/fonts/NeueMontreal-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
 @layer base {
+  :root {
+    --background: #F8EEE8;
+    --foreground: #333333;
+    --surface: #FDF8F5;
+    --surface-elevated: #F9E2E1;
+    --border: rgba(51, 51, 51, 0.16);
+    --border-subtle: rgba(51, 51, 51, 0.1);
+    --muted: rgba(51, 51, 51, 0.72);
+    --accent-orange: #FF5400;
+    --success: #1A7F4B;
+    --warning: #C96A00;
+    --danger: #C92A2A;
+    --accent-blue: #1D63B8;
+  }
+
   * {
     border-color: var(--border);
   }
@@ -26,137 +57,82 @@
   html, body {
     background-color: var(--background);
     color: var(--foreground);
+    font-family: 'NeueMontreal', var(--font-sans), sans-serif;
     overflow-x: hidden;
     max-width: 100vw;
     -webkit-tap-highlight-color: transparent;
   }
 
+  h1, h2, h3, .font-display {
+    font-family: 'MDNichromeTest', var(--font-sans), sans-serif;
+    letter-spacing: 0.01em;
+  }
+
   ::selection {
-    background: rgba(250, 250, 250, 0.15);
-    color: #fafafa;
+    background: #FF5400;
+    color: #FDF8F5;
   }
 
-  body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
-    line-height: 1.6;
-    color: #fafafa;
-  }
-
-  /* Focus-visible accessibility outline */
   :focus-visible {
-    outline: 2px solid #fafafa;
+    outline: 2px solid #FF5400;
     outline-offset: 2px;
   }
 }
 
-@layer utilities {
-  /* Typography Utility Classes based on Design Prompt Spec */
-  .heading-1 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    font-weight: 500;
-  }
-
-  .heading-2 {
-    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    font-weight: 500;
-  }
-
-  .heading-3 {
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    font-weight: 500;
-  }
-
-  .body-lg {
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: #a1a1aa;
-  }
-
-  .body-md {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: #a1a1aa;
-  }
-
-  .body-sm {
-    font-size: 0.875rem;
-    line-height: 1.5;
-    color: #a1a1aa;
-  }
-
-  .metadata-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #a1a1aa;
-    font-family: var(--font-mono), monospace;
-  }
-
-  .metadata-sublabel {
-    font-size: 0.6875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #a1a1aa;
-    font-family: var(--font-mono), monospace;
-  }
-
-  .metric-value {
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
-    font-weight: 500;
-  }
-
-  /* Specular Edge Utilities */
-  .specular-border-t {
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
-  }
-
-  .specular-border-b {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  }
+.two26-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: #333333;
+  color: #FDF8F5;
+  transition: all 0.2s ease;
 }
 
-/* Custom 5px Scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
+.two26-btn:hover {
+  background-color: #FF5400;
+  color: #FFFFFF;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+.two26-btn-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: #FF5400;
+  color: #FFFFFF;
+  transition: all 0.2s ease;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #27272a;
+.two26-btn-orange:hover {
+  background-color: #333333;
+  color: #FDF8F5;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
-}
-
-/* Pulse animation for operational indicators */
-@keyframes pulseGlow {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Reduced Motion Override */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+.two26-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(51, 51, 51, 0.2);
+  background-color: #F9E2E1;
+  padding: 0.25rem 0.85rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #333333;
 }

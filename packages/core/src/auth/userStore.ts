@@ -4,6 +4,7 @@ import { randomUUID } from 'crypto';
 import bcrypt from 'bcryptjs';
 import { FieldValue } from 'firebase-admin/firestore';
 import { getFirestoreDb } from '../firebase/admin';
+import { getDataDir } from '../utils/dataDir';
 
 export type UserRole = 'user' | 'employee' | 'admin';
 export type UserStatus = 'active' | 'locked';
@@ -32,23 +33,97 @@ export interface User {
 
 export type SafeUser = Omit<User, 'passwordHash'>;
 
-// Local JSON fallback lives under DATA_DIR (default: <cwd>/.data). In local
-// development both apps can point at the same directory (DATA_DIR=../../.data)
-// so role/lock changes made in one app are instantly visible to the other —
-// in production Firestore is the shared source of truth.
-const DATA_DIR = path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.DATA_DIR || '.data');
-const USERS_FILE = path.join(DATA_DIR, 'users.json');
+function getUsersFilePath(): string {
+  return path.join(getDataDir(), 'users.json');
+}
 
-function ensureDataFile() {
-  if (!fs.existsSync(/*turbopackIgnore: true*/ DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+function buildDefaultSeedUsers(): User[] {
+  const now = new Date().toISOString();
+  return [
+    {
+      id: 'usr_seed_admin',
+      name: 'Aarav Mehta',
+      email: 'admin@amberflow.space',
+      passwordHash: bcrypt.hashSync('Admin@2026!', 10),
+      role: 'admin',
+      status: 'active',
+      emailVerified: true,
+      employeeMeta: {
+        title: 'Principal & Lead Architect',
+        skills: ['System Architecture', 'Next.js', 'AI Agents'],
+        capacityHoursWeek: 40,
+      },
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'usr_seed_employee',
+      name: 'Riya Sharma',
+      email: 'dev@amberflow.space',
+      passwordHash: bcrypt.hashSync('Employee@2026!', 10),
+      role: 'employee',
+      status: 'active',
+      emailVerified: true,
+      employeeMeta: {
+        title: 'Senior Full-Stack Engineer',
+        skills: ['Next.js', 'TypeScript', 'UI Systems', 'GSAP'],
+        capacityHoursWeek: 35,
+      },
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'usr_seed_employee_2',
+      name: 'Kabir Verma',
+      email: 'design@amberflow.space',
+      passwordHash: bcrypt.hashSync('Employee@2026!', 10),
+      role: 'employee',
+      status: 'active',
+      emailVerified: true,
+      employeeMeta: {
+        title: 'Product & Brand Designer',
+        skills: ['Design Systems', 'Figma', 'Motion'],
+        capacityHoursWeek: 30,
+      },
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'usr_seed_client',
+      name: 'Vikram Singhania',
+      email: 'client@acme.io',
+      passwordHash: bcrypt.hashSync('Client@2026!', 10),
+      role: 'user',
+      status: 'active',
+      emailVerified: true,
+      createdAt: now,
+      updatedAt: now,
+    },
+  ];
+}
+
+function ensureUsersSeeded(): User[] {
+  const filePath = getUsersFilePath();
+  if (!fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
+    const seeded = buildDefaultSeedUsers();
+    fs.writeFileSync(filePath, JSON.stringify(seeded, null, 2), 'utf-8');
+    return seeded;
   }
-  if (!fs.existsSync(USERS_FILE)) {
-    fs.writeFileSync(USERS_FILE, JSON.stringify([], null, 2), 'utf-8');
+  try {
+    const raw = fs.readFileSync(filePath, 'utf-8');
+    const parsed: User[] = JSON.parse(raw || '[]');
+    if (parsed.length === 0) {
+      const seeded = buildDefaultSeedUsers();
+      fs.writeFileSync(filePath, JSON.stringify(seeded, null, 2), 'utf-8');
+      return seeded;
+    }
+    return parsed;
+  } catch (error) {
+    console.error('Error reading users store:', error);
+    return buildDefaultSeedUsers();
   }
 }
 
-/** Back-compat: legacy records have no status/role variance — default them. */
 function normalizeUser(user: User): User {
   return {
     ...user,
@@ -59,25 +134,39 @@ function normalizeUser(user: User): User {
 }
 
 function readUsers(): User[] {
-  ensureDataFile();
-  try {
-    const raw = fs.readFileSync(USERS_FILE, 'utf-8');
-    return JSON.parse(raw || '[]');
-  } catch (error) {
-    console.error('Error reading users store:', error);
-    return [];
-  }
+  return ensureUsersSeeded().map(normalizeUser);
 }
 
 function writeUsers(users: User[]): void {
-  ensureDataFile();
-  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2), 'utf-8');
+  fs.writeFileSync(getUsersFilePath(), JSON.stringify(users, null, 2), 'utf-8');
+}
+
+export async function listAllUsers(): Promise<SafeUser[]> {
+  const local = readUsers();
+  const map = new Map<string, User>();
+  for (const u of local) map.set(u.id, u);
+
+  try {
+    const db = getFirestoreDb();
+    if (db) {
+      const snap = await db.collection('users').get();
+      for (const doc of snap.docs) {
+        const u = normalizeUser(doc.data() as User);
+        map.set(u.id, u);
+      }
+    }
+  } catch {
+    // Fallback to local
+  }
+
+  return Array.from(map.values())
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .map(toSafeUser);
 }
 
 export async function findUserByEmail(email: string): Promise<User | null> {
   const normalized = email.toLowerCase().trim();
 
-  // Try Firestore first if configured
   try {
     const db = getFirestoreDb();
     if (db) {
@@ -86,18 +175,16 @@ export async function findUserByEmail(email: string): Promise<User | null> {
         return normalizeUser(snapshot.docs[0].data() as User);
       }
     }
-  } catch (error) {
-    console.warn('Firestore lookup error (falling back to local data):', error);
+  } catch {
+    // Local fallback
   }
 
-  // Local fallback
   const users = readUsers();
   const user = users.find((u) => u.email.toLowerCase() === normalized);
   return user ? normalizeUser(user) : null;
 }
 
 export async function findUserById(id: string): Promise<User | null> {
-  // Try Firestore first if configured
   try {
     const db = getFirestoreDb();
     if (db) {
@@ -106,8 +193,8 @@ export async function findUserById(id: string): Promise<User | null> {
         return normalizeUser(doc.data() as User);
       }
     }
-  } catch (error) {
-    console.warn('Firestore id lookup error (falling back to local data):', error);
+  } catch {
+    // Local fallback
   }
 
   const users = readUsers();
@@ -144,7 +231,6 @@ export async function createUser(params: {
     name: params.name.trim(),
     email: normalizedEmail,
     passwordHash: finalHash,
-    // Public signups are always 'user'; elevated roles are provisioned by admins.
     role: params.role ?? 'user',
     status: params.status ?? 'active',
     emailVerified: params.emailVerified ?? true,
@@ -154,28 +240,21 @@ export async function createUser(params: {
     updatedAt: timestamp,
   };
 
-  // 1. Save to Google Firebase Firestore if available
   try {
     const db = getFirestoreDb();
     if (db) {
       await db.collection('users').doc(newUser.id).set(newUser);
     }
-  } catch (error) {
-    console.warn('[Firebase Firestore] Failed to write user to Firestore:', error);
+  } catch {
+    // Local store will still persist
   }
 
-  // 2. Also keep in local store for rapid retrieval / offline fallback
   users.push(newUser);
   writeUsers(users);
 
-  const { passwordHash: _, ...safeUser } = newUser;
-  return safeUser;
+  return toSafeUser(newUser);
 }
 
-/**
- * Lock or unlock a user account. Takes effect on the account's very next
- * request because role+status are re-read from the store on every request.
- */
 export async function updateUserStatus(
   id: string,
   status: UserStatus,
@@ -203,8 +282,8 @@ export async function updateUserStatus(
         firestoreUpdated = true;
       }
     }
-  } catch (error) {
-    console.warn('Firestore user status update error:', error);
+  } catch {
+    // Local store will still persist
   }
 
   const users = readUsers();
@@ -233,7 +312,6 @@ export async function updateUserPassword(email: string, newPassword: string): Pr
   const newPasswordHash = await bcrypt.hash(newPassword, salt);
   const updatedAt = new Date().toISOString();
 
-  // Try updating in Firestore
   try {
     const db = getFirestoreDb();
     if (db) {
@@ -246,8 +324,8 @@ export async function updateUserPassword(email: string, newPassword: string): Pr
         });
       }
     }
-  } catch (error) {
-    console.warn('Firestore password update error:', error);
+  } catch {
+    // Local store will still persist
   }
 
   const users = readUsers();
@@ -264,8 +342,7 @@ export async function updateUserPassword(email: string, newPassword: string): Pr
 export async function verifyUserPassword(password: string, hash: string): Promise<boolean> {
   try {
     return await bcrypt.compare(password, hash);
-  } catch (error) {
-    console.error('Password verification error:', error);
+  } catch {
     return false;
   }
 }

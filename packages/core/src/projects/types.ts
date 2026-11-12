@@ -1,11 +1,11 @@
-// Shared project / contract types — safe to import from client AND server code.
-// (No node-only imports here: this file is used by dashboard client components.)
+// Shared project, lead, proposal, document, task, and settings types + pure helpers.
+// Safe to import from client AND server code (zero node-only imports).
 
-export type ProjectStatus = 'discovery' | 'in_progress' | 'review' | 'launched' | 'paused';
+export type ProjectStatus = 'discovery' | 'kickoff' | 'in_progress' | 'review' | 'launched' | 'paused';
 export type HealthStatus = 'on_track' | 'at_risk' | 'blocked';
 export type MilestoneStatus = 'completed' | 'in_progress' | 'pending' | 'blocked';
 export type ContractStatus = 'draft' | 'awaiting_signature' | 'signed' | 'declined';
-export type InvoiceStatus = 'paid' | 'due' | 'overdue';
+export type InvoiceStatus = 'draft' | 'sent' | 'viewed' | 'due' | 'paid' | 'overdue' | 'void';
 export type DeliverableStatus = 'shipped' | 'in_review' | 'building';
 export type ActivityKind = 'deploy' | 'design' | 'meeting' | 'milestone' | 'payment' | 'contract' | 'message';
 
@@ -17,6 +17,7 @@ export interface Milestone {
   completedAt?: string;
   owner?: string;
   note?: string;
+  amount?: number;
 }
 
 export interface Deliverable {
@@ -46,6 +47,9 @@ export interface ContractSignature {
   ip?: string;
   userAgent?: string;
   consent: string;
+  contentSha256?: string;
+  countersignedBy?: string;
+  countersignedAt?: string;
 }
 
 export interface Contract {
@@ -73,6 +77,8 @@ export interface Invoice {
   issuedAt: string;
   dueAt: string;
   paidAt?: string;
+  viewedAt?: string;
+  milestoneId?: string;
 }
 
 export interface TeamMember {
@@ -81,8 +87,24 @@ export interface TeamMember {
   role: string;
 }
 
+export interface OnboardingSubmission {
+  legalBusinessName: string;
+  decisionMakerName: string;
+  decisionMakerRole: string;
+  brandGuidelinesStatus: string;
+  domainDnsAccess: string;
+  hostingCloudAccess: string;
+  analyticsAccess: string;
+  contentReadiness: string;
+  preferredCommsChannel: string;
+  additionalNotes: string;
+  submittedAt: string;
+  submittedBy: string;
+}
+
 export interface Project {
   id: string;
+  sourceProposalId?: string;
   clientId: string;
   clientName: string;
   clientEmail: string;
@@ -104,15 +126,24 @@ export interface Project {
   activity: ActivityEvent[];
   contracts: Contract[];
   invoices: Invoice[];
+  onboarding?: OnboardingSubmission;
   createdAt: string;
   updatedAt: string;
 }
 
+/** Employee-safe project representation with all financial/commercial fields removed. */
+export type RedactedProjectForEmployee = Omit<
+  Project,
+  'budget' | 'currency' | 'contracts' | 'invoices'
+> & {
+  milestones: Array<Omit<Milestone, 'amount'>>;
+};
+
 export interface CreateProjectInput {
   clientEmail: string;
   clientName?: string;
-  /** Set when the client already has an account; resolved server-side. */
   clientId?: string;
+  sourceProposalId?: string;
   title: string;
   service: string;
   description?: string;
@@ -121,11 +152,251 @@ export interface CreateProjectInput {
   startDate: string;
   targetDate: string;
   stagingUrl?: string;
-  milestones?: Array<{ title: string; dueDate?: string }>;
+  milestones?: Array<{ title: string; dueDate?: string; amount?: number }>;
   createContract?: boolean;
   contractValue?: number;
   contractTitle?: string;
 }
+
+/* ------------------------------------------------------------------ */
+/* Leads & Sheet Sync Types (F1 & F2)                                 */
+/* ------------------------------------------------------------------ */
+
+export type LeadStatus = 'new' | 'triaged' | 'proposal_sent' | 'converted' | 'archived' | 'spam';
+
+export interface LeadNote {
+  id: string;
+  author: string;
+  body: string;
+  at: string;
+}
+
+export interface LeadFormPayload {
+  fullName: string;
+  email: string;
+  companyName?: string;
+  phone?: string;
+  country?: string;
+  state?: string;
+  district?: string;
+  postalCode?: string;
+  fullAddress?: string;
+  services: string[];
+  projectTitle: string;
+  projectScope: string;
+  targetAudience?: string;
+  budgetRange: string;
+  desiredTimeline: string;
+  referralSource?: string;
+  submittedAt: string;
+}
+
+export interface Lead {
+  id: string;
+  dedupeKey: string;
+  source: 'web_form' | 'sheet_project' | 'sheet_call';
+  sheetRowIndex?: number;
+  form: LeadFormPayload;
+  status: LeadStatus;
+  notes: LeadNote[];
+  linkedUserId?: string;
+  linkedProposalId?: string;
+  fetchedAt: string;
+  updatedAt: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* Proposals Types (F3)                                               */
+/* ------------------------------------------------------------------ */
+
+export type ProposalStatus = 'draft' | 'sent' | 'accepted' | 'declined' | 'expired';
+
+export interface ProposalItem {
+  id: string;
+  title: string;
+  description: string;
+  qty: number;
+  unitPrice: number;
+  amount: number;
+}
+
+export interface Proposal {
+  id: string;
+  number: string; // PRP-YYYY-NNNN
+  leadId?: string;
+  userId?: string;
+  clientName: string;
+  clientEmail: string;
+  companyName?: string;
+  title: string;
+  scopeSummary: string;
+  items: ProposalItem[];
+  currency: string;
+  subtotal: number;
+  taxPct: number;
+  taxAmount: number;
+  total: number;
+  validUntil: string;
+  terms: string[];
+  status: ProposalStatus;
+  sentAt?: string;
+  respondedAt?: string;
+  projectId?: string;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* Templates & Documents Types (F5 & F6)                              */
+/* ------------------------------------------------------------------ */
+
+export type DocumentType =
+  | 'welcome_email'
+  | 'quotation'
+  | 'agreement'
+  | 'onboarding_form'
+  | 'invoice'
+  | 'pricing_chart'
+  | 'deliverables'
+  | 'proposal_doc';
+
+export type DocumentStatus = 'draft' | 'sent' | 'viewed' | 'signed' | 'paid' | 'overdue' | 'void';
+
+export interface TemplateField {
+  key: string;
+  label: string;
+  type: 'text' | 'textarea' | 'number' | 'date';
+  required: boolean;
+  placeholder?: string;
+  defaultValue?: string;
+}
+
+export interface StudioTemplate {
+  id: string;
+  type: DocumentType;
+  name: string;
+  version: number;
+  subject: string;
+  bodyHtml: string;
+  fields: TemplateField[];
+  updatedAt: string;
+  updatedBy: string;
+}
+
+export interface StudioDocument {
+  id: string;
+  number: string; // QUO/AGR/ONB/INV/PRC/DLV-YYYY-NNNN
+  type: DocumentType;
+  title: string;
+  projectId?: string;
+  userId?: string;
+  clientName: string;
+  clientEmail: string;
+  templateId: string;
+  templateVersion: number;
+  data: Record<string, string>;
+  renderedHtml: string;
+  status: DocumentStatus;
+  signature?: ContractSignature;
+  createdAt: string;
+  sentAt?: string;
+  viewedAt?: string;
+  paidAt?: string;
+  dueDate?: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tasks & Employee Workbench Types (F9)                              */
+/* ------------------------------------------------------------------ */
+
+export type TaskStatus = 'todo' | 'in_progress' | 'blocked' | 'done';
+export type TaskPriority = 'low' | 'normal' | 'high' | 'urgent';
+
+export interface TaskComment {
+  id: string;
+  authorId: string;
+  authorName: string;
+  body: string;
+  at: string;
+}
+
+export interface TaskTimeLog {
+  id: string;
+  userId: string;
+  userName: string;
+  minutes: number;
+  note: string;
+  at: string;
+}
+
+export interface Task {
+  id: string;
+  projectId: string;
+  projectTitle: string;
+  title: string;
+  description: string;
+  assigneeId: string;
+  assigneeName: string;
+  assigneeEmail: string;
+  createdBy: string;
+  status: TaskStatus;
+  priority: TaskPriority;
+  dueDate?: string;
+  comments: TaskComment[];
+  timeLogs: TaskTimeLog[];
+  completedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WorkloadSummaryItem {
+  userId: string;
+  name: string;
+  email: string;
+  role: string;
+  title: string;
+  capacityHoursWeek: number;
+  openTasks: number;
+  completedTasks: number;
+  overdueTasks: number;
+  loggedMinutesTotal: number;
+}
+
+/* ------------------------------------------------------------------ */
+/* Notifications & Settings Types (F10 & F12)                         */
+/* ------------------------------------------------------------------ */
+
+export interface AppNotification {
+  id: string;
+  userId?: string;
+  userEmail: string;
+  roleTarget?: 'user' | 'employee' | 'admin';
+  type: string;
+  title: string;
+  body: string;
+  link: string;
+  read: boolean;
+  createdAt: string;
+}
+
+export interface StudioSettings {
+  studioName: string;
+  studioEmail: string;
+  studioPhone: string;
+  studioAddress: string;
+  gstin: string;
+  upiId: string;
+  bankDetails: string;
+  defaultTaxPct: number;
+  proposalValidityDays: number;
+  governingLaw: string;
+  updatedAt: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* Pure Domain Helpers (Tested via node:test)                         */
+/* ------------------------------------------------------------------ */
 
 export const SERVICE_OPTIONS = [
   'Website Development',
@@ -149,7 +420,7 @@ export const CURRENCY_SYMBOL: Record<string, string> = {
 export function formatMoney(amount: number, currency = 'INR'): string {
   const symbol = CURRENCY_SYMBOL[currency] || '';
   try {
-    const formatted = new Intl.NumberFormat('en-IN', {
+    const formatted = new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-US', {
       maximumFractionDigits: 0,
     }).format(amount);
     return `${symbol}${formatted}`;
@@ -185,4 +456,82 @@ export function timeAgo(value: string): string {
   const days = Math.floor(hours / 24);
   if (days < 30) return `${days}d ago`;
   return formatDate(value);
+}
+
+/**
+ * Pure proposal totals calculator.
+ */
+export function calculateProposalTotals(
+  items: Array<{ qty: number; unitPrice: number }>,
+  taxPct: number
+): { subtotal: number; taxAmount: number; total: number } {
+  const subtotal = items.reduce((sum, item) => {
+    const qty = Math.max(0, Number(item.qty) || 0);
+    const price = Math.max(0, Number(item.unitPrice) || 0);
+    return sum + Math.round(qty * price * 100) / 100;
+  }, 0);
+  const cleanTaxPct = Math.max(0, Math.min(100, Number(taxPct) || 0));
+  const taxAmount = Math.round(((subtotal * cleanTaxPct) / 100) * 100) / 100;
+  const total = Math.round((subtotal + taxAmount) * 100) / 100;
+  return { subtotal, taxAmount, total };
+}
+
+/**
+ * Determines whether a lead has breached the 24-hour response SLA.
+ * Only `new` leads older than 24 hours breach SLA.
+ */
+export function isLeadSlaBreached(
+  lead: { status: LeadStatus; fetchedAt: string; form?: { submittedAt?: string } },
+  nowMs = Date.now()
+): boolean {
+  if (lead.status !== 'new') return false;
+  const refDate = lead.form?.submittedAt || lead.fetchedAt;
+  const ts = new Date(refDate).getTime();
+  if (Number.isNaN(ts)) return false;
+  return nowMs - ts > 24 * 60 * 60 * 1000;
+}
+
+/**
+ * Strips all financial fields from a Project before returning to an employee.
+ */
+export function redactProjectForEmployee(project: Project): RedactedProjectForEmployee {
+  const { budget: _b, currency: _c, contracts: _ct, invoices: _inv, ...rest } = project;
+  return {
+    ...rest,
+    milestones: (project.milestones || []).map(({ amount: _a, ...m }) => m),
+  };
+}
+
+function escapeHtmlValue(val: string): string {
+  return val
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/**
+ * Interpolates `{{variable_key}}` placeholders with HTML-escaped values.
+ * Missing variables render as `—`.
+ */
+export function renderTemplateString(bodyHtml: string, data: Record<string, string>): string {
+  return bodyHtml.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_match, key: string) => {
+    const raw = data[key];
+    if (raw === undefined || raw === null || String(raw).trim() === '') {
+      return '—';
+    }
+    return escapeHtmlValue(String(raw));
+  });
+}
+
+/**
+ * Returns the labels of required template fields that are missing or empty in `data`.
+ */
+export function findMissingRequiredFields(
+  fields: TemplateField[],
+  data: Record<string, string>
+): string[] {
+  return fields
+    .filter((f) => f.required && (!data[f.key] || String(data[f.key]).trim() === ''))
+    .map((f) => f.label);
 }

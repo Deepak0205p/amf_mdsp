@@ -13,6 +13,9 @@
     "./email/mailer": "./src/email/mailer.ts",
     "./audit/auditStore": "./src/audit/auditStore.ts",
     "./utils/validation": "./src/utils/validation.ts",
+    "./utils/dataDir": "./src/utils/dataDir.ts",
+    "./operations/opsStore": "./src/operations/opsStore.ts",
+    "./operations/apiHandlers": "./src/operations/apiHandlers.ts",
     "./projects/types": "./src/projects/types.ts",
     "./projects/projectStore": "./src/projects/projectStore.ts",
     "./projects/signedCopy": "./src/projects/signedCopy.ts"

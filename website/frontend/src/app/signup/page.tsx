@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { auth } from '@/lib/firebase/client';
 import { createUserWithEmailAndPassword, sendEmailVerification, updateProfile } from 'firebase/auth';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -65,13 +66,10 @@ export default function SignupPage() {
         const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
         await updateProfile(userCredential.user, { displayName: name.trim() });
         await sendEmailVerification(userCredential.user);
-        console.log('[Google Firebase] Verification email successfully sent from Google servers to:', email);
       } catch (fbError: any) {
-        // If account already exists in Firebase Auth, notify or continue OTP flow
         if (fbError.code === 'auth/email-already-in-use') {
           throw new Error('An account with this email already exists in Firebase.');
         }
-        console.warn('[Firebase Auth email notice]:', fbError.message || fbError);
       }
 
       // 2. Also register verification session in backend
@@ -87,7 +85,7 @@ export default function SignupPage() {
         throw new Error(data.error || 'Failed to send verification code');
       }
 
-      setOtpNotice(`Verification details & code sent to ${email} via Google Firebase.`);
+      setOtpNotice(`Verification code sent to ${email}.`);
       setStep('otp');
     } catch (err: any) {
       setError(err.message || 'Something went wrong. Please try again.');
@@ -114,7 +112,7 @@ export default function SignupPage() {
       if (!res.ok) {
         throw new Error(data.error || 'Failed to resend verification');
       }
-      setOtpNotice('A fresh verification email was sent to your email.');
+      setOtpNotice('A fresh verification email was sent to your inbox.');
     } catch (err: any) {
       setError(err.message || 'Failed to resend code.');
     } finally {
@@ -147,10 +145,6 @@ export default function SignupPage() {
         throw new Error(data.error || 'Verification failed');
       }
 
-      // NOTE: No client-side Firestore writes — the server persists users to
-      // Firestore via the Admin SDK in /api/auth/verify-otp, and client
-      // database access is locked down by firestore.rules.
-
       await refreshUser();
       router.push('/dashboard');
       router.refresh();
@@ -162,63 +156,56 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-16 pb-6 bg-[#09090b]">
-      <div className="w-full max-w-sm sm:max-w-md bg-[#141519] border border-[#24262d] rounded-xl p-5 sm:p-6 shadow-none my-auto">
-        {/* Simple Brand Header */}
-        <div className="mb-3.5 text-center">
-          <Link href="/" className="text-[11px] font-bold tracking-[0.2em] uppercase text-white inline-block mb-1">
-            AMBER FLOW
-          </Link>
-          <h1 className="text-base sm:text-lg font-semibold text-white tracking-tight">
-            {step === 'details' ? 'Create an account' : 'Verify your email'}
+    <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-28 pb-16 bg-[#F8EEE8] text-[#333333]">
+      <div className="w-full max-w-md bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-8 sm:p-10 shadow-sm my-auto">
+        <div className="mb-6 text-center">
+          <span className="two26-tag mb-3">Client Registration</span>
+          <h1 className="text-3xl font-extrabold uppercase text-[#333333] tracking-tight">
+            {step === 'details' ? 'Create Account' : 'Verify Email'}
           </h1>
-          <p className="text-[11px] text-[#a1a1aa] mt-0.5">
+          <p className="text-xs text-[#333333]/70 mt-2">
             {step === 'details'
-              ? 'Get started with your client portal.'
+              ? 'Get started with your Amber Flow client workspace.'
               : `We sent a 6-digit confirmation code to ${email}`}
           </p>
         </div>
 
-        {/* Notices */}
         {otpNotice && (
-          <div className="mb-3 p-2 rounded bg-zinc-900/80 border border-zinc-700 text-zinc-300 text-xs">
+          <div className="mb-4 p-3 rounded-2xl bg-[#F9E2E1] border border-[#333333]/15 text-[#333333] text-xs font-medium">
             {otpNotice}
           </div>
         )}
 
-        {/* Error message */}
         {error && (
-          <div className="mb-3 p-2 rounded bg-red-950/30 border border-red-900/50 text-red-300 text-xs">
+          <div className="mb-4 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
             {error}
           </div>
         )}
 
         {step === 'details' ? (
-          /* Step 1: Registration Details */
-          <form onSubmit={handleSendOtp} className="space-y-3">
+          <form onSubmit={handleSendOtp} className="space-y-4">
             <div>
-              <label className="block text-[11px] font-medium text-[#d4d4d8] mb-1">
-                Full name
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#333333]/80 mb-1.5">
+                Full Name
               </label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => {
-                  // Only allow alphabetic letters and spaces (no numbers, symbols, etc.)
                   const cleaned = e.target.value.replace(/[^A-Za-z\s]/g, '');
                   setName(cleaned);
                 }}
                 pattern="^[A-Za-z\s]{2,60}$"
                 title="Name must only contain alphabetic letters and spaces"
                 placeholder="Your full name"
-                className="w-full px-3 py-2 bg-[#08090b] border border-[#27272a] rounded-lg text-xs sm:text-sm text-white placeholder-[#71717a] focus:outline-none focus:border-white transition-colors"
+                className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-medium text-[#d4d4d8] mb-1">
-                Work email
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#333333]/80 mb-1.5">
+                Work Email
               </label>
               <input
                 type="email"
@@ -226,12 +213,12 @@ export default function SignupPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="w-full px-3 py-2 bg-[#08090b] border border-[#27272a] rounded-lg text-xs sm:text-sm text-white placeholder-[#71717a] focus:outline-none focus:border-white transition-colors"
+                className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-medium text-[#d4d4d8] mb-1">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#333333]/80 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -241,37 +228,36 @@ export default function SignupPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a strong password"
-                  className="w-full px-3 py-2 pr-12 bg-[#08090b] border border-[#27272a] rounded-lg text-xs sm:text-sm text-white placeholder-[#71717a] focus:outline-none focus:border-white transition-colors"
+                  className="w-full px-4 py-3 pr-14 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-[#a1a1aa] hover:text-white transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-mono uppercase tracking-wider text-[#333333]/70 hover:text-[#FF5400] transition-colors"
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
 
-              {/* Password criteria checklist */}
-              <div className="mt-1.5 p-2 bg-[#0e0f13] border border-[#24262d] rounded-lg">
-                <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10px]">
-                  <div className={`flex items-center gap-1 ${hasMinLength ? 'text-emerald-400' : 'text-[#71717a]'}`}>
+              <div className="mt-2 p-3 bg-[#F8EEE8] border border-[#333333]/12 rounded-2xl">
+                <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] font-mono">
+                  <div className={`flex items-center gap-1.5 ${hasMinLength ? 'text-emerald-700 font-semibold' : 'text-[#333333]/60'}`}>
                     <span>{hasMinLength ? '✓' : '○'}</span>
                     <span>8+ chars</span>
                   </div>
-                  <div className={`flex items-center gap-1 ${hasUppercase ? 'text-emerald-400' : 'text-[#71717a]'}`}>
+                  <div className={`flex items-center gap-1.5 ${hasUppercase ? 'text-emerald-700 font-semibold' : 'text-[#333333]/60'}`}>
                     <span>{hasUppercase ? '✓' : '○'}</span>
                     <span>1 uppercase (A-Z)</span>
                   </div>
-                  <div className={`flex items-center gap-1 ${hasLowercase ? 'text-emerald-400' : 'text-[#71717a]'}`}>
+                  <div className={`flex items-center gap-1.5 ${hasLowercase ? 'text-emerald-700 font-semibold' : 'text-[#333333]/60'}`}>
                     <span>{hasLowercase ? '✓' : '○'}</span>
                     <span>1 lowercase (a-z)</span>
                   </div>
-                  <div className={`flex items-center gap-1 ${hasNumber ? 'text-emerald-400' : 'text-[#71717a]'}`}>
+                  <div className={`flex items-center gap-1.5 ${hasNumber ? 'text-emerald-700 font-semibold' : 'text-[#333333]/60'}`}>
                     <span>{hasNumber ? '✓' : '○'}</span>
                     <span>1 number (0-9)</span>
                   </div>
-                  <div className={`flex items-center gap-1 col-span-2 ${hasSpecial ? 'text-emerald-400' : 'text-[#71717a]'}`}>
+                  <div className={`flex items-center gap-1.5 col-span-2 ${hasSpecial ? 'text-emerald-700 font-semibold' : 'text-[#333333]/60'}`}>
                     <span>{hasSpecial ? '✓' : '○'}</span>
                     <span>1 special symbol (!@#$%^&*)</span>
                   </div>
@@ -279,23 +265,22 @@ export default function SignupPage() {
               </div>
             </div>
 
-            {/* Separate checkboxes for Terms of Service & Privacy Policy */}
-            <div className="space-y-1.5 pt-0.5">
-              <label className="flex items-start gap-2 cursor-pointer select-none group">
+            <div className="space-y-2 pt-1">
+              <label className="flex items-start gap-2.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   required
                   checked={agreeTerms}
                   onChange={(e) => setAgreeTerms(e.target.checked)}
-                  className="mt-0.5 h-3.5 w-3.5 rounded border-[#3f3f46] bg-[#08090b] text-white accent-white focus:ring-0 focus:outline-none cursor-pointer"
+                  className="mt-0.5 h-4 w-4 rounded border-[#333333]/30 accent-[#FF5400] cursor-pointer"
                 />
-                <span className="text-[11px] text-[#a1a1aa] leading-tight group-hover:text-[#d4d4d8] transition-colors">
+                <span className="text-xs text-[#333333]/80 leading-snug">
                   I accept and agree to the{' '}
                   <Link
                     href="/terms"
                     target="_blank"
                     onClick={(e: React.MouseEvent<HTMLAnchorElement>) => e.stopPropagation()}
-                    className="text-white underline underline-offset-2 hover:text-[#e4e4e7]"
+                    className="text-[#FF5400] font-semibold underline underline-offset-2"
                   >
                     Terms of Service
                   </Link>
@@ -303,21 +288,21 @@ export default function SignupPage() {
                 </span>
               </label>
 
-              <label className="flex items-start gap-2 cursor-pointer select-none group">
+              <label className="flex items-start gap-2.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   required
                   checked={agreePrivacy}
                   onChange={(e) => setAgreePrivacy(e.target.checked)}
-                  className="mt-0.5 h-3.5 w-3.5 rounded border-[#3f3f46] bg-[#08090b] text-white accent-white focus:ring-0 focus:outline-none cursor-pointer"
+                  className="mt-0.5 h-4 w-4 rounded border-[#333333]/30 accent-[#FF5400] cursor-pointer"
                 />
-                <span className="text-[11px] text-[#a1a1aa] leading-tight group-hover:text-[#d4d4d8] transition-colors">
+                <span className="text-xs text-[#333333]/80 leading-snug">
                   I have read and acknowledge the{' '}
                   <Link
                     href="/privacy"
                     target="_blank"
                     onClick={(e: React.MouseEvent<HTMLAnchorElement>) => e.stopPropagation()}
-                    className="text-white underline underline-offset-2 hover:text-[#e4e4e7]"
+                    className="text-[#FF5400] font-semibold underline underline-offset-2"
                   >
                     Privacy Policy
                   </Link>
@@ -329,17 +314,17 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={loading || !agreeTerms || !agreePrivacy || !isPasswordValid}
-              className="w-full mt-1 py-2 px-4 rounded-lg bg-white text-black text-xs font-medium hover:bg-[#e4e4e7] active:bg-[#d4d4d8] transition-colors disabled:opacity-50 cursor-pointer"
+              className="two26-btn-orange w-full justify-center !py-3.5 mt-2 shadow-sm disabled:opacity-50"
             >
-              {loading ? 'Sending verification code...' : 'Continue with Email OTP'}
+              <span>{loading ? 'Sending Verification Code...' : 'Continue with Email OTP'}</span>
+              <ArrowUpRight className="w-4 h-4" />
             </button>
           </form>
         ) : (
-          /* Step 2: Email OTP Input */
           <form onSubmit={handleVerifyOtp} className="space-y-4">
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-medium text-[#d4d4d8]">
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#333333]/80">
                   6-Digit OTP Code
                 </label>
                 <button
@@ -349,9 +334,9 @@ export default function SignupPage() {
                     setError(null);
                     setOtpNotice(null);
                   }}
-                  className="text-[11px] text-[#a1a1aa] hover:text-white transition-colors"
+                  className="text-[11px] font-mono uppercase tracking-wider text-[#FF5400] hover:underline"
                 >
-                  Change email
+                  Change Email
                 </button>
               </div>
               <input
@@ -361,10 +346,10 @@ export default function SignupPage() {
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ''))}
                 placeholder="000000"
-                className="w-full px-3.5 py-3 text-center tracking-[0.4em] font-mono text-lg bg-[#08090b] border border-[#27272a] rounded-lg text-white placeholder-[#71717a] focus:outline-none focus:border-white transition-colors"
+                className="w-full px-4 py-3.5 text-center tracking-[0.4em] font-mono text-lg bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-[#333333] placeholder-[#333333]/40 focus:outline-none focus:border-[#FF5400] transition-colors"
                 autoFocus
               />
-              <p className="text-[11px] text-[#71717a] mt-1.5 text-center">
+              <p className="text-xs text-[#333333]/70 mt-2 text-center">
                 Enter the code sent to your email to verify and create your account.
               </p>
             </div>
@@ -372,9 +357,10 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={loading || otp.length !== 6}
-              className="w-full mt-2 py-2.5 px-4 rounded-lg bg-white text-black text-xs font-medium hover:bg-[#e4e4e7] active:bg-[#d4d4d8] transition-colors disabled:opacity-50 cursor-pointer"
+              className="two26-btn-orange w-full justify-center !py-3.5 mt-2 shadow-sm disabled:opacity-50"
             >
-              {loading ? 'Verifying...' : 'Verify & Create Account'}
+              <span>{loading ? 'Verifying...' : 'Verify & Create Account'}</span>
+              <ArrowUpRight className="w-4 h-4" />
             </button>
 
             <div className="pt-2 text-center">
@@ -382,7 +368,7 @@ export default function SignupPage() {
                 type="button"
                 disabled={loading}
                 onClick={handleResendOtp}
-                className="text-xs text-[#a1a1aa] hover:text-white transition-colors underline underline-offset-4 disabled:opacity-50"
+                className="text-xs font-mono uppercase tracking-wider text-[#333333]/75 hover:text-[#FF5400] transition-colors underline underline-offset-4 disabled:opacity-50"
               >
                 Didn&apos;t receive code? Resend OTP
               </button>
@@ -390,12 +376,12 @@ export default function SignupPage() {
           </form>
         )}
 
-        <p className="mt-5 text-center text-xs text-[#a1a1aa]">
+        <div className="mt-7 pt-5 border-t border-[#333333]/12 text-center text-xs text-[#333333]/70">
           Already have an account?{' '}
-          <Link href="/login" className="text-white hover:underline underline-offset-4">
-            Sign in
+          <Link href="/login" className="font-bold text-[#FF5400] hover:underline uppercase font-mono tracking-wider">
+            Sign In →
           </Link>
-        </p>
+        </div>
       </div>
     </div>
   );

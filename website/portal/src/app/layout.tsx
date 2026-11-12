@@ -7,10 +7,10 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
   title: {
-    default: 'Amber Flow — Team Portal',
-    template: 'Amber Flow Portal',
+    default: 'Amber Flow — Team & Operations Portal',
+    template: '%s · Amber Flow Portal',
   },
-  description: 'Internal workspace for the Amber Flow Studio team.',
+  description: 'Internal operations, admin control room, and delivery workbench for Amber Flow Studio.',
   robots: {
     index: false,
     follow: false,
@@ -23,8 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${mono.variable}`}>
-      <body className="bg-[#09090b] text-[#fafafa] font-sans min-h-screen antialiased selection:bg-[#fafafa]/15 selection:text-[#fafafa]">
+    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+      <body className="bg-[#F8EEE8] text-[#333333] font-sans min-h-screen antialiased selection:bg-[#FF5400] selection:text-[#FDF8F5]">
         {children}
       </body>
     </html>

@@ -1,14 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, KeyRound, Loader2, Lock } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, KeyRound, Loader2, Lock, ShieldCheck } from 'lucide-react';
 
 const inputCls =
-  'w-full bg-[#08090b] border border-[#24262d] rounded-lg px-3.5 py-3 text-sm text-[#fafafa] placeholder:text-[#52525b] focus:border-[#52525b] focus:outline-none transition-colors';
+  'w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-4 py-3 text-sm text-[#333333] placeholder:text-[#333333]/50 focus:border-[#FF5400] focus:outline-none transition-colors';
 
 function Card({ children }: { children: React.ReactNode }) {
-  return <div className="bg-[#0d0e12] border border-[#24262d] rounded-2xl p-7">{children}</div>;
+  return <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-8 sm:p-10 shadow-sm">{children}</div>;
 }
 
 export default function PortalLoginPage() {
@@ -18,16 +19,13 @@ export default function PortalLoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [locked, setLocked] = useState<string | null>(null);
-  const [clientNotice, setClientNotice] = useState<{ message: string; redirectTo: string } | null>(
-    null
-  );
+  const [clientNotice, setClientNotice] = useState<{ message: string; redirectTo: string } | null>(null);
   const [resetStep, setResetStep] = useState<{ tempPassword: string; next: string } | null>(null);
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
   function resolveDestination(role: string | undefined): string {
     const nextParam = new URLSearchParams(window.location.search).get('next');
-    // Only same-origin relative paths are honoured (no open redirects).
     if (nextParam && nextParam.startsWith('/')) return nextParam;
     return role === 'admin' ? '/admin' : '/work';
   }
@@ -43,7 +41,7 @@ export default function PortalLoginPage() {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, portalLogin: true }),
       });
       const data = (await response.json().catch(() => null)) as
         | {
@@ -66,11 +64,10 @@ export default function PortalLoginPage() {
         return;
       }
 
-      // Client accounts belong on the main site.
       if (data?.clientAccount) {
         setClientNotice({
-          message: data.message || 'Client accounts sign in on amberflow.space.',
-          redirectTo: data.redirectTo || 'https://amberflow.space/login',
+          message: data.message || 'Client accounts sign in at the Client Portal.',
+          redirectTo: '/login',
         });
         return;
       }
@@ -123,76 +120,58 @@ export default function PortalLoginPage() {
   }
 
   const errorBlock = error && (
-    <div className="mb-5 flex items-start gap-2.5 rounded-lg border border-[#ef4444]/30 bg-[#ef4444]/10 px-3.5 py-3">
-      <AlertCircle className="w-4 h-4 text-[#ef4444] mt-0.5 shrink-0" />
-      <p className="text-sm text-[#fca5a5]">{error}</p>
+    <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-[#C92A2A]/30 bg-[#FDECEB] px-3.5 py-3">
+      <AlertCircle className="w-4 h-4 text-[#C92A2A] mt-0.5 shrink-0" />
+      <p className="text-xs font-medium text-[#C92A2A]">{error}</p>
     </div>
   );
 
   return (
-    <main className="relative min-h-screen flex items-center justify-center px-6 py-16">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(700px circle at 50% 0%, rgba(250, 250, 250, 0.04), transparent 60%)',
-        }}
-        aria-hidden
-      />
-
-      <div className="relative w-full max-w-[400px]">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="h-10 w-10 rounded-xl bg-[#fafafa] text-[#09090b] flex items-center justify-center font-mono text-sm font-semibold">
-            AF
-          </div>
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#71717a]">
-              Amber Flow Studio
-            </p>
-            <h1 className="text-lg font-medium text-[#fafafa]">Team Portal</h1>
-          </div>
-        </div>
-
+    <main className="relative min-h-screen flex items-center justify-center px-5 pt-28 pb-16 bg-[#F8EEE8] text-[#333333]">
+      <div className="relative w-full max-w-md">
         {locked ? (
           <Card>
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#ef4444]/40 bg-[#ef4444]/10">
-              <Lock className="w-5 h-5 text-[#ef4444]" />
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#C92A2A]/30 bg-[#FDECEB]">
+              <Lock className="w-5 h-5 text-[#C92A2A]" />
             </div>
-            <p className="metadata-label mb-1 text-center">Restricted Access</p>
-            <h2 className="heading-3 mb-3 text-center">Account locked</h2>
-            <p className="text-center text-sm text-[#a1a1aa] leading-relaxed mb-6">{locked}</p>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[#333333]/65 mb-1 text-center">
+              Restricted Access
+            </p>
+            <h2 className="text-2xl font-extrabold uppercase mb-3 text-center text-[#333333]">Account Locked</h2>
+            <p className="text-center text-xs text-[#333333]/80 leading-relaxed mb-6">{locked}</p>
             <a
               href="mailto:amberflow2026@gmail.com?subject=Account%20locked%20-%20support%20request"
-              className="block w-full text-center bg-[#fafafa] text-[#09090b] text-sm font-medium rounded-lg py-3 hover:bg-[#e4e4e7] transition-colors mb-3"
+              className="two26-btn-orange w-full justify-center mb-3"
             >
-              Contact support
+              Contact Support
             </a>
             <button
               type="button"
               onClick={() => setLocked(null)}
-              className="w-full text-center text-xs text-[#71717a] hover:text-[#fafafa] transition-colors"
+              className="w-full text-center text-xs text-[#333333]/70 hover:text-[#333333] transition-colors cursor-pointer"
             >
               ← Back to sign in
             </button>
           </Card>
         ) : resetStep ? (
           <Card>
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#24262d] bg-[#08090b]">
-              <KeyRound className="w-5 h-5 text-[#fafafa]" />
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#FF5400]/30 bg-[#F9E2E1]">
+              <KeyRound className="w-5 h-5 text-[#FF5400]" />
             </div>
-            <p className="metadata-label mb-1 text-center">First sign-in</p>
-            <h2 className="heading-3 mb-3 text-center">Set a new password</h2>
-            <p className="text-center text-xs text-[#71717a] leading-relaxed mb-6">
-              Your account was created with a temporary password. Choose your own password to
-              continue.
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[#333333]/65 mb-1 text-center">
+              First Sign-In Security Gate
+            </p>
+            <h2 className="text-2xl font-extrabold uppercase mb-2 text-center text-[#333333]">Set New Password</h2>
+            <p className="text-center text-xs text-[#333333]/75 leading-relaxed mb-6">
+              Your employee account was provisioned with a temporary password. Choose your permanent password to enter your workspace.
             </p>
 
             {errorBlock}
 
             <form onSubmit={onChangePassword} className="space-y-4">
               <div>
-                <label htmlFor="new-password" className="block metadata-sublabel mb-2">
-                  New password
+                <label htmlFor="new-password" className="block font-mono text-xs uppercase tracking-wider text-[#333333]/80 mb-2">
+                  New Password
                 </label>
                 <input
                   id="new-password"
@@ -207,8 +186,8 @@ export default function PortalLoginPage() {
               </div>
 
               <div>
-                <label htmlFor="confirm-password" className="block metadata-sublabel mb-2">
-                  Confirm password
+                <label htmlFor="confirm-password" className="block font-mono text-xs uppercase tracking-wider text-[#333333]/80 mb-2">
+                  Confirm Password
                 </label>
                 <input
                   id="confirm-password"
@@ -225,41 +204,49 @@ export default function PortalLoginPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full flex items-center justify-center gap-2 bg-[#fafafa] text-[#09090b] text-sm font-medium rounded-lg py-3 hover:bg-[#e4e4e7] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                className="two26-btn-orange w-full justify-center !py-3.5 disabled:opacity-60 cursor-pointer"
               >
                 {busy ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" /> Updating…
                   </>
                 ) : (
-                  'Save & continue'
+                  'Save & Enter Workspace'
                 )}
               </button>
             </form>
           </Card>
         ) : (
           <Card>
-            <p className="metadata-label mb-1">Restricted Access</p>
-            <h2 className="heading-3 mb-6">Sign in</h2>
+            <div className="mb-7 text-center">
+              <span className="two26-tag mb-3">Team &amp; Operations Portal</span>
+              <h1 className="text-3xl font-extrabold uppercase text-[#333333] tracking-tight">
+                Staff Sign In
+              </h1>
+              <p className="text-xs text-[#333333]/70 mt-2">
+                Admin Control Room &amp; Employee Delivery Workbench
+              </p>
+            </div>
 
             {errorBlock}
 
             {clientNotice && (
-              <div className="mb-5 rounded-lg border border-[#3f3f46] bg-[#08090b] px-3.5 py-3">
-                <p className="mb-2.5 text-xs text-[#d4d4d8] leading-relaxed">{clientNotice.message}</p>
-                <a
-                  href={clientNotice.redirectTo}
-                  className="inline-block rounded bg-[#fafafa] px-3 py-1.5 text-[11px] font-medium text-[#09090b] hover:bg-[#e4e4e7] transition-colors"
+              <div className="mb-5 rounded-2xl border border-[#333333]/15 bg-[#F9E2E1] p-4">
+                <p className="mb-2.5 text-xs text-[#333333] font-medium leading-relaxed">{clientNotice.message}</p>
+                <Link
+                  href="/login"
+                  className="two26-btn-orange !py-2 !px-4 text-xs inline-flex items-center gap-1.5"
                 >
-                  Go to amberflow.space →
-                </a>
+                  <span>Open Client Portal</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             )}
 
             <form onSubmit={onSubmit} className="space-y-4">
               <div>
-                <label htmlFor="email" className="block metadata-sublabel mb-2">
-                  Work email
+                <label htmlFor="email" className="block font-mono text-xs uppercase tracking-wider text-[#333333]/80 mb-2">
+                  Studio Email
                 </label>
                 <input
                   id="email"
@@ -274,7 +261,7 @@ export default function PortalLoginPage() {
               </div>
 
               <div>
-                <label htmlFor="password" className="block metadata-sublabel mb-2">
+                <label htmlFor="password" className="block font-mono text-xs uppercase tracking-wider text-[#333333]/80 mb-2">
                   Password
                 </label>
                 <input
@@ -292,33 +279,67 @@ export default function PortalLoginPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full flex items-center justify-center gap-2 bg-[#fafafa] text-[#09090b] text-sm font-medium rounded-lg py-3 hover:bg-[#e4e4e7] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                className="two26-btn-orange w-full justify-center !py-3.5 mt-2 disabled:opacity-60 cursor-pointer"
               >
                 {busy ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" /> Signing in…
+                    <Loader2 className="w-4 h-4 animate-spin" /> Signing In…
                   </>
                 ) : (
-                  'Sign in'
+                  <>
+                    <span>Sign In to Team Portal</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </>
                 )}
               </button>
             </form>
 
-            <p className="mt-5 text-center text-xs text-[#52525b]">
-              Admin &amp; employee accounts only. Client access lives on{' '}
-              <a
-                href="https://amberflow.space/login"
-                className="text-[#a1a1aa] underline underline-offset-2 hover:text-[#fafafa]"
-              >
-                amberflow.space
-              </a>
-              .
-            </p>
+            {/* Quick Demo Credentials for Admin & Employee */}
+            <div className="mt-6 p-3.5 rounded-2xl bg-[#F8EEE8] border border-[#333333]/12">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#333333]/70 flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#FF5400]" />
+                  Quick Demo Staff Roles
+                </span>
+                <Link
+                  href="/login"
+                  className="text-[10px] font-mono uppercase tracking-wider text-[#FF5400] font-semibold hover:underline"
+                >
+                  Client Portal →
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail('admin@amberflow.space');
+                    setPassword('Admin@2026!');
+                    setError(null);
+                  }}
+                  className="px-3 py-2 rounded-xl bg-[#FDF8F5] border border-[#333333]/15 text-[11px] font-mono text-[#333333] hover:border-[#FF5400] transition-colors cursor-pointer text-left"
+                >
+                  <span className="font-bold text-[#FF5400] block">Admin Role</span>
+                  <span className="text-[10px] text-[#333333]/65">admin@amberflow.space</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail('dev@amberflow.space');
+                    setPassword('Employee@2026!');
+                    setError(null);
+                  }}
+                  className="px-3 py-2 rounded-xl bg-[#FDF8F5] border border-[#333333]/15 text-[11px] font-mono text-[#333333] hover:border-[#FF5400] transition-colors cursor-pointer text-left"
+                >
+                  <span className="font-bold text-[#333333] block">Employee Role</span>
+                  <span className="text-[10px] text-[#333333]/65">dev@amberflow.space</span>
+                </button>
+              </div>
+            </div>
           </Card>
         )}
 
-        <p className="mt-6 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[#3f3f46]">
-          portal.amberflow.space · secure session
+        <p className="mt-6 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[#333333]/55">
+          portal.amberflow.space · RBAC Protected Session
         </p>
       </div>
     </main>

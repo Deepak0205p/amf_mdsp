@@ -10,33 +10,27 @@ export function SupportPanel() {
     <Panel>
       <SectionHeading
         icon={<Headphones className="w-4 h-4" />}
-        title="Direct access"
+        title="Direct Studio Access"
         subtitle="Talk to your delivery lead"
       />
 
-      <p className="mt-4 text-[13px] leading-relaxed text-[#a1a1aa]">
-        Need a scope change, a priority swap or a technical walkthrough? Reach the delivery team directly — no
-        ticket queues.
-      </p>
-
-      <p className="mt-3 text-[13px] leading-relaxed text-[#a1a1aa]">
-        Send a message from the contact page or reply to any project email — we answer as soon as we are back
-        at the desk.
+      <p className="mt-4 text-[13px] leading-relaxed text-[#333333]/80">
+        Need a scope change, a priority swap, or a technical walkthrough? Reach the Amber Flow delivery desk directly — no ticket queues.
       </p>
 
       <div className="mt-4 space-y-2.5">
         <Link
           href="/contact"
-          className="w-full py-2.5 px-4 rounded-lg bg-white text-black font-semibold text-[11px] uppercase tracking-[0.14em] hover:bg-neutral-200 transition-all flex items-center justify-center gap-2"
+          className="two26-btn-orange w-full justify-center !py-2.5 text-xs flex items-center gap-2"
         >
           <MessageSquareText className="w-3.5 h-3.5" />
-          Message delivery lead
+          <span>Message Delivery Lead</span>
         </Link>
         <Link
           href="/start-project"
-          className="w-full py-2.5 px-4 rounded-lg bg-[#08090b] border border-[#24262d] text-[#a1a1aa] hover:text-white hover:border-white/30 font-mono text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+          className="w-full py-2.5 px-4 rounded-full bg-[#F8EEE8] border border-[#333333]/20 text-[#333333] hover:border-[#FF5400] hover:text-[#FF5400] font-mono text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-2"
         >
-          Request scope change
+          <span>Request Scope Change</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
       </div>

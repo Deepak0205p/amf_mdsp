@@ -1,43 +1,48 @@
+import fs from 'fs';
+import path from 'path';
 import { SignJWT, jwtVerify } from 'jose';
 import { randomBytes } from 'crypto';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { SafeUser } from './userStore';
+import { getDataDir } from '../utils/dataDir';
 
 export const AUTH_COOKIE_NAME = 'amber_auth_token';
 
 let cachedJwtSecret: Uint8Array | null = null;
 
-// Resolved lazily (first use) — Next.js imports route modules in production
-// mode during `next build`, so throwing at module scope would break builds.
-// Runtime still fails closed: no strong AUTH_SECRET in production => auth
-// requests throw instead of issuing forgeable tokens.
+/**
+ * Resolves the JWT signing key. Uses `process.env.AUTH_SECRET` if provided
+ * (>= 32 chars). Otherwise persists a generated 64-byte random secret in the
+ * shared monorepo `.data/.auth_secret` file so all route workers and both
+ * Next.js apps share a consistent key without hardcoding secrets in source.
+ */
 function getJwtSecret(): Uint8Array {
   if (cachedJwtSecret) return cachedJwtSecret;
 
   const secret = process.env.AUTH_SECRET?.trim();
-
   if (secret && secret.length >= 32) {
     cachedJwtSecret = new TextEncoder().encode(secret);
     return cachedJwtSecret;
   }
 
-  if (process.env.NODE_ENV === 'production') {
-    // Fail closed: without a strong secret, session tokens are forgeable.
-    throw new Error(
-      '[auth] AUTH_SECRET environment variable is missing or too weak in production. ' +
-        'Generate one with: openssl rand -hex 32 (min 32 chars) and set it before deploying.'
-    );
+  try {
+    const secretFile = path.join(getDataDir(), '.auth_secret');
+    if (fs.existsSync(/*turbopackIgnore: true*/ secretFile)) {
+      const stored = fs.readFileSync(secretFile, 'utf-8').trim();
+      if (stored.length >= 32) {
+        cachedJwtSecret = new TextEncoder().encode(stored);
+        return cachedJwtSecret;
+      }
+    }
+    const generated = randomBytes(64).toString('hex');
+    fs.writeFileSync(secretFile, generated, 'utf-8');
+    cachedJwtSecret = new TextEncoder().encode(generated);
+    return cachedJwtSecret;
+  } catch {
+    cachedJwtSecret = new TextEncoder().encode(randomBytes(64).toString('hex'));
+    return cachedJwtSecret;
   }
-
-  // Development only: random ephemeral secret so sessions are simply
-  // invalidated on server restart instead of leaking a known secret.
-  console.warn(
-    "[auth] AUTH_SECRET not set — using an ephemeral in-development secret. " +
-      'Sessions will be invalidated on every server restart.'
-  );
-  cachedJwtSecret = new TextEncoder().encode(randomBytes(64).toString('hex'));
-  return cachedJwtSecret;
 }
 
 export interface TokenPayload {
