@@ -10,13 +10,19 @@ export function LoadingScreen() {
   const pathPinkRef = useRef<SVGPathElement>(null);
   const ribbonRef = useRef<SVGPathElement>(null);
   const letterBoxRef = useRef<HTMLDivElement>(null);
+  const tagRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const announceLoaderDone = () => {
+      document.body.setAttribute('data-two26-loader-done', 'true');
+      (window as unknown as { __two26LoaderDone?: boolean }).__two26LoaderDone = true;
+      window.dispatchEvent(new CustomEvent('two26:loaderComplete'));
+    };
+
     // 0. Accessibility check
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      document.body.setAttribute('data-two26-loader-done', 'true');
-      window.dispatchEvent(new CustomEvent('two26:loaderComplete'));
+      announceLoaderDone();
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setActive(false);
       return;
@@ -45,188 +51,266 @@ export function LoadingScreen() {
 
     if (wasNavigated && !isReload) {
       sessionStorage.removeItem('amberflow_navigated');
-      // The loader is skipped on internal navigation — still announce that the
-      // intro is over so any gated entrance animation (e.g. the about hero)
-      // starts immediately instead of waiting for a timeout.
-      document.body.setAttribute('data-two26-loader-done', 'true');
-      window.dispatchEvent(new CustomEvent('two26:loaderComplete'));
+      announceLoaderDone();
       setActive(false);
       return () => document.removeEventListener('click', handleLinkClick);
     }
 
-    // 1. Initial stroke setups
+    // Configure GSAP ticker for smooth frame interpolation
+    gsap.ticker.lagSmoothing(500, 33);
+
+    // 1. Initial stroke & element setups
     const pathOrange = pathOrangeRef.current;
     const pathPink = pathPinkRef.current;
     const ribbon = ribbonRef.current;
     const letterBox = letterBoxRef.current;
+    const tag = tagRef.current;
     const loader = loaderRef.current;
 
-    const BG_STROKE_WIDTH_START = 3200;
-    const BG_STROKE_WIDTH_END = 1000;
+    const BG_STROKE_WIDTH = 3200;
 
     if (pathOrange) {
       const len0 = pathOrange.getTotalLength ? pathOrange.getTotalLength() : 3000;
       pathOrange.style.strokeDasharray = `${len0}`;
       pathOrange.style.strokeDashoffset = '0';
-      gsap.set(pathOrange, { x: 0, y: 0, strokeWidth: BG_STROKE_WIDTH_START });
+      gsap.set(pathOrange, { x: 0, y: 0, strokeWidth: BG_STROKE_WIDTH, force3D: true });
     }
 
     if (pathPink) {
       const len1 = pathPink.getTotalLength ? pathPink.getTotalLength() : 3000;
       pathPink.style.strokeDasharray = `${len1}`;
       pathPink.style.strokeDashoffset = '0';
-      gsap.set(pathPink, { x: 0, y: 0, strokeWidth: BG_STROKE_WIDTH_START });
+      gsap.set(pathPink, { x: 0, y: 0, strokeWidth: BG_STROKE_WIDTH, force3D: true });
     }
 
-    // Initial ribbon state (invisible start)
+    // Initial serpentine ribbon state (graceful 36% flowing segment)
+    const lenR = ribbon && ribbon.getTotalLength ? ribbon.getTotalLength() : 2500;
+    const segmentLen = lenR * 0.36;
     if (ribbon) {
-      const lenR = ribbon.getTotalLength ? ribbon.getTotalLength() : 2500;
-      ribbon.style.strokeDasharray = `${lenR * 0.08} ${lenR}`;
-      ribbon.style.strokeDashoffset = `${lenR}`;
-      gsap.set(ribbon, { strokeWidth: 0 });
+      ribbon.style.strokeDasharray = `${segmentLen} ${lenR * 1.5}`;
+      ribbon.style.strokeDashoffset = `${segmentLen}`;
+      gsap.set(ribbon, { strokeWidth: 0, opacity: 0.95, force3D: true });
     }
 
     // Select words and characters
-    const wordAmberChars = letterBox ? Array.from(letterBox.querySelectorAll<HTMLElement>('.word-amber .amber-char')) : [];
-    const wordFlowChars = letterBox ? Array.from(letterBox.querySelectorAll<HTMLElement>('.word-flow .amber-char')) : [];
+    const wordAmberChars = letterBox
+      ? Array.from(letterBox.querySelectorAll<HTMLElement>('.word-amber .amber-char'))
+      : [];
+    const wordFlowChars = letterBox
+      ? Array.from(letterBox.querySelectorAll<HTMLElement>('.word-flow .amber-char'))
+      : [];
 
-    // Clean zero-state for characters with hardware acceleration
+    // Smooth 3D editorial zero-state for characters
     [...wordAmberChars, ...wordFlowChars].forEach((char) => {
       gsap.set(char, {
-        scale: 0.6,
+        yPercent: 75,
+        scale: 0.88,
+        rotationX: -24,
         opacity: 0,
-        y: 15,
         force3D: true,
-        transformOrigin: '50% 50%',
+        transformPerspective: 800,
+        transformOrigin: '50% 80%',
       });
     });
 
-    // Make elements visible now that initial transforms are zeroed (prevents FOUC)
-    if (ribbon) ribbon.style.visibility = 'visible';
-    if (letterBox) letterBox.style.visibility = 'visible';
-
-    // 2. Logo entrance timeline (Buttery smooth fluid motion)
-    const logoTl = gsap.timeline({ delay: 0.2 });
-
-    if (ribbon) {
-      const lenR = ribbon.getTotalLength ? ribbon.getTotalLength() : 2500;
-      logoTl
-        .to(ribbon, { strokeWidth: 18, duration: 0.7, ease: 'power2.out', force3D: true }, 0)
-        .to(ribbon, { strokeDashoffset: lenR * 0.42, duration: 1.4, ease: 'power2.inOut', force3D: true }, 0);
+    if (tag) {
+      gsap.set(tag, { y: 14, opacity: 0, force3D: true });
     }
 
-    // Step 2A: First Word "AMBER" letters glide & pop in smoothly
+    // Reveal containers now that initial transforms are applied (prevents FOUC)
+    if (ribbon) ribbon.style.visibility = 'visible';
+    if (letterBox) letterBox.style.visibility = 'visible';
+    if (tag) tag.style.visibility = 'visible';
+
+    // 2. Main Logo & Ribbon Entrance Timeline (Deliberate, silky editorial pacing)
+    const logoTl = gsap.timeline({ delay: 0.25 });
+
+    if (ribbon) {
+      // Ribbon swells in smoothly and glides continuously across the curve
+      logoTl
+        .to(
+          ribbon,
+          {
+            strokeWidth: 18,
+            duration: 1.05,
+            ease: 'sine.out',
+            force3D: true,
+          },
+          0
+        )
+        .to(
+          ribbon,
+          {
+            strokeDashoffset: -lenR * 1.02,
+            duration: 2.75,
+            ease: 'power2.inOut',
+            force3D: true,
+          },
+          0
+        )
+        .to(
+          ribbon,
+          {
+            strokeWidth: 0,
+            opacity: 0,
+            duration: 0.75,
+            ease: 'sine.inOut',
+            force3D: true,
+          },
+          2.0
+        );
+    }
+
+    // Step 2A: First word "AMBER" glides up with silky exponential deceleration
     if (wordAmberChars.length > 0) {
       logoTl.to(
         wordAmberChars,
         {
+          yPercent: 0,
           scale: 1,
+          rotationX: 0,
           opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.045,
-          ease: 'power3.out',
+          duration: 1.15,
+          stagger: 0.075,
+          ease: 'expo.out',
           force3D: true,
         },
-        '-=0.85'
+        0.38
       );
     }
 
-    // Step 2B: Second Word "FLOW" follows seamlessly
+    // Step 2B: Second word "FLOW" follows in a seamless wave
     if (wordFlowChars.length > 0) {
       logoTl.to(
         wordFlowChars,
         {
+          yPercent: 0,
           scale: 1,
+          rotationX: 0,
           opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.045,
-          ease: 'power3.out',
+          duration: 1.15,
+          stagger: 0.08,
+          ease: 'expo.out',
           force3D: true,
         },
-        '-=0.2'
+        0.78
       );
     }
 
-    // Ribbon completes stroke sweep away smoothly
-    if (ribbon) {
-      const lenR = ribbon.getTotalLength ? ribbon.getTotalLength() : 2500;
-      logoTl
-        .to(ribbon, { strokeDashoffset: -lenR * 0.08, duration: 0.8, ease: 'power2.inOut', force3D: true }, '-=0.25')
-        .to(ribbon, { strokeWidth: 0, duration: 0.35, ease: 'power2.in', force3D: true }, '-=0.35');
+    // Step 2C: Studio subtitle tag rises softly underneath
+    if (tag) {
+      logoTl.to(
+        tag,
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.95,
+          ease: 'power3.out',
+          force3D: true,
+        },
+        1.15
+      );
     }
 
-    // 3. Exit Sequence (Pink Wipe -> Orange Wipe -> Page Reveal)
+    // 3. Exit Sequence (Appreciation hold -> Silky Blush Curtain -> Electric Orange Curtain -> Reveal)
     const runExitSequence = () => {
+      let announced = false;
+      const triggerEarlyReveal = () => {
+        if (!announced) {
+          announced = true;
+          announceLoaderDone();
+        }
+      };
+
       const exitTl = gsap.timeline({
         onComplete: () => {
+          triggerEarlyReveal();
           if (loader) {
             loader.style.display = 'none';
             loader.style.pointerEvents = 'none';
           }
           document.body.style.overflow = '';
-          document.body.setAttribute('data-two26-loader-done', 'true');
-          window.dispatchEvent(new CustomEvent('two26:loaderComplete'));
           setActive(false);
         },
       });
 
-      // Brief hold so user appreciates the complete logo
-      exitTl.to({}, { duration: 0.25 });
+      // Calm editorial hold so the eye registers the full "AMBER FLOW" lockup
+      exitTl.to({}, { duration: 0.6 });
 
-      const SWEEP_DURATION = 0.65;
+      const SWEEP_DURATION = 1.35;
 
-      // Phase 1: Light Pink Stroke (#F9E2E1) sweeps down & right
+      // Center logo & tag float up and dissolve smoothly into the curtain motion
+      if (letterBox) {
+        exitTl.to(
+          letterBox,
+          {
+            y: -26,
+            scale: 0.96,
+            opacity: 0,
+            duration: 0.7,
+            ease: 'power3.inOut',
+            force3D: true,
+          },
+          'curtainStart+=0.08'
+        );
+      }
+
+      if (tag) {
+        exitTl.to(
+          tag,
+          {
+            y: -16,
+            opacity: 0,
+            duration: 0.55,
+            ease: 'power3.inOut',
+            force3D: true,
+          },
+          'curtainStart'
+        );
+      }
+
+      // Phase 1: Blush Cream Curtain (#F9E2E1) glides down & right revealing Electric Orange
       if (pathPink) {
         const len1 = pathPink.getTotalLength ? pathPink.getTotalLength() : 3000;
         exitTl.to(
           pathPink,
           {
-            strokeDashoffset: -len1 * 0.5,
-            strokeWidth: BG_STROKE_WIDTH_END,
-            y: 1800,
-            x: 900,
+            strokeDashoffset: -len1 * 0.45,
+            y: 1750,
+            x: 880,
             duration: SWEEP_DURATION,
-            ease: 'power2.inOut',
+            ease: 'expo.inOut',
             force3D: true,
           },
-          'pinkStart'
+          'curtainStart'
         );
       }
 
-      // Center logo fades into the sweep
-      if (letterBox) {
-        exitTl.to(
-          letterBox,
-          {
-            opacity: 0,
-            scale: 0.95,
-            duration: 0.2,
-            ease: 'power2.out',
-            force3D: true,
-          },
-          'pinkStart+=' + SWEEP_DURATION * 0.15
-        );
-      }
-
-      // Phase 2: Electric Orange Stroke (#FF5400) sweeps down & left
+      // Phase 2: Electric Orange Curtain (#FF5400) follows with a layered offset
       if (pathOrange) {
         const len0 = pathOrange.getTotalLength ? pathOrange.getTotalLength() : 3000;
         exitTl.to(
           pathOrange,
           {
-            strokeDashoffset: -len0 * 0.5,
-            strokeWidth: BG_STROKE_WIDTH_END,
-            y: 1800,
-            x: -900,
-            duration: SWEEP_DURATION,
-            ease: 'power2.inOut',
+            strokeDashoffset: -len0 * 0.45,
+            y: 1750,
+            x: -880,
+            duration: SWEEP_DURATION * 1.05,
+            ease: 'expo.inOut',
             force3D: true,
+            onStart: () => {
+              // Allow pointer interaction with the page as soon as the final curtain is sweeping away
+              if (loader) {
+                loader.style.pointerEvents = 'none';
+              }
+            },
           },
-          'pinkStart+=' + SWEEP_DURATION * 0.25
+          'curtainStart+=0.26'
         );
       }
+
+      // Announce loader completion partway through the orange sweep so hero entrances choreograph seamlessly
+      exitTl.call(triggerEarlyReveal, [], 'curtainStart+=0.95');
     };
 
     let exitTriggered = false;
@@ -240,11 +324,13 @@ export function LoadingScreen() {
       }
     };
 
+    const handleWindowLoad = () => {
+      isWindowLoaded = true;
+      checkExit();
+    };
+
     if (!isWindowLoaded) {
-      window.addEventListener('load', () => {
-        isWindowLoaded = true;
-        checkExit();
-      });
+      window.addEventListener('load', handleWindowLoad, { once: true });
     }
 
     logoTl.eventCallback('onComplete', () => {
@@ -258,11 +344,13 @@ export function LoadingScreen() {
         isLogoDone = true;
         checkExit();
       }
-    }, 4500);
+    }, 7000);
 
     return () => {
       clearTimeout(fallbackTimeout);
+      window.removeEventListener('load', handleWindowLoad);
       document.removeEventListener('click', handleLinkClick);
+      logoTl.kill();
     };
   }, []);
 
@@ -271,8 +359,8 @@ export function LoadingScreen() {
   return (
     <div
       ref={loaderRef}
-      className="loader fixed inset-0 z-[99999] w-full h-[100dvh] flex items-center justify-center overflow-hidden pointer-events-auto bg-[#F9E2E1] select-none"
-      style={{ touchAction: 'none' }}
+      className="loader fixed inset-0 z-[99999] w-full h-[100dvh] flex items-center justify-center overflow-hidden pointer-events-auto bg-[#F8EEE8]/0 select-none"
+      style={{ touchAction: 'none', willChange: 'opacity, transform' }}
     >
       {/* Background SVG Stroke Curtain Layers */}
       <div className="svg-bg-stroke absolute inset-0 w-full h-full pointer-events-none z-[1]">
@@ -291,7 +379,7 @@ export function LoadingScreen() {
             strokeWidth="3200"
             strokeLinecap="round"
           />
-          {/* Pink path (top layer, covers screen initially) */}
+          {/* Blush Pink path (top layer, covers screen initially) */}
           <path
             ref={pathPinkRef}
             d="M0 0C812.563 32.0206 732.523 1069.1 1500 1093"
@@ -304,15 +392,14 @@ export function LoadingScreen() {
 
       {/* Centered Kinetic Brand Reveal */}
       <div className="loader-inner relative z-[2] flex flex-col items-center justify-center w-full max-w-[1200px] px-6 pointer-events-none">
-        <div className="relative w-full max-w-[900px] flex flex-col items-center justify-center min-h-[220px]">
-          {/* Kinetic Ribbon SVG */}
+        <div className="relative w-full max-w-[920px] flex flex-col items-center justify-center min-h-[240px]">
+          {/* Kinetic Serpentine Ribbon SVG */}
           <svg
             className="w-full h-auto max-h-[380px] overflow-visible"
             viewBox="0 0 1451 1004"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            {/* Serpentine sweeping ribbon */}
             <path
               ref={ribbonRef}
               d="M9.5022 602.203C130.513 541.926 163.851 545.542 284.259 610.875C402.641 675.109 590.609 623.802 578.502 465.31C573.002 393.31 660.002 382.81 660.002 453.81C660.002 483.31 659.762 495.353 660.002 523.727C660.231 550.772 660.002 579.905 680.502 583.81C694.002 586.381 704.502 579.31 714.002 568.81C723.502 558.31 729.048 555.163 742.502 518.31C754.002 486.81 741.002 472.31 725.502 472.31C707.002 472.31 697.492 491.81 709.002 520.31C719.502 546.31 727.301 559.545 738.502 571.31C741.834 574.81 763.118 593.044 779.002 579.31C793.002 567.205 791.002 543.59 791.002 516.31C791.002 500.999 791.002 485.31 791.002 453.81C791.002 249.749 1224 388.703 1246.5 576.703C1256.82 662.894 1163 668.866 1163 619.703C1163 541.203 1350.5 512.703 1441 527.703"
@@ -320,25 +407,23 @@ export function LoadingScreen() {
               strokeWidth="18"
               strokeLinecap="round"
               strokeLinejoin="round"
-              style={{ visibility: 'hidden' }}
+              style={{ visibility: 'hidden', willChange: 'stroke-dashoffset, stroke-width' }}
             />
           </svg>
 
-          {/* Staggered Pop-in Brand Characters */}
+          {/* Staggered Editorial Brand Characters */}
           <div
             ref={letterBoxRef}
-            className="absolute inset-0 flex items-center justify-center gap-4 sm:gap-6 md:gap-8 pointer-events-none"
+            className="absolute inset-0 flex items-center justify-center gap-4 sm:gap-7 md:gap-10 pointer-events-none"
             style={{ visibility: 'hidden', willChange: 'transform, opacity' }}
           >
             {/* Word 1: AMBER */}
-            <div className="word-amber flex items-center gap-1 sm:gap-2 md:gap-3">
+            <div className="word-amber flex items-center gap-0.5 sm:gap-1.5 md:gap-2">
               {'AMBER'.split('').map((char, idx) => (
                 <span
                   key={idx}
-                  className="amber-char text-[#FF5400] font-black uppercase text-4xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-none"
+                  className="amber-char font-nichrome text-[#FF5400] font-bold uppercase text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] tracking-normal leading-none"
                   style={{
-                    fontFamily: 'system-ui, -apple-system, sans-serif',
-                    letterSpacing: '-0.04em',
                     display: 'inline-block',
                     willChange: 'transform, opacity',
                   }}
@@ -349,14 +434,12 @@ export function LoadingScreen() {
             </div>
 
             {/* Word 2: FLOW */}
-            <div className="word-flow flex items-center gap-1 sm:gap-2 md:gap-3">
+            <div className="word-flow flex items-center gap-0.5 sm:gap-1.5 md:gap-2">
               {'FLOW'.split('').map((char, idx) => (
                 <span
                   key={idx}
-                  className="amber-char text-[#FF5400] font-black uppercase text-4xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-none"
+                  className="amber-char font-nichrome text-[#FF5400] font-bold uppercase text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] tracking-normal leading-none"
                   style={{
-                    fontFamily: 'system-ui, -apple-system, sans-serif',
-                    letterSpacing: '-0.04em',
                     display: 'inline-block',
                     willChange: 'transform, opacity',
                   }}
@@ -369,8 +452,12 @@ export function LoadingScreen() {
         </div>
 
         {/* Minimal Boutique Studio Tag */}
-        <div className="mt-8 flex items-center gap-3 text-xs uppercase tracking-[0.25em] font-medium text-[#FF5400]/80">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FF5400] animate-ping" />
+        <div
+          ref={tagRef}
+          style={{ visibility: 'hidden', willChange: 'transform, opacity' }}
+          className="mt-6 flex items-center gap-3 text-xs uppercase tracking-[0.28em] font-medium text-[#FF5400]/85"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FF5400] animate-pulse" />
           <span>Independent Digital Studio</span>
         </div>
       </div>

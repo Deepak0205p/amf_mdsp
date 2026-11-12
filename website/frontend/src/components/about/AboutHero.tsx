@@ -248,7 +248,7 @@ export function AboutHero() {
       }, 1200);
 
       // … and never lose the entrance entirely.
-      hardCapTimer = window.setTimeout(play, 2500);
+      hardCapTimer = window.setTimeout(play, 5500);
     }
 
     return () => {
