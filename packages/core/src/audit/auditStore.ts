@@ -6,6 +6,9 @@ export interface AuditEntry {
   actorId: string;
   actorRole: string;
   actorName?: string;
+  actorEmail?: string;
+  targetUserId?: string;
+  targetEmail?: string;
   /** e.g. 'user.locked', 'proposal.sent', 'contract.signed', 'invoice.paid' */
   action: string;
   /** e.g. 'user', 'lead', 'proposal', 'project', 'document', 'task', 'invoice' */
@@ -17,6 +20,7 @@ export interface AuditEntry {
 
 export interface AuditRecord extends AuditEntry {
   id: string;
+  actorEmail: string;
   at: string;
 }
 
@@ -30,6 +34,8 @@ function buildSeedAuditLogs(): AuditRecord[] {
       actorId: 'usr_seed_admin',
       actorRole: 'admin',
       actorName: 'Aarav Mehta',
+      actorEmail: 'admin@amberflow.space',
+      targetEmail: 'client@acme.io',
       action: 'proposal.sent',
       entity: 'proposal',
       entityId: 'prp_seed_1',
@@ -41,6 +47,8 @@ function buildSeedAuditLogs(): AuditRecord[] {
       actorId: 'usr_seed_admin',
       actorRole: 'admin',
       actorName: 'Aarav Mehta',
+      actorEmail: 'admin@amberflow.space',
+      targetEmail: 'dev@amberflow.space',
       action: 'task.assigned',
       entity: 'task',
       entityId: 'tsk_seed_1',
@@ -52,19 +60,29 @@ function buildSeedAuditLogs(): AuditRecord[] {
       actorId: 'usr_seed_admin',
       actorRole: 'admin',
       actorName: 'Aarav Mehta',
+      actorEmail: 'admin@amberflow.space',
+      targetEmail: 'client@acme.io',
       action: 'invoice.issued',
       entity: 'invoice',
       entityId: 'inv_seed_2',
-      meta: { number: 'INV-2026-0002', amount: 220000, currency: 'INR' },
+      meta: { number: 'INV-2026-0002', amount: 180000, currency: 'INR' },
       at: new Date(now - 3600 * 1000 * 28).toISOString(),
     },
   ];
 }
 
 export async function logAudit(entry: AuditEntry): Promise<void> {
+  const metaEmail =
+    typeof entry.meta?.email === 'string'
+      ? entry.meta.email
+      : typeof entry.meta?.clientEmail === 'string'
+        ? entry.meta.clientEmail
+        : undefined;
   const record: AuditRecord = {
     id: `aud_${randomUUID()}`,
     ...entry,
+    actorEmail: entry.actorEmail || entry.actorName || entry.actorRole || 'system',
+    ...(entry.targetEmail || metaEmail ? { targetEmail: entry.targetEmail || metaEmail } : {}),
     at: new Date().toISOString(),
   };
 
@@ -88,12 +106,15 @@ export async function logAudit(entry: AuditEntry): Promise<void> {
 
 export async function listAuditLogs(limit = 100): Promise<AuditRecord[]> {
   const existing = readJsonStore<AuditRecord[]>(AUDIT_FILE, []);
+  const rows = existing.length === 0 ? buildSeedAuditLogs() : existing;
   if (existing.length === 0) {
-    const seeded = buildSeedAuditLogs();
-    writeJsonStore(AUDIT_FILE, seeded);
-    return seeded.slice(0, limit);
+    writeJsonStore(AUDIT_FILE, rows);
   }
-  return existing
+  return rows
+    .map((r) => ({
+      ...r,
+      actorEmail: r.actorEmail || r.actorName || r.actorRole || 'admin@amberflow.space',
+    }))
     .sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime())
     .slice(0, limit);
 }

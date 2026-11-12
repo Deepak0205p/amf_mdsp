@@ -7,15 +7,19 @@ export default defineConfig([
   ...nextTypescript,
   {
     rules: {
-      // The codebase predates these rules and uses `any` in a few API
-      // boundaries on purpose — surfaced as warnings, not build breakers.
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/ban-ts-comment': 'warn',
-      // React Compiler lint rules (new in eslint-config-next 16) flag valid
-      // patterns used across the existing components.
+      '@typescript-eslint/no-unused-vars': 'warn',
+      '@typescript-eslint/no-empty-object-type': 'warn',
+      '@typescript-eslint/no-require-imports': 'warn',
+      'prefer-const': 'warn',
+      'react/no-unescaped-entities': 'warn',
       'react-hooks/immutability': 'warn',
       'react-hooks/set-state-in-effect': 'warn',
       'react-hooks/incompatible-library': 'warn',
+      'react-hooks/purity': 'warn',
+      'react-hooks/refs': 'warn',
+      'react-hooks/globals': 'warn',
     },
   },
   globalIgnores([

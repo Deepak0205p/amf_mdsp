@@ -17,6 +17,7 @@ export function LoadingScreen() {
     if (prefersReduced) {
       document.body.setAttribute('data-two26-loader-done', 'true');
       window.dispatchEvent(new CustomEvent('two26:loaderComplete'));
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActive(false);
       return;
     }

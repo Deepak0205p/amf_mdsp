@@ -12,6 +12,7 @@ import {
   findMissingRequiredFields,
   type Lead,
   type LeadFormPayload,
+  type LeadNote,
   type LeadStatus,
   type Proposal,
   type ProposalItem,
@@ -21,6 +22,7 @@ import {
   type StudioSettings,
   type StudioTemplate,
   type Task,
+  type TaskComment,
   type TaskPriority,
   type TaskStatus,
   type TemplateField,
@@ -55,23 +57,237 @@ export function computeLeadDedupeKey(input: {
 }
 
 /* ------------------------------------------------------------------ */
+/* Normalization Helpers (Dual-Shape Compatibility)                   */
+/* ------------------------------------------------------------------ */
+
+function normalizeLeadNote(n: Partial<LeadNote> & { id: string; author: string }): LeadNote {
+  const body = n.body || n.text || '';
+  const at = n.at || n.createdAt || new Date().toISOString();
+  return {
+    id: n.id,
+    author: n.author,
+    body,
+    text: body,
+    at,
+    createdAt: at,
+  };
+}
+
+function normalizeLead(raw: Partial<Lead> & { id: string; form: LeadFormPayload }): Lead {
+  const form = raw.form;
+  const createdAt = raw.createdAt || form.submittedAt || raw.fetchedAt || new Date().toISOString();
+  const service =
+    raw.service ||
+    (Array.isArray(form.services) && form.services.length > 0
+      ? form.services.join(', ')
+      : 'Website Development');
+  return {
+    id: raw.id,
+    dedupeKey:
+      raw.dedupeKey ||
+      computeLeadDedupeKey({
+        source: raw.source || 'web_form',
+        email: form.email,
+        submittedAt: createdAt,
+        projectTitle: form.projectTitle,
+      }),
+    source: raw.source || 'web_form',
+    sheetRowIndex: raw.sheetRowIndex,
+    form,
+    name: raw.name || form.fullName,
+    email: raw.email || form.email,
+    company: raw.company ?? form.companyName ?? '',
+    phone: raw.phone ?? form.phone ?? '',
+    service,
+    summary: raw.summary || form.projectScope || form.projectTitle,
+    budgetRange: raw.budgetRange || form.budgetRange || '₹3,00,000 – ₹6,00,000',
+    currency: raw.currency || (form.budgetRange?.includes('$') ? 'USD' : 'INR'),
+    createdAt,
+    status: raw.status || 'new',
+    notes: (raw.notes || []).map(normalizeLeadNote),
+    linkedUserId: raw.linkedUserId,
+    linkedProposalId: raw.linkedProposalId,
+    fetchedAt: raw.fetchedAt || createdAt,
+    updatedAt: raw.updatedAt || createdAt,
+  };
+}
+
+function normalizeProposalItem(item: Partial<ProposalItem> & { id: string }): ProposalItem {
+  const qty = Math.max(1, Number(item.qty ?? item.quantity) || 1);
+  const unitPrice = Math.max(0, Number(item.unitPrice) || 0);
+  const title = item.title || item.description || 'Deliverable';
+  const description = item.description || item.title || 'Deliverable';
+  return {
+    id: item.id,
+    title,
+    description,
+    qty,
+    quantity: qty,
+    unitPrice,
+    amount: Number(item.amount ?? Math.round(qty * unitPrice * 100) / 100),
+  };
+}
+
+function normalizeProposal(raw: Partial<Proposal> & { id: string; number: string }): Proposal {
+  const rawItems = raw.items || raw.lineItems || [];
+  const items = rawItems.map(normalizeProposalItem);
+  const taxPct = Number(raw.taxPct ?? raw.taxRatePercent ?? 18);
+  const totals = calculateProposalTotals(items, taxPct);
+  const company = raw.companyName || raw.clientCompany || '';
+  return {
+    id: raw.id,
+    number: raw.number,
+    leadId: raw.leadId,
+    userId: raw.userId,
+    clientName: raw.clientName || 'Client',
+    clientEmail: raw.clientEmail || 'client@acme.io',
+    companyName: company,
+    clientCompany: company,
+    service: raw.service || 'Full-Stack Web Platform',
+    title: raw.title || 'Studio Engagement Proposal',
+    scopeSummary: raw.scopeSummary || '',
+    items,
+    lineItems: items,
+    currency: raw.currency || 'INR',
+    subtotal: Number(raw.subtotal ?? totals.subtotal),
+    taxPct,
+    taxRatePercent: taxPct,
+    taxAmount: Number(raw.taxAmount ?? totals.taxAmount),
+    total: Number(raw.total ?? totals.total),
+    validUntil: raw.validUntil || new Date(Date.now() + 14 * 86400000).toISOString(),
+    terms: raw.terms || [],
+    status: raw.status || 'sent',
+    sentAt: raw.sentAt,
+    respondedAt: raw.respondedAt,
+    projectId: raw.projectId,
+    createdBy: raw.createdBy || 'Aarav Mehta',
+    createdAt: raw.createdAt || new Date().toISOString(),
+    updatedAt: raw.updatedAt || new Date().toISOString(),
+  };
+}
+
+function normalizeTemplate(raw: Partial<StudioTemplate> & { id: string; type: DocumentType }): StudioTemplate {
+  const fields = raw.fields || [];
+  return {
+    id: raw.id,
+    key: raw.key || raw.type,
+    type: raw.type,
+    name: raw.name || raw.type,
+    version: Number(raw.version || 1),
+    subject: raw.subject || '',
+    bodyHtml: raw.bodyHtml || '',
+    fields,
+    requiredFields: raw.requiredFields || fields.filter((f) => f.required).map((f) => f.key),
+    updatedAt: raw.updatedAt || new Date().toISOString(),
+    updatedBy: raw.updatedBy || 'Aarav Mehta',
+  };
+}
+
+function normalizeDocument(raw: Partial<StudioDocument> & { id: string; number: string; type: DocumentType }): StudioDocument {
+  const clientName = raw.clientName || raw.recipientName || 'Client';
+  const clientEmail = raw.clientEmail || raw.recipientEmail || 'client@acme.io';
+  return {
+    id: raw.id,
+    number: raw.number,
+    type: raw.type,
+    category: raw.category || raw.type.replace(/_/g, ' ').toUpperCase(),
+    title: raw.title || raw.number,
+    projectId: raw.projectId,
+    userId: raw.userId,
+    clientName,
+    clientEmail,
+    recipientName: clientName,
+    recipientEmail: clientEmail,
+    templateId: raw.templateId || `tpl_${raw.type}`,
+    templateVersion: Number(raw.templateVersion || 1),
+    data: raw.data || {},
+    renderedHtml: raw.renderedHtml || '',
+    status: raw.status || 'sent',
+    signature: raw.signature,
+    createdAt: raw.createdAt || new Date().toISOString(),
+    sentAt: raw.sentAt,
+    viewedAt: raw.viewedAt,
+    paidAt: raw.paidAt,
+    dueDate: raw.dueDate,
+  };
+}
+
+function normalizeTaskComment(c: Partial<TaskComment> & { id: string; authorName: string }): TaskComment {
+  const body = c.body || c.text || '';
+  const at = c.at || c.createdAt || new Date().toISOString();
+  return {
+    id: c.id,
+    authorId: c.authorId || 'usr',
+    authorName: c.authorName,
+    body,
+    text: body,
+    at,
+    createdAt: at,
+  };
+}
+
+function normalizeTask(raw: Partial<Task> & { id: string; title: string }): Task {
+  const timeLogs = raw.timeLogs || [];
+  const computedMinutes = timeLogs.reduce((sum, l) => sum + (Number(l.minutes) || 0), 0);
+  const loggedMinutes = Math.max(computedMinutes, Number(raw.loggedMinutes || 0));
+  return {
+    id: raw.id,
+    projectId: raw.projectId || 'prj_seed_1',
+    projectTitle: raw.projectTitle || 'Studio Engagement',
+    title: raw.title,
+    description: raw.description || '',
+    assigneeId: raw.assigneeId || 'usr_seed_employee',
+    assigneeName: raw.assigneeName || 'Riya Sharma',
+    assigneeEmail: raw.assigneeEmail || 'dev@amberflow.space',
+    createdBy: raw.createdBy || 'Aarav Mehta',
+    status: raw.status || 'todo',
+    priority: raw.priority || 'normal',
+    dueDate: raw.dueDate,
+    loggedMinutes,
+    comments: (raw.comments || []).map(normalizeTaskComment),
+    timeLogs,
+    completedAt: raw.completedAt,
+    createdAt: raw.createdAt || new Date().toISOString(),
+    updatedAt: raw.updatedAt || new Date().toISOString(),
+  };
+}
+
+function normalizeSettings(raw?: Partial<StudioSettings> | null): StudioSettings {
+  const studioName = raw?.studioName || raw?.legalEntityName || 'Amber Flow Studio';
+  const studioEmail = raw?.studioEmail || raw?.email || 'amberflow2026@gmail.com';
+  const defaultTaxPct = Number(raw?.defaultTaxPct ?? raw?.defaultTaxPercent ?? 18);
+  const bankName = raw?.bankName || 'HDFC Bank';
+  const bankAccountNumber = raw?.bankAccountNumber || '50200084910221';
+  const bankIfscOrSwift = raw?.bankIfscOrSwift || 'HDFC0001204';
+  const bankDetails =
+    raw?.bankDetails || `${studioName} · ${bankName} A/C ${bankAccountNumber} · IFSC ${bankIfscOrSwift}`;
+  return {
+    studioName,
+    legalEntityName: studioName,
+    studioEmail,
+    email: studioEmail,
+    studioPhone: raw?.studioPhone || '+91 98260 44210',
+    studioAddress: raw?.studioAddress || 'Civil Lines, Jabalpur, Madhya Pradesh 482001, India',
+    gstin: raw?.gstin || '23AABCA8921K1Z5',
+    upiId: raw?.upiId || 'amberflow@icici',
+    bankDetails,
+    bankName,
+    bankAccountNumber,
+    bankIfscOrSwift,
+    defaultTaxPct,
+    defaultTaxPercent: defaultTaxPct,
+    proposalValidityDays: Number(raw?.proposalValidityDays ?? 14),
+    governingLaw: raw?.governingLaw || 'India — Courts of Jabalpur, Madhya Pradesh',
+    updatedAt: raw?.updatedAt || new Date().toISOString(),
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* Seed Builders                                                      */
 /* ------------------------------------------------------------------ */
 
 function buildSeedSettings(): StudioSettings {
-  return {
-    studioName: 'Amber Flow Studio',
-    studioEmail: 'amberflow2026@gmail.com',
-    studioPhone: '+91 98260 44210',
-    studioAddress: 'Civil Lines, Jabalpur, Madhya Pradesh 482001, India',
-    gstin: '23AABCA8921K1Z5',
-    upiId: 'amberflow@icici',
-    bankDetails: 'Amber Flow Studio · HDFC Bank A/C 50200084910221 · IFSC HDFC0001204',
-    defaultTaxPct: 18,
-    proposalValidityDays: 14,
-    governingLaw: 'India — Courts of Jabalpur, Madhya Pradesh',
-    updatedAt: new Date().toISOString(),
-  };
+  return normalizeSettings(null);
 }
 
 function buildSeedLeads(): Lead[] {
@@ -84,7 +300,7 @@ function buildSeedLeads(): Lead[] {
     status: LeadStatus;
     offsetHours: number;
     form: Omit<LeadFormPayload, 'submittedAt'>;
-    notes: Lead['notes'];
+    notes: Array<{ id: string; author: string; body: string; at: string }>;
     linkedProposalId?: string;
   }> = [
     {
@@ -211,22 +427,16 @@ function buildSeedLeads(): Lead[] {
 
   return items.map((item) => {
     const submittedAt = iso(item.offsetHours);
-    return {
+    return normalizeLead({
       id: item.id,
-      dedupeKey: computeLeadDedupeKey({
-        source: item.source,
-        email: item.form.email,
-        submittedAt,
-        projectTitle: item.form.projectTitle,
-      }),
       source: item.source,
       form: { ...item.form, submittedAt },
       status: item.status,
-      notes: item.notes,
+      notes: item.notes.map(normalizeLeadNote),
       linkedProposalId: item.linkedProposalId,
       fetchedAt: submittedAt,
       updatedAt: submittedAt,
-    };
+    });
   });
 }
 
@@ -235,7 +445,7 @@ function buildSeedProposals(): Proposal[] {
   const iso = (offsetHours: number) => new Date(now + offsetHours * 3600 * 1000).toISOString();
 
   return [
-    {
+    normalizeProposal({
       id: 'prp_seed_1',
       number: 'PRP-2026-0001',
       leadId: 'lead_seed_3',
@@ -247,30 +457,30 @@ function buildSeedProposals(): Proposal[] {
       scopeSummary:
         'Design and engineering of a cross-platform iOS/Android loyalty application integrated with POS QR receipts and automated WhatsApp AI retention journeys.',
       items: [
-        {
+        normalizeProposalItem({
           id: 'item_1',
           title: '01. Product Architecture & Design System (iOS + Android)',
           description: 'Interactive Figma prototypes, loyalty tier flows, and design tokens.',
           qty: 1,
           unitPrice: 120000,
           amount: 120000,
-        },
-        {
+        }),
+        normalizeProposalItem({
           id: 'item_2',
           title: '02. Mobile Application Engineering & POS QR Scanner',
           description: 'React Native build, real-time points ledger, and offline wallet pass.',
           qty: 1,
           unitPrice: 260000,
           amount: 260000,
-        },
-        {
+        }),
+        normalizeProposalItem({
           id: 'item_3',
           title: '03. Autonomous WhatsApp AI Retention Workflows',
           description: 'Event-triggered re-engagement agent and personalized reward dispatch.',
           qty: 1,
           unitPrice: 140000,
           amount: 140000,
-        },
+        }),
       ],
       currency: 'INR',
       subtotal: 520000,
@@ -288,8 +498,8 @@ function buildSeedProposals(): Proposal[] {
       createdBy: 'Aarav Mehta',
       createdAt: iso(-20),
       updatedAt: iso(-18),
-    },
-    {
+    }),
+    normalizeProposal({
       id: 'prp_seed_2',
       number: 'PRP-2026-0002',
       leadId: 'lead_seed_4',
@@ -301,22 +511,22 @@ function buildSeedProposals(): Proposal[] {
       scopeSummary:
         'Full-stack Next.js 16 headless storefront with sub-second edge caching and autonomous AI support concierge.',
       items: [
-        {
+        normalizeProposalItem({
           id: 'item_a',
           title: '01. Editorial UI System & Storefront Architecture',
           description: 'Warm editorial component library and headless commerce schema.',
           qty: 1,
           unitPrice: 180000,
           amount: 180000,
-        },
-        {
+        }),
+        normalizeProposalItem({
           id: 'item_b',
           title: '02. Edge Checkout & Autonomous AI Concierge',
           description: 'Next.js 16 App Router build + RAG order-support concierge.',
           qty: 1,
           unitPrice: 300000,
           amount: 300000,
-        },
+        }),
       ],
       currency: 'INR',
       subtotal: 480000,
@@ -335,7 +545,7 @@ function buildSeedProposals(): Proposal[] {
       createdBy: 'Aarav Mehta',
       createdAt: iso(-24 * 19),
       updatedAt: iso(-24 * 18),
-    },
+    }),
   ];
 }
 
@@ -352,7 +562,7 @@ function buildSeedTemplates(): StudioTemplate[] {
       defaultValue,
     }));
 
-  return [
+  const raw: Array<Omit<StudioTemplate, 'key' | 'requiredFields'>> = [
     {
       id: 'tpl_welcome_email',
       type: 'welcome_email',
@@ -549,6 +759,8 @@ function buildSeedTemplates(): StudioTemplate[] {
       updatedBy: 'Aarav Mehta',
     },
   ];
+
+  return raw.map(normalizeTemplate);
 }
 
 function buildSeedDocuments(): StudioDocument[] {
@@ -556,7 +768,7 @@ function buildSeedDocuments(): StudioDocument[] {
   const iso = (offsetHours: number) => new Date(now + offsetHours * 3600 * 1000).toISOString();
 
   return [
-    {
+    normalizeDocument({
       id: 'doc_seed_1',
       number: 'AGR-2026-0001',
       type: 'agreement',
@@ -586,8 +798,8 @@ function buildSeedDocuments(): StudioDocument[] {
       status: 'sent',
       createdAt: iso(-24 * 18),
       sentAt: iso(-24 * 18),
-    },
-    {
+    }),
+    normalizeDocument({
       id: 'doc_seed_2',
       number: 'QUO-2026-0001',
       type: 'quotation',
@@ -618,7 +830,7 @@ function buildSeedDocuments(): StudioDocument[] {
       createdAt: iso(-18),
       sentAt: iso(-18),
       viewedAt: iso(-6),
-    },
+    }),
   ];
 }
 
@@ -627,7 +839,7 @@ function buildSeedTasks(): Task[] {
   const iso = (offsetHours: number) => new Date(now + offsetHours * 3600 * 1000).toISOString();
 
   return [
-    {
+    normalizeTask({
       id: 'tsk_seed_1',
       projectId: 'prj_seed_1',
       projectTitle: 'Acme Commerce Platform & AI Concierge',
@@ -640,22 +852,22 @@ function buildSeedTasks(): Task[] {
       createdBy: 'Aarav Mehta',
       status: 'in_progress',
       priority: 'urgent',
-      dueDate: iso(20), // Due today
+      dueDate: iso(20),
       comments: [
-        {
+        normalizeTaskComment({
           id: 'cmt_seed_1',
           authorId: 'usr_seed_admin',
           authorName: 'Aarav Mehta',
           body: 'Make sure order lookups verify the customer phone suffix before returning tracking links.',
           at: iso(-8),
-        },
-        {
+        }),
+        normalizeTaskComment({
           id: 'cmt_seed_2',
           authorId: 'usr_seed_employee',
           authorName: 'Riya Sharma',
           body: 'Implemented phone-suffix verification guard and tested against 50 synthetic fixtures.',
           at: iso(-3),
-        },
+        }),
       ],
       timeLogs: [
         {
@@ -677,8 +889,8 @@ function buildSeedTasks(): Task[] {
       ],
       createdAt: iso(-48),
       updatedAt: iso(-3),
-    },
-    {
+    }),
+    normalizeTask({
       id: 'tsk_seed_2',
       projectId: 'prj_seed_1',
       projectTitle: 'Acme Commerce Platform & AI Concierge',
@@ -691,7 +903,7 @@ function buildSeedTasks(): Task[] {
       createdBy: 'Aarav Mehta',
       status: 'todo',
       priority: 'high',
-      dueDate: iso(-14), // Overdue to showcase overdue filter
+      dueDate: iso(-14),
       comments: [],
       timeLogs: [
         {
@@ -705,8 +917,8 @@ function buildSeedTasks(): Task[] {
       ],
       createdAt: iso(-72),
       updatedAt: iso(-28),
-    },
-    {
+    }),
+    normalizeTask({
       id: 'tsk_seed_3',
       projectId: 'prj_seed_1',
       projectTitle: 'Acme Commerce Platform & AI Concierge',
@@ -734,8 +946,8 @@ function buildSeedTasks(): Task[] {
       ],
       createdAt: iso(-96),
       updatedAt: iso(-30),
-    },
-    {
+    }),
+    normalizeTask({
       id: 'tsk_seed_4',
       projectId: 'prj_seed_1',
       projectTitle: 'Acme Commerce Platform & AI Concierge',
@@ -762,7 +974,7 @@ function buildSeedTasks(): Task[] {
       ],
       createdAt: iso(-36),
       updatedAt: iso(-16),
-    },
+    }),
   ];
 }
 
@@ -833,11 +1045,13 @@ export async function listLeads(): Promise<Lead[]> {
     writeJsonStore(LEADS_FILE, seeded);
     return seeded;
   }
-  return existing.sort(
-    (a, b) =>
-      new Date(b.form.submittedAt || b.fetchedAt).getTime() -
-      new Date(a.form.submittedAt || a.fetchedAt).getTime()
-  );
+  return existing
+    .map(normalizeLead)
+    .sort(
+      (a, b) =>
+        new Date(b.form.submittedAt || b.fetchedAt).getTime() -
+        new Date(a.form.submittedAt || a.fetchedAt).getTime()
+    );
 }
 
 export async function createLeadFromSubmission(
@@ -868,9 +1082,10 @@ export async function createLeadFromSubmission(
     district: payload.district?.trim() || '',
     postalCode: payload.postalCode?.trim() || '',
     fullAddress: payload.fullAddress?.trim() || '',
-    services: Array.isArray(payload.services) && payload.services.length > 0
-      ? payload.services
-      : ['Website Development'],
+    services:
+      Array.isArray(payload.services) && payload.services.length > 0
+        ? payload.services
+        : ['Website Development'],
     projectTitle,
     projectScope: payload.projectScope?.trim() || 'Inbound studio inquiry.',
     targetAudience: payload.targetAudience?.trim() || '',
@@ -881,16 +1096,16 @@ export async function createLeadFromSubmission(
   };
 
   if (existingIdx !== -1) {
-    leads[existingIdx] = {
+    leads[existingIdx] = normalizeLead({
       ...leads[existingIdx],
       form: normalizedForm,
       updatedAt: now,
-    };
+    });
     writeJsonStore(LEADS_FILE, leads);
     return { lead: leads[existingIdx], created: false };
   }
 
-  const newLead: Lead = {
+  const newLead = normalizeLead({
     id: makeId('lead'),
     dedupeKey,
     source,
@@ -899,7 +1114,7 @@ export async function createLeadFromSubmission(
     notes: [],
     fetchedAt: now,
     updatedAt: now,
-  };
+  });
 
   leads.unshift(newLead);
   writeJsonStore(LEADS_FILE, leads);
@@ -930,20 +1145,24 @@ export async function updateLead(
     leads[idx].status = patch.status;
   }
   if (patch.note && patch.note.trim()) {
-    leads[idx].notes.unshift({
-      id: makeId('note'),
-      author: viewer.name,
-      body: patch.note.trim(),
-      at: now,
-    });
+    leads[idx].notes.unshift(
+      normalizeLeadNote({
+        id: makeId('note'),
+        author: viewer.name,
+        body: patch.note.trim(),
+        at: now,
+      })
+    );
   }
   leads[idx].updatedAt = now;
+  leads[idx] = normalizeLead(leads[idx]);
   writeJsonStore(LEADS_FILE, leads);
 
   await logAudit({
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
     action: patch.status ? `lead.status.${patch.status}` : 'lead.note.added',
     entity: 'lead',
     entityId: id,
@@ -956,6 +1175,7 @@ export async function updateLead(
 export async function syncGoogleSheetsLeads(viewer: Viewer): Promise<{
   fetched: number;
   created: number;
+  imported: number;
   updated: number;
   leads: Lead[];
 }> {
@@ -992,11 +1212,15 @@ export async function syncGoogleSheetsLeads(viewer: Viewer): Promise<{
               district: String(r.district || ''),
               postalCode: String(r.postalCode || ''),
               fullAddress: String(r.fullAddress || ''),
-              services: typeof r.services === 'string'
-                ? r.services.split(',').map((s: string) => s.trim()).filter(Boolean)
-                : Array.isArray(r.services)
-                ? r.services
-                : ['Website Development'],
+              services:
+                typeof r.services === 'string'
+                  ? r.services
+                      .split(',')
+                      .map((s: string) => s.trim())
+                      .filter(Boolean)
+                  : Array.isArray(r.services)
+                    ? r.services
+                    : ['Website Development'],
               projectTitle: String(r.projectTitle || r.subject || 'Sheet Inquiry'),
               projectScope: String(r.projectScope || r.message || ''),
               budgetRange: String(r.budgetRange || ''),
@@ -1023,13 +1247,14 @@ export async function syncGoogleSheetsLeads(viewer: Viewer): Promise<{
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
     action: 'sheet.synced',
     entity: 'lead',
     entityId: 'batch',
     meta: { fetched, created, updated },
   });
 
-  return { fetched, created, updated, leads: allLeads };
+  return { fetched, created, imported: created, updated, leads: allLeads };
 }
 
 /* ------------------------------------------------------------------ */
@@ -1043,9 +1268,9 @@ export async function listAllProposals(): Promise<Proposal[]> {
     writeJsonStore(PROPOSALS_FILE, seeded);
     return seeded;
   }
-  return existing.sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
+  return existing
+    .map(normalizeProposal)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 
 export async function listProposalsForViewer(viewer: Viewer): Promise<Proposal[]> {
@@ -1066,12 +1291,16 @@ export async function createProposal(
     clientName: string;
     clientEmail: string;
     companyName?: string;
+    clientCompany?: string;
+    service?: string;
     title: string;
     scopeSummary: string;
     currency?: string;
     taxPct?: number;
+    taxRatePercent?: number;
     validUntil?: string;
-    items: Array<{ title: string; description?: string; qty: number; unitPrice: number }>;
+    items?: Array<{ title?: string; description?: string; qty?: number; quantity?: number; unitPrice: number }>;
+    lineItems?: Array<{ title?: string; description?: string; qty?: number; quantity?: number; unitPrice: number }>;
     terms?: string[];
     sendNow?: boolean;
   }
@@ -1080,20 +1309,24 @@ export async function createProposal(
   const now = new Date().toISOString();
   const number = await nextSequenceNumber('PRP');
 
-  const items: ProposalItem[] = input.items.map((item) => {
-    const qty = Math.max(1, Number(item.qty) || 1);
+  const rawItems = input.items && input.items.length > 0 ? input.items : input.lineItems || [];
+  const items: ProposalItem[] = rawItems.map((item) => {
+    const qty = Math.max(1, Number(item.qty ?? item.quantity) || 1);
     const unitPrice = Math.max(0, Number(item.unitPrice) || 0);
-    return {
+    const title = (item.title || item.description || 'Deliverable').trim();
+    const description = (item.description || item.title || '').trim();
+    return normalizeProposalItem({
       id: makeId('pitem'),
-      title: item.title.trim(),
-      description: (item.description || '').trim(),
+      title,
+      description,
       qty,
+      quantity: qty,
       unitPrice,
       amount: Math.round(qty * unitPrice * 100) / 100,
-    };
+    });
   });
 
-  const taxPct = Number(input.taxPct ?? 18);
+  const taxPct = Number(input.taxPct ?? input.taxRatePercent ?? 18);
   const { subtotal, taxAmount, total } = calculateProposalTotals(items, taxPct);
   const status: ProposalStatus = input.sendNow !== false ? 'sent' : 'draft';
 
@@ -1101,19 +1334,25 @@ export async function createProposal(
     .toISOString()
     .slice(0, 10);
 
-  const proposal: Proposal = {
+  const company = (input.companyName || input.clientCompany || '').trim();
+
+  const proposal = normalizeProposal({
     id: makeId('prp'),
     number,
     leadId: input.leadId,
     clientName: input.clientName.trim(),
     clientEmail: input.clientEmail.trim().toLowerCase(),
-    companyName: input.companyName?.trim(),
+    companyName: company,
+    clientCompany: company,
+    service: input.service || 'Full-Stack Web Platform',
     title: input.title.trim(),
     scopeSummary: input.scopeSummary.trim(),
     items,
+    lineItems: items,
     currency: input.currency || 'INR',
     subtotal,
     taxPct,
+    taxRatePercent: taxPct,
     taxAmount,
     total,
     validUntil: input.validUntil || defaultValidUntil,
@@ -1130,7 +1369,7 @@ export async function createProposal(
     createdBy: viewer.name,
     createdAt: now,
     updatedAt: now,
-  };
+  });
 
   proposals.unshift(proposal);
   writeJsonStore(PROPOSALS_FILE, proposals);
@@ -1159,6 +1398,8 @@ export async function createProposal(
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
+    targetEmail: proposal.clientEmail,
     action: status === 'sent' ? 'proposal.sent' : 'proposal.created',
     entity: 'proposal',
     entityId: proposal.id,
@@ -1172,7 +1413,10 @@ export async function respondToProposal(
   proposalId: string,
   viewer: Viewer,
   decision: 'accept' | 'decline'
-): Promise<{ proposal: Proposal; project?: Awaited<ReturnType<typeof createProject>> } | { error: string; status: number }> {
+): Promise<
+  | { proposal: Proposal; project?: Awaited<ReturnType<typeof createProject>> }
+  | { error: string; status: number }
+> {
   const proposals = await listAllProposals();
   const idx = proposals.findIndex((p) => p.id === proposalId);
   if (idx === -1) return { error: 'Proposal not found.', status: 404 };
@@ -1206,7 +1450,7 @@ export async function respondToProposal(
       clientId: viewer.role === 'user' ? viewer.userId : proposal.userId,
       sourceProposalId: proposal.id,
       title: proposal.title,
-      service: 'Website Development',
+      service: proposal.service || 'Website Development',
       description: proposal.scopeSummary,
       budget: proposal.total,
       currency: proposal.currency,
@@ -1264,20 +1508,21 @@ export async function respondToProposal(
     });
   }
 
-  proposals[idx] = proposal;
+  proposals[idx] = normalizeProposal(proposal);
   writeJsonStore(PROPOSALS_FILE, proposals);
 
   await logAudit({
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
     action: `proposal.${proposal.status}`,
     entity: 'proposal',
     entityId: proposal.id,
     meta: { number: proposal.number, projectId: proposal.projectId },
   });
 
-  return { proposal, project: createdProject };
+  return { proposal: proposals[idx], project: createdProject };
 }
 
 /* ------------------------------------------------------------------ */
@@ -1291,20 +1536,22 @@ export async function listTemplates(): Promise<StudioTemplate[]> {
     writeJsonStore(TEMPLATES_FILE, seeded);
     return seeded;
   }
-  return existing;
+  return existing.map(normalizeTemplate);
 }
 
 export async function updateTemplate(
-  id: string,
+  idOrKey: string,
   viewer: Viewer,
   patch: { name?: string; subject?: string; bodyHtml?: string }
 ): Promise<StudioTemplate | null> {
   const templates = await listTemplates();
-  const idx = templates.findIndex((t) => t.id === id);
+  const idx = templates.findIndex(
+    (t) => t.id === idOrKey || t.key === idOrKey || t.type === idOrKey || t.id === `tpl_${idOrKey}`
+  );
   if (idx === -1) return null;
 
   const now = new Date().toISOString();
-  templates[idx] = {
+  templates[idx] = normalizeTemplate({
     ...templates[idx],
     ...(patch.name ? { name: patch.name.trim() } : {}),
     ...(patch.subject ? { subject: patch.subject.trim() } : {}),
@@ -1312,7 +1559,7 @@ export async function updateTemplate(
     version: templates[idx].version + 1,
     updatedAt: now,
     updatedBy: viewer.name,
-  };
+  });
 
   writeJsonStore(TEMPLATES_FILE, templates);
 
@@ -1320,9 +1567,10 @@ export async function updateTemplate(
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
     action: 'template.updated',
     entity: 'template',
-    entityId: id,
+    entityId: templates[idx].id,
     meta: { name: templates[idx].name, version: templates[idx].version },
   });
 
@@ -1336,9 +1584,9 @@ export async function listAllDocuments(): Promise<StudioDocument[]> {
     writeJsonStore(DOCUMENTS_FILE, seeded);
     return seeded;
   }
-  return existing.sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
+  return existing
+    .map(normalizeDocument)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 
 export async function listDocumentsForViewer(viewer: Viewer): Promise<StudioDocument[]> {
@@ -1352,7 +1600,10 @@ export async function listDocumentsForViewer(viewer: Viewer): Promise<StudioDocu
   );
 }
 
-const DOC_TYPE_PREFIX: Record<DocumentType, 'WLC' | 'QUO' | 'AGR' | 'ONB' | 'INV' | 'PRC' | 'DLV' | 'PRP'> = {
+const DOC_TYPE_PREFIX: Record<
+  DocumentType,
+  'WLC' | 'QUO' | 'AGR' | 'ONB' | 'INV' | 'PRC' | 'DLV' | 'PRP'
+> = {
   welcome_email: 'WLC',
   quotation: 'QUO',
   agreement: 'AGR',
@@ -1366,20 +1617,92 @@ const DOC_TYPE_PREFIX: Record<DocumentType, 'WLC' | 'QUO' | 'AGR' | 'ONB' | 'INV
 export async function generateDocument(
   viewer: Viewer,
   input: {
-    templateId: string;
+    templateId?: string;
+    templateKey?: string;
     projectId?: string;
-    clientName: string;
-    clientEmail: string;
+    clientName?: string;
+    clientEmail?: string;
+    recipientName?: string;
+    recipientEmail?: string;
     title?: string;
-    data: Record<string, string>;
+    data?: Record<string, string>;
+    variables?: Record<string, string>;
     sendNow?: boolean;
+    sendImmediately?: boolean;
   }
-): Promise<{ document: StudioDocument } | { error: string; missingFields?: string[]; status: number }> {
+): Promise<
+  | { document: StudioDocument }
+  | { error: string; missingFields?: string[]; status: number }
+> {
   const templates = await listTemplates();
-  const template = templates.find((t) => t.id === input.templateId);
+  const key = (input.templateId || input.templateKey || '').trim();
+  const template =
+    templates.find(
+      (t) =>
+        t.id === key ||
+        t.key === key ||
+        t.type === key ||
+        t.id === `tpl_${key}` ||
+        (key === 'sow' && t.type === 'deliverables')
+    ) || (input.templateKey ? templates[0] : undefined);
+
   if (!template) return { error: 'Template not found.', status: 404 };
 
-  const missing = findMissingRequiredFields(template.fields, input.data);
+  const clientName = (input.clientName || input.recipientName || 'Client').trim();
+  const clientEmail = (input.clientEmail || input.recipientEmail || 'client@acme.io')
+    .trim()
+    .toLowerCase();
+
+  const rawVars = { ...(input.variables || {}), ...(input.data || {}) };
+  // If called from Admin UI with camelCase variables, map common keys to snake_case template fields
+  const normalizedData: Record<string, string> = {
+    ...rawVars,
+    ...(rawVars.clientName && !rawVars.client_name ? { client_name: rawVars.clientName } : {}),
+    ...(rawVars.clientCompany && !rawVars.company_name
+      ? { company_name: rawVars.clientCompany }
+      : {}),
+    ...(rawVars.projectTitle && !rawVars.project_title
+      ? { project_title: rawVars.projectTitle }
+      : {}),
+    ...(rawVars.scopeSummary && !rawVars.scope_summary
+      ? { scope_summary: rawVars.scopeSummary }
+      : {}),
+    ...(rawVars.totalAmount && !rawVars.total_amount
+      ? { total_amount: rawVars.totalAmount }
+      : {}),
+    ...(rawVars.validUntil && !rawVars.valid_until ? { valid_until: rawVars.validUntil } : {}),
+    ...(rawVars.effectiveDate && !rawVars.effective_date
+      ? { effective_date: rawVars.effectiveDate }
+      : {}),
+    ...(rawVars.governingLaw && !rawVars.governing_law
+      ? { governing_law: rawVars.governingLaw }
+      : {}),
+    ...(rawVars.budget && !rawVars.contract_value ? { contract_value: rawVars.budget } : {}),
+    ...(rawVars.stagingUrl && !rawVars.staging_url ? { staging_url: rawVars.stagingUrl } : {}),
+    ...(rawVars.scopeSummary && !rawVars.deliverables_list
+      ? { deliverables_list: rawVars.scopeSummary }
+      : {}),
+    ...(rawVars.dueDate && !rawVars.due_date ? { due_date: rawVars.dueDate } : {}),
+    ...(rawVars.amount && !rawVars.invoice_amount ? { invoice_amount: rawVars.amount } : {}),
+    ...(rawVars.projectTitle && !rawVars.milestone_label
+      ? { milestone_label: rawVars.projectTitle }
+      : {}),
+    ...(rawVars.bankDetails && !rawVars.payment_instructions
+      ? { payment_instructions: rawVars.bankDetails }
+      : {}),
+    ...(rawVars.launchDate && !rawVars.kickoff_date ? { kickoff_date: rawVars.launchDate } : {}),
+  };
+
+  // Fill defaults from template field definitions when variables were provided via Admin quick generator
+  if (input.variables) {
+    for (const f of template.fields) {
+      if (!normalizedData[f.key] && f.defaultValue) {
+        normalizedData[f.key] = f.defaultValue;
+      }
+    }
+  }
+
+  const missing = findMissingRequiredFields(template.fields, normalizedData);
   if (missing.length > 0) {
     return {
       error: `Missing required template fields: ${missing.join(', ')}`,
@@ -1393,22 +1716,24 @@ export async function generateDocument(
   const now = new Date().toISOString();
 
   const mergedData: Record<string, string> = {
-    ...input.data,
+    ...normalizedData,
     document_number: number,
-    client_name: input.data.client_name || input.clientName,
+    client_name: normalizedData.client_name || clientName,
   };
 
   const renderedHtml = renderTemplateString(template.bodyHtml, mergedData);
-  const status: DocumentStatus = input.sendNow !== false ? 'sent' : 'draft';
+  const sendFlag = input.sendNow ?? input.sendImmediately ?? true;
+  const status: DocumentStatus = sendFlag !== false ? 'sent' : 'draft';
 
-  const doc: StudioDocument = {
+  const doc = normalizeDocument({
     id: makeId('doc'),
     number,
     type: template.type,
-    title: input.title?.trim() || `${template.name.replace(/^\d+\.\s*/, '')} — ${input.clientName}`,
+    title:
+      input.title?.trim() || `${template.name.replace(/^\d+\.\s*/, '')} — ${clientName}`,
     projectId: input.projectId,
-    clientName: input.clientName.trim(),
-    clientEmail: input.clientEmail.trim().toLowerCase(),
+    clientName,
+    clientEmail,
     templateId: template.id,
     templateVersion: template.version,
     data: mergedData,
@@ -1416,7 +1741,7 @@ export async function generateDocument(
     status,
     createdAt: now,
     ...(status === 'sent' ? { sentAt: now } : {}),
-  };
+  });
 
   const docs = await listAllDocuments();
   docs.unshift(doc);
@@ -1437,6 +1762,8 @@ export async function generateDocument(
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
+    targetEmail: doc.clientEmail,
     action: 'document.generated',
     entity: 'document',
     entityId: doc.id,
@@ -1457,9 +1784,9 @@ export async function listAllTasks(): Promise<Task[]> {
     writeJsonStore(TASKS_FILE, seeded);
     return seeded;
   }
-  return existing.sort(
-    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-  );
+  return existing
+    .map(normalizeTask)
+    .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
 }
 
 export async function listTasksForViewer(viewer: Viewer): Promise<Task[]> {
@@ -1479,9 +1806,12 @@ export async function createTask(
   viewer: Viewer,
   input: {
     projectId: string;
+    projectTitle?: string;
     title: string;
     description?: string;
-    assigneeId: string;
+    assigneeId?: string;
+    assigneeName?: string;
+    assigneeEmail?: string;
     priority?: TaskPriority;
     dueDate?: string;
   }
@@ -1489,18 +1819,23 @@ export async function createTask(
   if (viewer.role !== 'admin') return { error: 'Admin access required.', status: 403 };
 
   const users = await listAllUsers();
-  const assignee = users.find((u) => u.id === input.assigneeId) || {
-    id: viewer.userId,
-    name: viewer.name,
-    email: viewer.email,
-  };
+  const assignee =
+    users.find(
+      (u) =>
+        (input.assigneeId && u.id === input.assigneeId) ||
+        (input.assigneeEmail && u.email.toLowerCase() === input.assigneeEmail.toLowerCase())
+    ) || {
+      id: input.assigneeId || viewer.userId,
+      name: input.assigneeName || viewer.name,
+      email: input.assigneeEmail || viewer.email,
+    };
 
   const projects = await readAllProjects();
   const project = projects.find((p) => p.id === input.projectId);
-  const projectTitle = project?.title || 'Studio Internal Operations';
+  const projectTitle = input.projectTitle || project?.title || 'Studio Internal Operations';
 
   const now = new Date().toISOString();
-  const task: Task = {
+  const task = normalizeTask({
     id: makeId('tsk'),
     projectId: input.projectId,
     projectTitle,
@@ -1513,11 +1848,12 @@ export async function createTask(
     status: 'todo',
     priority: input.priority || 'normal',
     dueDate: input.dueDate,
+    loggedMinutes: 0,
     comments: [],
     timeLogs: [],
     createdAt: now,
     updatedAt: now,
-  };
+  });
 
   const tasks = await listAllTasks();
   tasks.unshift(task);
@@ -1537,6 +1873,8 @@ export async function createTask(
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
+    targetEmail: assignee.email,
     action: 'task.created',
     entity: 'task',
     entityId: task.id,
@@ -1554,7 +1892,9 @@ export async function updateTask(
     priority?: TaskPriority;
     assigneeId?: string;
     comment?: string;
+    commentText?: string;
     logMinutes?: number;
+    loggedMinutes?: number;
     logNote?: string;
   }
 ): Promise<Task | { error: string; status: number }> {
@@ -1593,42 +1933,47 @@ export async function updateTask(
     }
   }
 
-  if (patch.comment && patch.comment.trim()) {
-    task.comments.push({
-      id: makeId('cmt'),
-      authorId: viewer.userId,
-      authorName: viewer.name,
-      body: patch.comment.trim(),
-      at: now,
-    });
+  const noteComment = (patch.comment || patch.commentText || '').trim();
+  if (noteComment) {
+    task.comments.push(
+      normalizeTaskComment({
+        id: makeId('cmt'),
+        authorId: viewer.userId,
+        authorName: viewer.name,
+        body: noteComment,
+        at: now,
+      })
+    );
   }
 
-  if (patch.logMinutes && Number(patch.logMinutes) > 0) {
+  const mins = Number(patch.logMinutes ?? patch.loggedMinutes ?? 0);
+  if (mins > 0) {
     task.timeLogs.push({
       id: makeId('tlog'),
       userId: viewer.userId,
       userName: viewer.name,
-      minutes: Math.round(Number(patch.logMinutes)),
+      minutes: Math.round(mins),
       note: (patch.logNote || 'Logged engineering sprint time').trim(),
       at: now,
     });
   }
 
   task.updatedAt = now;
-  tasks[idx] = task;
+  tasks[idx] = normalizeTask(task);
   writeJsonStore(TASKS_FILE, tasks);
 
   await logAudit({
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
     action: patch.status ? `task.status.${patch.status}` : 'task.updated',
     entity: 'task',
     entityId: task.id,
     meta: { title: task.title, status: task.status },
   });
 
-  return task;
+  return tasks[idx];
 }
 
 export async function getTeamWorkload(): Promise<WorkloadSummaryItem[]> {
@@ -1656,12 +2001,16 @@ export async function getTeamWorkload(): Promise<WorkloadSummaryItem[]> {
       name: member.name,
       email: member.email,
       role: member.role,
-      title: member.employeeMeta?.title || (member.role === 'admin' ? 'Studio Principal' : 'Specialist'),
+      title:
+        member.employeeMeta?.title ||
+        (member.role === 'admin' ? 'Studio Principal' : 'Specialist'),
       capacityHoursWeek: member.employeeMeta?.capacityHoursWeek || 35,
       openTasks,
+      activeTasks: openTasks,
       completedTasks,
       overdueTasks,
       loggedMinutesTotal,
+      loggedMinutes: loggedMinutesTotal,
     };
   });
 }
@@ -1739,12 +2088,12 @@ export async function markNotificationsRead(
 
 export async function getStudioSettings(): Promise<StudioSettings> {
   const existing = readJsonStore<StudioSettings | null>(SETTINGS_FILE, null);
-  if (!existing || !existing.studioName) {
+  if (!existing || (!existing.studioName && !existing.legalEntityName)) {
     const seeded = buildSeedSettings();
     writeJsonStore(SETTINGS_FILE, seeded);
     return seeded;
   }
-  return existing;
+  return normalizeSettings(existing);
 }
 
 export async function updateStudioSettings(
@@ -1752,19 +2101,26 @@ export async function updateStudioSettings(
   patch: Partial<Omit<StudioSettings, 'updatedAt'>>
 ): Promise<StudioSettings> {
   const current = await getStudioSettings();
-  const updated: StudioSettings = {
+  const updated = normalizeSettings({
     ...current,
     ...patch,
-    defaultTaxPct: Number(patch.defaultTaxPct ?? current.defaultTaxPct),
-    proposalValidityDays: Number(patch.proposalValidityDays ?? current.proposalValidityDays),
+    studioName: patch.studioName || patch.legalEntityName || current.studioName,
+    studioEmail: patch.studioEmail || patch.email || current.studioEmail,
+    defaultTaxPct: Number(
+      patch.defaultTaxPct ?? patch.defaultTaxPercent ?? current.defaultTaxPct
+    ),
+    proposalValidityDays: Number(
+      patch.proposalValidityDays ?? current.proposalValidityDays
+    ),
     updatedAt: new Date().toISOString(),
-  };
+  });
   writeJsonStore(SETTINGS_FILE, updated);
 
   await logAudit({
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
     action: 'settings.updated',
     entity: 'settings',
     entityId: 'defaults',

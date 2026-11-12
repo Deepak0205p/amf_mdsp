@@ -1,46 +1,52 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 export interface AuthUser {
   id: string;
   name: string;
   email: string;
-  role: 'user' | 'admin';
-  createdAt: string;
+  role?: 'user' | 'employee' | 'admin';
+  status?: 'active' | 'locked';
+  emailVerified?: boolean;
+  mustResetPassword?: boolean;
+  createdAt?: string;
 }
 
-interface AuthContextType {
+interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;
-  refreshUser: () => Promise<void>;
+  refreshUser: () => Promise<AuthUser | null>;
   logout: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType>({
+const AuthContext = createContext<AuthContextValue>({
   user: null,
   loading: true,
-  refreshUser: async () => {},
+  refreshUser: async () => null,
   logout: async () => {},
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
 
-  const refreshUser = useCallback(async () => {
+  const refreshUser = useCallback(async (): Promise<AuthUser | null> => {
     try {
       const res = await fetch('/api/auth/me', { cache: 'no-store' });
-      const data = await res.json();
-      if (data.authenticated && data.user) {
-        setUser(data.user);
-      } else {
+      if (!res.ok) {
         setUser(null);
+        return null;
       }
+      const data = await res.json();
+      const nextUser: AuthUser | null = data?.user ?? null;
+      setUser(nextUser);
+      return nextUser;
     } catch {
       setUser(null);
+      return null;
     } finally {
       setLoading(false);
     }
@@ -50,16 +56,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     refreshUser();
   }, [refreshUser]);
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
       setUser(null);
       router.push('/login');
       router.refresh();
-    } catch (err) {
-      console.error('Logout failed:', err);
     }
-  };
+  }, [router]);
 
   return (
     <AuthContext.Provider value={{ user, loading, refreshUser, logout }}>
@@ -68,6 +73,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function useAuth() {
+export function useAuth(): AuthContextValue {
   return useContext(AuthContext);
 }

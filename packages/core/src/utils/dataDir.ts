@@ -36,13 +36,13 @@ export function getDataDir(): string {
 
 export function readJsonStore<T>(filename: string, fallback: T): T {
   const dir = getDataDir();
-  const filePath = path.join(dir, filename);
+  const filePath = path.join(/*turbopackIgnore: true*/ dir, filename);
   if (!fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
-    fs.writeFileSync(filePath, JSON.stringify(fallback, null, 2), 'utf-8');
+    fs.writeFileSync(/*turbopackIgnore: true*/ filePath, JSON.stringify(fallback, null, 2), 'utf-8');
     return fallback;
   }
   try {
-    const raw = fs.readFileSync(filePath, 'utf-8');
+    const raw = fs.readFileSync(/*turbopackIgnore: true*/ filePath, 'utf-8');
     return raw ? (JSON.parse(raw) as T) : fallback;
   } catch (error) {
     console.warn(`Failed reading ${filename}, returning fallback:`, error);
@@ -52,8 +52,8 @@ export function readJsonStore<T>(filename: string, fallback: T): T {
 
 export function writeJsonStore<T>(filename: string, data: T): void {
   const dir = getDataDir();
-  const filePath = path.join(dir, filename);
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
+  const filePath = path.join(/*turbopackIgnore: true*/ dir, filename);
+  fs.writeFileSync(/*turbopackIgnore: true*/ filePath, JSON.stringify(data, null, 2), 'utf-8');
 }
 
 export type DocPrefix = 'PRP' | 'QUO' | 'AGR' | 'ONB' | 'INV' | 'PRC' | 'DLV' | 'WLC';

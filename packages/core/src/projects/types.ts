@@ -48,6 +48,7 @@ export interface ContractSignature {
   userAgent?: string;
   consent: string;
   contentSha256?: string;
+  sha256?: string;
   countersignedBy?: string;
   countersignedAt?: string;
 }
@@ -87,20 +88,33 @@ export interface TeamMember {
   role: string;
 }
 
-export interface OnboardingSubmission {
-  legalBusinessName: string;
-  decisionMakerName: string;
-  decisionMakerRole: string;
-  brandGuidelinesStatus: string;
-  domainDnsAccess: string;
-  hostingCloudAccess: string;
-  analyticsAccess: string;
-  contentReadiness: string;
-  preferredCommsChannel: string;
-  additionalNotes: string;
-  submittedAt: string;
-  submittedBy: string;
+export interface OnboardingData {
+  legalName: string;
+  taxId: string;
+  billingAddress: string;
+  signatoryName: string;
+  signatoryTitle: string;
+  brandGuidelinesUrl: string;
+  domainRegistrarInfo: string;
+  repoOrgHandle: string;
+  commsSlackEmail: string;
+  targetLaunchWindow: string;
+  legalBusinessName?: string;
+  decisionMakerName?: string;
+  decisionMakerRole?: string;
+  brandGuidelinesStatus?: string;
+  domainDnsAccess?: string;
+  hostingCloudAccess?: string;
+  analyticsAccess?: string;
+  contentReadiness?: string;
+  preferredCommsChannel?: string;
+  additionalNotes?: string;
+  completedAt?: string;
+  submittedAt?: string;
+  submittedBy?: string;
 }
+
+export type OnboardingSubmission = OnboardingData;
 
 export interface Project {
   id: string;
@@ -162,13 +176,25 @@ export interface CreateProjectInput {
 /* Leads & Sheet Sync Types (F1 & F2)                                 */
 /* ------------------------------------------------------------------ */
 
-export type LeadStatus = 'new' | 'triaged' | 'proposal_sent' | 'converted' | 'archived' | 'spam';
+export type LeadStatus =
+  | 'new'
+  | 'triaged'
+  | 'contacted'
+  | 'qualified'
+  | 'proposal_sent'
+  | 'converted'
+  | 'won'
+  | 'lost'
+  | 'archived'
+  | 'spam';
 
 export interface LeadNote {
   id: string;
   author: string;
   body: string;
+  text: string;
   at: string;
+  createdAt: string;
 }
 
 export interface LeadFormPayload {
@@ -194,9 +220,18 @@ export interface LeadFormPayload {
 export interface Lead {
   id: string;
   dedupeKey: string;
-  source: 'web_form' | 'sheet_project' | 'sheet_call';
+  source: 'web_form' | 'sheet_project' | 'sheet_call' | 'google_sheets' | 'website';
   sheetRowIndex?: number;
   form: LeadFormPayload;
+  name: string;
+  email: string;
+  company: string;
+  phone: string;
+  service: string;
+  summary: string;
+  budgetRange: string;
+  currency: string;
+  createdAt: string;
   status: LeadStatus;
   notes: LeadNote[];
   linkedUserId?: string;
@@ -204,6 +239,8 @@ export interface Lead {
   fetchedAt: string;
   updatedAt: string;
 }
+
+export type LeadRecord = Lead;
 
 /* ------------------------------------------------------------------ */
 /* Proposals Types (F3)                                               */
@@ -216,6 +253,7 @@ export interface ProposalItem {
   title: string;
   description: string;
   qty: number;
+  quantity: number;
   unitPrice: number;
   amount: number;
 }
@@ -228,12 +266,16 @@ export interface Proposal {
   clientName: string;
   clientEmail: string;
   companyName?: string;
+  clientCompany?: string;
+  service?: string;
   title: string;
   scopeSummary: string;
   items: ProposalItem[];
+  lineItems: ProposalItem[];
   currency: string;
   subtotal: number;
   taxPct: number;
+  taxRatePercent: number;
   taxAmount: number;
   total: number;
   validUntil: string;
@@ -274,25 +316,32 @@ export interface TemplateField {
 
 export interface StudioTemplate {
   id: string;
+  key: string;
   type: DocumentType;
   name: string;
   version: number;
   subject: string;
   bodyHtml: string;
   fields: TemplateField[];
+  requiredFields: string[];
   updatedAt: string;
   updatedBy: string;
 }
+
+export type DocumentTemplate = StudioTemplate;
 
 export interface StudioDocument {
   id: string;
   number: string; // QUO/AGR/ONB/INV/PRC/DLV-YYYY-NNNN
   type: DocumentType;
+  category: string;
   title: string;
   projectId?: string;
   userId?: string;
   clientName: string;
   clientEmail: string;
+  recipientName: string;
+  recipientEmail: string;
   templateId: string;
   templateVersion: number;
   data: Record<string, string>;
@@ -306,19 +355,23 @@ export interface StudioDocument {
   dueDate?: string;
 }
 
+export type GeneratedDocument = StudioDocument;
+
 /* ------------------------------------------------------------------ */
 /* Tasks & Employee Workbench Types (F9)                              */
 /* ------------------------------------------------------------------ */
 
 export type TaskStatus = 'todo' | 'in_progress' | 'blocked' | 'done';
-export type TaskPriority = 'low' | 'normal' | 'high' | 'urgent';
+export type TaskPriority = 'low' | 'normal' | 'medium' | 'high' | 'urgent';
 
 export interface TaskComment {
   id: string;
   authorId: string;
   authorName: string;
   body: string;
+  text: string;
   at: string;
+  createdAt: string;
 }
 
 export interface TaskTimeLog {
@@ -343,12 +396,15 @@ export interface Task {
   status: TaskStatus;
   priority: TaskPriority;
   dueDate?: string;
+  loggedMinutes: number;
   comments: TaskComment[];
   timeLogs: TaskTimeLog[];
   completedAt?: string;
   createdAt: string;
   updatedAt: string;
 }
+
+export type StudioTask = Task;
 
 export interface WorkloadSummaryItem {
   userId: string;
@@ -358,9 +414,11 @@ export interface WorkloadSummaryItem {
   title: string;
   capacityHoursWeek: number;
   openTasks: number;
+  activeTasks: number;
   completedTasks: number;
   overdueTasks: number;
   loggedMinutesTotal: number;
+  loggedMinutes: number;
 }
 
 /* ------------------------------------------------------------------ */
@@ -382,13 +440,19 @@ export interface AppNotification {
 
 export interface StudioSettings {
   studioName: string;
+  legalEntityName: string;
   studioEmail: string;
+  email: string;
   studioPhone: string;
   studioAddress: string;
   gstin: string;
   upiId: string;
   bankDetails: string;
+  bankName: string;
+  bankAccountNumber: string;
+  bankIfscOrSwift: string;
   defaultTaxPct: number;
+  defaultTaxPercent: number;
   proposalValidityDays: number;
   governingLaw: string;
   updatedAt: string;
@@ -459,14 +523,14 @@ export function timeAgo(value: string): string {
 }
 
 /**
- * Pure proposal totals calculator.
+ * Pure proposal totals calculator (supports both `qty` and `quantity` item keys).
  */
 export function calculateProposalTotals(
-  items: Array<{ qty: number; unitPrice: number }>,
+  items: Array<{ qty?: number; quantity?: number; unitPrice: number }>,
   taxPct: number
 ): { subtotal: number; taxAmount: number; total: number } {
   const subtotal = items.reduce((sum, item) => {
-    const qty = Math.max(0, Number(item.qty) || 0);
+    const qty = Math.max(0, Number(item.qty ?? item.quantity) || 0);
     const price = Math.max(0, Number(item.unitPrice) || 0);
     return sum + Math.round(qty * price * 100) / 100;
   }, 0);
@@ -481,11 +545,11 @@ export function calculateProposalTotals(
  * Only `new` leads older than 24 hours breach SLA.
  */
 export function isLeadSlaBreached(
-  lead: { status: LeadStatus; fetchedAt: string; form?: { submittedAt?: string } },
+  lead: { status: LeadStatus; fetchedAt?: string; createdAt?: string; form?: { submittedAt?: string } },
   nowMs = Date.now()
 ): boolean {
   if (lead.status !== 'new') return false;
-  const refDate = lead.form?.submittedAt || lead.fetchedAt;
+  const refDate = lead.form?.submittedAt || lead.createdAt || lead.fetchedAt || '';
   const ts = new Date(refDate).getTime();
   if (Number.isNaN(ts)) return false;
   return nowMs - ts > 24 * 60 * 60 * 1000;

@@ -23,11 +23,14 @@ export function DashboardHeader({
   onNewProject,
   onLogout,
 }: DashboardHeaderProps) {
-  const joinDate = new Date(user.createdAt).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  const joinDate = user.createdAt
+    ? new Date(user.createdAt).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      })
+    : '2026';
+
 
   return (
     <motion.header

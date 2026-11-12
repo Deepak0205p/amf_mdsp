@@ -11,13 +11,13 @@ import {
   filterProjectsForViewer,
   getProjectForViewer,
   readAllProjects,
+  signContract,
   submitProjectOnboarding,
   updateMilestoneStatus,
   updateProjectInvoiceStatus,
 } from '../projects/projectStore';
 import { redactProjectForEmployee } from '../projects/types';
 import {
-  createLeadFromSubmission,
   createProposal,
   createTask,
   generateDocument,
@@ -42,7 +42,7 @@ import {
 /* Leads & Sheet Sync Handlers                                        */
 /* ------------------------------------------------------------------ */
 
-export async function handleGetLeads() {
+export async function handleGetLeads(_request?: Request) {
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const leads = await listLeads();
@@ -51,7 +51,20 @@ export async function handleGetLeads() {
 
 const patchLeadSchema = z.object({
   id: z.string().min(1),
-  status: z.enum(['new', 'triaged', 'proposal_sent', 'converted', 'archived', 'spam']).optional(),
+  status: z
+    .enum([
+      'new',
+      'triaged',
+      'contacted',
+      'qualified',
+      'proposal_sent',
+      'converted',
+      'won',
+      'lost',
+      'archived',
+      'spam',
+    ])
+    .optional(),
   note: z.string().max(1500).optional(),
 });
 
@@ -71,44 +84,49 @@ export async function handlePatchLead(request: Request) {
   return NextResponse.json({ lead }, { status: 200 });
 }
 
-export async function handleSyncSheet() {
+export async function handleSyncSheet(_request?: Request) {
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const report = await syncGoogleSheetsLeads(guard.viewer);
   return NextResponse.json({ status: 'ok', ...report }, { status: 200 });
 }
 
+export const handlePostSheetSync = handleSyncSheet;
+
 /* ------------------------------------------------------------------ */
 /* Proposals Handlers                                                 */
 /* ------------------------------------------------------------------ */
 
-export async function handleGetProposals() {
+export async function handleGetProposals(_request?: Request) {
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const proposals = await listProposalsForViewer(guard.viewer);
   return NextResponse.json({ proposals }, { status: 200 });
 }
 
+const proposalLineSchema = z.object({
+  title: z.string().trim().optional(),
+  description: z.string().trim().optional(),
+  qty: z.coerce.number().min(1).optional(),
+  quantity: z.coerce.number().min(1).optional(),
+  unitPrice: z.coerce.number().min(0),
+});
+
 const createProposalSchema = z.object({
   leadId: z.string().optional(),
   clientName: z.string().trim().min(2),
   clientEmail: z.string().email(),
   companyName: z.string().trim().optional(),
+  clientCompany: z.string().trim().optional(),
+  service: z.string().trim().optional(),
   title: z.string().trim().min(3),
   scopeSummary: z.string().trim().min(5),
   currency: z.string().trim().default('INR'),
-  taxPct: z.coerce.number().min(0).max(100).default(18),
+  taxPct: z.coerce.number().min(0).max(100).optional(),
+  taxRatePercent: z.coerce.number().min(0).max(100).optional(),
   validUntil: z.string().optional(),
-  items: z
-    .array(
-      z.object({
-        title: z.string().trim().min(2),
-        description: z.string().trim().optional(),
-        qty: z.coerce.number().min(1),
-        unitPrice: z.coerce.number().min(0),
-      })
-    )
-    .min(1),
+  items: z.array(proposalLineSchema).optional(),
+  lineItems: z.array(proposalLineSchema).optional(),
   terms: z.array(z.string()).optional(),
   sendNow: z.boolean().optional(),
 });
@@ -151,7 +169,7 @@ export async function handlePatchProposal(request: Request, id: string) {
 /* Templates & Documents Handlers                                     */
 /* ------------------------------------------------------------------ */
 
-export async function handleGetTemplates() {
+export async function handleGetTemplates(_request?: Request) {
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const templates = await listTemplates();
@@ -159,7 +177,8 @@ export async function handleGetTemplates() {
 }
 
 const patchTemplateSchema = z.object({
-  id: z.string().min(1),
+  id: z.string().min(1).optional(),
+  key: z.string().min(1).optional(),
   name: z.string().trim().min(2).optional(),
   subject: z.string().trim().min(2).optional(),
   bodyHtml: z.string().min(5).optional(),
@@ -170,15 +189,16 @@ export async function handlePatchTemplate(request: Request) {
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const json = await request.json();
   const parsed = patchTemplateSchema.safeParse(json);
-  if (!parsed.success) {
+  const targetId = parsed.success ? parsed.data.id || parsed.data.key : undefined;
+  if (!parsed.success || !targetId) {
     return NextResponse.json({ error: 'Invalid template update.' }, { status: 400 });
   }
-  const template = await updateTemplate(parsed.data.id, guard.viewer, parsed.data);
+  const template = await updateTemplate(targetId, guard.viewer, parsed.data);
   if (!template) return NextResponse.json({ error: 'Template not found.' }, { status: 404 });
   return NextResponse.json({ template }, { status: 200 });
 }
 
-export async function handleGetDocuments() {
+export async function handleGetDocuments(_request?: Request) {
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const documents = await listDocumentsForViewer(guard.viewer);
@@ -186,13 +206,18 @@ export async function handleGetDocuments() {
 }
 
 const createDocumentSchema = z.object({
-  templateId: z.string().min(1),
+  templateId: z.string().optional(),
+  templateKey: z.string().optional(),
   projectId: z.string().optional(),
-  clientName: z.string().trim().min(2),
-  clientEmail: z.string().email(),
+  clientName: z.string().trim().optional(),
+  clientEmail: z.string().email().optional(),
+  recipientName: z.string().trim().optional(),
+  recipientEmail: z.string().email().optional(),
   title: z.string().optional(),
-  data: z.record(z.string(), z.string()),
+  data: z.record(z.string(), z.string()).optional(),
+  variables: z.record(z.string(), z.string()).optional(),
   sendNow: z.boolean().optional(),
+  sendImmediately: z.boolean().optional(),
 });
 
 export async function handlePostDocument(request: Request) {
@@ -220,7 +245,7 @@ export async function handlePostDocument(request: Request) {
 /* Tasks & Workload Handlers                                          */
 /* ------------------------------------------------------------------ */
 
-export async function handleGetTasks() {
+export async function handleGetTasks(_request?: Request) {
   const guard = await checkRole('admin', 'employee');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const tasks = await listTasksForViewer(guard.viewer);
@@ -234,10 +259,13 @@ export async function handleGetTasks() {
 
 const createTaskSchema = z.object({
   projectId: z.string().min(1),
+  projectTitle: z.string().optional(),
   title: z.string().trim().min(3),
   description: z.string().trim().optional(),
-  assigneeId: z.string().min(1),
-  priority: z.enum(['low', 'normal', 'high', 'urgent']).default('normal'),
+  assigneeId: z.string().optional(),
+  assigneeName: z.string().optional(),
+  assigneeEmail: z.string().optional(),
+  priority: z.enum(['low', 'normal', 'medium', 'high', 'urgent']).default('normal'),
   dueDate: z.string().optional(),
 });
 
@@ -262,10 +290,12 @@ export async function handlePostTask(request: Request) {
 const patchTaskSchema = z.object({
   id: z.string().min(1),
   status: z.enum(['todo', 'in_progress', 'blocked', 'done']).optional(),
-  priority: z.enum(['low', 'normal', 'high', 'urgent']).optional(),
+  priority: z.enum(['low', 'normal', 'medium', 'high', 'urgent']).optional(),
   assigneeId: z.string().optional(),
   comment: z.string().max(1500).optional(),
+  commentText: z.string().max(1500).optional(),
   logMinutes: z.coerce.number().min(1).max(1440).optional(),
+  loggedMinutes: z.coerce.number().min(1).max(1440).optional(),
   logNote: z.string().max(500).optional(),
 });
 
@@ -288,7 +318,7 @@ export async function handlePatchTask(request: Request) {
 /* Notifications, Audit & Settings Handlers                           */
 /* ------------------------------------------------------------------ */
 
-export async function handleGetNotifications() {
+export async function handleGetNotifications(_request?: Request) {
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const notifications = await listNotificationsForViewer(guard.viewer);
@@ -306,14 +336,14 @@ export async function handlePatchNotifications(request: Request) {
   return NextResponse.json({ notifications }, { status: 200 });
 }
 
-export async function handleGetAudit() {
+export async function handleGetAudit(_request?: Request) {
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const logs = await listAuditLogs(100);
   return NextResponse.json({ logs }, { status: 200 });
 }
 
-export async function handleGetSettings() {
+export async function handleGetSettings(_request?: Request) {
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const settings = await getStudioSettings();
@@ -322,13 +352,19 @@ export async function handleGetSettings() {
 
 const patchSettingsSchema = z.object({
   studioName: z.string().trim().min(2).optional(),
+  legalEntityName: z.string().trim().min(2).optional(),
   studioEmail: z.string().email().optional(),
+  email: z.string().email().optional(),
   studioPhone: z.string().trim().optional(),
   studioAddress: z.string().trim().optional(),
   gstin: z.string().trim().optional(),
   upiId: z.string().trim().optional(),
   bankDetails: z.string().trim().optional(),
+  bankName: z.string().trim().optional(),
+  bankAccountNumber: z.string().trim().optional(),
+  bankIfscOrSwift: z.string().trim().optional(),
   defaultTaxPct: z.coerce.number().min(0).max(100).optional(),
+  defaultTaxPercent: z.coerce.number().min(0).max(100).optional(),
   proposalValidityDays: z.coerce.number().min(1).max(90).optional(),
   governingLaw: z.string().trim().optional(),
 });
@@ -349,7 +385,7 @@ export async function handlePatchSettings(request: Request) {
 /* Admin Users & Employees Handlers                                   */
 /* ------------------------------------------------------------------ */
 
-export async function handleGetAdminUsers() {
+export async function handleGetAdminUsers(_request?: Request) {
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const users = await listAllUsers();
@@ -409,6 +445,9 @@ export async function handlePostAdminEmployee(request: Request) {
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
+    targetUserId: employee.id,
+    targetEmail: employee.email,
     action: 'employee.created',
     entity: 'user',
     entityId: employee.id,
@@ -421,13 +460,23 @@ export async function handlePostAdminEmployee(request: Request) {
   );
 }
 
-export async function handleUserLockToggle(id: string, lock: boolean) {
+export async function handleUserLockToggle(
+  requestOrId: Request | string,
+  idOrLock: string | boolean,
+  maybeLock?: boolean
+) {
+  const id = typeof requestOrId === 'string' ? requestOrId : String(idOrLock);
+  const lock = typeof requestOrId === 'string' ? Boolean(idOrLock) : Boolean(maybeLock);
+
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const { viewer } = guard;
 
   if (id === viewer.userId && lock) {
-    return NextResponse.json({ error: 'You cannot lock your own admin account.' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'You cannot lock your own admin account.' },
+      { status: 400 }
+    );
   }
 
   const updated = await updateUserStatus(id, lock ? 'locked' : 'active', viewer.userId);
@@ -437,6 +486,9 @@ export async function handleUserLockToggle(id: string, lock: boolean) {
     actorId: viewer.userId,
     actorRole: viewer.role,
     actorName: viewer.name,
+    actorEmail: viewer.email,
+    targetUserId: updated.id,
+    targetEmail: updated.email,
     action: lock ? 'user.locked' : 'user.unlocked',
     entity: 'user',
     entityId: id,
@@ -460,7 +512,7 @@ export async function handleUserLockToggle(id: string, lock: boolean) {
 /* Projects & Extended Project Patch Handlers                         */
 /* ------------------------------------------------------------------ */
 
-export async function handleGetProjectsBundle() {
+export async function handleGetProjectsBundle(_request?: Request) {
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const viewer = guard.viewer;
@@ -487,18 +539,13 @@ export async function handleGetProjectsBundle() {
       proposals,
       documents,
       notifications,
-      settings: {
-        studioName: settings.studioName,
-        studioEmail: settings.studioEmail,
-        gstin: settings.gstin,
-        upiId: settings.upiId,
-        bankDetails: settings.bankDetails,
-        governingLaw: settings.governingLaw,
-      },
+      settings,
     },
     { status: 200 }
   );
 }
+
+export const handleGetProjects = handleGetProjectsBundle;
 
 const createProjectSchema = z.object({
   clientEmail: z.string().email('A valid client email is required'),
@@ -560,15 +607,25 @@ const projectPatchSchema = z.discriminatedUnion('action', [
   }),
   z.object({
     action: z.literal('submitOnboarding'),
-    legalBusinessName: z.string().trim().min(2),
-    decisionMakerName: z.string().trim().min(2),
-    decisionMakerRole: z.string().trim().min(2),
-    brandGuidelinesStatus: z.string().trim().min(2),
-    domainDnsAccess: z.string().trim().min(2),
-    hostingCloudAccess: z.string().trim().min(2),
-    analyticsAccess: z.string().trim().min(2),
-    contentReadiness: z.string().trim().min(2),
-    preferredCommsChannel: z.string().trim().min(2),
+    legalName: z.string().trim().optional(),
+    taxId: z.string().trim().optional(),
+    billingAddress: z.string().trim().optional(),
+    signatoryName: z.string().trim().optional(),
+    signatoryTitle: z.string().trim().optional(),
+    brandGuidelinesUrl: z.string().trim().optional(),
+    domainRegistrarInfo: z.string().trim().optional(),
+    repoOrgHandle: z.string().trim().optional(),
+    commsSlackEmail: z.string().trim().optional(),
+    targetLaunchWindow: z.string().trim().optional(),
+    legalBusinessName: z.string().trim().optional(),
+    decisionMakerName: z.string().trim().optional(),
+    decisionMakerRole: z.string().trim().optional(),
+    brandGuidelinesStatus: z.string().trim().optional(),
+    domainDnsAccess: z.string().trim().optional(),
+    hostingCloudAccess: z.string().trim().optional(),
+    analyticsAccess: z.string().trim().optional(),
+    contentReadiness: z.string().trim().optional(),
+    preferredCommsChannel: z.string().trim().optional(),
     additionalNotes: z.string().trim().optional().default(''),
   }),
   z.object({
@@ -603,33 +660,40 @@ export async function handlePatchProject(request: Request, id: string) {
   const data = parsed.data;
   if (data.action === 'updateMilestone') {
     const result = await updateMilestoneStatus(id, viewer, data.milestoneId, data.status);
-    if ('error' in result) return NextResponse.json({ error: result.error }, { status: result.status });
+    if ('error' in result)
+      return NextResponse.json({ error: result.error }, { status: result.status });
     return NextResponse.json({ project: result }, { status: 200 });
   }
 
   if (data.action === 'submitOnboarding') {
     const { action: _a, ...onboardingInput } = data;
     const result = await submitProjectOnboarding(id, viewer, onboardingInput);
-    if ('error' in result) return NextResponse.json({ error: result.error }, { status: result.status });
+    if ('error' in result)
+      return NextResponse.json({ error: result.error }, { status: result.status });
     return NextResponse.json({ project: result }, { status: 200 });
   }
 
   if (data.action === 'createInvoice') {
     const result = await createProjectInvoice(id, viewer, data);
-    if ('error' in result) return NextResponse.json({ error: result.error }, { status: result.status });
+    if ('error' in result)
+      return NextResponse.json({ error: result.error }, { status: result.status });
     return NextResponse.json(result, { status: 201 });
   }
 
   if (data.action === 'updateInvoiceStatus') {
     const result = await updateProjectInvoiceStatus(id, viewer, data.invoiceId, data.status);
-    if ('error' in result) return NextResponse.json({ error: result.error }, { status: result.status });
+    if ('error' in result)
+      return NextResponse.json({ error: result.error }, { status: result.status });
     return NextResponse.json({ project: result }, { status: 200 });
   }
 
   return NextResponse.json({ error: 'Unsupported action.' }, { status: 400 });
 }
 
-export async function handleGetProjectById(id: string) {
+export const handlePatchProjectById = handlePatchProject;
+
+export async function handleGetProjectById(requestOrId: Request | string, maybeId?: string) {
+  const id = typeof requestOrId === 'string' ? requestOrId : String(maybeId || '');
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const project = await getProjectForViewer(id, guard.viewer);
@@ -641,4 +705,50 @@ export async function handleGetProjectById(id: string) {
     },
     { status: 200 }
   );
+}
+
+const signContractSchema = z.object({
+  contractId: z.string().min(1),
+  method: z.enum(['draw', 'type']),
+  signatureValue: z.string().min(1),
+  signedBy: z.string().trim().min(2),
+  consent: z.string().min(5),
+});
+
+export async function handleSignContract(request: Request, projectId: string) {
+  const guard = await checkViewer();
+  if (!guard.ok) return guardFailureResponse(guard.reason);
+
+  const json = await request.json();
+  const parsed = signContractSchema.safeParse(json);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.errors[0]?.message || 'Invalid signature payload.' },
+      { status: 400 }
+    );
+  }
+
+  const ip =
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('x-real-ip') ||
+    'local';
+  const userAgent = request.headers.get('user-agent') || 'browser';
+
+  const result = await signContract({
+    projectId,
+    contractId: parsed.data.contractId,
+    viewer: guard.viewer,
+    method: parsed.data.method,
+    signatureValue: parsed.data.signatureValue,
+    signedBy: parsed.data.signedBy,
+    consent: parsed.data.consent,
+    ip,
+    userAgent,
+  });
+
+  if ('error' in result) {
+    return NextResponse.json({ error: result.error }, { status: result.status });
+  }
+
+  return NextResponse.json(result, { status: 200 });
 }

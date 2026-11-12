@@ -492,6 +492,7 @@ export async function signContract(params: {
     userAgent: params.userAgent,
     consent: params.consent,
     contentSha256,
+    sha256: contentSha256,
     countersignedBy: 'Amber Flow Studio — Authorized Signatory',
     countersignedAt: signedAt,
   };
@@ -534,14 +535,43 @@ export async function signContract(params: {
 export async function submitProjectOnboarding(
   projectId: string,
   viewer: Viewer,
-  input: Omit<OnboardingSubmission, 'submittedAt' | 'submittedBy'>
+  input: Partial<OnboardingSubmission>
 ): Promise<Project | { error: string; status: number }> {
   const project = await getProjectForViewer(projectId, viewer);
   if (!project) return { error: 'Project not found.', status: 404 };
 
   const now = new Date().toISOString();
+  const legalName = (input.legalName || input.legalBusinessName || project.clientName).trim();
+  const signatoryName = (input.signatoryName || input.decisionMakerName || viewer.name).trim();
+  const signatoryTitle = (input.signatoryTitle || input.decisionMakerRole || 'Director').trim();
+  const brandGuidelinesUrl = (input.brandGuidelinesUrl || input.brandGuidelinesStatus || '').trim();
+  const domainRegistrarInfo = (input.domainRegistrarInfo || input.domainDnsAccess || '').trim();
+  const repoOrgHandle = (input.repoOrgHandle || input.hostingCloudAccess || '').trim();
+  const commsSlackEmail = (input.commsSlackEmail || input.preferredCommsChannel || project.clientEmail).trim();
+  const targetLaunchWindow = (input.targetLaunchWindow || input.contentReadiness || project.targetDate).trim();
+
   project.onboarding = {
-    ...input,
+    legalName,
+    taxId: (input.taxId || '27AABCA9981K1Z5').trim(),
+    billingAddress: (input.billingAddress || '').trim(),
+    signatoryName,
+    signatoryTitle,
+    brandGuidelinesUrl,
+    domainRegistrarInfo,
+    repoOrgHandle,
+    commsSlackEmail,
+    targetLaunchWindow,
+    legalBusinessName: legalName,
+    decisionMakerName: signatoryName,
+    decisionMakerRole: signatoryTitle,
+    brandGuidelinesStatus: brandGuidelinesUrl,
+    domainDnsAccess: domainRegistrarInfo,
+    hostingCloudAccess: repoOrgHandle,
+    analyticsAccess: (input.analyticsAccess || 'Configured').trim(),
+    contentReadiness: targetLaunchWindow,
+    preferredCommsChannel: commsSlackEmail,
+    additionalNotes: (input.additionalNotes || '').trim(),
+    completedAt: now,
     submittedAt: now,
     submittedBy: viewer.name,
   };
@@ -565,7 +595,7 @@ export async function submitProjectOnboarding(
     action: 'onboarding.submitted',
     entity: 'project',
     entityId: project.id,
-    meta: { legalBusinessName: input.legalBusinessName },
+    meta: { legalBusinessName: legalName },
   });
 
   return project;

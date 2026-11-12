@@ -1019,7 +1019,20 @@ export default function DashboardPage() {
                               </td>
                               <td className="py-3.5 text-right">
                                 <button
-                                  onClick={() => downloadInvoiceStatement(project, invoice)}
+                                  onClick={() => {
+                                    downloadInvoiceStatement(project, invoice);
+                                    if (!invoice.viewedAt) {
+                                      fetch(`/api/projects/${project.id}`, {
+                                        method: 'PATCH',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({
+                                          action: 'updateInvoiceStatus',
+                                          invoiceId: invoice.id,
+                                          status: 'viewed',
+                                        }),
+                                      }).catch(() => {});
+                                    }
+                                  }}
                                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8EEE8] border border-[#333333]/20 text-[10px] font-mono uppercase tracking-wider text-[#333333] hover:border-[#FF5400] hover:text-[#FF5400] transition-colors cursor-pointer"
                                 >
                                   <Download className="w-3 h-3" />

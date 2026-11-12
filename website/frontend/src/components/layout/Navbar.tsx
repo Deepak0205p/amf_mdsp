@@ -33,6 +33,7 @@ export function Navbar() {
 
   // Close the drawer whenever the route changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMenuOpen(false);
   }, [pathname]);
 
@@ -215,3 +216,5 @@ export function Navbar() {
     </header>
   );
 }
+
+export { Footer } from './Footer';

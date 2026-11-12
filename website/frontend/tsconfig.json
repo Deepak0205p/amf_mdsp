@@ -25,6 +25,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@amberflow/core/*": [
+        "../../packages/core/src/*"
       ]
     }
   },
