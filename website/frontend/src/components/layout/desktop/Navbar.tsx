@@ -51,13 +51,13 @@ export function DesktopNavbar() {
                 >
                   <span
                     style={{ transitionDelay: `${idx * 22}ms` }}
-                    className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                    className="inline-block font-nichrome transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
                   >
                     {char}
                   </span>
                   <span
                     style={{ transitionDelay: `${idx * 22}ms` }}
-                    className="absolute left-0 top-full inline-block text-[#C83E00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                    className="absolute left-0 top-full inline-block font-nichrome text-[#C83E00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
                   >
                     {char}
                   </span>
