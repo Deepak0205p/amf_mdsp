@@ -38,7 +38,7 @@ export function DesktopNavbar() {
           <Link
             href="/"
             aria-label="Amber Flow — home"
-            className="group relative inline-flex items-center overflow-hidden py-0.5 transition-transform duration-180 active:scale-[0.97]"
+            className="group relative inline-flex items-center overflow-hidden rounded-full px-3 py-1 -mx-3 backdrop-blur-md transition-transform duration-180 active:scale-[0.97]"
           >
             <span
               aria-hidden="true"

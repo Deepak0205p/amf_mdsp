@@ -71,7 +71,7 @@ export function MobileNavbar() {
         <Link
           href="/"
           aria-label="Amber Flow — home"
-          className="absolute left-1/2 -translate-x-1/2"
+          className="absolute left-1/2 -translate-x-1/2 rounded-full px-3 py-1 backdrop-blur-md"
         >
           <span className="font-nichrome text-lg uppercase tracking-normal text-[#C83E00] sm:text-xl">
             Amber&nbsp;Flow
