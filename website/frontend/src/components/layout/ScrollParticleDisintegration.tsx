@@ -1,175 +1,324 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
-// Deterministic fast hash returning [0, 1) so particles strictly reverse on scroll-up.
-function hash(n: number): number {
-  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
-  return x - Math.floor(x);
+interface BoxItem {
+  type: 'box';
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  fill: string | null;
+  bw: number;
+  bc: string;
+  rad: number;
 }
 
-const NOISE_MASK =
-  'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 100%27 preserveAspectRatio=%27none%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.92%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix type=%27matrix%27 values=%271 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 3.6 -1.1%27/%3E%3C/filter%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%270%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27white%27 stop-opacity=%271%27/%3E%3Cstop offset=%2742%25%27 stop-color=%27white%27 stop-opacity=%270.92%27/%3E%3Cstop offset=%2778%25%27 stop-color=%27white%27 stop-opacity=%270.45%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27white%27 stop-opacity=%270%27/%3E%3C/linearGradient%3E%3Crect width=%27240%27 height=%27100%27 filter=%27url(%23n)%27/%3E%3Crect width=%27240%27 height=%27100%27 fill=%27url(%23g)%27 style=%27mix-blend-mode:multiply%27/%3E%3C/svg%3E")';
+interface ImgItem {
+  type: 'img';
+  el: HTMLImageElement;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
 
-function isTransparent(color: string): boolean {
-  if (!color || color === 'transparent') return true;
-  if (color === 'rgba(0, 0, 0, 0)') return true;
-  return /rgba\([^)]*,\s*0(?:\.0+)?\s*\)/.test(color);
+interface TextItem {
+  type: 'text';
+  t: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  color: string;
+  font: string;
+  ls: string;
+}
+
+type MeasuredItem = BoxItem | ImgItem | TextItem;
+
+const SPEED = 1.35;
+const NAV_SELECTOR = 'header, nav';
+const AREAS_SELECTOR = 'main, section, footer';
+
+function isClear(c: string): boolean {
+  return !c || c === 'transparent' || /,\s*0(?:\.0+)?\)$/.test(c);
+}
+
+function hash(a: number, b: number): number {
+  const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453;
+  return v - Math.floor(v);
 }
 
 /**
- * Scroll-position-driven, fully reversible particle disintegration along the
- * bottom edge of the fixed navbar.
- *
- * - Samples actual visible elements (headings, text, buttons, cards, images)
- *   crossing the navbar edge and renders tiny 1–2px particles in their own colors.
- * - Purely deterministic against scrollY so scrolling up reverses identically.
- * - Zero libraries, 60fps rAF-throttled, disabled for prefers-reduced-motion.
+ * Pixel-accurate scroll-driven particle disintegration effect based on the
+ * user's reference algorithm. Renders DOM elements crossing the navbar bottom
+ * edge to an offscreen canvas, masks the real DOM above the cut line, and
+ * scatters 1–2px pixels deterministically into a Uint32Array output buffer.
  */
 export function ScrollParticleDisintegration() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:40';
+    document.body.appendChild(cv);
 
-    let width = window.innerWidth;
-    let bandHeight = width < 768 ? 78 : 96;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const ctx = cv.getContext('2d');
+    const src = document.createElement('canvas');
+    const sx = src.getContext('2d', { willReadFrequently: true });
+    if (!ctx || !sx) {
+      cv.remove();
+      return;
+    }
 
-    const resize = () => {
-      width = window.innerWidth;
-      bandHeight = width < 768 ? 78 : 96;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(bandHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      scheduleDraw();
+    const nav = document.querySelector<HTMLElement>(NAV_SELECTOR);
+    if (nav) {
+      if (getComputedStyle(nav).position === 'static') {
+        nav.style.position = 'relative';
+      }
+      nav.style.zIndex = '50';
+    }
+
+    let areas: HTMLElement[] = [];
+    let items: MeasuredItem[] = [];
+    let line = 100;
+    let W = 0;
+    let H = 0;
+    let dpr = 1;
+    let queued = false;
+    let rafId: number | null = null;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let disposed = false;
+
+    const clearMasks = () => {
+      for (const a of areas) {
+        a.style.maskImage = '';
+        a.style.webkitMaskImage = '';
+      }
     };
 
-    let rafId: number | null = null;
-
     const draw = () => {
+      queued = false;
       rafId = null;
-      ctx.clearRect(0, 0, width, bandHeight);
+      if (disposed || W <= 0 || H <= 0) return;
 
-      if (window.scrollY < 4) return;
+      for (const a of areas) {
+        const cut = line - a.getBoundingClientRect().top;
+        const mask = cut > 0 ? `linear-gradient(transparent ${cut}px, #000 ${cut}px)` : '';
+        a.style.maskImage = mask;
+        a.style.webkitMaskImage = mask;
+      }
 
-      const navBottom = bandHeight - 6;
-      const elements = document.querySelectorAll(
-        'main h1, main h2, main h3, main p, main a, main button, main img, main article, main li'
-      );
+      ctx.clearRect(0, 0, W, H);
 
-      let totalParticles = 0;
-      const MAX_PARTICLES = 600;
+      const sy = window.scrollY;
+      const band = Math.round(line * dpr);
+      if (band <= 0) return;
 
-      for (let i = 0; i < elements.length && totalParticles < MAX_PARTICLES; i++) {
-        const el = elements[i] as HTMLElement;
-        const rect = el.getBoundingClientRect();
-        if (rect.width < 8 || rect.height < 8) continue;
-        // Skip elements not currently overlapping the disintegration zone
-        if (rect.bottom < 0 || rect.top > navBottom + 8) continue;
+      sx.setTransform(1, 0, 0, 1, 0, 0);
+      sx.clearRect(0, 0, W, H);
+      sx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const style = window.getComputedStyle(el);
-        const bg = style.backgroundColor;
-        const fg = style.color;
-        const isImg = el.tagName === 'IMG';
-        const color = isImg
-          ? '#5C524B'
-          : !isTransparent(bg)
-            ? bg
-            : fg || '#333333';
+      for (const i of items) {
+        const y = i.y - sy;
+        if (y > line || y + i.h < 0) continue;
 
-        // Overlap span inside the navbar disintegration zone
-        const overlapTop = Math.max(0, rect.top);
-        const overlapBottom = Math.min(navBottom, rect.bottom);
-        const overlapHeight = Math.max(0, overlapBottom - overlapTop);
-        if (overlapHeight < 1) continue;
-
-        const density = Math.min(28, Math.max(6, Math.round((rect.width * overlapHeight) / 360)));
-
-        for (let k = 0; k < density && totalParticles < MAX_PARTICLES; k++) {
-          const seed = i * 97 + k * 13.37;
-          const r1 = hash(seed);
-          const r2 = hash(seed + 1.9);
-          const r3 = hash(seed + 4.3);
-          const r4 = hash(seed + 8.7);
-
-          // Anchor point inside the element's crossing strip
-          const baseX = rect.left + r1 * rect.width;
-          const baseY = overlapTop + r2 * overlapHeight;
-
-          // Deterministic progress [0..1]: 0 at navBottom, 1 at top edge
-          const rawProgress = Math.max(0, Math.min(1, (navBottom - baseY) / navBottom));
-          // Slightly fast ramp so disintegration kicks in briskly
-          const progress = Math.min(1, Math.pow(rawProgress, 0.78) * 1.15);
-
-          // Drift upward with slight horizontal scatter
-          const driftY = progress * (18 + r3 * 36);
-          const scatterX = (r4 - 0.5) * 28 * progress;
-
-          const px = baseX + scatterX;
-          const py = baseY - driftY;
-
-          // Fully vanish before the top of the screen
-          if (py <= 1 || px < -4 || px > width + 4) continue;
-
-          const alpha = Math.pow(1 - progress, 1.4) * Math.min(1, py / 16);
-          if (alpha <= 0.03) continue;
-
-          const size = r3 > 0.55 ? 2 : 1.2;
-
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = color;
-          ctx.fillRect(px, py, size, size);
-          totalParticles++;
+        if (i.type === 'box') {
+          sx.beginPath();
+          sx.roundRect(i.x, y, i.w, i.h, i.rad);
+          if (i.fill) {
+            sx.fillStyle = i.fill;
+            sx.fill();
+          }
+          if (i.bw) {
+            sx.strokeStyle = i.bc;
+            sx.lineWidth = i.bw;
+            sx.stroke();
+          }
+        } else if (i.type === 'img') {
+          try {
+            sx.drawImage(i.el, i.x, y, i.w, i.h);
+          } catch {
+            // Skip tainted or unloaded images
+          }
+        } else {
+          sx.font = i.font;
+          if ('letterSpacing' in sx) {
+            (sx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = i.ls;
+          }
+          sx.fillStyle = i.color;
+          const m = sx.measureText(i.t);
+          const asc = m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent ?? 12;
+          const desc = m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent ?? 3;
+          sx.fillText(i.t, i.x, y + (i.h - asc - desc) / 2 + asc);
         }
       }
 
-      ctx.globalAlpha = 1;
+      const data = sx.getImageData(0, 0, W, band).data;
+      const out = ctx.createImageData(W, H);
+      const buf = new Uint32Array(out.data.buffer);
+      const step = 2;
+
+      for (let y = 0; y < band; y += step) {
+        for (let x = 0; x < W; x += step) {
+          const k = (y * W + x) * 4;
+          const alpha = data[k + 3];
+          if (alpha < 60) continue;
+
+          const t = Math.min(1, (1 - y / band) * SPEED);
+          if (t >= 1) continue;
+
+          const docY = Math.round(y / dpr + sy);
+          const a = hash(x, docY);
+          const b = hash(docY, x);
+          const nx = Math.round(x + (a - 0.5) * 110 * t * t * dpr);
+          const ny = Math.round(y - b * 45 * t * dpr);
+          const size = t < 0.1 ? step : 1;
+
+          if (nx < 0 || ny < 0 || nx + size > W || ny + size > H) continue;
+
+          const outAlpha = Math.round(alpha * (1 - t * t));
+          const colour = ((outAlpha << 24) | (data[k + 2] << 16) | (data[k + 1] << 8) | data[k]) >>> 0;
+
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              buf[(ny + r) * W + nx + c] = colour;
+            }
+          }
+        }
+      }
+
+      ctx.putImageData(out, 0, 0);
     };
 
-    const scheduleDraw = () => {
-      if (rafId === null) {
+    const request = () => {
+      if (!queued && !disposed) {
+        queued = true;
         rafId = window.requestAnimationFrame(draw);
       }
     };
 
-    resize();
-    window.addEventListener('scroll', scheduleDraw, { passive: true });
-    window.addEventListener('resize', resize, { passive: true });
+    const measure = () => {
+      if (disposed) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      line = nav ? Math.max(60, nav.getBoundingClientRect().bottom) : 100;
+      W = cv.width = src.width = Math.round(document.documentElement.clientWidth * dpr);
+      H = Math.round((line + 40) * dpr);
+      cv.height = src.height = H;
+      cv.style.width = `${W / dpr}px`;
+      cv.style.height = `${H / dpr}px`;
+
+      const all = Array.from(document.querySelectorAll<HTMLElement>(AREAS_SELECTOR)).filter(
+        (e) => !(nav && (e.contains(nav) || nav.contains(e)))
+      );
+      clearMasks();
+      areas = all.filter((e) => !all.some((o) => o !== e && o.contains(e)));
+      items = [];
+
+      const sy = window.scrollY;
+      for (const area of areas) {
+        const nodes = [area, ...Array.from(area.querySelectorAll<HTMLElement>('*'))];
+        for (const el of nodes) {
+          const s = getComputedStyle(el);
+          const r = el.getBoundingClientRect();
+          if (s.visibility === 'hidden' || !r.width || !r.height) continue;
+
+          const bw = parseFloat(s.borderTopWidth) || 0;
+          if (!isClear(s.backgroundColor) || bw) {
+            items.push({
+              type: 'box',
+              x: r.left,
+              y: r.top + sy,
+              w: r.width,
+              h: r.height,
+              fill: isClear(s.backgroundColor) ? null : s.backgroundColor,
+              bw,
+              bc: s.borderTopColor,
+              rad: Math.min(parseFloat(s.borderTopLeftRadius) || 0, r.height / 2),
+            });
+          }
+
+          if (el.tagName === 'IMG') {
+            const img = el as HTMLImageElement;
+            if (img.complete && img.naturalWidth) {
+              try {
+                if (new URL(img.currentSrc, window.location.href).origin === window.location.origin) {
+                  items.push({ type: 'img', el: img, x: r.left, y: r.top + sy, w: r.width, h: r.height });
+                }
+              } catch {
+                // Ignore invalid URL
+              }
+            }
+          }
+
+          for (const node of Array.from(el.childNodes)) {
+            if (node.nodeType !== 3 || !node.textContent) continue;
+            for (const m of node.textContent.matchAll(/\S+/g)) {
+              const start = m.index ?? 0;
+              const range = document.createRange();
+              range.setStart(node, start);
+              range.setEnd(node, start + m[0].length);
+              const b = range.getBoundingClientRect();
+              if (!b.width) continue;
+              const t = s.textTransform === 'uppercase' ? m[0].toUpperCase() : m[0];
+              items.push({
+                type: 'text',
+                t,
+                x: b.left,
+                y: b.top + sy,
+                w: b.width,
+                h: b.height,
+                color: s.color,
+                font: `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`,
+                ls: s.letterSpacing === 'normal' ? '0px' : s.letterSpacing,
+              });
+            }
+          }
+        }
+      }
+
+      request();
+    };
+
+    const later = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(measure, 250);
+    };
+
+    const onScroll = () => {
+      request();
+      later();
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', later);
+    window.addEventListener('click', later);
+    window.addEventListener('load', later);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measure);
+    } else {
+      later();
+    }
 
     return () => {
-      window.removeEventListener('scroll', scheduleDraw);
-      window.removeEventListener('resize', resize);
+      disposed = true;
+      if (timer) clearTimeout(timer);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', later);
+      window.removeEventListener('click', later);
+      window.removeEventListener('load', later);
+      clearMasks();
+      cv.remove();
     };
-  }, []);
+  }, [pathname]);
 
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed left-0 right-0 top-0 z-40 h-[78px] overflow-hidden md:h-[96px]"
-    >
-      {/* Stippled noise fade band so underlying DOM content breaks up visually into particles */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(to bottom, #F8EEE8 0%, rgba(248, 238, 232, 0.94) 38%, rgba(248, 238, 232, 0.42) 74%, rgba(248, 238, 232, 0) 100%)',
-          WebkitMaskImage: NOISE_MASK,
-          maskImage: NOISE_MASK,
-          WebkitMaskSize: '240px 100%',
-          maskSize: '240px 100%',
-          WebkitMaskRepeat: 'repeat-x',
-          maskRepeat: 'repeat-x',
-        }}
-      />
-      <canvas ref={canvasRef} className="relative block h-full w-full" />
-    </div>
-  );
+  return null;
 }
