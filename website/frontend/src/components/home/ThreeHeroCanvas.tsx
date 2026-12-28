@@ -1,8 +1,8 @@
 'use client';
 
-import DesktopThreeHeroCanvas from '@/components/home/desktop/ThreeHeroCanvas';
+import DesktopThreeHeroCanvas from '@/desktop/home/ThreeHeroCanvas';
 import { useIsMobile } from '@/lib/useIsMobile';
-import MobileThreeHeroCanvas from '@/components/home/mobile/ThreeHeroCanvas';
+import MobileThreeHeroCanvas from '@/mobile/home/ThreeHeroCanvas';
 
 export default function ThreeHeroCanvas() {
   const isMobile = useIsMobile();

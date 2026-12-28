@@ -1,0 +1,318 @@
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import gsap from 'gsap';
+import ThreeHeroCanvas from '@/desktop/home/ThreeHeroCanvas';
+import styles from '@/common/styles/home.module.css';
+
+const MARQUEE_PHRASES = [
+  'AMBER FLOW',
+  'SUB-SECOND PERFORMANCE',
+  'NO TEMPLATES',
+  'AI AUTOMATION',
+  'CLEAN CODE ONLY',
+];
+
+export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const leftPathRef = useRef<SVGPathElement>(null);
+  const rightPathRef = useRef<SVGPathElement>(null);
+  const pillsRef = useRef<HTMLDivElement>(null);
+  const linesRef = useRef<HTMLDivElement>(null);
+  const bandRef = useRef<HTMLDivElement>(null);
+  const ribbonPathRef = useRef<SVGPathElement>(null);
+  const ribbonTextRef = useRef<SVGTextElement>(null);
+  const ribbonTextPathRef = useRef<SVGTextPathElement>(null);
+  const [ribbonSets, setRibbonSets] = useState(5);
+
+  useEffect(() => {
+    const path = ribbonPathRef.current;
+    const text = ribbonTextRef.current;
+    const textPath = ribbonTextPathRef.current;
+    if (!path || !text || !textPath) return undefined;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    let tween: gsap.core.Tween | null = null;
+    let cancelled = false;
+
+    const start = () => {
+      if (cancelled) return;
+
+      const pathLength = path.getTotalLength();
+      const textLength = text.getComputedTextLength();
+      if (!pathLength || !textLength) return;
+
+      if (textLength < pathLength * 1.06) {
+        setRibbonSets((n) => (n < 12 ? n + 1 : n));
+        return;
+      }
+
+      const setLength = textLength / ribbonSets;
+      const state = { offset: 0 };
+
+      tween = gsap.to(state, {
+        offset: -setLength,
+        duration: Math.max(14, setLength / 26),
+        ease: 'none',
+        repeat: -1,
+        onUpdate: () => {
+          textPath.setAttribute('startOffset', String(state.offset));
+        },
+      });
+    };
+
+    const whenReady = () => {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(start).catch(start);
+      } else {
+        start();
+      }
+    };
+
+    whenReady();
+
+    const onResize = () => {
+      tween?.kill();
+      tween = null;
+      textPath.setAttribute('startOffset', '0');
+      start();
+    };
+
+    window.addEventListener('resize', onResize);
+
+    return () => {
+      cancelled = true;
+      tween?.kill();
+      window.removeEventListener('resize', onResize);
+    };
+  }, [ribbonSets]);
+
+  useEffect(() => {
+    const leftPath = leftPathRef.current;
+    const rightPath = rightPathRef.current;
+    const pills = pillsRef.current
+      ? Array.from(pillsRef.current.querySelectorAll<HTMLElement>('.hero-pill'))
+      : [];
+    const lines = linesRef.current
+      ? Array.from(linesRef.current.querySelectorAll<HTMLElement>('.hero-heading-line'))
+      : [];
+    const band = bandRef.current;
+
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    [leftPath, rightPath].forEach((path) => {
+      if (!path) return;
+      const len = path.getTotalLength ? path.getTotalLength() : 1400;
+      path.style.strokeDasharray = `${len}`;
+      path.style.strokeDashoffset = `${len}`;
+      gsap.set(path, { strokeWidth: 0 });
+    });
+
+    pills.forEach((p) => {
+      gsap.set(p, { opacity: 0, scale: 0.4, y: 20, transformOrigin: 'center center' });
+    });
+    lines.forEach((l) => gsap.set(l, { y: '110%', opacity: 0 }));
+    if (band) gsap.set(band, { clipPath: 'inset(14% 8% 14% 8% round 32px)', opacity: 0 });
+
+    if (reduced) {
+      pills.forEach((p) => gsap.set(p, { opacity: 1, scale: 1, y: 0 }));
+      lines.forEach((l) => gsap.set(l, { y: '0%', opacity: 1 }));
+      [leftPath, rightPath].forEach((path) => path && gsap.set(path, { strokeWidth: 26, strokeDashoffset: 0 }));
+      if (band) gsap.set(band, { clipPath: 'inset(0% 0% 0% 0% round 0px)', opacity: 1 });
+      return;
+    }
+
+    const tl = gsap.timeline({ delay: 0.35, defaults: { ease: 'power2.out' } });
+
+    if (lines.length > 0) {
+      tl.to(
+        lines,
+        { y: '0%', opacity: 1, duration: 0.9, stagger: 0.11, ease: 'back.out(1.3)' },
+        0
+      );
+    }
+
+    if (pills.length > 0) {
+      tl.to(
+        pills,
+        { opacity: 1, scale: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'back.out(2.2)' },
+        0.4
+      );
+    }
+
+    [leftPath, rightPath].forEach((path, idx) => {
+      if (!path) return;
+      tl.to(
+        path,
+        { strokeWidth: 26, strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' },
+        0.25 + idx * 0.15
+      );
+    });
+
+    if (band) {
+      tl.to(
+        band,
+        { clipPath: 'inset(0% 0% 0% 0% round 0px)', opacity: 1, duration: 1.1, ease: 'power3.out' },
+        0.55
+      );
+    }
+
+    return () => {
+      tl.kill();
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="Introduction"
+      className="relative flex w-full flex-col overflow-hidden bg-[linear-gradient(180deg,#FAE3E2_0%,#FAE3E2_62%,#F8EEE8_100%)] pt-20 lg:pt-14"
+    >
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-6">
+        <div ref={pillsRef} className="relative w-full max-w-[64em] text-center">
+          <div
+            className="hero-pill pointer-events-auto absolute top-[30%] left-[8%] z-20"
+            style={{ transform: 'rotate(-7deg)' }}
+          >
+            <span className={`${styles.pillBase} ${styles.pillBlack}`}>Independent Studio</span>
+          </div>
+          <div
+            className="hero-pill pointer-events-auto absolute top-[8%] right-[22%] z-20"
+            style={{ transform: 'rotate(3deg)' }}
+          >
+            <span className={`${styles.pillBase} ${styles.pillBlack}`}>Engineering &amp; AI</span>
+          </div>
+          <div
+            className="hero-pill pointer-events-auto absolute bottom-[-6%] right-[10%] z-20"
+            style={{ transform: 'rotate(-5deg)' }}
+          >
+            <span className={`${styles.pillBase} ${styles.pillBlack}`}>Sub-Second Precision</span>
+          </div>
+
+          <div ref={linesRef}>
+            <h1
+              className={styles.displayHero}
+              aria-label="We engineer digital speed that matters"
+            >
+              {['WE ENGINEER', 'DIGITAL SPEED', 'THAT MATTERS'].map((line, i) => (
+                <span
+                  key={line}
+                  aria-hidden="true"
+                  className="-mt-[0.06em] block overflow-hidden pt-[0.06em]"
+                >
+                  <span
+                    className={`hero-heading-line block ${i === 2 ? 'text-[#171717]' : 'text-[#C83E00]'}`}
+                  >
+                    {line}
+                  </span>
+                </span>
+              ))}
+            </h1>
+          </div>
+        </div>
+
+        <div className="relative z-10 mt-12 max-w-2xl">
+          <p className="text-center text-lg leading-relaxed text-[#333333]">
+            Independent digital engineering studio based in India. We design and build fast custom
+            websites, mobile applications, and practical AI automations for ambitious brands
+            worldwide.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#171717] py-1.5 pl-6 pr-1.5 text-sm font-medium text-white transition-colors duration-180 hover:bg-[#C83E00] active:scale-[0.98]"
+            >
+              <span>Let&apos;s Talk</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF5400] text-[#171717] transition-transform duration-180 group-hover:translate-x-0.5 group-hover:rotate-45">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <path
+                    d="M1.46 8.54L8.54 1.47M3.06 1.29L8.54 1.47L8.71 6.95"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center rounded-full bg-[#FFFFFF] px-6 py-2 text-sm font-medium text-[#333333] transition-colors duration-300 hover:bg-black hover:text-[#F0E3DA]"
+            >
+              Explore Services
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div ref={bandRef} className={`${styles.heroBand} z-10 mt-8`}>
+        <div className={`${styles.bandBlob} ${styles.blobOne}`} aria-hidden="true" />
+        <div className={`${styles.bandBlob} ${styles.blobTwo}`} aria-hidden="true" />
+        <ThreeHeroCanvas />
+        <div className="pointer-events-none absolute inset-0 flex items-end justify-center pb-10">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#5C524B]">
+            Interactive · Particle Field
+          </p>
+        </div>
+      </div>
+
+      <div className="relative z-10 -mt-[6vw] w-full overflow-hidden">
+        <svg
+          viewBox="0 0 1440 300"
+          preserveAspectRatio="xMidYMid meet"
+          className="block h-auto w-full overflow-visible"
+          aria-hidden="true"
+        >
+          <defs>
+            <path
+              id="amber-hero-ribbon-curve"
+              ref={ribbonPathRef}
+              d="M-40 210C190 120 470 78 715 60C940 44 1170 52 1440 82"
+              fill="none"
+            />
+            <mask id="amber-hero-ribbon-mask" maskUnits="userSpaceOnUse">
+              <path
+                d="M-40 210C190 120 470 78 715 60C940 44 1170 52 1440 82"
+                stroke="#FFFFFF"
+                strokeWidth="170"
+                strokeLinecap="round"
+                fill="none"
+              />
+            </mask>
+          </defs>
+
+          <path
+            d="M-40 210C190 120 470 78 715 60C940 44 1170 52 1440 82"
+            stroke="#FF5400"
+            strokeWidth="120"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+
+          <g mask="url(#amber-hero-ribbon-mask)">
+            <text
+              ref={ribbonTextRef}
+              fill="#FFFFFF"
+              fontSize="46"
+              className={styles.ribbonText}
+              dominantBaseline="central"
+            >
+              <textPath ref={ribbonTextPathRef} href="#amber-hero-ribbon-curve" startOffset="0">
+                {Array.from({ length: ribbonSets })
+                  .flatMap(() => MARQUEE_PHRASES.map((p) => `${p}  •`))
+                  .join('   ')}
+              </textPath>
+            </text>
+          </g>
+        </svg>
+      </div>
+    </section>
+  );
+}

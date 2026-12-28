@@ -21,7 +21,7 @@ import { INDIA_POSTAL_DATA } from '@/data/stateDistrictPostalData';
 import { ScrollReveal } from '@/components/scrollytelling/ScrollReveal';
 import { ContactHero } from '@/components/contact/ContactHero';
 import { CustomSelect } from '@/components/ui/CustomSelect';
-import styles from '@/components/contact/contact.module.css';
+import styles from '@/common/styles/contact.module.css';
 import { playSound } from '@/lib/sound';
 import { submitLeadToSheet } from '@/lib/submitLead';
 import {

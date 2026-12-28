@@ -1,8 +1,8 @@
 'use client';
 
-import { FaqSection as DesktopFaqSection } from '@/components/home/desktop/FaqSection';
+import { FaqSection as DesktopFaqSection } from '@/desktop/home/FaqSection';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { FaqSection as MobileFaqSection } from '@/components/home/mobile/FaqSection';
+import { FaqSection as MobileFaqSection } from '@/mobile/home/FaqSection';
 
 export function FaqSection() {
   const isMobile = useIsMobile();

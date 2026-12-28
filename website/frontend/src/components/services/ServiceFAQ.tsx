@@ -6,8 +6,8 @@ import {
   ServiceFAQ as DesktopServiceFAQ,
   type ServiceFAQItem,
   type ServiceFAQProps,
-} from './desktop/ServiceFAQ';
-import { ServiceFAQ as MobileServiceFAQ } from './mobile/ServiceFAQ';
+} from '@/desktop/services/ServiceFAQ';
+import { ServiceFAQ as MobileServiceFAQ } from '@/mobile/services/ServiceFAQ';
 
 export type { ServiceFAQItem };
 

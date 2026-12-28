@@ -1,5 +1,5 @@
-import { ContactEmailLinkDesktop } from './desktop/ContactEmailLink';
-import { ContactEmailLinkMobile } from './mobile/ContactEmailLink';
+import { ContactEmailLinkDesktop } from '@/desktop/contact/ContactEmailLink';
+import { ContactEmailLinkMobile } from '@/mobile/contact/ContactEmailLink';
 
 interface ContactEmailLinkProps {
   href: string;

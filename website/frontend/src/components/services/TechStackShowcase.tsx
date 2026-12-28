@@ -5,8 +5,8 @@ import { useIsMobile } from '@/lib/useIsMobile';
 import {
   TechStackShowcase as DesktopTechStackShowcase,
   type TechStackShowcaseProps,
-} from './desktop/TechStackShowcase';
-import { TechStackShowcase as MobileTechStackShowcase } from './mobile/TechStackShowcase';
+} from '@/desktop/services/TechStackShowcase';
+import { TechStackShowcase as MobileTechStackShowcase } from '@/mobile/services/TechStackShowcase';
 
 export const TechStackShowcase: React.FC<TechStackShowcaseProps> = (props) => {
   const isMobile = useIsMobile();

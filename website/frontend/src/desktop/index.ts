@@ -6,66 +6,66 @@
  */
 
 // Layout
-export { DesktopNavbar as Navbar } from '../components/layout/desktop/Navbar';
-export { DesktopFooter as Footer } from '../components/layout/desktop/Footer';
+export { DesktopNavbar as Navbar } from './layout/Navbar';
+export { DesktopFooter as Footer } from './layout/Footer';
 
 // Home
-export { HeroSection } from '../components/home/desktop/HeroSection';
-export { StatementSection } from '../components/home/desktop/StatementSection';
-export { ServicesPreview } from '../components/home/desktop/ServicesPreview';
-export { ProjectsSection } from '../components/home/desktop/ProjectsSection';
-export { ProcessTimeline } from '../components/home/desktop/ProcessTimeline';
-export { ShowcaseSlider } from '../components/home/desktop/ShowcaseSlider';
-export { TestimonialsSection } from '../components/home/desktop/TestimonialsSection';
-export { FaqSection } from '../components/home/desktop/FaqSection';
-export { FinalCTA } from '../components/home/desktop/FinalCTA';
-export { DesktopWhyTrustUs as WhyTrustUs } from '../components/home/desktop/WhyTrustUs';
-export { DesktopProvenTrackRecord as ProvenTrackRecord } from '../components/home/desktop/ProvenTrackRecord';
-export { DesktopTechStackMarquee as TechStackMarquee } from '../components/home/desktop/TechStackMarquee';
-export { default as ThreeHeroCanvas } from '../components/home/desktop/ThreeHeroCanvas';
+export { HeroSection } from './home/HeroSection';
+export { StatementSection } from './home/StatementSection';
+export { ServicesPreview } from './home/ServicesPreview';
+export { ProjectsSection } from './home/ProjectsSection';
+export { ProcessTimeline } from './home/ProcessTimeline';
+export { ShowcaseSlider } from './home/ShowcaseSlider';
+export { TestimonialsSection } from './home/TestimonialsSection';
+export { FaqSection } from './home/FaqSection';
+export { FinalCTA } from './home/FinalCTA';
+export { DesktopWhyTrustUs as WhyTrustUs } from './home/WhyTrustUs';
+export { DesktopProvenTrackRecord as ProvenTrackRecord } from './home/ProvenTrackRecord';
+export { DesktopTechStackMarquee as TechStackMarquee } from './home/TechStackMarquee';
+export { default as ThreeHeroCanvas } from './home/ThreeHeroCanvas';
 
 // About
-export { AboutHeroDesktop as AboutHero } from '../components/about/desktop/AboutHero';
-export { AboutStatementDesktop as AboutStatement } from '../components/about/desktop/AboutStatement';
-export { AboutApproachDesktop as AboutApproach } from '../components/about/desktop/AboutApproach';
-export { AboutGalleryDesktop as AboutGallery } from '../components/about/desktop/AboutGallery';
-export { AboutTeamDesktop as AboutTeam } from '../components/about/desktop/AboutTeam';
+export { AboutHeroDesktop as AboutHero } from './about/AboutHero';
+export { AboutStatementDesktop as AboutStatement } from './about/AboutStatement';
+export { AboutApproachDesktop as AboutApproach } from './about/AboutApproach';
+export { AboutGalleryDesktop as AboutGallery } from './about/AboutGallery';
+export { AboutTeamDesktop as AboutTeam } from './about/AboutTeam';
 
 // Contact
-export { ContactHeroDesktop as ContactHero } from '../components/contact/desktop/ContactHero';
-export { ContactFormDesktop as ContactForm } from '../components/contact/desktop/ContactForm';
-export { ContactRowDesktop as ContactRow } from '../components/contact/desktop/ContactRow';
-export { ContactEmailLinkDesktop as ContactEmailLink } from '../components/contact/desktop/ContactEmailLink';
-export { ArrowCircleDesktop as ArrowCircle } from '../components/contact/desktop/ArrowCircle';
-export { DecorGraphicDesktop as DecorGraphic } from '../components/contact/desktop/DecorGraphic';
-export { SocialLinksDesktop as SocialLinks } from '../components/contact/desktop/SocialLinks';
-export { StudioMetaDesktop as StudioMeta } from '../components/contact/desktop/StudioMeta';
+export { ContactHeroDesktop as ContactHero } from './contact/ContactHero';
+export { ContactFormDesktop as ContactForm } from './contact/ContactForm';
+export { ContactRowDesktop as ContactRow } from './contact/ContactRow';
+export { ContactEmailLinkDesktop as ContactEmailLink } from './contact/ContactEmailLink';
+export { ArrowCircleDesktop as ArrowCircle } from './contact/ArrowCircle';
+export { DecorGraphicDesktop as DecorGraphic } from './contact/DecorGraphic';
+export { SocialLinksDesktop as SocialLinks } from './contact/SocialLinks';
+export { StudioMetaDesktop as StudioMeta } from './contact/StudioMeta';
 
 // Process
-export { ProcessHero } from '../components/process/desktop/ProcessHero';
-export { ProcessMarquee } from '../components/process/desktop/ProcessMarquee';
-export { ProcessSupport } from '../components/process/desktop/ProcessSupport';
-export { StepExplorer } from '../components/process/desktop/StepExplorer';
-export { WindingTimeline } from '../components/process/desktop/WindingTimeline';
+export { ProcessHero } from './process/ProcessHero';
+export { ProcessMarquee } from './process/ProcessMarquee';
+export { ProcessSupport } from './process/ProcessSupport';
+export { StepExplorer } from './process/StepExplorer';
+export { WindingTimeline } from './process/WindingTimeline';
 
 // Services
-export { SectionHeading } from '../components/services/desktop/SectionHeading';
-export { ServiceFAQ } from '../components/services/desktop/ServiceFAQ';
-export { ServicesPath } from '../components/services/desktop/ServicesPath';
-export { TechStackShowcase, getTechMeta } from '../components/services/desktop/TechStackShowcase';
+export { SectionHeading } from './services/SectionHeading';
+export { ServiceFAQ } from './services/ServiceFAQ';
+export { ServicesPath } from './services/ServicesPath';
+export { TechStackShowcase, getTechMeta } from './services/TechStackShowcase';
 
 // Dashboard
-export { DesktopActivityFeed as ActivityFeed } from '../components/dashboard/desktop/ActivityFeed';
-export { DesktopContractCenter as ContractCenter } from '../components/dashboard/desktop/ContractCenter';
-export { DesktopDashboardHeader as DashboardHeader } from '../components/dashboard/desktop/DashboardHeader';
-export { DesktopNewProjectModal as NewProjectModal } from '../components/dashboard/desktop/NewProjectModal';
-export { DesktopProjectCard as ProjectCard } from '../components/dashboard/desktop/ProjectCard';
-export { DesktopSignatureModal as SignatureModal } from '../components/dashboard/desktop/SignatureModal';
-export { DesktopStatStrip as StatStrip } from '../components/dashboard/desktop/StatStrip';
-export { DesktopSupportPanel as SupportPanel } from '../components/dashboard/desktop/SupportPanel';
+export { DesktopActivityFeed as ActivityFeed } from './dashboard/ActivityFeed';
+export { DesktopContractCenter as ContractCenter } from './dashboard/ContractCenter';
+export { DesktopDashboardHeader as DashboardHeader } from './dashboard/DashboardHeader';
+export { DesktopNewProjectModal as NewProjectModal } from './dashboard/NewProjectModal';
+export { DesktopProjectCard as ProjectCard } from './dashboard/ProjectCard';
+export { DesktopSignatureModal as SignatureModal } from './dashboard/SignatureModal';
+export { DesktopStatStrip as StatStrip } from './dashboard/StatStrip';
+export { DesktopSupportPanel as SupportPanel } from './dashboard/SupportPanel';
 
 // UI
-export { DesktopCustomSelect as CustomSelect } from '../components/ui/desktop/CustomSelect';
-export { DesktopLoadingScreen as LoadingScreen } from '../components/ui/desktop/LoadingScreen';
-export { DesktopMagneticCta as MagneticCta } from '../components/ui/desktop/MagneticCta';
-export { DesktopStrokeNavLink as StrokeNavLink } from '../components/ui/desktop/StrokeNavLink';
+export { DesktopCustomSelect as CustomSelect } from './ui/CustomSelect';
+export { DesktopLoadingScreen as LoadingScreen } from './ui/LoadingScreen';
+export { DesktopMagneticCta as MagneticCta } from './ui/MagneticCta';
+export { DesktopStrokeNavLink as StrokeNavLink } from './ui/StrokeNavLink';

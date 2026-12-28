@@ -1,8 +1,8 @@
 'use client';
 
-import { StatementSection as DesktopStatementSection } from '@/components/home/desktop/StatementSection';
+import { StatementSection as DesktopStatementSection } from '@/desktop/home/StatementSection';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { StatementSection as MobileStatementSection } from '@/components/home/mobile/StatementSection';
+import { StatementSection as MobileStatementSection } from '@/mobile/home/StatementSection';
 
 export function StatementSection() {
   const isMobile = useIsMobile();

@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { ServicesPath as DesktopServicesPath, type ServicesPathProps } from './desktop/ServicesPath';
-import { ServicesPath as MobileServicesPath } from './mobile/ServicesPath';
+import { ServicesPath as DesktopServicesPath, type ServicesPathProps } from '@/desktop/services/ServicesPath';
+import { ServicesPath as MobileServicesPath } from '@/mobile/services/ServicesPath';
 
 export const ServicesPath: React.FC<ServicesPathProps> = (props) => {
   const isMobile = useIsMobile();

@@ -1,8 +1,8 @@
 'use client';
 
-import { HeroSection as DesktopHeroSection } from '@/components/home/desktop/HeroSection';
+import { HeroSection as DesktopHeroSection } from '@/desktop/home/HeroSection';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { HeroSection as MobileHeroSection } from '@/components/home/mobile/HeroSection';
+import { HeroSection as MobileHeroSection } from '@/mobile/home/HeroSection';
 
 export function HeroSection() {
   const isMobile = useIsMobile();

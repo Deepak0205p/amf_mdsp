@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { DesktopDashboardHeader, type DashboardHeaderProps } from './desktop/DashboardHeader';
-import { MobileDashboardHeader } from './mobile/DashboardHeader';
+import { DesktopDashboardHeader, type DashboardHeaderProps } from '@/desktop/dashboard/DashboardHeader';
+import { MobileDashboardHeader } from '@/mobile/dashboard/DashboardHeader';
 
 export function DashboardHeader(props: DashboardHeaderProps) {
   const isMobile = useIsMobile();

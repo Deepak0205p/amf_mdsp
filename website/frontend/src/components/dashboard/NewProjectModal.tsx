@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { DesktopNewProjectModal, type NewProjectModalProps } from './desktop/NewProjectModal';
-import { MobileNewProjectModal } from './mobile/NewProjectModal';
+import { DesktopNewProjectModal, type NewProjectModalProps } from '@/desktop/dashboard/NewProjectModal';
+import { MobileNewProjectModal } from '@/mobile/dashboard/NewProjectModal';
 
 export function NewProjectModal(props: NewProjectModalProps) {
   const isMobile = useIsMobile();

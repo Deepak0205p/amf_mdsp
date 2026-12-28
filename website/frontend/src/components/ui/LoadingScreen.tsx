@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { DesktopLoadingScreen } from './desktop/LoadingScreen';
-import { MobileLoadingScreen } from './mobile/LoadingScreen';
+import { DesktopLoadingScreen } from '@/desktop/ui/LoadingScreen';
+import { MobileLoadingScreen } from '@/mobile/ui/LoadingScreen';
 
 export function LoadingScreen() {
   const isMobile = useIsMobile();

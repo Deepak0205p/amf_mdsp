@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { DesktopNavbar } from './desktop/Navbar';
-import { MobileNavbar } from './mobile/Navbar';
+import { DesktopNavbar } from '@/desktop/layout/Navbar';
+import { MobileNavbar } from '@/mobile/layout/Navbar';
 import { ScrollParticleDisintegration } from './ScrollParticleDisintegration';
 
 export function Navbar() {

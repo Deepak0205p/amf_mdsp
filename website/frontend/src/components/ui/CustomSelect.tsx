@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { DesktopCustomSelect, type CustomSelectOption, type CustomSelectProps } from './desktop/CustomSelect';
-import { MobileCustomSelect } from './mobile/CustomSelect';
+import { DesktopCustomSelect, type CustomSelectOption, type CustomSelectProps } from '@/desktop/ui/CustomSelect';
+import { MobileCustomSelect } from '@/mobile/ui/CustomSelect';
 
 export type { CustomSelectOption, CustomSelectProps };
 

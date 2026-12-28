@@ -1,8 +1,8 @@
 'use client';
 
-import { AboutGalleryDesktop } from './desktop/AboutGallery';
+import { AboutGalleryDesktop } from '@/desktop/about/AboutGallery';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { AboutGalleryMobile } from './mobile/AboutGallery';
+import { AboutGalleryMobile } from '@/mobile/about/AboutGallery';
 
 export function AboutGallery() {
   const isMobile = useIsMobile();

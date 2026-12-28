@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { DesktopStatStrip, type Metric } from './desktop/StatStrip';
-import { MobileStatStrip } from './mobile/StatStrip';
+import { DesktopStatStrip, type Metric } from '@/desktop/dashboard/StatStrip';
+import { MobileStatStrip } from '@/mobile/dashboard/StatStrip';
 
 export type { Metric };
 

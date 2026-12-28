@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { ProcessSupport as DesktopProcessSupport } from './desktop/ProcessSupport';
-import { ProcessSupport as MobileProcessSupport } from './mobile/ProcessSupport';
+import { ProcessSupport as DesktopProcessSupport } from '@/desktop/process/ProcessSupport';
+import { ProcessSupport as MobileProcessSupport } from '@/mobile/process/ProcessSupport';
 
 export function ProcessSupport() {
   const isMobile = useIsMobile();

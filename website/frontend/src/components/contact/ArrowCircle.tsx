@@ -1,5 +1,5 @@
-import { ArrowCircleDesktop } from './desktop/ArrowCircle';
-import { ArrowCircleMobile } from './mobile/ArrowCircle';
+import { ArrowCircleDesktop } from '@/desktop/contact/ArrowCircle';
+import { ArrowCircleMobile } from '@/mobile/contact/ArrowCircle';
 
 export function ArrowCircle({ className = '' }: { className?: string }) {
   return (

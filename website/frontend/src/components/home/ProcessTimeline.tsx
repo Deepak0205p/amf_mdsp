@@ -1,8 +1,8 @@
 'use client';
 
-import { ProcessTimeline as DesktopProcessTimeline } from '@/components/home/desktop/ProcessTimeline';
+import { ProcessTimeline as DesktopProcessTimeline } from '@/desktop/home/ProcessTimeline';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { ProcessTimeline as MobileProcessTimeline } from '@/components/home/mobile/ProcessTimeline';
+import { ProcessTimeline as MobileProcessTimeline } from '@/mobile/home/ProcessTimeline';
 
 export function ProcessTimeline() {
   const isMobile = useIsMobile();

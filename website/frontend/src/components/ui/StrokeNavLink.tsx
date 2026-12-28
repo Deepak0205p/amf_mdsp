@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { DesktopStrokeNavLink, type StrokeNavLinkProps } from './desktop/StrokeNavLink';
-import { MobileStrokeNavLink } from './mobile/StrokeNavLink';
+import { DesktopStrokeNavLink, type StrokeNavLinkProps } from '@/desktop/ui/StrokeNavLink';
+import { MobileStrokeNavLink } from '@/mobile/ui/StrokeNavLink';
 
 export type { StrokeNavLinkProps };
 

@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { DesktopMagneticCta, type MagneticCtaProps } from './desktop/MagneticCta';
-import { MobileMagneticCta } from './mobile/MagneticCta';
+import { DesktopMagneticCta, type MagneticCtaProps } from '@/desktop/ui/MagneticCta';
+import { MobileMagneticCta } from '@/mobile/ui/MagneticCta';
 
 export type { MagneticCtaProps };
 

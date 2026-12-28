@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { useIsMobile } from '@/lib/useIsMobile';
-import { DesktopTechStackMarquee } from './desktop/TechStackMarquee';
-import { MobileTechStackMarquee } from './mobile/TechStackMarquee';
+import { DesktopTechStackMarquee } from '@/desktop/home/TechStackMarquee';
+import { MobileTechStackMarquee } from '@/mobile/home/TechStackMarquee';
 
 export function TechStackMarquee() {
   const isMobile = useIsMobile();
