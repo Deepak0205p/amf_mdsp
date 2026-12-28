@@ -75,7 +75,7 @@ export function MobileNavbar() {
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-4 -inset-y-2 z-0 backdrop-blur-md"
+            className="pointer-events-none absolute -inset-x-7 -inset-y-4 z-0 backdrop-blur-md"
             style={{
               backgroundColor: 'rgba(248, 238, 232, 0.28)',
               WebkitMaskImage:

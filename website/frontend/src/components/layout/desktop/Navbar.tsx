@@ -42,7 +42,7 @@ export function DesktopNavbar() {
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-5 -inset-y-2.5 z-0 backdrop-blur-md"
+              className="pointer-events-none absolute -inset-x-9 -inset-y-5 z-0 backdrop-blur-md"
               style={{
                 backgroundColor: 'rgba(248, 238, 232, 0.28)',
                 WebkitMaskImage:
