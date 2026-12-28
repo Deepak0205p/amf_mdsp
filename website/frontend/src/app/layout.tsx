@@ -14,8 +14,8 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 export const metadata: Metadata = {
   metadataBase: new URL('https://amberflow.space'),
   title: {
-    default: 'Amber Flow — Custom Websites, Apps & AI Automations',
-    template: '%s | Amber Flow',
+    default: 'Amber Flow',
+    template: 'Amber Flow',
   },
   description:
     'Independent digital engineering studio based in India. We design and build fast custom websites, mobile apps, and practical AI automations for ambitious brands worldwide.',
