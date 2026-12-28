@@ -17,9 +17,7 @@
     "dev": "npm run dev --workspace=website/frontend",
     "dev:portal": "npm run dev --workspace=website/portal",
     "lint": "npm run lint --workspace=website/frontend",
-    "lint:portal": "npm run lint --workspace=website/portal",
-    "seed": "node packages/core/scripts/seed.mjs",
-    "test": "npx --yes tsx --test packages/core/src/core.test.ts"
+    "lint:portal": "npm run lint --workspace=website/portal"
   },
   "dependencies": {
     "ts-interface-checker": "^0.1.13"
