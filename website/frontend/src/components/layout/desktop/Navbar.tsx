@@ -33,11 +33,36 @@ export function DesktopNavbar() {
         aria-label="Main"
         className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 py-5 lg:px-8"
       >
-        {/* Left: wordmark */}
+        {/* Left: wordmark with staggered hover roll animation */}
         <div className="flex items-center lg:min-w-[12em]">
-          <Link href="/" aria-label="Amber Flow — home">
-            <span className="font-nichrome text-2xl uppercase tracking-normal text-[#FF5400] lg:text-[1.75rem]">
-              Amber&nbsp;Flow
+          <Link
+            href="/"
+            aria-label="Amber Flow — home"
+            className="group relative inline-flex items-center overflow-hidden py-0.5 transition-transform duration-180 active:scale-[0.97]"
+          >
+            <span
+              aria-hidden="true"
+              className="flex font-nichrome text-2xl uppercase tracking-normal text-[#FF5400] lg:text-[1.75rem]"
+            >
+              {'Amber\u00A0Flow'.split('').map((char, idx) => (
+                <span
+                  key={idx}
+                  className="relative inline-block overflow-hidden"
+                >
+                  <span
+                    style={{ transitionDelay: `${idx * 22}ms` }}
+                    className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                  >
+                    {char}
+                  </span>
+                  <span
+                    style={{ transitionDelay: `${idx * 22}ms` }}
+                    className="absolute left-0 top-full inline-block text-[#C83E00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                  >
+                    {char}
+                  </span>
+                </span>
+              ))}
             </span>
           </Link>
         </div>
