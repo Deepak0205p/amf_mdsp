@@ -67,13 +67,28 @@ export function MobileNavbar() {
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
 
-        {/* Center: wordmark */}
+        {/* Center: wordmark with diagonal brush-stroke blur */}
         <Link
           href="/"
           aria-label="Amber Flow — home"
-          className="absolute left-1/2 -translate-x-1/2 rounded-full px-3 py-1 backdrop-blur-md"
+          className="absolute left-1/2 -translate-x-1/2 px-2 py-1"
         >
-          <span className="font-nichrome text-lg uppercase tracking-normal text-[#C83E00] sm:text-xl">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-4 -inset-y-2 z-0 backdrop-blur-md"
+            style={{
+              backgroundColor: 'rgba(248, 238, 232, 0.28)',
+              WebkitMaskImage:
+                'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 260 90%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3Cfilter id=%27f%27 x=%27-20%25%27 y=%27-20%25%27 width=%27140%25%27 height=%27140%25%27%3E%3CfeGaussianBlur stdDeviation=%274.5%27/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%27url(%23f)%27 stroke=%27%23000%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Cpath d=%27M24 58 L78 16%27 stroke-width=%2715%27/%3E%3Cpath d=%27M48 64 L112 18%27 stroke-width=%2717%27/%3E%3Cpath d=%27M76 68 L148 20%27 stroke-width=%2718%27/%3E%3Cpath d=%27M106 72 L182 24%27 stroke-width=%2718%27/%3E%3Cpath d=%27M136 74 L214 28%27 stroke-width=%2717%27/%3E%3Cpath d=%27M168 74 L240 34%27 stroke-width=%2715%27/%3E%3C/g%3E%3C/svg%3E")',
+              maskImage:
+                'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 260 90%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3Cfilter id=%27f%27 x=%27-20%25%27 y=%27-20%25%27 width=%27140%25%27 height=%27140%25%27%3E%3CfeGaussianBlur stdDeviation=%274.5%27/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%27url(%23f)%27 stroke=%27%23000%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Cpath d=%27M24 58 L78 16%27 stroke-width=%2715%27/%3E%3Cpath d=%27M48 64 L112 18%27 stroke-width=%2717%27/%3E%3Cpath d=%27M76 68 L148 20%27 stroke-width=%2718%27/%3E%3Cpath d=%27M106 72 L182 24%27 stroke-width=%2718%27/%3E%3Cpath d=%27M136 74 L214 28%27 stroke-width=%2717%27/%3E%3Cpath d=%27M168 74 L240 34%27 stroke-width=%2715%27/%3E%3C/g%3E%3C/svg%3E")',
+              WebkitMaskSize: '100% 100%',
+              maskSize: '100% 100%',
+              WebkitMaskRepeat: 'no-repeat',
+              maskRepeat: 'no-repeat',
+            }}
+          />
+          <span className="relative z-10 font-nichrome text-lg uppercase tracking-normal text-[#C83E00] sm:text-xl">
             Amber&nbsp;Flow
           </span>
         </Link>

@@ -33,16 +33,31 @@ export function DesktopNavbar() {
         aria-label="Main"
         className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 py-5 lg:px-8"
       >
-        {/* Left: wordmark with staggered hover roll animation */}
+        {/* Left: wordmark with diagonal brush-stroke blur + staggered hover roll animation */}
         <div className="flex items-center lg:min-w-[12em]">
           <Link
             href="/"
             aria-label="Amber Flow — home"
-            className="group relative inline-flex items-center overflow-hidden rounded-full px-3 py-1 -mx-3 backdrop-blur-md transition-transform duration-180 active:scale-[0.97]"
+            className="group relative inline-flex items-center px-3 py-1.5 -mx-3 transition-transform duration-180 active:scale-[0.97]"
           >
             <span
               aria-hidden="true"
-              className="flex font-nichrome text-2xl uppercase tracking-normal text-[#FF5400] lg:text-[1.75rem]"
+              className="pointer-events-none absolute -inset-x-5 -inset-y-2.5 z-0 backdrop-blur-md"
+              style={{
+                backgroundColor: 'rgba(248, 238, 232, 0.28)',
+                WebkitMaskImage:
+                  'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 260 90%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3Cfilter id=%27f%27 x=%27-20%25%27 y=%27-20%25%27 width=%27140%25%27 height=%27140%25%27%3E%3CfeGaussianBlur stdDeviation=%274.5%27/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%27url(%23f)%27 stroke=%27%23000%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Cpath d=%27M24 58 L78 16%27 stroke-width=%2715%27/%3E%3Cpath d=%27M48 64 L112 18%27 stroke-width=%2717%27/%3E%3Cpath d=%27M76 68 L148 20%27 stroke-width=%2718%27/%3E%3Cpath d=%27M106 72 L182 24%27 stroke-width=%2718%27/%3E%3Cpath d=%27M136 74 L214 28%27 stroke-width=%2717%27/%3E%3Cpath d=%27M168 74 L240 34%27 stroke-width=%2715%27/%3E%3C/g%3E%3C/svg%3E")',
+                maskImage:
+                  'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 260 90%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3Cfilter id=%27f%27 x=%27-20%25%27 y=%27-20%25%27 width=%27140%25%27 height=%27140%25%27%3E%3CfeGaussianBlur stdDeviation=%274.5%27/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%27url(%23f)%27 stroke=%27%23000%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Cpath d=%27M24 58 L78 16%27 stroke-width=%2715%27/%3E%3Cpath d=%27M48 64 L112 18%27 stroke-width=%2717%27/%3E%3Cpath d=%27M76 68 L148 20%27 stroke-width=%2718%27/%3E%3Cpath d=%27M106 72 L182 24%27 stroke-width=%2718%27/%3E%3Cpath d=%27M136 74 L214 28%27 stroke-width=%2717%27/%3E%3Cpath d=%27M168 74 L240 34%27 stroke-width=%2715%27/%3E%3C/g%3E%3C/svg%3E")',
+                WebkitMaskSize: '100% 100%',
+                maskSize: '100% 100%',
+                WebkitMaskRepeat: 'no-repeat',
+                maskRepeat: 'no-repeat',
+              }}
+            />
+            <span
+              aria-hidden="true"
+              className="relative z-10 flex overflow-hidden font-nichrome text-2xl uppercase tracking-normal text-[#FF5400] lg:text-[1.75rem]"
             >
               {'Amber\u00A0Flow'.split('').map((char, idx) => (
                 <span
