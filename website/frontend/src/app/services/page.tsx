@@ -137,26 +137,13 @@ export default function ServicesOverviewPage() {
               </SectionHeading>
             </h1>
 
-            <p className="max-w-2xl font-montreal text-base sm:text-lg text-[#333333] leading-relaxed">
+            <p
+              className="relative z-10 block max-w-2xl font-montreal text-base sm:text-lg leading-relaxed"
+              style={{ color: '#333333', opacity: 1 }}
+            >
               Fast websites, mobile apps, practical AI automations, and clean design systems—built
               from scratch, scoped clearly, and delivered with 100% code ownership.
             </p>
-
-            <div className="flex flex-wrap items-center justify-start gap-3 pt-1">
-              <Link
-                href="/start-project"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white transition-all duration-180 hover:bg-[#C83E00] hover:scale-[1.04] active:scale-[0.97]"
-              >
-                <span>Start a Project</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-180 group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/process"
-                className="inline-flex items-center rounded-full border border-[#171717]/[0.24] bg-[#F0E3DA] px-6 py-3 text-sm font-medium text-[#171717] transition-colors duration-180 hover:border-[#C83E00] hover:bg-[#FFFFFF]"
-              >
-                View Process
-              </Link>
-            </div>
           </div>
 
           {/* Category filter pills */}
