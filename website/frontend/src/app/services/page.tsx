@@ -119,46 +119,44 @@ export default function ServicesOverviewPage() {
       <div className="services-content">
         {/* ============ HERO — clean editorial display headline + direct summary ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-10 sm:pb-12 border-b border-[#171717]/[0.12]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-7">
-              <h1 aria-label="Engineered for ambitious businesses">
-                <SectionHeading
-                  className="block display-hero select-none"
-                  lineClassName="text-[#C83E00]"
-                >
-                  Engineered For
-                </SectionHeading>
-                <SectionHeading
-                  className="block display-hero select-none"
-                  lineClassName="text-[#171717]"
-                  ghost
-                  ghostClassName="text-[#C83E00]"
-                >
-                  Ambitious Businesses
-                </SectionHeading>
-              </h1>
-            </div>
+          <div className="max-w-3xl space-y-5">
+            <h1 aria-label="Engineered for ambitious businesses">
+              <SectionHeading
+                className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.4rem,5vw,4.4rem)] select-none"
+                lineClassName="text-[#C83E00]"
+              >
+                Engineered For
+              </SectionHeading>
+              <SectionHeading
+                className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.4rem,5vw,4.4rem)] select-none"
+                lineClassName="text-[#171717]"
+                ghost
+                ghostClassName="text-[#C83E00]"
+              >
+                Ambitious Businesses
+              </SectionHeading>
+            </h1>
 
-            <div className="lg:col-span-5 space-y-5 lg:pb-2">
-              <p className="max-w-lg font-montreal text-base sm:text-lg text-[#333333] leading-relaxed">
-                Custom websites, mobile apps, and practical AI automations—built with clean
-                architecture, modern design systems, and 100% code ownership.
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  href="/start-project"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white transition-all duration-180 hover:bg-[#C83E00] hover:scale-[1.04] active:scale-[0.97]"
-                >
-                  <span>Start a Project</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-180 group-hover:translate-x-0.5" />
-                </Link>
-                <Link
-                  href="/process"
-                  className="inline-flex items-center rounded-full border border-[#171717]/[0.24] bg-[#F0E3DA] px-6 py-3 text-sm font-medium text-[#171717] transition-colors duration-180 hover:border-[#C83E00] hover:bg-[#FFFFFF]"
-                >
-                  View Process
-                </Link>
-              </div>
+            <p className="max-w-2xl font-montreal text-base sm:text-lg text-[#333333] leading-relaxed">
+              End-to-end digital capabilities across high-speed web engineering, cross-platform
+              mobile apps, AI workflow automations, and modern design systems—built with clean
+              architecture and 100% code ownership.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/start-project"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white transition-all duration-180 hover:bg-[#C83E00] hover:scale-[1.04] active:scale-[0.97]"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-180 group-hover:translate-x-0.5" />
+              </Link>
+              <Link
+                href="/process"
+                className="inline-flex items-center rounded-full border border-[#171717]/[0.24] bg-[#F0E3DA] px-6 py-3 text-sm font-medium text-[#171717] transition-colors duration-180 hover:border-[#C83E00] hover:bg-[#FFFFFF]"
+              >
+                View Process
+              </Link>
             </div>
           </div>
 
