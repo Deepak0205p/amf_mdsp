@@ -25,10 +25,11 @@
 
 .pill:hover {
   background-color: #C83E00;
+  transform: scale(1.08);
 }
 
 .pill:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .pill:focus-visible {
