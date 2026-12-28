@@ -117,41 +117,55 @@ export default function ServicesOverviewPage() {
   return (
     <div className="bg-studio-cream min-h-screen text-studio-charcoal">
       <div className="services-content">
-        {/* ============ HERO — tiny eyebrow + huge display headline + intro ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-32 sm:pt-44 pb-14 sm:pb-20 border-b border-studio-charcoal/15">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <span className="two26-pill-tag">Our Capabilities</span>
-            <span className="font-montreal text-xs uppercase tracking-[0.2em] text-studio-charcoal/60">
-              No Funny Business • Pure Craft
-            </span>
+        {/* ============ HERO — clean editorial display headline + direct summary ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-10 sm:pb-12 border-b border-[#171717]/[0.12]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-7">
+              <h1 aria-label="What we build">
+                <SectionHeading
+                  className="block display-hero select-none"
+                  lineClassName="text-[#C83E00]"
+                >
+                  What We
+                </SectionHeading>
+                <SectionHeading
+                  className="block display-hero select-none"
+                  lineClassName="text-[#171717]"
+                  ghost
+                  ghostClassName="text-[#C83E00]"
+                >
+                  Build
+                </SectionHeading>
+              </h1>
+            </div>
+
+            <div className="lg:col-span-5 space-y-5 lg:pb-2">
+              <p className="max-w-lg font-montreal text-base sm:text-lg text-[#333333] leading-relaxed">
+                Custom websites, mobile apps, and practical AI automations—scoped clearly, built
+                from scratch, and delivered with 100% code ownership.
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/start-project"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white transition-all duration-180 hover:bg-[#C83E00] hover:scale-[1.04] active:scale-[0.97]"
+                >
+                  <span>Start a Project</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-180 group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  href="/process"
+                  className="inline-flex items-center rounded-full border border-[#171717]/[0.24] bg-[#F0E3DA] px-6 py-3 text-sm font-medium text-[#171717] transition-colors duration-180 hover:border-[#C83E00] hover:bg-[#FFFFFF]"
+                >
+                  View Process
+                </Link>
+              </div>
+            </div>
           </div>
 
-          <h1 className="mb-8">
-            <SectionHeading
-              className="block display-hero text-studio-orange select-none"
-              lineClassName="text-[#C83E00]"
-            >
-              Everything
-            </SectionHeading>
-            <SectionHeading
-              className="block display-hero select-none"
-              lineClassName="text-studio-charcoal"
-              ghost
-              ghostClassName="text-[#C83E00]"
-            >
-              We Do
-            </SectionHeading>
-          </h1>
-
-          <p className="max-w-2xl font-montreal text-base sm:text-lg text-studio-charcoal/85 leading-relaxed">
-            End-to-end digital capabilities across high-speed web engineering, cross-platform mobile apps, AI workflow
-            automations, and modern design systems—delivering reliable tech infrastructure with world-class execution.
-          </p>
-
-          {/* Category filter pills — black pill tags from the reference system */}
+          {/* Category filter pills */}
           <div
             ref={filterRef}
-            className="flex flex-wrap gap-3 mt-12 pt-8 border-t border-studio-charcoal/12"
+            className="flex flex-wrap gap-2.5 mt-10 pt-6 border-t border-[#171717]/[0.12]"
             role="group"
             aria-label="Filter services by discipline"
           >
@@ -163,10 +177,10 @@ export default function ServicesOverviewPage() {
                   data-filter-pill
                   onClick={() => setActiveCategory(cat.id)}
                   aria-pressed={isActive}
-                  className={`px-5 py-2 rounded-full font-montreal text-xs uppercase tracking-[0.15em] font-medium transition-all duration-300 ${
+                  className={`px-5 py-2.5 rounded-full font-montreal text-xs uppercase tracking-[0.14em] font-medium transition-all duration-180 active:scale-[0.97] ${
                     isActive
-                      ? 'bg-black text-studio-pink shadow-[0_4px_12px_rgba(0,0,0,0.08)]'
-                      : 'bg-studio-pill text-studio-charcoal border border-studio-charcoal/25 hover:border-studio-charcoal'
+                      ? 'bg-[#171717] text-white border border-[#171717]'
+                      : 'bg-[#FFFFFF] text-[#171717] border border-[#171717]/[0.24] hover:border-[#C83E00]'
                   }`}
                 >
                   {cat.label}
