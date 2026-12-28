@@ -121,12 +121,12 @@ export default function ServicesOverviewPage() {
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-10 sm:pb-12 border-b border-[#171717]/[0.12]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
             <div className="lg:col-span-7">
-              <h1 aria-label="What we build">
+              <h1 aria-label="Engineered for ambitious businesses">
                 <SectionHeading
                   className="block display-hero select-none"
                   lineClassName="text-[#C83E00]"
                 >
-                  What We
+                  Engineered For
                 </SectionHeading>
                 <SectionHeading
                   className="block display-hero select-none"
@@ -134,15 +134,15 @@ export default function ServicesOverviewPage() {
                   ghost
                   ghostClassName="text-[#C83E00]"
                 >
-                  Build
+                  Ambitious Businesses
                 </SectionHeading>
               </h1>
             </div>
 
             <div className="lg:col-span-5 space-y-5 lg:pb-2">
               <p className="max-w-lg font-montreal text-base sm:text-lg text-[#333333] leading-relaxed">
-                Custom websites, mobile apps, and practical AI automations—scoped clearly, built
-                from scratch, and delivered with 100% code ownership.
+                Custom websites, mobile apps, and practical AI automations—built with clean
+                architecture, modern design systems, and 100% code ownership.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Link
