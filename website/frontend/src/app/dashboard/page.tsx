@@ -420,7 +420,7 @@ export default function DashboardPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F8EEE8] text-[#333333]">
         <div className="flex items-center gap-3 font-mono text-sm text-[#333333]">
-          <span className="w-5 h-5 border-2 border-[#333333]/20 border-t-[#FF5400] rounded-full animate-spin" />
+          <span className="w-5 h-5 border-2 border-[#171717]/[0.24] border-t-[#FF5400] rounded-full animate-spin" />
           <span>INITIALIZING SECURE CLIENT WORKSPACE...</span>
         </div>
       </div>
@@ -440,7 +440,7 @@ export default function DashboardPage() {
         />
 
         {/* Workspace Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-2 bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-2 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2 bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-2 shadow-sm">
           {[
             { id: 'overview', label: 'Overview & Projects', icon: FolderGit2 },
             {
@@ -471,7 +471,7 @@ export default function DashboardPage() {
                 onClick={() => setActiveTab(tab.id as ClientTab)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-mono text-xs uppercase tracking-wider transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#FF5400] text-white font-bold shadow-sm'
+                    ? 'bg-[#FF5400] text-[#171717] font-bold shadow-sm'
                     : 'text-[#333333]/80 hover:bg-[#F8EEE8] hover:text-[#333333]'
                 }`}
               >
@@ -479,8 +479,8 @@ export default function DashboardPage() {
                 <span>{tab.label}</span>
                 {tab.badge !== undefined && (
                   <span
-                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                      active ? 'bg-white text-[#FF5400]' : 'bg-[#F9E2E1] text-[#FF5400]'
+                    className={`px-1.5 py-0.5 rounded-full text-xs font-bold ${
+                      active ? 'bg-white text-[#C83E00]' : 'bg-[#F0E3DA] text-[#C83E00]'
                     }`}
                   >
                     {tab.badge}
@@ -496,7 +496,7 @@ export default function DashboardPage() {
             <span>{banner}</span>
             <button
               onClick={() => setBanner(null)}
-              className="font-mono text-[10px] uppercase tracking-wider underline underline-offset-4"
+              className="font-mono text-xs uppercase tracking-wider underline underline-offset-4"
             >
               Dismiss
             </button>
@@ -508,7 +508,7 @@ export default function DashboardPage() {
             <span>{error}</span>
             <button
               onClick={() => load()}
-              className="font-mono text-[10px] uppercase tracking-wider underline underline-offset-4 shrink-0"
+              className="font-mono text-xs uppercase tracking-wider underline underline-offset-4 shrink-0"
             >
               Retry
             </button>
@@ -523,7 +523,7 @@ export default function DashboardPage() {
                 {Array.from({ length: 8 }).map((_, index) => (
                   <div
                     key={index}
-                    className="rounded-3xl border border-[#333333]/12 bg-[#FDF8F5] h-[120px] animate-pulse"
+                    className="rounded-3xl border border-[#171717]/[0.12] bg-[#FFFFFF] h-[120px] animate-pulse"
                   />
                 ))}
               </div>
@@ -536,18 +536,18 @@ export default function DashboardPage() {
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <h2 className="text-lg font-extrabold uppercase tracking-tight text-[#333333]">Project Workspaces</h2>
-                    <p className="font-mono text-[11px] text-[#333333]/65">
+                    <p className="font-mono text-xs text-[#333333]/65">
                       Live progress, milestones, deliverables, and billing
                     </p>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#333333]/55">
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#333333]/55">
                     auto-refresh {POLL_INTERVAL_MS / 1000}s
                   </span>
                 </div>
 
                 {projects.length === 0 ? (
                   <Panel className="text-center py-12">
-                    <FolderGit2 className="w-8 h-8 mx-auto text-[#FF5400] mb-3" />
+                    <FolderGit2 className="w-8 h-8 mx-auto text-[#C83E00] mb-3" />
                     <h3 className="text-lg font-extrabold uppercase text-[#333333]">No Projects Yet</h3>
                     <p className="text-[13px] text-[#333333]/75 mt-1.5 max-w-md mx-auto leading-relaxed">
                       Once a proposal is accepted or an engagement kicks off, this workspace fills with milestones, deliverables, invoices, and contracts ready to sign.
@@ -630,19 +630,19 @@ export default function DashboardPage() {
 
               <div className="mt-5 space-y-4">
                 {proposals.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-[#333333]/20 bg-[#F8EEE8] p-8 text-center">
+                  <div className="rounded-2xl border border-dashed border-[#171717]/[0.24] bg-[#F8EEE8] p-8 text-center">
                     <p className="text-sm text-[#333333]/75">No proposals issued for your account yet.</p>
                   </div>
                 ) : (
                   proposals.map((prop) => (
                     <div
                       key={prop.id}
-                      className="rounded-3xl border border-[#333333]/15 bg-[#F8EEE8] p-5 sm:p-6 space-y-4"
+                      className="rounded-3xl border border-[#171717]/[0.12] bg-[#F8EEE8] p-5 sm:p-6 space-y-4"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div>
                           <div className="flex items-center gap-2 mb-1.5">
-                            <span className="font-mono text-xs font-bold uppercase text-[#FF5400]">{prop.number}</span>
+                            <span className="font-mono text-xs font-bold uppercase text-[#C83E00]">{prop.number}</span>
                             <Pill
                               tone={
                                 prop.status === 'accepted'
@@ -654,7 +654,7 @@ export default function DashboardPage() {
                             >
                               {prop.status}
                             </Pill>
-                            <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/60">
+                            <span className="font-mono text-xs uppercase tracking-wider text-[#5C524B]">
                               Valid until {formatDate(prop.validUntil)}
                             </span>
                           </div>
@@ -662,7 +662,7 @@ export default function DashboardPage() {
                           <p className="text-xs text-[#333333]/75 mt-1">{prop.scopeSummary}</p>
                         </div>
                         <div className="text-right">
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/60">Total (Incl. Tax)</p>
+                          <p className="font-mono text-xs uppercase tracking-wider text-[#5C524B]">Total (Incl. Tax)</p>
                           <p className="text-2xl font-extrabold tabular-nums text-[#333333]">
                             {formatMoney(prop.total, prop.currency)}
                           </p>
@@ -670,10 +670,10 @@ export default function DashboardPage() {
                       </div>
 
                       {/* Line Items Table */}
-                      <div className="overflow-x-auto bg-[#FDF8F5] border border-[#333333]/12 rounded-2xl p-4">
+                      <div className="overflow-x-auto bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-2xl p-4">
                         <table className="w-full text-left font-mono text-xs">
                           <thead>
-                            <tr className="text-[10px] uppercase tracking-wider text-[#333333]/60 border-b border-[#333333]/10">
+                            <tr className="text-xs uppercase tracking-wider text-[#5C524B] border-b border-[#171717]/[0.12]">
                               <th className="pb-2">Deliverable / Line Item</th>
                               <th className="pb-2 text-right">Qty</th>
                               <th className="pb-2 text-right">Unit Price</th>
@@ -704,9 +704,9 @@ export default function DashboardPage() {
                             <span>Tax ({prop.taxRatePercent}%):</span>
                             <span className="tabular-nums">{formatMoney(prop.taxAmount, prop.currency)}</span>
                           </div>
-                          <div className="flex justify-between w-56 text-sm font-extrabold text-[#333333] pt-1 border-t border-[#333333]/15">
+                          <div className="flex justify-between w-56 text-sm font-extrabold text-[#333333] pt-1 border-t border-[#171717]/[0.12]">
                             <span>Total:</span>
-                            <span className="tabular-nums text-[#FF5400]">{formatMoney(prop.total, prop.currency)}</span>
+                            <span className="tabular-nums text-[#C83E00]">{formatMoney(prop.total, prop.currency)}</span>
                           </div>
                         </div>
                       </div>
@@ -716,7 +716,7 @@ export default function DashboardPage() {
                           <button
                             disabled={busy}
                             onClick={() => handleProposalAction(prop.id, 'decline')}
-                            className="py-2.5 px-5 rounded-full bg-[#FDF8F5] border border-[#C92A2A]/30 text-[#C92A2A] hover:bg-[#FDECEB] font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer"
+                            className="py-2.5 px-5 rounded-full bg-[#FFFFFF] border border-[#C92A2A]/30 text-[#C92A2A] hover:bg-[#FDECEB] font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer"
                           >
                             <XCircle className="w-4 h-4" />
                             <span>Decline</span>
@@ -759,13 +759,13 @@ export default function DashboardPage() {
 
                 {projects.length > 1 && (
                   <div className="mt-4">
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-[#333333]/70 mb-1.5">
+                    <label className="block font-mono text-xs uppercase tracking-wider text-[#333333]/70 mb-1.5">
                       Select Engagement Workspace
                     </label>
                     <select
                       value={selectedProjectId}
                       onChange={(e) => handleSelectOnboardingProject(e.target.value)}
-                      className="w-full sm:w-80 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="w-full sm:w-80 bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     >
                       {projects.map((p) => (
                         <option key={p.id} value={p.id}>
@@ -778,7 +778,7 @@ export default function DashboardPage() {
 
                 <form onSubmit={handleSubmitOnboarding} className="mt-5 grid sm:grid-cols-2 gap-4">
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/75">
                       1. Legal Entity Name *
                     </span>
                     <input
@@ -786,12 +786,12 @@ export default function DashboardPage() {
                       value={onboardingForm.legalName}
                       onChange={(e) => setOnboardingForm({ ...onboardingForm, legalName: e.target.value })}
                       placeholder="Acme Retail Pvt Ltd"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/75">
                       2. Tax ID / GSTIN / VAT *
                     </span>
                     <input
@@ -799,12 +799,12 @@ export default function DashboardPage() {
                       value={onboardingForm.taxId}
                       onChange={(e) => setOnboardingForm({ ...onboardingForm, taxId: e.target.value })}
                       placeholder="27AABCA9981K1Z5"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     />
                   </label>
 
                   <label className="block sm:col-span-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/75">
                       3. Registered Billing Address *
                     </span>
                     <input
@@ -812,12 +812,12 @@ export default function DashboardPage() {
                       value={onboardingForm.billingAddress}
                       onChange={(e) => setOnboardingForm({ ...onboardingForm, billingAddress: e.target.value })}
                       placeholder="42 Maker Chambers, Nariman Point, Mumbai 400021"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/75">
                       4. Authorized Signatory Name *
                     </span>
                     <input
@@ -825,12 +825,12 @@ export default function DashboardPage() {
                       value={onboardingForm.signatoryName}
                       onChange={(e) => setOnboardingForm({ ...onboardingForm, signatoryName: e.target.value })}
                       placeholder="Rohan Mehta"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/75">
                       5. Signatory Designation *
                     </span>
                     <input
@@ -838,48 +838,48 @@ export default function DashboardPage() {
                       value={onboardingForm.signatoryTitle}
                       onChange={(e) => setOnboardingForm({ ...onboardingForm, signatoryTitle: e.target.value })}
                       placeholder="Chief Executive Officer"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/75">
                       6. Brand Guidelines / Figma URL
                     </span>
                     <input
                       value={onboardingForm.brandGuidelinesUrl}
                       onChange={(e) => setOnboardingForm({ ...onboardingForm, brandGuidelinesUrl: e.target.value })}
                       placeholder="https://figma.com/file/..."
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/75">
                       7. Domain &amp; DNS Provider
                     </span>
                     <input
                       value={onboardingForm.domainRegistrarInfo}
                       onChange={(e) => setOnboardingForm({ ...onboardingForm, domainRegistrarInfo: e.target.value })}
                       placeholder="Cloudflare / AWS Route53"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/75">
                       8. GitHub / GitLab Org Handle
                     </span>
                     <input
                       value={onboardingForm.repoOrgHandle}
                       onChange={(e) => setOnboardingForm({ ...onboardingForm, repoOrgHandle: e.target.value })}
                       placeholder="github.com/acme-retail"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/75">
                       9. Primary Slack / Comms Email *
                     </span>
                     <input
@@ -887,12 +887,12 @@ export default function DashboardPage() {
                       value={onboardingForm.commsSlackEmail}
                       onChange={(e) => setOnboardingForm({ ...onboardingForm, commsSlackEmail: e.target.value })}
                       placeholder="ops@acme.io"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     />
                   </label>
 
                   <label className="block sm:col-span-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/75">
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/75">
                       10. Target Go-Live Window *
                     </span>
                     <input
@@ -900,7 +900,7 @@ export default function DashboardPage() {
                       value={onboardingForm.targetLaunchWindow}
                       onChange={(e) => setOnboardingForm({ ...onboardingForm, targetLaunchWindow: e.target.value })}
                       placeholder="November 2026 — Pre-Holiday Release"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-sm text-[#333333]"
                     />
                   </label>
 
@@ -931,18 +931,18 @@ export default function DashboardPage() {
                     documents.map((doc) => (
                       <div
                         key={doc.id}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#333333]/15 bg-[#F8EEE8] p-4"
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#171717]/[0.12] bg-[#F8EEE8] p-4"
                       >
                         <div>
-                          <span className="font-mono text-[10px] font-bold uppercase text-[#FF5400]">{doc.number}</span>
+                          <span className="font-mono text-xs font-bold uppercase text-[#C83E00]">{doc.number}</span>
                           <h4 className="text-sm font-bold text-[#333333]">{doc.title}</h4>
-                          <p className="font-mono text-[10px] uppercase text-[#333333]/60">
+                          <p className="font-mono text-xs uppercase text-[#5C524B]">
                             {doc.category} · Issued {formatDate(doc.createdAt)}
                           </p>
                         </div>
                         <button
                           onClick={() => setPreviewDoc(doc)}
-                          className="py-2 px-4 rounded-full bg-[#FDF8F5] border border-[#333333]/20 text-xs font-mono uppercase tracking-wider hover:border-[#FF5400] hover:text-[#FF5400] transition-colors cursor-pointer"
+                          className="py-2 px-4 rounded-full bg-[#FFFFFF] border border-[#171717]/[0.24] text-xs font-mono uppercase tracking-wider hover:border-[#FF5400] hover:text-[#C83E00] transition-colors cursor-pointer"
                         >
                           Read Document
                         </button>
@@ -972,7 +972,7 @@ export default function DashboardPage() {
                 <div className="mt-4 overflow-x-auto">
                   <table className="w-full text-left font-mono text-xs">
                     <thead>
-                      <tr className="text-[10px] uppercase tracking-wider text-[#333333]/60 border-b border-[#333333]/15">
+                      <tr className="text-xs uppercase tracking-wider text-[#5C524B] border-b border-[#171717]/[0.12]">
                         <th className="pb-3">Invoice #</th>
                         <th className="pb-3">Project / Milestone</th>
                         <th className="pb-3">Due Date</th>
@@ -986,7 +986,7 @@ export default function DashboardPage() {
                         project.invoices.map((invoice) => ({ project, invoice }))
                       ).length === 0 ? (
                         <tr>
-                          <td colSpan={6} className="py-6 text-center text-[#333333]/60">
+                          <td colSpan={6} className="py-6 text-center text-[#5C524B]">
                             No invoices issued yet.
                           </td>
                         </tr>
@@ -994,11 +994,11 @@ export default function DashboardPage() {
                         projects
                           .flatMap((project) => project.invoices.map((invoice) => ({ project, invoice })))
                           .map(({ project, invoice }) => (
-                            <tr key={invoice.id} className="border-b border-[#333333]/10">
+                            <tr key={invoice.id} className="border-b border-[#171717]/[0.12]">
                               <td className="py-3.5 pr-3 font-bold text-[#333333]">{invoice.number}</td>
                               <td className="py-3.5 pr-3 font-sans">
                                 <span className="font-semibold text-[#333333] block">{invoice.label}</span>
-                                <span className="text-[11px] text-[#333333]/65">{project.title}</span>
+                                <span className="text-xs text-[#333333]/65">{project.title}</span>
                               </td>
                               <td className="py-3.5 pr-3 text-[#333333]/75">{formatDate(invoice.dueAt)}</td>
                               <td className="py-3.5 pr-3 text-right font-bold tabular-nums text-[#333333]">
@@ -1033,7 +1033,7 @@ export default function DashboardPage() {
                                       }).catch(() => {});
                                     }
                                   }}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8EEE8] border border-[#333333]/20 text-[10px] font-mono uppercase tracking-wider text-[#333333] hover:border-[#FF5400] hover:text-[#FF5400] transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8EEE8] border border-[#171717]/[0.24] text-xs font-mono uppercase tracking-wider text-[#333333] hover:border-[#FF5400] hover:text-[#C83E00] transition-colors cursor-pointer"
                                 >
                                   <Download className="w-3 h-3" />
                                   <span>PDF</span>
@@ -1056,19 +1056,19 @@ export default function DashboardPage() {
                   subtitle="Instant UPI & NEFT / Wire Settlement"
                 />
                 <div className="mt-4 space-y-3 font-mono text-xs">
-                  <div className="p-3.5 rounded-2xl bg-[#F8EEE8] border border-[#333333]/12">
-                    <span className="text-[10px] uppercase tracking-wider text-[#333333]/60 block">UPI ID</span>
-                    <span className="text-sm font-bold text-[#FF5400]">amberflow@hdfcbank</span>
+                  <div className="p-3.5 rounded-2xl bg-[#F8EEE8] border border-[#171717]/[0.12]">
+                    <span className="text-xs uppercase tracking-wider text-[#5C524B] block">UPI ID</span>
+                    <span className="text-sm font-bold text-[#C83E00]">amberflow@hdfcbank</span>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#F8EEE8] border border-[#333333]/12 space-y-1.5">
-                    <span className="text-[10px] uppercase tracking-wider text-[#333333]/60 block">Bank Wire / NEFT / RTGS</span>
+                  <div className="p-3.5 rounded-2xl bg-[#F8EEE8] border border-[#171717]/[0.12] space-y-1.5">
+                    <span className="text-xs uppercase tracking-wider text-[#5C524B] block">Bank Wire / NEFT / RTGS</span>
                     <p className="text-[#333333] font-semibold">Amber Flow Digital Studio LLP</p>
                     <p className="text-[#333333]/75">Bank: HDFC Bank — Fort Corporate Branch</p>
                     <p className="text-[#333333]/75">A/C: 50200078419201</p>
                     <p className="text-[#333333]/75">IFSC: HDFC0000060 · SWIFT: HDFCINBB</p>
                     <p className="text-[#333333]/75">GSTIN: 27AAJFA4821C1Z9</p>
                   </div>
-                  <p className="text-[11px] font-sans text-[#333333]/70 leading-relaxed">
+                  <p className="text-xs font-sans text-[#333333]/70 leading-relaxed">
                     Please include your Invoice Number (e.g., INV-2026-0041) in the transfer reference remark.
                   </p>
                 </div>
@@ -1088,7 +1088,7 @@ export default function DashboardPage() {
                 unreadCount > 0 ? (
                   <button
                     onClick={handleMarkNotificationsRead}
-                    className="py-1.5 px-3.5 rounded-full bg-[#F8EEE8] border border-[#333333]/20 font-mono text-[10px] uppercase tracking-wider text-[#333333] hover:border-[#FF5400] hover:text-[#FF5400] cursor-pointer"
+                    className="py-1.5 px-3.5 rounded-full bg-[#F8EEE8] border border-[#171717]/[0.24] font-mono text-xs uppercase tracking-wider text-[#333333] hover:border-[#FF5400] hover:text-[#C83E00] cursor-pointer"
                   >
                     Mark All Read
                   </button>
@@ -1097,15 +1097,15 @@ export default function DashboardPage() {
             />
             <div className="mt-4 space-y-3">
               {notifications.length === 0 ? (
-                <p className="text-xs font-mono uppercase text-[#333333]/60 py-4">No notifications yet.</p>
+                <p className="text-xs font-mono uppercase text-[#5C524B] py-4">No notifications yet.</p>
               ) : (
                 notifications.map((notif) => (
                   <div
                     key={notif.id}
                     className={`rounded-2xl border p-4 flex items-start justify-between gap-4 ${
                       notif.read
-                        ? 'bg-[#F8EEE8]/60 border-[#333333]/12'
-                        : 'bg-[#F9E2E1]/65 border-[#FF5400]/35'
+                        ? 'bg-[#F8EEE8]/60 border-[#171717]/[0.12]'
+                        : 'bg-[#F0E3DA]/65 border-[#FF5400]/35'
                     }`}
                   >
                     <div>
@@ -1114,7 +1114,7 @@ export default function DashboardPage() {
                         <h4 className="text-sm font-bold text-[#333333]">{notif.title}</h4>
                       </div>
                       <p className="text-xs text-[#333333]/80 mt-1">{notif.body}</p>
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/55 mt-1.5 block">
+                      <span className="font-mono text-xs uppercase text-[#333333]/55 mt-1.5 block">
                         {timeAgo(notif.createdAt)}
                       </span>
                     </div>
@@ -1125,7 +1125,7 @@ export default function DashboardPage() {
           </Panel>
         )}
 
-        <p className="pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#333333]/55 text-center">
+        <p className="pt-2 font-mono text-xs uppercase tracking-[0.18em] text-[#333333]/55 text-center">
           Amber Flow Client Portal · SHA-256 Verified Session · {user.email}
         </p>
       </div>
@@ -1137,17 +1137,17 @@ export default function DashboardPage() {
           onClick={() => setPreviewDoc(null)}
         >
           <div
-            className="w-full max-w-3xl bg-[#FDF8F5] border border-[#333333]/20 rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto"
+            className="w-full max-w-3xl bg-[#FFFFFF] border border-[#171717]/[0.24] rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#333333]/12">
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#171717]/[0.12]">
               <div>
-                <span className="font-mono text-xs font-bold uppercase text-[#FF5400]">{previewDoc.number}</span>
+                <span className="font-mono text-xs font-bold uppercase text-[#C83E00]">{previewDoc.number}</span>
                 <h3 className="text-xl font-extrabold uppercase text-[#333333]">{previewDoc.title}</h3>
               </div>
               <button
                 onClick={() => setPreviewDoc(null)}
-                className="px-3 py-1 rounded-full bg-[#F8EEE8] border border-[#333333]/20 font-mono text-xs uppercase cursor-pointer"
+                className="px-3 py-1 rounded-full bg-[#F8EEE8] border border-[#171717]/[0.24] font-mono text-xs uppercase cursor-pointer"
               >
                 Close
               </button>

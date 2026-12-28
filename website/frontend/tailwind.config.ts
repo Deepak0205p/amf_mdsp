@@ -10,19 +10,49 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#F8EEE8',
-        foreground: '#333333',
-        studio: {
-          cream: '#F8EEE8',
-          charcoal: '#333333',
-          orange: '#FF5400',
-          pink: '#F9E2E1',
-          pill: '#FDF8F5',
+        /* Semantic surface & border tokens */
+        base: 'var(--bg-base)',
+        surface: 'var(--bg-surface)',
+        subtle: 'var(--bg-subtle)',
+        background: 'var(--bg-base)',
+        foreground: 'var(--text-body)',
+        'border-hairline': 'var(--border-hairline)',
+        'border-strong': 'var(--border-strong)',
+
+        /* Semantic ink tokens */
+        ink: {
+          primary: 'var(--text-primary)',
+          body: 'var(--text-body)',
+          muted: 'var(--text-muted)',
         },
+
+        /* Brand & accessible accent tokens */
         accent: {
-          DEFAULT: '#FF5400',
+          DEFAULT: 'var(--accent-text)',
+          brand: 'var(--accent-brand)',
+          text: 'var(--accent-text)',
+          hover: 'var(--accent-hover)',
           foreground: '#FFFFFF',
         },
+
+        /* Legacy studio aliases mapped to new high-contrast system */
+        studio: {
+          cream: '#F8EEE8',
+          surface: '#FFFFFF',
+          subtle: '#F0E3DA',
+          obsidian: '#171717',
+          charcoal: '#333333',
+          muted: '#5C524B',
+          orange: '#FF5400',
+          'orange-text': '#C83E00',
+          'orange-hover': '#A93400',
+          pink: '#F0E3DA',
+          pill: '#FFFFFF',
+        },
+      },
+      borderColor: {
+        hairline: 'var(--border-hairline)',
+        strong: 'var(--border-strong)',
       },
       fontFamily: {
         nichrome: ['Mdnichrometest', 'var(--font-sans)', 'Impact', 'sans-serif'],
@@ -30,6 +60,9 @@ const config: Config = {
         sans: ['Neuemontreal', 'var(--font-sans)', 'Arial', 'sans-serif'],
         mono: ['var(--font-mono)', 'monospace'],
         display: ['Mdnichrometest', 'Impact', 'sans-serif'],
+      },
+      transitionDuration: {
+        DEFAULT: '180ms',
       },
       keyframes: {
         marquee: {

@@ -1,15 +1,5 @@
 /* ============================================================
-   Stroke nav link — reference (two26.studio) `.navbar-link-btn`.
-
-   The pill keeps the site look (#FDF8F5 background, #333333
-   text, 8px/24px padding, 100px radius, 14px font) while the
-   reference's squiggle stroke is drawn behind the label on hover.
-
-   Reference values:
-     .navbar-link-btn  padding 8px 24px, radius 100px
-     .navlink-text     z-index 1 (above the stroke)
-     .stroke-fill      z-index 0, absolute inset 0
-     .stroke-fill-code color brand-primary (#FF5400)
+   Stroke nav link — Warm Editorial Cream + Burnt Amber-Orange.
    ============================================================ */
 
 .link {
@@ -17,10 +7,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 24px;
+  padding: 8px 20px;
   border-radius: 100px;
-  background-color: #fdf8f5;
-  color: #333333;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  color: #171717;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.1;
@@ -30,26 +21,28 @@
   user-select: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 .link:hover {
-  background-color: #000000;
-  color: #f9e2e1;
+  background-color: #171717;
+  border-color: #171717;
+  color: #FFFFFF;
 }
 
 .link:focus-visible {
-  outline: 2px solid #ff5400;
-  outline-offset: 3px;
+  outline: 2px solid #C83E00;
+  outline-offset: 2px;
 }
 
 .linkActive,
 .linkActive:hover {
-  background-color: #000000;
-  color: #f9e2e1;
+  background-color: #171717;
+  border-color: #171717;
+  color: #FFFFFF;
 }
 
-/* Squiggle layer — behind the label, never intercepts the pointer. */
+/* Decorative squiggle layer — behind the label, never intercepts the pointer. */
 .stroke {
   position: absolute;
   inset: 0;
@@ -58,7 +51,7 @@
   align-items: center;
   justify-content: center;
   overflow: visible;
-  color: #ff5400;
+  color: #FF5400;
   pointer-events: none;
 }
 

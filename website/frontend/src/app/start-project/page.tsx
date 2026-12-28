@@ -61,8 +61,8 @@ const TEXTAREA_CLS =
 const SELECT_CLS =
   'w-full appearance-none rounded-full border border-studio-charcoal/20 bg-studio-cream px-5 py-3.5 pr-12 text-sm text-studio-charcoal transition-colors duration-200 focus:border-studio-orange focus:outline-none focus:ring-2 focus:ring-studio-orange/25 cursor-pointer';
 const LABEL_CLS =
-  'mb-2 block text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/60';
-const ERR_CLS = 'mt-1.5 block text-xs font-medium text-studio-orange';
+  'mb-2 block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/60';
+const ERR_CLS = 'mt-1.5 block text-xs font-medium text-[#C83E00]';
 
 export default function StartProjectPage() {
   const [currentStep, setCurrentStep] = useState(1);
@@ -195,7 +195,7 @@ export default function StartProjectPage() {
       const currentPostal = watch('postalCode');
       const currentPhone = watch('phone');
 
-      const fieldsToTrigger: (keyof OnboardingFormData)[] = ['fullName', 'email', 'companyName', 'country'];
+      const fieldsToTrigger: (keyof OnboardingFormData)[] = ['fullName', 'email', 'country'];
       if (currentCountry) {
         fieldsToTrigger.push('state');
         if (currentState) {
@@ -290,11 +290,17 @@ export default function StartProjectPage() {
 
       playSound('success');
       setSubmitted(true);
-      confetti({
-        particleCount: 140,
-        spread: 80,
-        origin: { y: 0.6 },
-      });
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        confetti({
+          particleCount: 90,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#171717', '#FF5400', '#C83E00', '#F0E3DA'],
+        });
+      }
     } catch (err: any) {
       console.error(err);
       setSubmitError(err.message || 'Something went wrong. Please check your connection and try again.');
@@ -605,7 +611,7 @@ export default function StartProjectPage() {
         />
 
         <ScrollReveal className="max-w-xl space-y-3">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-studio-charcoal/60">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-studio-charcoal/60">
             Project Brief
           </p>
           <p className="text-base leading-relaxed text-studio-charcoal/80 sm:text-lg">
@@ -642,7 +648,7 @@ export default function StartProjectPage() {
                       aria-label={`Step ${stepNum}: ${stepLabel}`}
                       data-step-pill
                       data-step-active={isActive ? 'true' : undefined}
-                      className={`flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] transition-[color,background-color,border-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isActive
+                      className={`flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-xs font-mono font-semibold uppercase tracking-[0.16em] transition-[color,background-color,border-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00] ${isActive
                         ? 'border-studio-charcoal bg-studio-charcoal text-studio-pink shadow-[0_8px_20px_rgba(51,51,51,0.18)]'
                         : isDone
                           ? 'border-studio-charcoal/15 bg-studio-pink text-studio-charcoal hover:border-studio-charcoal/40'
@@ -652,7 +658,7 @@ export default function StartProjectPage() {
                         }`}
                     >
                       {isDone ? (
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-studio-orange" aria-hidden="true" />
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#C83E00]" aria-hidden="true" />
                       ) : (
                         <span
                           className={`h-1.5 w-1.5 shrink-0 rounded-full ${isActive ? 'bg-studio-orange' : 'bg-studio-charcoal/30'}`}
@@ -704,17 +710,17 @@ export default function StartProjectPage() {
                 {/* Compact Snapshot Card — label + value row system */}
                 <div className="max-w-md mx-auto rounded-3xl border border-studio-charcoal/15 bg-studio-cream text-left">
                   <div className="flex items-center justify-between gap-4 border-b border-studio-charcoal/10 px-5 py-3.5">
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-studio-charcoal/55">RESPONSE WINDOW</span>
-                    <span className="text-[11px] font-bold text-studio-charcoal">&lt; 24 Hours</span>
+                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-studio-charcoal/55">RESPONSE WINDOW</span>
+                    <span className="text-xs font-bold text-studio-charcoal">&lt; 24 Hours</span>
                   </div>
                   <div className="flex items-center justify-between gap-4 border-b border-studio-charcoal/10 px-5 py-3.5">
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-studio-charcoal/55">SERVICES</span>
+                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-studio-charcoal/55">SERVICES</span>
                     <span className="truncate text-xs font-semibold text-studio-charcoal">
                       {formData.services?.length ? `${formData.services.length} Capabilities` : 'General Scope'}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-4 px-5 py-3.5">
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-studio-charcoal/55">TARGET BUDGET</span>
+                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-studio-charcoal/55">TARGET BUDGET</span>
                     <span className="truncate text-xs font-bold text-studio-charcoal">
                       {formData.budgetRange || 'Bespoke Quote'}
                     </span>
@@ -734,7 +740,7 @@ export default function StartProjectPage() {
                   </Link>
                   <Link
                     href="/services"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-studio-charcoal/25 px-5 py-3 text-sm font-medium text-studio-charcoal transition-colors duration-300 hover:border-studio-charcoal hover:bg-studio-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-studio-charcoal/25 px-5 py-3 text-sm font-medium text-studio-charcoal transition-colors duration-300 hover:border-studio-charcoal hover:bg-studio-pink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00] sm:w-auto"
                   >
                     Explore Services
                   </Link>
@@ -774,7 +780,7 @@ export default function StartProjectPage() {
                         </h2>
                         <p className="mt-2 text-xs leading-relaxed text-studio-charcoal/60 sm:text-sm">
                           <span className={styles.revealMask}>
-                            <span className={styles.revealLine} data-step-para>Please provide your contact and address details so our founders can get in touch with you.</span>
+                            <span className={styles.revealLine} data-step-para>Please provide your contact details and country so our founders can get in touch with you.</span>
                           </span>
                         </p>
                       </div>
@@ -896,7 +902,7 @@ export default function StartProjectPage() {
                                     setIsManualDistrict(!isManualDistrict);
                                     setValue('district', '', { shouldValidate: false });
                                   }}
-                                  className="shrink-0 text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-studio-orange underline underline-offset-2 hover:text-studio-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange"
+                                  className="shrink-0 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#C83E00] underline underline-offset-2 hover:text-studio-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]"
                                 >
                                   {isManualDistrict ? 'Choose from list' : '+ Enter manually'}
                                 </button>
@@ -1058,7 +1064,7 @@ export default function StartProjectPage() {
                           </span>
                         </p>
                         {errors.services && (
-                          <p className="mt-2 text-xs font-semibold text-studio-orange" role="alert">{errors.services.message}</p>
+                          <p className="mt-2 text-xs font-semibold text-[#C83E00]" role="alert">{errors.services.message}</p>
                         )}
                       </div>
 
@@ -1082,7 +1088,7 @@ export default function StartProjectPage() {
                                   handleServiceToggle(srv.id);
                                 }
                               }}
-                              className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isSelected
+                              className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00] ${isSelected
                                 ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
                                 : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                                 }`}
@@ -1145,7 +1151,7 @@ export default function StartProjectPage() {
                                     }
                                   }
                                 }}
-                                className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isCustomSelected
+                                className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00] ${isCustomSelected
                                   ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
                                   : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                                   }`}
@@ -1188,8 +1194,8 @@ export default function StartProjectPage() {
                                     className="p-5 rounded-3xl bg-studio-cream border border-studio-charcoal/15 space-y-2.5 overflow-hidden "
                                   >
                                     <div className="flex items-center justify-between">
-                                      <label htmlFor="sp-customScope" className="text-[10px] font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em] flex items-center gap-1.5">
-                                        <Edit3 className="w-3.5 h-3.5 text-studio-orange" aria-hidden="true" /> What do you need?
+                                      <label htmlFor="sp-customScope" className="text-xs font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em] flex items-center gap-1.5">
+                                        <Edit3 className="w-3.5 h-3.5 text-[#C83E00]" aria-hidden="true" /> What do you need?
                                       </label>
                                     </div>
                                     <textarea
@@ -1234,7 +1240,7 @@ export default function StartProjectPage() {
                       <div className="space-y-7">
                         {/* Budget Section */}
                         <div className="space-y-3">
-                          <label className="block text-[10px] font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">
+                          <label className="block text-xs font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">
                             BUDGET
                           </label>
 
@@ -1253,7 +1259,7 @@ export default function StartProjectPage() {
                                     setIsCustomBudget(false);
                                     setValue('budgetRange', b.range, { shouldValidate: true });
                                   }}
-                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isSelected
+                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00] ${isSelected
                                     ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
                                     : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                                     }`}
@@ -1281,7 +1287,7 @@ export default function StartProjectPage() {
                                 setValue('budgetRange', `Custom: ${dynamicPricing.formatPrice(customBudgetValue)}`, { shouldValidate: true });
                               }
                             }}
-                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isCustomBudget
+                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00] ${isCustomBudget
                               ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
                               : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                               }`}
@@ -1315,7 +1321,7 @@ export default function StartProjectPage() {
                                 className="p-5 rounded-3xl bg-studio-cream border border-studio-charcoal/15 space-y-3.5  overflow-hidden"
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="text-[10px] font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">Target Budget</span>
+                                  <span className="text-xs font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">Target Budget</span>
                                   <span className="text-base sm:text-lg font-black font-mono text-studio-charcoal">
                                     {dynamicPricing.formatPrice(customBudgetValue)}
                                   </span>
@@ -1334,7 +1340,7 @@ export default function StartProjectPage() {
                                   }}
                                   className={styles.range}
                                 />
-                                <div className="flex justify-between text-[10px] font-mono text-studio-charcoal/45">
+                                <div className="flex justify-between text-xs font-mono text-studio-charcoal/45">
                                   <span>{dynamicPricing.sliderLabels.min} (Min)</span>
                                   <span>{dynamicPricing.sliderLabels.mid}</span>
                                   <span>{dynamicPricing.sliderLabels.max}</span>
@@ -1351,7 +1357,7 @@ export default function StartProjectPage() {
                         {/* Timeline Section */}
                         <div className="space-y-3 pt-2">
                           <div className="flex items-center justify-between">
-                            <label className="block text-[10px] font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">
+                            <label className="block text-xs font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">
                               Timeline
                             </label>
 
@@ -1372,7 +1378,7 @@ export default function StartProjectPage() {
                                     setIsCustomTimeline(false);
                                     setValue('desiredTimeline', t.time, { shouldValidate: true });
                                   }}
-                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isSelected
+                                  className={`relative p-4 sm:px-5 sm:py-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00] ${isSelected
                                     ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
                                     : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                                     }`}
@@ -1381,7 +1387,7 @@ export default function StartProjectPage() {
                                     <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-studio-orange/60 to-transparent" />
                                   )}
                                   <span className="block text-sm font-bold text-studio-charcoal tracking-tight">{t.time}</span>
-                                  <span className="mt-0.5 block text-[11px] text-studio-charcoal/55">{t.label}</span>
+                                  <span className="mt-0.5 block text-xs text-studio-charcoal/55">{t.label}</span>
                                 </button>
                               );
                             })}
@@ -1401,7 +1407,7 @@ export default function StartProjectPage() {
                                 setValue('desiredTimeline', `Custom: ${formatTimelineWeeks(customTimelineWeeks)}`, { shouldValidate: true });
                               }
                             }}
-                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange ${isCustomTimeline
+                            className={`w-full p-3.5 sm:p-4 rounded-2xl border transition-[color,background-color,border-color,box-shadow] duration-200 text-left flex items-center justify-between group overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00] ${isCustomTimeline
                               ? 'border-studio-orange bg-studio-pink text-studio-charcoal shadow-[0_12px_30px_rgba(255,84,0,0.10)]'
                               : 'border-studio-charcoal/15 bg-studio-cream text-studio-charcoal/80 hover:border-studio-charcoal/40 hover:bg-studio-pink/50'
                               }`}
@@ -1438,7 +1444,7 @@ export default function StartProjectPage() {
                                 className="p-5 rounded-3xl bg-studio-cream border border-studio-charcoal/15 space-y-3.5  overflow-hidden"
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="text-[10px] font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">Target Timeline</span>
+                                  <span className="text-xs font-mono font-semibold text-studio-charcoal/60 uppercase tracking-[0.2em]">Target Timeline</span>
                                   <span className="text-base sm:text-lg font-black font-mono text-studio-charcoal">
                                     {formatTimelineWeeks(customTimelineWeeks)}
                                   </span>
@@ -1457,7 +1463,7 @@ export default function StartProjectPage() {
                                   }}
                                   className={styles.range}
                                 />
-                                <div className="flex justify-between text-[10px] font-mono text-studio-charcoal/45">
+                                <div className="flex justify-between text-xs font-mono text-studio-charcoal/45">
                                   <span>1 Week (Urgent)</span>
                                   <span>12 Weeks (3 Mo)</span>
                                   <span>24 Weeks (6 Mo)</span>
@@ -1561,49 +1567,49 @@ export default function StartProjectPage() {
                       <div className="rounded-3xl border border-studio-charcoal/15 bg-studio-cream divide-y divide-studio-charcoal/10">
                         <div className="p-5" data-review-row>
                           <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-                            <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Selected Capabilities</span>
+                            <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Selected Capabilities</span>
                             <p className="flex-1 text-sm font-semibold text-studio-charcoal sm:text-right">{formData.services?.join(', ') || 'None selected'}</p>
                           </div>
                           {formData.customScope && (
                             <div className="mt-3 rounded-2xl bg-studio-pink p-4">
-                              <span className="font-bold block text-[10px] uppercase tracking-[0.2em] text-studio-charcoal/60 font-mono">Custom Requirement</span>
+                              <span className="font-bold block text-xs uppercase tracking-[0.2em] text-studio-charcoal/60 font-mono">Custom Requirement</span>
                               <p className="mt-1 text-xs leading-relaxed text-studio-charcoal/85">{formData.customScope}</p>
                             </div>
                           )}
                         </div>
 
                         <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
-                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Project Title</span>
+                          <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Project Title</span>
                           <p className="flex-1 text-sm font-semibold text-studio-charcoal sm:text-right">{formData.projectTitle || 'Untitled'}</p>
                         </div>
 
                         <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
-                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Budget &amp; Timeline</span>
+                          <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Budget &amp; Timeline</span>
                           <p className="flex-1 text-sm font-semibold text-studio-charcoal sm:text-right">{formData.budgetRange || 'Not set'} • {formData.desiredTimeline || 'Not set'}</p>
                         </div>
 
                         <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
-                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Scope Summary</span>
+                          <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Scope Summary</span>
                           <p className="flex-1 text-xs leading-relaxed text-studio-charcoal/75 sm:text-right">{formData.projectScope || 'No detailed scope provided.'}</p>
                         </div>
 
                         <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
-                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Contact</span>
+                          <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Contact</span>
                           <p className="flex-1 text-sm text-studio-charcoal sm:text-right"><strong>{formData.fullName}</strong> ({formData.email})</p>
                         </div>
 
                         <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
-                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Company</span>
+                          <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Company</span>
                           <p className="flex-1 text-sm text-studio-charcoal sm:text-right"><strong>{formData.companyName}</strong></p>
                         </div>
 
                         <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
-                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Address</span>
+                          <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Address</span>
                           <p className="flex-1 text-sm text-studio-charcoal sm:text-right">{[formData.fullAddress, formData.district, formData.state, countriesData.find(c => c.code === formData.country)?.name, formData.postalCode].filter(Boolean).join(', ')}</p>
                         </div>
 
                         <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-review-row>
-                          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Phone</span>
+                          <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/55 sm:w-[42%] sm:shrink-0">Phone</span>
                           <p className="flex-1 text-sm font-mono text-studio-charcoal sm:text-right">{countriesData.find(c => c.code === formData.country)?.isdCode} {formData.phone}</p>
                         </div>
                       </div>
@@ -1626,7 +1632,7 @@ export default function StartProjectPage() {
                       type="button"
                       onClick={prevStep}
                       disabled={isSubmitting}
-                      className="group inline-flex items-center gap-2 rounded-full border border-studio-charcoal/20 px-4 py-2.5 text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-studio-charcoal/70 transition-colors duration-300 hover:border-studio-charcoal hover:text-studio-charcoal disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange"
+                      className="group inline-flex items-center gap-2 rounded-full border border-studio-charcoal/20 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-[0.16em] text-studio-charcoal/70 transition-colors duration-300 hover:border-studio-charcoal hover:text-studio-charcoal disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]"
                     >
                       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-studio-charcoal text-studio-pink transition-transform duration-300 group-hover:-translate-x-0.5" aria-hidden="true">
                         <ArrowLeft className="w-3.5 h-3.5" />
@@ -1640,7 +1646,7 @@ export default function StartProjectPage() {
                       type="button"
                       onClick={nextStep}
                       disabled={isSubmitting}
-                      className="two26-btn-talk group disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange"
+                      className="two26-btn-talk group disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]"
                     >
                       <span>Next Step</span>
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-studio-orange text-white transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
@@ -1651,7 +1657,7 @@ export default function StartProjectPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="two26-btn-talk group disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio-orange"
+                      className="two26-btn-talk group disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]"
                     >
                       <span>{isSubmitting ? 'Submitting Brief...' : 'Submit Brief'}</span>
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-studio-orange text-white transition-transform duration-300 group-hover:rotate-45" aria-hidden="true">

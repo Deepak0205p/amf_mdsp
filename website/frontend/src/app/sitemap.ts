@@ -1,8 +1,10 @@
 import { MetadataRoute } from 'next';
 import { servicesData } from '@/data/services';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://amberflow.studio';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://amberflow.space';
   const currentDate = new Date().toISOString();
 
   // Core static pages

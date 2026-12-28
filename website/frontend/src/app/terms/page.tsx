@@ -15,15 +15,15 @@ export default function TermsPage() {
           </p>
         </div>
 
-        <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 sm:p-10 space-y-6">
-          <section className="space-y-2 pb-6 border-b border-[#333333]/12">
+        <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 sm:p-10 space-y-6">
+          <section className="space-y-2 pb-6 border-b border-[#171717]/[0.12]">
             <h2 className="text-xl font-bold uppercase text-[#333333]">1. Scope of Work &amp; Intellectual Property</h2>
             <p className="text-sm text-[#333333]/80 leading-relaxed">
               All deliverable code, customized design layouts, and assets produced under a signed Master Services Agreement (MSA) or Statement of Work (SOW) become 100% client property upon final milestone settlement.
             </p>
           </section>
 
-          <section className="space-y-2 pb-6 border-b border-[#333333]/12">
+          <section className="space-y-2 pb-6 border-b border-[#171717]/[0.12]">
             <h2 className="text-xl font-bold uppercase text-[#333333]">2. Confidentiality &amp; Non-Disclosure</h2>
             <p className="text-sm text-[#333333]/80 leading-relaxed">
               Both parties agree to treat proprietary business data, APIs, repository access keys, and customer information with strict enterprise confidentiality.

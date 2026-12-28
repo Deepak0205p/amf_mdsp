@@ -1,16 +1,7 @@
 /* ============================================================
-   Magnetic CTA — reference (two26.studio) `.cta-btn` recreation.
-
-   Every metric is `em` based (like the reference) so the whole
-   pill scales with its root font-size. The root font-size itself
-   is NOT declared here: it is supplied through Tailwind
-   (`text-[0.875rem]`) so callers can override it via `className`
-   (CSS-module rules are un-layered and would otherwise win).
-
-   Reference values used:
-     .cta-btn            padding .1875em .1875em .1875em 1.25em
-     .cta-btn-arrow      1.875em circle, brand-primary background
-     .cta-btn-fill-hover 1.875em circle, brand-primary background
+   Magnetic CTA — Warm Editorial Cream + Burnt Amber-Orange.
+   Primary CTA: solid #171717 + #FFFFFF -> hover #C83E00 + #FFFFFF.
+   Arrow slides right (translateX(4px)) over 180ms.
    ============================================================ */
 
 .pill {
@@ -21,23 +12,31 @@
   min-width: 6.875em;
   padding: 0.1875em 0.1875em 0.1875em 1.25em;
   border-radius: 100px;
-  background-color: #000000;
-  color: #f9e2e1;
+  background-color: #171717;
+  color: #FFFFFF;
   overflow: hidden;
   text-decoration: none;
   white-space: nowrap;
   user-select: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.pill:hover {
+  background-color: #C83E00;
+}
+
+.pill:active {
+  transform: scale(0.98);
 }
 
 .pill:focus-visible {
-  outline: 2px solid #ff5400;
-  outline-offset: 3px;
+  outline: 2px solid #C83E00;
+  outline-offset: 2px;
 }
 
-/* Orange fill that wipes across the pill on hover.
-   Sits behind the label + arrow, clipped by the pill radius. */
+/* Deep burnt amber fill that wipes across the pill on hover. */
 .fill {
   position: absolute;
   top: 0;
@@ -47,7 +46,7 @@
   width: 1.875em;
   height: 1.875em;
   border-radius: 999px;
-  background-color: #ff5400;
+  background-color: #C83E00;
   transform-origin: center center;
   z-index: 0;
   pointer-events: none;
@@ -73,13 +72,19 @@
   height: 1.875em;
   flex-shrink: 0;
   border-radius: 999px;
-  background-color: #ff5400;
-  color: #fdf8f5;
+  background-color: #FF5400;
+  color: #171717;
+  transition: transform 180ms ease;
   will-change: transform;
 }
 
+.pill:hover .arrow {
+  transform: translateX(4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pill {
+  .pill,
+  .arrow {
     transition: none;
   }
 }

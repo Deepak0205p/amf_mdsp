@@ -59,7 +59,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
             <span className="two26-pill-tag">{CATEGORY_LABELS[service.category]} • Capability</span>
             <Link
               href="/services"
-              className="group inline-flex items-center gap-2 font-montreal text-xs uppercase tracking-[0.2em] text-studio-charcoal/70 hover:text-studio-orange transition-colors"
+              className="group inline-flex items-center gap-2 font-montreal text-xs uppercase tracking-[0.2em] text-studio-charcoal/70 hover:text-[#C83E00] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to All Services</span>
@@ -71,7 +71,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
               className="font-nichrome uppercase text-studio-charcoal leading-[0.88] tracking-[-0.03em] text-[clamp(2.4rem,7vw,6rem)]"
               lineClassName="text-studio-charcoal"
               ghost
-              ghostClassName="text-studio-orange"
+              ghostClassName="text-[#C83E00]"
             >
               {service.title}
             </SectionHeading>
@@ -137,7 +137,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
                     key={offer.title}
                     className="rounded-2xl bg-studio-pill border border-studio-charcoal/12 p-6 sm:p-7 transition-colors duration-300 hover:border-studio-orange"
                   >
-                    <span className="font-montreal text-[11px] tracking-[0.16em] text-studio-orange font-medium block mb-4">
+                    <span className="font-montreal text-xs tracking-[0.16em] text-[#C83E00] font-medium block mb-4">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <h3 className="font-montreal font-bold uppercase text-studio-charcoal text-sm tracking-wide mb-2 m-0">
@@ -170,7 +170,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
                 key={step.step}
                 className="border-t border-studio-charcoal/15 py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-12 gap-x-8 gap-y-3 items-baseline"
               >
-                <span className="font-nichrome text-studio-orange text-3xl sm:text-4xl sm:col-span-2 leading-none">
+                <span className="font-nichrome text-[#C83E00] text-3xl sm:text-4xl sm:col-span-2 leading-none">
                   {step.step}
                 </span>
                 <h3 className="font-nichrome uppercase text-studio-charcoal text-xl sm:text-2xl tracking-[-0.01em] leading-tight sm:col-span-4 m-0">
@@ -242,8 +242,8 @@ export default async function IndividualServicePage({ params }: ServicePageProps
               href={`/services/${prevService.slug}`}
               className="group rounded-3xl border border-studio-charcoal/12 bg-studio-pill p-7 sm:p-9 transition-colors duration-300 hover:border-studio-orange"
             >
-              <span className="inline-flex items-center gap-2 font-montreal text-[11px] uppercase tracking-[0.18em] text-studio-charcoal/60 mb-5">
-                <ArrowLeft className="w-3.5 h-3.5 text-studio-orange" />
+              <span className="inline-flex items-center gap-2 font-montreal text-xs uppercase tracking-[0.18em] text-studio-charcoal/60 mb-5">
+                <ArrowLeft className="w-3.5 h-3.5 text-[#C83E00]" />
                 Previous
               </span>
               <p className="font-nichrome uppercase text-studio-charcoal leading-[0.92] tracking-[-0.01em] text-[clamp(1.5rem,3vw,2.4rem)] m-0">
@@ -255,9 +255,9 @@ export default async function IndividualServicePage({ params }: ServicePageProps
               href={`/services/${nextService.slug}`}
               className="group rounded-3xl border border-studio-charcoal/12 bg-studio-pill p-7 sm:p-9 sm:text-right transition-colors duration-300 hover:border-studio-orange"
             >
-              <span className="inline-flex items-center gap-2 font-montreal text-[11px] uppercase tracking-[0.18em] text-studio-charcoal/60 mb-5 sm:flex sm:justify-end sm:w-full">
+              <span className="inline-flex items-center gap-2 font-montreal text-xs uppercase tracking-[0.18em] text-studio-charcoal/60 mb-5 sm:flex sm:justify-end sm:w-full">
                 <span>Next</span>
-                <ArrowRight className="w-3.5 h-3.5 text-studio-orange" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#C83E00]" />
               </span>
               <p className="font-nichrome uppercase text-studio-charcoal leading-[0.92] tracking-[-0.01em] text-[clamp(1.5rem,3vw,2.4rem)] m-0">
                 {nextService.title}

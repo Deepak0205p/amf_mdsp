@@ -81,7 +81,7 @@ export default function ContactPage() {
               <div className="mb-8">
                 <span className="two26-pill-tag mb-4 inline-block">Send a message</span>
                 <h2 className="display-hero text-[clamp(2rem,5vw,3.75rem)] leading-[0.9] text-studio-charcoal">
-                  DROP US A <span className="text-studio-orange">LINE</span>
+                  DROP US A <span className="text-[#C83E00]">LINE</span>
                 </h2>
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
@@ -94,13 +94,13 @@ export default function ContactPage() {
                     together? Drop us a line above or reach out via email.
                   </p>
                   <div className="rounded-3xl border border-studio-charcoal/15 bg-studio-pink p-6 sm:p-8">
-                    <p className="mb-3 text-[10px] font-mono uppercase tracking-[0.2em] text-studio-charcoal/60">
+                    <p className="mb-3 text-xs font-mono uppercase tracking-[0.2em] text-studio-charcoal/60">
                       Prefer email?
                     </p>
                     <ContactEmailLink
                       href={`mailto:${agencyData.email}`}
                       delay={0.5}
-                      className="text-lg font-semibold text-studio-charcoal underline decoration-studio-orange decoration-2 underline-offset-4 transition-colors hover:text-studio-orange sm:text-xl"
+                      className="text-lg font-semibold text-studio-charcoal underline decoration-studio-orange decoration-2 underline-offset-4 transition-colors hover:text-[#C83E00] sm:text-xl"
                     >
                       {agencyData.email}
                     </ContactEmailLink>

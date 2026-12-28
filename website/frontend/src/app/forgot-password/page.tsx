@@ -106,11 +106,11 @@ export default function ForgotPasswordPage() {
   };
 
   const inputClass =
-    'w-full px-4 py-3 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors';
+    'w-full px-4 py-3 bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors';
 
   return (
     <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-28 pb-16 bg-[#F8EEE8] text-[#333333]">
-      <div className="w-full max-w-md bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-8 sm:p-10 shadow-sm">
+      <div className="w-full max-w-md bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-8 sm:p-10 shadow-sm">
         <div className="mb-7 text-center">
           <span className="two26-tag mb-3">Account Recovery</span>
           <h1 className="text-3xl font-extrabold uppercase text-[#333333] tracking-tight">
@@ -187,7 +187,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[11px] font-mono uppercase tracking-wider text-[#FF5400] hover:underline"
+                  className="text-xs font-mono uppercase tracking-wider text-[#C83E00] hover:underline"
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
@@ -227,9 +227,9 @@ export default function ForgotPasswordPage() {
           </form>
         )}
 
-        <div className="mt-7 pt-5 border-t border-[#333333]/12 text-center text-xs text-[#333333]/70">
+        <div className="mt-7 pt-5 border-t border-[#171717]/[0.12] text-center text-xs text-[#333333]/70">
           Remember your password?{' '}
-          <Link href="/login" className="font-bold text-[#FF5400] hover:underline uppercase font-mono tracking-wider">
+          <Link href="/login" className="font-bold text-[#C83E00] hover:underline uppercase font-mono tracking-wider">
             Back to Sign In →
           </Link>
         </div>

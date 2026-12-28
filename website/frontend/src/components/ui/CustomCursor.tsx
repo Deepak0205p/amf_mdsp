@@ -84,12 +84,12 @@ export function CustomCursor() {
       style={{
         transform: 'translate(-50%, -50%)',
       }}
-      className={`fixed top-0 left-0 pointer-events-none z-[99998] rounded-full transition-all duration-150 flex items-center justify-center font-mono text-[9px] uppercase tracking-wider font-bold will-change-transform ${
+      className={`fixed top-0 left-0 pointer-events-none z-[99998] rounded-full transition-all duration-150 flex items-center justify-center font-mono text-xs uppercase tracking-wider font-bold will-change-transform ${
         !isVisible ? 'opacity-0' : 'opacity-100'
       } ${
         isHovered
           ? hoverText
-            ? 'w-16 h-16 bg-[#FF5400] text-white shadow-lg'
+            ? 'w-16 h-16 bg-[#FF5400] text-[#171717] shadow-lg'
             : 'w-10 h-10 bg-white/20 backdrop-blur-sm border border-white/40'
           : 'w-3 h-3 bg-[#FF5400]'
       }`}

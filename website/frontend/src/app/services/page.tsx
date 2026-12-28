@@ -129,7 +129,7 @@ export default function ServicesOverviewPage() {
           <h1 className="mb-8">
             <SectionHeading
               className="block display-hero text-studio-orange select-none"
-              lineClassName="text-studio-orange"
+              lineClassName="text-[#C83E00]"
             >
               Everything
             </SectionHeading>
@@ -137,7 +137,7 @@ export default function ServicesOverviewPage() {
               className="block display-hero select-none"
               lineClassName="text-studio-charcoal"
               ghost
-              ghostClassName="text-studio-orange"
+              ghostClassName="text-[#C83E00]"
             >
               We Do
             </SectionHeading>
@@ -207,7 +207,7 @@ export default function ServicesOverviewPage() {
                     className="font-nichrome uppercase text-xl sm:text-2xl text-studio-charcoal px-6 flex items-center gap-6"
                   >
                     <span>{tech}</span>
-                    <span className="text-studio-orange" aria-hidden="true">
+                    <span className="text-[#C83E00]" aria-hidden="true">
                       •
                     </span>
                   </span>
@@ -249,7 +249,7 @@ export default function ServicesOverviewPage() {
                     key={stage.num}
                     className="border-t border-studio-charcoal/15 py-5 flex items-baseline gap-6 sm:gap-10"
                   >
-                    <span className="font-nichrome text-studio-orange text-2xl sm:text-3xl w-14 shrink-0">
+                    <span className="font-nichrome text-[#C83E00] text-2xl sm:text-3xl w-14 shrink-0">
                       {stage.num}
                     </span>
                     <span className="font-nichrome uppercase text-studio-charcoal text-xl sm:text-2xl tracking-[-0.01em]">
@@ -266,11 +266,11 @@ export default function ServicesOverviewPage() {
                     key={stat.label}
                     className="rounded-2xl border border-studio-charcoal/12 bg-studio-pill p-5 sm:p-6"
                   >
-                    <stat.icon className="w-4 h-4 text-studio-orange mb-4" aria-hidden="true" />
+                    <stat.icon className="w-4 h-4 text-[#C83E00] mb-4" aria-hidden="true" />
                     <p className="font-nichrome text-studio-charcoal text-3xl sm:text-4xl leading-none mb-2 m-0">
                       {stat.value}
                     </p>
-                    <p className="font-montreal text-[11px] uppercase tracking-[0.14em] text-studio-charcoal/60 m-0">
+                    <p className="font-montreal text-xs uppercase tracking-[0.14em] text-studio-charcoal/60 m-0">
                       {stat.label}
                     </p>
                   </div>

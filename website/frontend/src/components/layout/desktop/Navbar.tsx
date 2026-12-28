@@ -1,0 +1,78 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useAuth } from '@/context/AuthContext';
+import { MagneticCta } from '@/components/ui/MagneticCta';
+import { StrokeNavLink } from '@/components/ui/StrokeNavLink';
+
+const NAV_LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+  { href: '/process', label: 'Process' },
+  { href: '/contact', label: 'Contact' },
+];
+
+export function DesktopNavbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 15);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 py-5 lg:px-8"
+      >
+        {/* Left: stroke nav pill links */}
+        <div className="flex items-center gap-2 lg:min-w-[17.25em]">
+          {NAV_LINKS.map((link) => (
+            <StrokeNavLink
+              key={link.href}
+              href={link.href}
+              active={pathname === link.href}
+              aria-current={pathname === link.href ? 'page' : undefined}
+            >
+              {link.label}
+            </StrokeNavLink>
+          ))}
+        </div>
+
+        {/* Center: wordmark */}
+        <Link
+          href="/"
+          aria-label="Amber Flow — home"
+          className="absolute left-1/2 -translate-x-1/2"
+        >
+          <span className="font-nichrome text-2xl uppercase tracking-normal text-[#FF5400] lg:text-[1.75rem]">
+            Amber&nbsp;Flow
+          </span>
+        </Link>
+
+        {/* Right: CTA pill */}
+        <div className="flex items-center gap-6 lg:min-w-[17.25em] lg:justify-end">
+          {user ? (
+            <StrokeNavLink
+              href="/dashboard"
+              active={pathname === '/dashboard'}
+              aria-current={pathname === '/dashboard' ? 'page' : undefined}
+            >
+              Dashboard
+            </StrokeNavLink>
+          ) : (
+            <MagneticCta href="/start-project" label="Start a Project" />
+          )}
+        </div>
+      </nav>
+    </header>
+  );
+}

@@ -12,9 +12,10 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans', weight: ['400
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://amberflow.space'),
   title: {
-    default: 'AMBER FLOW',
-    template: 'AMBER FLOW',
+    default: 'Amber Flow — Custom Websites, Apps & AI Automations',
+    template: '%s | Amber Flow',
   },
   description:
     'Independent digital engineering studio based in India. We design and build fast custom websites, mobile apps, and practical AI automations for ambitious brands worldwide.',
@@ -28,11 +29,25 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amber Flow Studio' }],
   openGraph: {
-    title: 'Amber Flow',
+    title: 'Amber Flow — Custom Websites, Apps & AI Automations',
     description: 'Independent digital studio in India building fast websites, mobile apps, and practical AI automations.',
-    url: 'https://amberflow.studio',
+    url: 'https://amberflow.space',
     siteName: 'Amber Flow',
     type: 'website',
+    images: [
+      {
+        url: '/icon.png',
+        width: 512,
+        height: 512,
+        alt: 'Amber Flow Studio',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Amber Flow — Custom Websites, Apps & AI Automations',
+    description: 'Independent digital studio in India building fast websites, mobile apps, and practical AI automations.',
+    images: ['/icon.png'],
   },
   icons: {
     icon: [
@@ -51,7 +66,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
-      <body className="bg-[#F8EEE8] text-[#333333] font-sans min-h-screen flex flex-col antialiased selection:bg-[#FF5400] selection:text-white">
+      <body className="bg-[#F8EEE8] text-[#333333] font-sans min-h-screen flex flex-col antialiased selection:bg-[#FF5400] selection:text-[#171717]">
         <AuthProvider>
           <SmoothScrollProvider>
             <LoadingScreen />

@@ -63,14 +63,14 @@ export default function LoginPage() {
   if (locked) {
     return (
       <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-24 pb-12 bg-[#F8EEE8]">
-        <div className="w-full max-w-md bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-8 text-center shadow-sm">
+        <div className="w-full max-w-md bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-8 text-center shadow-sm">
           <div className="mx-auto mb-4 h-12 w-12 rounded-full border border-red-200 bg-red-100 flex items-center justify-center">
             <Lock className="h-5 w-5 text-red-600" />
           </div>
           <h1 className="text-xl font-bold uppercase text-[#333333] tracking-tight mb-2">Account Locked</h1>
           <p className="text-xs text-[#333333]/80 leading-relaxed mb-6">{locked}</p>
           <a
-            href="mailto:amberflow2026@gmail.com?subject=Account%20locked%20-%20support%20request"
+            href="mailto:hello@amberflow.space?subject=Account%20locked%20-%20support%20request"
             className="two26-btn-orange w-full justify-center mb-3"
           >
             Contact Support
@@ -89,7 +89,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-28 pb-16 bg-[#F8EEE8] text-[#333333]">
-      <div className="w-full max-w-md bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-8 sm:p-10 shadow-sm">
+      <div className="w-full max-w-md bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-8 sm:p-10 shadow-sm">
         <div className="mb-7 text-center">
           <span className="two26-tag mb-3">Client Portal</span>
           <h1 className="text-3xl font-extrabold uppercase text-[#333333] tracking-tight">
@@ -107,7 +107,7 @@ export default function LoginPage() {
         )}
 
         {staffNotice && (
-          <div className="mb-6 p-4 rounded-2xl bg-[#F9E2E1] border border-[#333333]/15 text-xs text-[#333333]">
+          <div className="mb-6 p-4 rounded-2xl bg-[#F0E3DA] border border-[#171717]/[0.12] text-xs text-[#333333]">
             <p className="mb-3 font-medium">{staffNotice.message}</p>
             <Link
               href="/portal/login"
@@ -130,7 +130,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
+              className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
             />
           </div>
 
@@ -143,13 +143,13 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[11px] font-mono uppercase tracking-wider text-[#333333]/65 hover:text-[#333333]"
+                  className="text-xs font-mono uppercase tracking-wider text-[#333333]/65 hover:text-[#333333]"
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
                 <Link
                   href="/forgot-password"
-                  className="text-[11px] font-mono uppercase tracking-wider text-[#FF5400] hover:underline"
+                  className="text-xs font-mono uppercase tracking-wider text-[#C83E00] hover:underline"
                 >
                   Forgot?
                 </Link>
@@ -161,7 +161,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
+              className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
             />
           </div>
 
@@ -176,15 +176,15 @@ export default function LoginPage() {
         </form>
 
         {/* Quick Demo Access Bar */}
-        <div className="mt-6 p-3.5 rounded-2xl bg-[#F8EEE8] border border-[#333333]/12">
+        <div className="mt-6 p-3.5 rounded-2xl bg-[#F8EEE8] border border-[#171717]/[0.12]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#333333]/70 flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#FF5400]" />
+            <span className="text-xs font-mono uppercase tracking-widest text-[#333333]/70 flex items-center gap-1">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C83E00]" />
               Quick Demo Credentials
             </span>
             <Link
               href="/portal/login"
-              className="text-[10px] font-mono uppercase tracking-wider text-[#FF5400] font-semibold hover:underline"
+              className="text-xs font-mono uppercase tracking-wider text-[#C83E00] font-semibold hover:underline"
             >
               Staff / Admin Portal →
             </Link>
@@ -198,22 +198,22 @@ export default function LoginPage() {
                 setError(null);
                 setStaffNotice(null);
               }}
-              className="px-3 py-1.5 rounded-xl bg-[#FDF8F5] border border-[#333333]/15 text-[11px] font-mono text-[#333333] hover:border-[#FF5400] transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#171717]/[0.12] text-xs font-mono text-[#333333] hover:border-[#FF5400] transition-colors cursor-pointer"
             >
               Fill Client (client@acme.io)
             </button>
             <Link
               href="/signup"
-              className="px-3 py-1.5 rounded-xl bg-[#FDF8F5] border border-[#333333]/15 text-[11px] font-mono text-[#333333] hover:border-[#FF5400] transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#171717]/[0.12] text-xs font-mono text-[#333333] hover:border-[#FF5400] transition-colors"
             >
               Create New Account
             </Link>
           </div>
         </div>
 
-        <div className="mt-6 pt-5 border-t border-[#333333]/12 text-center text-xs text-[#333333]/70">
+        <div className="mt-6 pt-5 border-t border-[#171717]/[0.12] text-center text-xs text-[#333333]/70">
           <span>Don&apos;t have a project yet? </span>
-          <Link href="/start-project" className="font-bold text-[#FF5400] hover:underline uppercase font-mono tracking-wider">
+          <Link href="/start-project" className="font-bold text-[#C83E00] hover:underline uppercase font-mono tracking-wider">
             Start Here →
           </Link>
         </div>

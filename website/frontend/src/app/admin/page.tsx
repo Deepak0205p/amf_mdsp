@@ -424,7 +424,7 @@ export default function AdminControlRoomPage() {
             stagingUrl: proj?.stagingUrl || 'https://staging.amberflow.space',
             repositoryUrl: proj?.repositoryUrl || 'https://github.com/amberflow',
             launchDate: new Date().toISOString().slice(0, 10),
-            supportEmail: settings?.email || 'amberflow2026@gmail.com',
+            supportEmail: settings?.email || 'hello@amberflow.space',
           },
           sendImmediately: true,
         }),
@@ -621,7 +621,7 @@ export default function AdminControlRoomPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F8EEE8] text-[#333333]">
         <div className="flex items-center gap-3 font-mono text-sm">
-          <span className="w-5 h-5 border-2 border-[#333333]/20 border-t-[#FF5400] rounded-full animate-spin" />
+          <span className="w-5 h-5 border-2 border-[#171717]/[0.24] border-t-[#FF5400] rounded-full animate-spin" />
           <span>LOADING STUDIO CONTROL ROOM...</span>
         </div>
       </div>
@@ -632,12 +632,12 @@ export default function AdminControlRoomPage() {
     <main className="min-h-screen bg-[#F8EEE8] text-[#333333] pt-28 pb-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-6">
         {/* Top Control Room Header */}
-        <header className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <header className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span className="two26-tag">Admin Control Room</span>
               {slaBreachCount > 0 && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDECEB] border border-[#C92A2A]/30 text-[#C92A2A] font-mono text-[10px] font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDECEB] border border-[#C92A2A]/30 text-[#C92A2A] font-mono text-xs font-bold uppercase tracking-wider">
                   <AlertTriangle className="w-3 h-3" />
                   {slaBreachCount} Lead SLA Breach (&gt;24h)
                 </span>
@@ -654,21 +654,21 @@ export default function AdminControlRoomPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/work"
-              className="py-2.5 px-4 rounded-full bg-[#F8EEE8] border border-[#333333]/20 text-[#333333] hover:border-[#FF5400] hover:text-[#FF5400] font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2"
+              className="py-2.5 px-4 rounded-full bg-[#F8EEE8] border border-[#171717]/[0.24] text-[#333333] hover:border-[#FF5400] hover:text-[#C83E00] font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2"
             >
               <Wrench className="w-3.5 h-3.5" />
               <span>Employee Workbench</span>
             </Link>
             <Link
               href="/dashboard"
-              className="py-2.5 px-4 rounded-full bg-[#F8EEE8] border border-[#333333]/20 text-[#333333] hover:border-[#FF5400] hover:text-[#FF5400] font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2"
+              className="py-2.5 px-4 rounded-full bg-[#F8EEE8] border border-[#171717]/[0.24] text-[#333333] hover:border-[#FF5400] hover:text-[#C83E00] font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2"
             >
               <FolderGit2 className="w-3.5 h-3.5" />
               <span>Client Portal View</span>
             </Link>
             <button
               onClick={handleLogout}
-              className="py-2.5 px-4 rounded-full bg-[#F8EEE8] border border-[#333333]/20 text-[#333333] hover:border-[#C92A2A] hover:text-[#C92A2A] font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer"
+              className="py-2.5 px-4 rounded-full bg-[#F8EEE8] border border-[#171717]/[0.24] text-[#333333] hover:border-[#C92A2A] hover:text-[#C92A2A] font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -677,7 +677,7 @@ export default function AdminControlRoomPage() {
         </header>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-2 bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-2 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2 bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-2 shadow-sm">
           {[
             { id: 'overview', label: 'Control Room', icon: LayoutDashboard },
             { id: 'leads', label: `Leads Inbox (${leads.length})`, icon: Inbox, alert: slaBreachCount > 0 },
@@ -695,7 +695,7 @@ export default function AdminControlRoomPage() {
                 onClick={() => setActiveTab(tab.id as AdminTab)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-mono text-xs uppercase tracking-wider transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#FF5400] text-white font-bold shadow-sm'
+                    ? 'bg-[#FF5400] text-[#171717] font-bold shadow-sm'
                     : 'text-[#333333]/80 hover:bg-[#F8EEE8] hover:text-[#333333]'
                 }`}
               >
@@ -712,7 +712,7 @@ export default function AdminControlRoomPage() {
         {banner && (
           <div className="rounded-2xl border border-[#1A7F4B]/30 bg-[#E6F4EC] px-4 py-3 text-xs font-semibold text-[#1A7F4B] flex items-center justify-between gap-4">
             <span>{banner}</span>
-            <button onClick={() => setBanner(null)} className="font-mono text-[10px] uppercase underline">
+            <button onClick={() => setBanner(null)} className="font-mono text-xs uppercase underline">
               Dismiss
             </button>
           </div>
@@ -721,7 +721,7 @@ export default function AdminControlRoomPage() {
         {error && (
           <div className="rounded-2xl border border-[#C92A2A]/30 bg-[#FDECEB] px-4 py-3 text-xs font-semibold text-[#C92A2A] flex items-center justify-between gap-4">
             <span>{error}</span>
-            <button onClick={() => setError(null)} className="font-mono text-[10px] uppercase underline">
+            <button onClick={() => setError(null)} className="font-mono text-xs uppercase underline">
               Dismiss
             </button>
           </div>
@@ -731,29 +731,29 @@ export default function AdminControlRoomPage() {
         {activeTab === 'overview' && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-5">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/65">Leads Pipeline</span>
+              <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-5">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/65">Leads Pipeline</span>
                 <p className="text-3xl font-extrabold tabular-nums text-[#333333] mt-1">{leads.length}</p>
                 <span className="text-xs text-[#C92A2A] font-semibold">
                   {slaBreachCount} SLA breach (&gt;24h uncontacted)
                 </span>
               </div>
-              <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-5">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/65">Proposals Sent</span>
-                <p className="text-3xl font-extrabold tabular-nums text-[#FF5400] mt-1">{proposals.length}</p>
+              <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-5">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/65">Proposals Sent</span>
+                <p className="text-3xl font-extrabold tabular-nums text-[#C83E00] mt-1">{proposals.length}</p>
                 <span className="text-xs text-[#333333]/65">
                   {proposals.filter((p) => p.status === 'sent').length} awaiting client acceptance
                 </span>
               </div>
-              <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-5">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/65">Active Projects</span>
+              <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-5">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/65">Active Projects</span>
                 <p className="text-3xl font-extrabold tabular-nums text-[#1A7F4B] mt-1">{projects.length}</p>
                 <span className="text-xs text-[#333333]/65">
                   {projects.reduce((s, p) => s + p.contracts.filter((c) => c.status === 'awaiting_signature').length, 0)} contracts awaiting e-sign
                 </span>
               </div>
-              <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-5">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#333333]/65">Team &amp; Users</span>
+              <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-5">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#333333]/65">Team &amp; Users</span>
                 <p className="text-3xl font-extrabold tabular-nums text-[#333333] mt-1">{users.length}</p>
                 <span className="text-xs text-[#333333]/65">
                   {tasks.filter((t) => t.status !== 'done').length} open tasks in sprint
@@ -803,16 +803,16 @@ export default function AdminControlRoomPage() {
                 <div
                   key={card.title}
                   onClick={() => setActiveTab(card.tab)}
-                  className="bg-[#FDF8F5] border border-[#333333]/15 hover:border-[#FF5400] rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 shadow-sm"
+                  className="bg-[#FFFFFF] border border-[#171717]/[0.12] hover:border-[#FF5400] rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 shadow-sm"
                 >
                   <div>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FF5400]">
+                    <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#C83E00]">
                       {card.phase}
                     </span>
                     <h2 className="text-xl font-extrabold uppercase text-[#333333] mt-1">{card.title}</h2>
                     <p className="text-xs text-[#333333]/75 leading-relaxed mt-2">{card.desc}</p>
                   </div>
-                  <span className="font-mono text-xs font-bold uppercase text-[#333333] hover:text-[#FF5400]">
+                  <span className="font-mono text-xs font-bold uppercase text-[#333333] hover:text-[#C83E00]">
                     Open Module →
                   </span>
                 </div>
@@ -823,8 +823,8 @@ export default function AdminControlRoomPage() {
 
         {/* MODULE 2: LEADS INBOX (F1 & F2) */}
         {activeTab === 'leads' && (
-          <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-5 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#333333]/12 pb-4">
+          <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-5 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#171717]/[0.12] pb-4">
               <div>
                 <h2 className="text-xl font-extrabold uppercase text-[#333333]">Leads Inbox &amp; 24h SLA Monitor</h2>
                 <p className="font-mono text-xs text-[#333333]/65">
@@ -844,12 +844,12 @@ export default function AdminControlRoomPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="relative flex-1 min-w-[240px]">
-                <Search className="w-4 h-4 text-[#333333]/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#5C524B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   value={leadSearch}
                   onChange={(e) => setLeadSearch(e.target.value)}
                   placeholder="Search leads by name, email, company, or service..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#F8EEE8] border border-[#333333]/20 text-xs text-[#333333]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#F8EEE8] border border-[#171717]/[0.24] text-xs text-[#333333]"
                 />
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -857,9 +857,9 @@ export default function AdminControlRoomPage() {
                   <button
                     key={st}
                     onClick={() => setLeadStatusFilter(st)}
-                    className={`px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider cursor-pointer ${
                       leadStatusFilter === st
-                        ? 'bg-[#333333] text-[#FDF8F5] font-bold'
+                        ? 'bg-[#333333] text-[#FFFFFF] font-bold'
                         : 'bg-[#F8EEE8] text-[#333333]/75'
                     }`}
                   >
@@ -878,30 +878,30 @@ export default function AdminControlRoomPage() {
                     className={`rounded-3xl border p-5 space-y-4 ${
                       breached
                         ? 'bg-[#FDECEB]/45 border-[#C92A2A]/40'
-                        : 'bg-[#F8EEE8] border-[#333333]/15'
+                        : 'bg-[#F8EEE8] border-[#171717]/[0.12]'
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#FDF8F5] border border-[#333333]/15 font-mono text-[10px] font-bold uppercase">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#171717]/[0.12] font-mono text-xs font-bold uppercase">
                             {lead.source === 'google_sheets' ? 'Google Sheets' : 'Website Form'}
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#F9E2E1] text-[#FF5400] font-mono text-[10px] font-bold uppercase">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#F0E3DA] text-[#C83E00] font-mono text-xs font-bold uppercase">
                             {lead.status.replace('_', ' ')}
                           </span>
                           {breached && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C92A2A] text-white font-mono text-[10px] font-bold uppercase">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C92A2A] text-white font-mono text-xs font-bold uppercase">
                               <AlertTriangle className="w-3 h-3" />
                               SLA Breach (&gt;24h Uncontacted)
                             </span>
                           )}
-                          <span className="font-mono text-[10px] text-[#333333]/60">
+                          <span className="font-mono text-xs text-[#5C524B]">
                             Received {timeAgo(lead.createdAt)}
                           </span>
                         </div>
                         <h3 className="text-lg font-extrabold uppercase text-[#333333]">
-                          {lead.name} · <span className="text-[#FF5400]">{lead.company || 'Independent'}</span>
+                          {lead.name} · <span className="text-[#C83E00]">{lead.company || 'Independent'}</span>
                         </h3>
                         <p className="font-mono text-xs text-[#333333]/75">
                           {lead.email} · {lead.phone} · Service: <strong>{lead.service}</strong> · Budget:{' '}
@@ -913,7 +913,7 @@ export default function AdminControlRoomPage() {
                         <select
                           value={lead.status}
                           onChange={(e) => handleLeadUpdate(lead.id, e.target.value as LeadStatus)}
-                          className="bg-[#FDF8F5] border border-[#333333]/20 rounded-full px-3.5 py-2 font-mono text-xs uppercase text-[#333333]"
+                          className="bg-[#FFFFFF] border border-[#171717]/[0.24] rounded-full px-3.5 py-2 font-mono text-xs uppercase text-[#333333]"
                         >
                           <option value="new">New</option>
                           <option value="contacted">Contacted</option>
@@ -932,16 +932,16 @@ export default function AdminControlRoomPage() {
                       </div>
                     </div>
 
-                    <p className="text-xs text-[#333333]/85 bg-[#FDF8F5] border border-[#333333]/10 rounded-2xl p-3.5">
+                    <p className="text-xs text-[#333333]/85 bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-2xl p-3.5">
                       {lead.summary}
                     </p>
 
                     <div className="space-y-2">
                       {lead.notes.map((n) => (
                         <div key={n.id} className="text-xs font-mono text-[#333333]/75 flex items-center gap-2">
-                          <span className="text-[#FF5400] font-bold">[{n.author}]</span>
+                          <span className="text-[#C83E00] font-bold">[{n.author}]</span>
                           <span>{n.text}</span>
-                          <span className="text-[10px] text-[#333333]/50">({timeAgo(n.createdAt)})</span>
+                          <span className="text-xs text-[#5C524B]">({timeAgo(n.createdAt)})</span>
                         </div>
                       ))}
                       <div className="flex gap-2">
@@ -949,7 +949,7 @@ export default function AdminControlRoomPage() {
                           value={leadNoteDrafts[lead.id] || ''}
                           onChange={(e) => setLeadNoteDrafts({ ...leadNoteDrafts, [lead.id]: e.target.value })}
                           placeholder="Add triage note (marks lead as contacted if new)..."
-                          className="flex-1 bg-[#FDF8F5] border border-[#333333]/20 rounded-full px-4 py-2 text-xs text-[#333333]"
+                          className="flex-1 bg-[#FFFFFF] border border-[#171717]/[0.24] rounded-full px-4 py-2 text-xs text-[#333333]"
                         />
                         <button
                           disabled={busy || !(leadNoteDrafts[lead.id] || '').trim()}
@@ -960,7 +960,7 @@ export default function AdminControlRoomPage() {
                               leadNoteDrafts[lead.id]
                             )
                           }
-                          className="px-4 py-2 rounded-full bg-[#333333] text-[#FDF8F5] font-mono text-xs uppercase cursor-pointer disabled:opacity-40"
+                          className="px-4 py-2 rounded-full bg-[#333333] text-[#FFFFFF] font-mono text-xs uppercase cursor-pointer disabled:opacity-40"
                         >
                           Add Note
                         </button>
@@ -976,8 +976,8 @@ export default function AdminControlRoomPage() {
         {/* MODULE 3: PROPOSAL BUILDER (F3) */}
         {activeTab === 'proposals' && (
           <div className="grid lg:grid-cols-5 gap-6 items-start">
-            <div className="lg:col-span-3 bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-5 shadow-sm">
-              <div className="border-b border-[#333333]/12 pb-4">
+            <div className="lg:col-span-3 bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-5 shadow-sm">
+              <div className="border-b border-[#171717]/[0.12] pb-4">
                 <h2 className="text-xl font-extrabold uppercase text-[#333333]">Proposal Builder (F3)</h2>
                 <p className="font-mono text-xs text-[#333333]/65">
                   Build itemized proposals with live tax calculation and dispatch to client portal
@@ -987,55 +987,55 @@ export default function AdminControlRoomPage() {
               <form onSubmit={handleCreateProposal} className="space-y-4">
                 <div className="grid sm:grid-cols-3 gap-3">
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Client Name *</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Client Name *</span>
                     <input
                       required
                       value={propClientName}
                       onChange={(e) => setPropClientName(e.target.value)}
                       placeholder="Rohan Mehta"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Client Email *</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Client Email *</span>
                     <input
                       required
                       type="email"
                       value={propClientEmail}
                       onChange={(e) => setPropClientEmail(e.target.value)}
                       placeholder="client@acme.io"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Company</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Company</span>
                     <input
                       value={propClientCompany}
                       onChange={(e) => setPropClientCompany(e.target.value)}
                       placeholder="Acme Retail Pvt Ltd"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
                 </div>
 
                 <div className="grid sm:grid-cols-3 gap-3">
                   <label className="block sm:col-span-2">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Proposal Title *</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Proposal Title *</span>
                     <input
                       required
                       value={propTitle}
                       onChange={(e) => setPropTitle(e.target.value)}
                       placeholder="Acme Omnichannel Storefront & ERP Bridge"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">Currency</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">Currency</span>
                       <select
                         value={propCurrency}
                         onChange={(e) => setPropCurrency(e.target.value)}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
                       >
                         <option value="INR">INR</option>
                         <option value="USD">USD</option>
@@ -1043,32 +1043,32 @@ export default function AdminControlRoomPage() {
                       </select>
                     </label>
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">Tax %</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">Tax %</span>
                       <input
                         type="number"
                         value={propTaxRate}
                         onChange={(e) => setPropTaxRate(Number(e.target.value) || 0)}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
                       />
                     </label>
                   </div>
                 </div>
 
                 <label className="block">
-                  <span className="font-mono text-[10px] uppercase text-[#333333]/70">Executive Scope Summary *</span>
+                  <span className="font-mono text-xs uppercase text-[#333333]/70">Executive Scope Summary *</span>
                   <textarea
                     required
                     rows={2}
                     value={propScopeSummary}
                     onChange={(e) => setPropScopeSummary(e.target.value)}
                     placeholder="End-to-end architecture, bespoke UI system, and automated warehouse sync..."
-                    className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                    className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                   />
                 </label>
 
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-bold uppercase text-[#333333]">Line Items</span>
+                    <span className="font-mono text-xs font-bold uppercase text-[#333333]">Line Items</span>
                     <button
                       type="button"
                       onClick={() =>
@@ -1077,7 +1077,7 @@ export default function AdminControlRoomPage() {
                           { id: `item-${Date.now()}`, description: '', quantity: 1, unitPrice: 50000 },
                         ])
                       }
-                      className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-[#FF5400] cursor-pointer"
+                      className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase text-[#C83E00] cursor-pointer"
                     >
                       <Plus className="w-3 h-3" /> Add Item
                     </button>
@@ -1094,7 +1094,7 @@ export default function AdminControlRoomPage() {
                           setPropItems(next);
                         }}
                         placeholder="Deliverable description"
-                        className="col-span-6 bg-[#F8EEE8] border border-[#333333]/20 rounded-xl px-3 py-2 text-xs text-[#333333]"
+                        className="col-span-6 bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-xl px-3 py-2 text-xs text-[#333333]"
                       />
                       <input
                         type="number"
@@ -1105,7 +1105,7 @@ export default function AdminControlRoomPage() {
                           next[idx] = { ...item, quantity: Number(e.target.value) || 1 };
                           setPropItems(next);
                         }}
-                        className="col-span-2 bg-[#F8EEE8] border border-[#333333]/20 rounded-xl px-2.5 py-2 text-xs text-right font-mono"
+                        className="col-span-2 bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-xl px-2.5 py-2 text-xs text-right font-mono"
                       />
                       <input
                         type="number"
@@ -1116,13 +1116,13 @@ export default function AdminControlRoomPage() {
                           next[idx] = { ...item, unitPrice: Number(e.target.value) || 0 };
                           setPropItems(next);
                         }}
-                        className="col-span-3 bg-[#F8EEE8] border border-[#333333]/20 rounded-xl px-2.5 py-2 text-xs text-right font-mono"
+                        className="col-span-3 bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-xl px-2.5 py-2 text-xs text-right font-mono"
                       />
                       <button
                         type="button"
                         disabled={propItems.length <= 1}
                         onClick={() => setPropItems(propItems.filter((_, i) => i !== idx))}
-                        className="col-span-1 flex justify-center text-[#333333]/50 hover:text-[#C92A2A] disabled:opacity-30 cursor-pointer"
+                        className="col-span-1 flex justify-center text-[#5C524B] hover:text-[#C92A2A] disabled:opacity-30 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -1130,18 +1130,18 @@ export default function AdminControlRoomPage() {
                   ))}
                 </div>
 
-                <div className="rounded-2xl bg-[#F8EEE8] border border-[#333333]/15 p-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+                <div className="rounded-2xl bg-[#F8EEE8] border border-[#171717]/[0.12] p-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
                   <div>
-                    <span className="text-[10px] uppercase text-[#333333]/65 block">Subtotal</span>
+                    <span className="text-xs uppercase text-[#333333]/65 block">Subtotal</span>
                     <span className="font-bold">{formatMoney(proposalTotals.subtotal, propCurrency)}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase text-[#333333]/65 block">Tax ({propTaxRate}%)</span>
+                    <span className="text-xs uppercase text-[#333333]/65 block">Tax ({propTaxRate}%)</span>
                     <span className="font-bold">{formatMoney(proposalTotals.taxAmount, propCurrency)}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase text-[#333333]/65 block">Grand Total</span>
-                    <span className="text-lg font-extrabold text-[#FF5400]">
+                    <span className="text-xs uppercase text-[#333333]/65 block">Grand Total</span>
+                    <span className="text-lg font-extrabold text-[#C83E00]">
                       {formatMoney(proposalTotals.total, propCurrency)}
                     </span>
                   </div>
@@ -1156,15 +1156,15 @@ export default function AdminControlRoomPage() {
               </form>
             </div>
 
-            <div className="lg:col-span-2 bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-4 shadow-sm">
+            <div className="lg:col-span-2 bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-4 shadow-sm">
               <h3 className="text-lg font-extrabold uppercase text-[#333333]">Issued Proposals ({proposals.length})</h3>
               <div className="space-y-3">
                 {proposals.map((p) => (
-                  <div key={p.id} className="rounded-2xl border border-[#333333]/15 bg-[#F8EEE8] p-4 space-y-2">
+                  <div key={p.id} className="rounded-2xl border border-[#171717]/[0.12] bg-[#F8EEE8] p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-[#FF5400]">{p.number}</span>
+                      <span className="font-mono text-xs font-bold text-[#C83E00]">{p.number}</span>
                       <span
-                        className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase ${
+                        className={`px-2.5 py-0.5 rounded-full font-mono text-xs font-bold uppercase ${
                           p.status === 'accepted'
                             ? 'bg-[#E6F4EC] text-[#1A7F4B]'
                             : p.status === 'declined'
@@ -1176,12 +1176,12 @@ export default function AdminControlRoomPage() {
                       </span>
                     </div>
                     <h4 className="text-sm font-bold text-[#333333]">{p.title}</h4>
-                    <p className="font-mono text-[11px] text-[#333333]/70">
+                    <p className="font-mono text-xs text-[#333333]/70">
                       {p.clientName} ({p.clientEmail})
                     </p>
-                    <div className="flex items-center justify-between pt-2 border-t border-[#333333]/10 font-mono text-xs">
+                    <div className="flex items-center justify-between pt-2 border-t border-[#171717]/[0.12] font-mono text-xs">
                       <span className="font-extrabold text-[#333333]">{formatMoney(p.total, p.currency)}</span>
-                      <span className="text-[10px] text-[#333333]/60">Valid until {formatDate(p.validUntil)}</span>
+                      <span className="text-xs text-[#5C524B]">Valid until {formatDate(p.validUntil)}</span>
                     </div>
                   </div>
                 ))}
@@ -1193,8 +1193,8 @@ export default function AdminControlRoomPage() {
         {/* MODULE 4: DOCUMENTS & 8 TEMPLATES STUDIO (F5 & F6) */}
         {activeTab === 'documents' && (
           <div className="grid lg:grid-cols-2 gap-6 items-start">
-            <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-4 shadow-sm">
-              <div className="border-b border-[#333333]/12 pb-4">
+            <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-4 shadow-sm">
+              <div className="border-b border-[#171717]/[0.12] pb-4">
                 <h2 className="text-xl font-extrabold uppercase text-[#333333]">8 Studio Templates Editor (F5)</h2>
                 <p className="font-mono text-xs text-[#333333]/65">
                   Select any of the 8 studio templates, edit placeholders, and save versioned HTML
@@ -1206,9 +1206,9 @@ export default function AdminControlRoomPage() {
                   <button
                     key={tpl.key}
                     onClick={() => handleSelectTemplate(tpl.key)}
-                    className={`px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider cursor-pointer ${
                       selectedTemplateKey === tpl.key
-                        ? 'bg-[#FF5400] text-white font-bold'
+                        ? 'bg-[#FF5400] text-[#171717] font-bold'
                         : 'bg-[#F8EEE8] text-[#333333]'
                     }`}
                   >
@@ -1221,11 +1221,11 @@ export default function AdminControlRoomPage() {
                 rows={8}
                 value={templateBodyDraft}
                 onChange={(e) => setTemplateBodyDraft(e.target.value)}
-                className="w-full rounded-2xl bg-[#F8EEE8] border border-[#333333]/20 p-3.5 font-mono text-xs text-[#333333]"
+                className="w-full rounded-2xl bg-[#F8EEE8] border border-[#171717]/[0.24] p-3.5 font-mono text-xs text-[#333333]"
               />
 
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] text-[#333333]/65">
+                <span className="font-mono text-xs text-[#333333]/65">
                   Required variables:{' '}
                   {templates
                     .find((t) => t.key === selectedTemplateKey)
@@ -1235,15 +1235,15 @@ export default function AdminControlRoomPage() {
                 <button
                   disabled={busy}
                   onClick={handleSaveTemplate}
-                  className="px-4 py-2 rounded-full bg-[#333333] text-[#FDF8F5] font-mono text-xs uppercase cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#333333] text-[#FFFFFF] font-mono text-xs uppercase cursor-pointer"
                 >
                   Save Template Version
                 </button>
               </div>
             </div>
 
-            <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-5 shadow-sm">
-              <div className="border-b border-[#333333]/12 pb-4">
+            <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-5 shadow-sm">
+              <div className="border-b border-[#171717]/[0.12] pb-4">
                 <h2 className="text-xl font-extrabold uppercase text-[#333333]">Generate &amp; Issue Document (F6)</h2>
                 <p className="font-mono text-xs text-[#333333]/65">
                   Auto-fills variables from the selected project and dispatches to the client workspace
@@ -1253,11 +1253,11 @@ export default function AdminControlRoomPage() {
               <form onSubmit={handleGenerateDocument} className="space-y-3">
                 <div className="grid sm:grid-cols-2 gap-3">
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Linked Project</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Linked Project</span>
                     <select
                       value={docProjectId}
                       onChange={(e) => setDocProjectId(e.target.value)}
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
                     >
                       {projects.map((p) => (
                         <option key={p.id} value={p.id}>
@@ -1267,34 +1267,34 @@ export default function AdminControlRoomPage() {
                     </select>
                   </label>
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Document Title *</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Document Title *</span>
                     <input
                       required
                       value={docTitle}
                       onChange={(e) => setDocTitle(e.target.value)}
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-3">
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Recipient Name *</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Recipient Name *</span>
                     <input
                       required
                       value={docRecipientName}
                       onChange={(e) => setDocRecipientName(e.target.value)}
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Recipient Email *</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Recipient Email *</span>
                     <input
                       required
                       type="email"
                       value={docRecipientEmail}
                       onChange={(e) => setDocRecipientEmail(e.target.value)}
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
                 </div>
@@ -1308,25 +1308,25 @@ export default function AdminControlRoomPage() {
                 </button>
               </form>
 
-              <div className="pt-4 border-t border-[#333333]/12 space-y-2.5">
+              <div className="pt-4 border-t border-[#171717]/[0.12] space-y-2.5">
                 <h3 className="font-mono text-xs font-bold uppercase text-[#333333]">
                   Generated Studio Documents ({documents.length})
                 </h3>
                 {documents.map((doc) => (
                   <div
                     key={doc.id}
-                    className="rounded-2xl border border-[#333333]/15 bg-[#F8EEE8] p-3.5 flex items-center justify-between gap-3"
+                    className="rounded-2xl border border-[#171717]/[0.12] bg-[#F8EEE8] p-3.5 flex items-center justify-between gap-3"
                   >
                     <div>
-                      <span className="font-mono text-[10px] font-bold text-[#FF5400]">{doc.number}</span>
+                      <span className="font-mono text-xs font-bold text-[#C83E00]">{doc.number}</span>
                       <p className="text-xs font-bold text-[#333333]">{doc.title}</p>
-                      <span className="font-mono text-[10px] text-[#333333]/65">
+                      <span className="font-mono text-xs text-[#333333]/65">
                         To: {doc.recipientEmail} · {formatDate(doc.createdAt)}
                       </span>
                     </div>
                     <button
                       onClick={() => setPreviewDoc(doc)}
-                      className="px-3 py-1.5 rounded-full bg-[#FDF8F5] border border-[#333333]/20 font-mono text-[10px] uppercase hover:border-[#FF5400] cursor-pointer"
+                      className="px-3 py-1.5 rounded-full bg-[#FFFFFF] border border-[#171717]/[0.24] font-mono text-xs uppercase hover:border-[#FF5400] cursor-pointer"
                     >
                       Preview
                     </button>
@@ -1344,11 +1344,11 @@ export default function AdminControlRoomPage() {
               {projects.map((proj) => (
                 <div
                   key={proj.id}
-                  className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-4 shadow-sm"
+                  className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-4 shadow-sm"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#333333]/12 pb-4">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#171717]/[0.12] pb-4">
                     <div>
-                      <span className="font-mono text-[10px] font-bold uppercase text-[#FF5400]">
+                      <span className="font-mono text-xs font-bold uppercase text-[#C83E00]">
                         {proj.service} · Status: {proj.status.toUpperCase()}
                       </span>
                       <h3 className="text-2xl font-extrabold uppercase text-[#333333]">{proj.title}</h3>
@@ -1356,12 +1356,12 @@ export default function AdminControlRoomPage() {
                         Client: {proj.clientName} ({proj.clientEmail}) · Budget: {formatMoney(proj.budget, proj.currency)}
                       </p>
                     </div>
-                    <span className="text-3xl font-extrabold tabular-nums text-[#FF5400]">{proj.progress}%</span>
+                    <span className="text-3xl font-extrabold tabular-nums text-[#C83E00]">{proj.progress}%</span>
                   </div>
 
                   {proj.onboarding?.completedAt && (
                     <div className="rounded-2xl bg-[#E6F4EC]/60 border border-[#1A7F4B]/30 p-3.5 text-xs">
-                      <span className="font-mono text-[10px] font-bold uppercase text-[#1A7F4B] block mb-1">
+                      <span className="font-mono text-xs font-bold uppercase text-[#1A7F4B] block mb-1">
                         ✓ Client 10-Field Onboarding Verified
                       </span>
                       <p className="text-[#333333]/85">
@@ -1372,28 +1372,28 @@ export default function AdminControlRoomPage() {
                   )}
 
                   <div className="space-y-2">
-                    <span className="font-mono text-[10px] font-bold uppercase text-[#333333]/70">Contracts</span>
+                    <span className="font-mono text-xs font-bold uppercase text-[#333333]/70">Contracts</span>
                     {proj.contracts.map((c) => (
                       <div
                         key={c.id}
-                        className="rounded-2xl bg-[#F8EEE8] border border-[#333333]/15 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs"
+                        className="rounded-2xl bg-[#F8EEE8] border border-[#171717]/[0.12] p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs"
                       >
                         <div>
                           <span className="font-mono font-bold text-[#333333]">{c.reference}</span> — {c.title}
                           {c.signature?.sha256 && (
-                            <span className="block font-mono text-[10px] text-[#1A7F4B]">
+                            <span className="block font-mono text-xs text-[#1A7F4B]">
                               Signed by {c.signature.signedBy} · SHA-256: {c.signature.sha256.slice(0, 20)}…
                             </span>
                           )}
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#FDF8F5] border border-[#333333]/15 font-mono text-[10px] uppercase font-bold">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#171717]/[0.12] font-mono text-xs uppercase font-bold">
                             {c.status.replace('_', ' ')}
                           </span>
                           {c.signature && (
                             <button
                               onClick={() => downloadSignedContract(proj, c)}
-                              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FDF8F5] border border-[#333333]/20 font-mono text-[10px] uppercase text-[#FF5400] cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#171717]/[0.24] font-mono text-xs uppercase text-[#C83E00] cursor-pointer"
                             >
                               <Download className="w-3 h-3" /> PDF
                             </button>
@@ -1404,13 +1404,13 @@ export default function AdminControlRoomPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <span className="font-mono text-[10px] font-bold uppercase text-[#333333]/70">
+                    <span className="font-mono text-xs font-bold uppercase text-[#333333]/70">
                       Milestone Invoices ({proj.invoices.length})
                     </span>
-                    <div className="overflow-x-auto bg-[#F8EEE8] border border-[#333333]/12 rounded-2xl p-3">
+                    <div className="overflow-x-auto bg-[#F8EEE8] border border-[#171717]/[0.12] rounded-2xl p-3">
                       <table className="w-full text-left font-mono text-xs">
                         <thead>
-                          <tr className="text-[10px] uppercase text-[#333333]/60 border-b border-[#333333]/10">
+                          <tr className="text-xs uppercase text-[#5C524B] border-b border-[#171717]/[0.12]">
                             <th className="pb-2">Number</th>
                             <th className="pb-2">Milestone</th>
                             <th className="pb-2 text-right">Amount</th>
@@ -1426,21 +1426,21 @@ export default function AdminControlRoomPage() {
                               <td className="py-2.5 pr-2 text-right font-bold tabular-nums">
                                 {formatMoney(inv.amount, inv.currency)}
                               </td>
-                              <td className="py-2.5 pr-2 text-right uppercase font-bold text-[#FF5400]">
+                              <td className="py-2.5 pr-2 text-right uppercase font-bold text-[#C83E00]">
                                 {inv.status}
                               </td>
                               <td className="py-2.5 text-right space-x-1.5">
                                 {inv.status !== 'paid' && (
                                   <button
                                     onClick={() => handleInvoiceStatus(proj.id, inv.id, 'paid')}
-                                    className="px-2.5 py-1 rounded-full bg-[#E6F4EC] text-[#1A7F4B] text-[10px] font-bold uppercase cursor-pointer"
+                                    className="px-2.5 py-1 rounded-full bg-[#E6F4EC] text-[#1A7F4B] text-xs font-bold uppercase cursor-pointer"
                                   >
                                     Mark Paid
                                   </button>
                                 )}
                                 <button
                                   onClick={() => downloadInvoiceStatement(proj, inv)}
-                                  className="px-2.5 py-1 rounded-full bg-[#FDF8F5] border border-[#333333]/20 text-[10px] uppercase cursor-pointer"
+                                  className="px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#171717]/[0.24] text-xs uppercase cursor-pointer"
                                 >
                                   PDF
                                 </button>
@@ -1455,18 +1455,18 @@ export default function AdminControlRoomPage() {
               ))}
             </div>
 
-            <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-4 shadow-sm">
+            <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-4 shadow-sm">
               <h3 className="text-lg font-extrabold uppercase text-[#333333]">Issue Milestone Invoice (F8)</h3>
               <p className="font-mono text-xs text-[#333333]/65">
                 Generates next sequential invoice number (INV-YYYY-NNNN) and notifies client
               </p>
               <form onSubmit={handleCreateInvoice} className="space-y-3">
                 <label className="block">
-                  <span className="font-mono text-[10px] uppercase text-[#333333]/70">Project</span>
+                  <span className="font-mono text-xs uppercase text-[#333333]/70">Project</span>
                   <select
                     value={invProjectId}
                     onChange={(e) => setInvProjectId(e.target.value)}
-                    className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                    className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                   >
                     {projects.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -1476,17 +1476,17 @@ export default function AdminControlRoomPage() {
                   </select>
                 </label>
                 <label className="block">
-                  <span className="font-mono text-[10px] uppercase text-[#333333]/70">Milestone Label *</span>
+                  <span className="font-mono text-xs uppercase text-[#333333]/70">Milestone Label *</span>
                   <input
                     required
                     value={invLabel}
                     onChange={(e) => setInvLabel(e.target.value)}
                     placeholder="Milestone 3 — Final Production Handover (20%)"
-                    className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                    className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                   />
                 </label>
                 <label className="block">
-                  <span className="font-mono text-[10px] uppercase text-[#333333]/70">Amount *</span>
+                  <span className="font-mono text-xs uppercase text-[#333333]/70">Amount *</span>
                   <input
                     required
                     type="number"
@@ -1494,17 +1494,17 @@ export default function AdminControlRoomPage() {
                     value={invAmount}
                     onChange={(e) => setInvAmount(e.target.value)}
                     placeholder="64000"
-                    className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                    className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                   />
                 </label>
                 <label className="block">
-                  <span className="font-mono text-[10px] uppercase text-[#333333]/70">Due Date *</span>
+                  <span className="font-mono text-xs uppercase text-[#333333]/70">Due Date *</span>
                   <input
                     required
                     type="date"
                     value={invDueAt}
                     onChange={(e) => setInvDueAt(e.target.value)}
-                    className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                    className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                   />
                 </label>
                 <button
@@ -1523,16 +1523,16 @@ export default function AdminControlRoomPage() {
         {activeTab === 'team' && (
           <div className="space-y-6">
             <div className="grid lg:grid-cols-2 gap-6 items-start">
-              <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-4 shadow-sm">
+              <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-4 shadow-sm">
                 <h2 className="text-xl font-extrabold uppercase text-[#333333]">Assign Studio Task (F9)</h2>
                 <form onSubmit={handleCreateTask} className="space-y-3">
                   <div className="grid sm:grid-cols-2 gap-3">
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">Project</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">Project</span>
                       <select
                         value={taskProjectId}
                         onChange={(e) => setTaskProjectId(e.target.value)}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
                       >
                         {projects.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -1542,11 +1542,11 @@ export default function AdminControlRoomPage() {
                       </select>
                     </label>
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">Assignee (Team Member)</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">Assignee (Team Member)</span>
                       <select
                         value={taskAssigneeEmail}
                         onChange={(e) => setTaskAssigneeEmail(e.target.value)}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
                       >
                         {users
                           .filter((u) => u.role === 'employee' || u.role === 'admin')
@@ -1560,34 +1560,34 @@ export default function AdminControlRoomPage() {
                   </div>
 
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Task Title *</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Task Title *</span>
                     <input
                       required
                       value={taskTitle}
                       onChange={(e) => setTaskTitle(e.target.value)}
                       placeholder="Implement Razorpay / Stripe webhook reconciliation"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Acceptance Criteria / Spec</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Acceptance Criteria / Spec</span>
                     <textarea
                       rows={2}
                       value={taskDesc}
                       onChange={(e) => setTaskDesc(e.target.value)}
                       placeholder="Verify signature header and idempotent invoice status transition..."
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
 
                   <div className="grid grid-cols-2 gap-3">
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">Priority</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">Priority</span>
                       <select
                         value={taskPriority}
                         onChange={(e) => setTaskPriority(e.target.value as TaskPriority)}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
                       >
                         <option value="low">Low</option>
                         <option value="medium">Medium</option>
@@ -1596,12 +1596,12 @@ export default function AdminControlRoomPage() {
                       </select>
                     </label>
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">Due Date</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">Due Date</span>
                       <input
                         type="date"
                         value={taskDueDate}
                         onChange={(e) => setTaskDueDate(e.target.value)}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3 py-2.5 text-xs text-[#333333]"
                       />
                     </label>
                   </div>
@@ -1616,41 +1616,41 @@ export default function AdminControlRoomPage() {
                 </form>
               </div>
 
-              <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-4 shadow-sm">
+              <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-4 shadow-sm">
                 <h2 className="text-xl font-extrabold uppercase text-[#333333]">Provision Employee Account (F4)</h2>
                 <p className="font-mono text-xs text-[#333333]/65">
                   Creates a staff account with a temporary password (`mustResetPassword = true`)
                 </p>
                 <form onSubmit={handleProvisionEmployee} className="space-y-3">
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Employee Full Name *</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Employee Full Name *</span>
                     <input
                       required
                       value={empName}
                       onChange={(e) => setEmpName(e.target.value)}
                       placeholder="Kabir Verma"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Studio Email *</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Studio Email *</span>
                     <input
                       required
                       type="email"
                       value={empEmail}
                       onChange={(e) => setEmpEmail(e.target.value)}
                       placeholder="kabir@amberflow.space"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Temporary Password *</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Temporary Password *</span>
                     <input
                       required
                       value={empPassword}
                       onChange={(e) => setEmpPassword(e.target.value)}
                       placeholder="TempPass@2026!"
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2.5 text-xs text-[#333333]"
                     />
                   </label>
                   <button
@@ -1663,7 +1663,7 @@ export default function AdminControlRoomPage() {
                   </button>
                 </form>
 
-                <div className="pt-4 border-t border-[#333333]/12">
+                <div className="pt-4 border-t border-[#171717]/[0.12]">
                   <h3 className="font-mono text-xs font-bold uppercase text-[#333333] mb-2">
                     Team Capacity &amp; Logged Effort
                   </h3>
@@ -1671,14 +1671,14 @@ export default function AdminControlRoomPage() {
                     {workload.map((w) => (
                       <div
                         key={w.userId}
-                        className="rounded-2xl bg-[#F8EEE8] border border-[#333333]/12 p-3 flex items-center justify-between font-mono text-xs"
+                        className="rounded-2xl bg-[#F8EEE8] border border-[#171717]/[0.12] p-3 flex items-center justify-between font-mono text-xs"
                       >
                         <div>
                           <span className="font-bold text-[#333333] block">{w.name}</span>
-                          <span className="text-[10px] text-[#333333]/65">{w.email}</span>
+                          <span className="text-xs text-[#333333]/65">{w.email}</span>
                         </div>
                         <div className="text-right">
-                          <span className="text-[#FF5400] font-bold">{w.activeTasks} active</span> ·{' '}
+                          <span className="text-[#C83E00] font-bold">{w.activeTasks} active</span> ·{' '}
                           <span className="text-[#1A7F4B]">{w.completedTasks} done</span> ·{' '}
                           <span>{(w.loggedMinutes / 60).toFixed(1)}h</span>
                         </div>
@@ -1689,7 +1689,7 @@ export default function AdminControlRoomPage() {
               </div>
             </div>
 
-            <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-4 shadow-sm">
+            <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-4 shadow-sm">
               <div>
                 <h2 className="text-xl font-extrabold uppercase text-[#333333]">
                   User Directory &amp; Instant Session Lock (F4)
@@ -1701,7 +1701,7 @@ export default function AdminControlRoomPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left font-mono text-xs">
                   <thead>
-                    <tr className="text-[10px] uppercase text-[#333333]/60 border-b border-[#333333]/15">
+                    <tr className="text-xs uppercase text-[#5C524B] border-b border-[#171717]/[0.12]">
                       <th className="pb-3">Name</th>
                       <th className="pb-3">Email</th>
                       <th className="pb-3">Role</th>
@@ -1711,13 +1711,13 @@ export default function AdminControlRoomPage() {
                   </thead>
                   <tbody>
                     {users.map((u) => (
-                      <tr key={u.id} className="border-b border-[#333333]/10">
+                      <tr key={u.id} className="border-b border-[#171717]/[0.12]">
                         <td className="py-3 pr-3 font-sans font-bold text-[#333333]">{u.name}</td>
                         <td className="py-3 pr-3 text-[#333333]/80">{u.email}</td>
-                        <td className="py-3 pr-3 uppercase font-bold text-[#FF5400]">{u.role}</td>
+                        <td className="py-3 pr-3 uppercase font-bold text-[#C83E00]">{u.role}</td>
                         <td className="py-3 pr-3">
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                            className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${
                               u.status === 'locked'
                                 ? 'bg-[#FDECEB] text-[#C92A2A]'
                                 : 'bg-[#E6F4EC] text-[#1A7F4B]'
@@ -1731,7 +1731,7 @@ export default function AdminControlRoomPage() {
                             <button
                               disabled={busy}
                               onClick={() => handleToggleUserLock(u)}
-                              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase cursor-pointer ${
+                              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase cursor-pointer ${
                                 u.status === 'locked'
                                   ? 'bg-[#E6F4EC] text-[#1A7F4B] border border-[#1A7F4B]/30'
                                   : 'bg-[#FDECEB] text-[#C92A2A] border border-[#C92A2A]/30'
@@ -1762,70 +1762,70 @@ export default function AdminControlRoomPage() {
         {activeTab === 'governance' && (
           <div className="grid lg:grid-cols-2 gap-6 items-start">
             {settings && (
-              <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-4 shadow-sm">
+              <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-4 shadow-sm">
                 <h2 className="text-xl font-extrabold uppercase text-[#333333]">Studio Settings (F12)</h2>
                 <form onSubmit={handleSaveSettings} className="space-y-3">
                   <div className="grid sm:grid-cols-2 gap-3">
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">Legal Entity Name</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">Legal Entity Name</span>
                       <input
                         value={settings.legalEntityName}
                         onChange={(e) => setSettings({ ...settings, legalEntityName: e.target.value })}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
                       />
                     </label>
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">GSTIN / Tax ID</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">GSTIN / Tax ID</span>
                       <input
                         value={settings.gstin}
                         onChange={(e) => setSettings({ ...settings, gstin: e.target.value })}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
                       />
                     </label>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-3">
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">Studio UPI ID</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">Studio UPI ID</span>
                       <input
                         value={settings.upiId}
                         onChange={(e) => setSettings({ ...settings, upiId: e.target.value })}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
                       />
                     </label>
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">Default Tax %</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">Default Tax %</span>
                       <input
                         type="number"
                         value={settings.defaultTaxPercent}
                         onChange={(e) => setSettings({ ...settings, defaultTaxPercent: Number(e.target.value) || 0 })}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
                       />
                     </label>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-3">
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">Bank Account Number</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">Bank Account Number</span>
                       <input
                         value={settings.bankAccountNumber}
                         onChange={(e) => setSettings({ ...settings, bankAccountNumber: e.target.value })}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
                       />
                     </label>
                     <label className="block">
-                      <span className="font-mono text-[10px] uppercase text-[#333333]/70">IFSC / SWIFT</span>
+                      <span className="font-mono text-xs uppercase text-[#333333]/70">IFSC / SWIFT</span>
                       <input
                         value={settings.bankIfscOrSwift}
                         onChange={(e) => setSettings({ ...settings, bankIfscOrSwift: e.target.value })}
-                        className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
+                        className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
                       />
                     </label>
                   </div>
                   <label className="block">
-                    <span className="font-mono text-[10px] uppercase text-[#333333]/70">Governing Law</span>
+                    <span className="font-mono text-xs uppercase text-[#333333]/70">Governing Law</span>
                     <input
                       value={settings.governingLaw}
                       onChange={(e) => setSettings({ ...settings, governingLaw: e.target.value })}
-                      className="mt-1 w-full bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
+                      className="mt-1 w-full bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl px-3.5 py-2 text-xs text-[#333333]"
                     />
                   </label>
                   <button
@@ -1839,7 +1839,7 @@ export default function AdminControlRoomPage() {
               </div>
             )}
 
-            <div className="bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-6 space-y-4 shadow-sm">
+            <div className="bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-6 space-y-4 shadow-sm">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h2 className="text-xl font-extrabold uppercase text-[#333333]">Immutable Audit Trail (F11)</h2>
@@ -1849,7 +1849,7 @@ export default function AdminControlRoomPage() {
                   value={auditFilter}
                   onChange={(e) => setAuditFilter(e.target.value)}
                   placeholder="Filter action..."
-                  className="bg-[#F8EEE8] border border-[#333333]/20 rounded-full px-3.5 py-1.5 font-mono text-xs"
+                  className="bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-full px-3.5 py-1.5 font-mono text-xs"
                 />
               </div>
 
@@ -1859,13 +1859,13 @@ export default function AdminControlRoomPage() {
                   .map((log) => (
                     <div
                       key={log.id}
-                      className="rounded-2xl bg-[#F8EEE8] border border-[#333333]/12 p-3.5 font-mono text-xs space-y-1"
+                      className="rounded-2xl bg-[#F8EEE8] border border-[#171717]/[0.12] p-3.5 font-mono text-xs space-y-1"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-[#FF5400] uppercase">{log.action}</span>
-                        <span className="text-[10px] text-[#333333]/60">{timeAgo(log.at)}</span>
+                        <span className="font-bold text-[#C83E00] uppercase">{log.action}</span>
+                        <span className="text-xs text-[#5C524B]">{timeAgo(log.at)}</span>
                       </div>
-                      <p className="text-[11px] text-[#333333]/80">
+                      <p className="text-xs text-[#333333]/80">
                         Actor: <strong>{log.actorEmail}</strong>
                         {log.targetEmail ? ` → Target: ${log.targetEmail}` : ''}
                       </p>
@@ -1883,17 +1883,17 @@ export default function AdminControlRoomPage() {
           onClick={() => setPreviewDoc(null)}
         >
           <div
-            className="w-full max-w-3xl bg-[#FDF8F5] border border-[#333333]/20 rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto"
+            className="w-full max-w-3xl bg-[#FFFFFF] border border-[#171717]/[0.24] rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#333333]/12">
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#171717]/[0.12]">
               <div>
-                <span className="font-mono text-xs font-bold uppercase text-[#FF5400]">{previewDoc.number}</span>
+                <span className="font-mono text-xs font-bold uppercase text-[#C83E00]">{previewDoc.number}</span>
                 <h3 className="text-xl font-extrabold uppercase text-[#333333]">{previewDoc.title}</h3>
               </div>
               <button
                 onClick={() => setPreviewDoc(null)}
-                className="px-3 py-1 rounded-full bg-[#F8EEE8] border border-[#333333]/20 font-mono text-xs uppercase cursor-pointer"
+                className="px-3 py-1 rounded-full bg-[#F8EEE8] border border-[#171717]/[0.24] font-mono text-xs uppercase cursor-pointer"
               >
                 Close
               </button>

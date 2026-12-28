@@ -56,7 +56,7 @@
   height: 22px;
   border-radius: 50%;
   background: #ff5400;
-  border: 3px solid #fdf8f5;
+  border: 3px solid #FFFFFF;
   box-shadow: 0 2px 8px rgba(255, 84, 0, 0.35);
   cursor: pointer;
 }
@@ -66,14 +66,14 @@
   height: 22px;
   border-radius: 50%;
   background: #ff5400;
-  border: 3px solid #fdf8f5;
+  border: 3px solid #FFFFFF;
   box-shadow: 0 2px 8px rgba(255, 84, 0, 0.35);
   cursor: pointer;
 }
 
 .range:focus-visible {
-  outline: 2px solid #ff5400;
-  outline-offset: 4px;
+  outline: 2px solid #C83E00;
+  outline-offset: 2px;
 }
 
 /* Small helper text under form fields */
@@ -275,7 +275,7 @@
   flex-shrink: 0;
   border-radius: 999px;
   background-color: #ff5400;
-  color: #fdf8f5;
+  color: #FFFFFF;
   will-change: transform;
 }
 

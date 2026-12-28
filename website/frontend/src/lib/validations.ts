@@ -19,7 +19,7 @@ export const onboardingFormSchema = z
     // Step 4: Your Info
     fullName: z.string().min(2, 'Full name is required'),
     email: z.string().email('Please enter a valid email address'),
-    companyName: z.string().min(1, 'Company or organization name is required'),
+    companyName: z.string().optional(),
 
     // Address fields - ALL required
     country: z.string().min(1, 'Please select your country'),

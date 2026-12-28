@@ -157,7 +157,7 @@ export default function SignupPage() {
 
   return (
     <div className="flex-1 w-full min-h-screen flex items-center justify-center px-4 pt-28 pb-16 bg-[#F8EEE8] text-[#333333]">
-      <div className="w-full max-w-md bg-[#FDF8F5] border border-[#333333]/15 rounded-3xl p-8 sm:p-10 shadow-sm my-auto">
+      <div className="w-full max-w-md bg-[#FFFFFF] border border-[#171717]/[0.12] rounded-3xl p-8 sm:p-10 shadow-sm my-auto">
         <div className="mb-6 text-center">
           <span className="two26-tag mb-3">Client Registration</span>
           <h1 className="text-3xl font-extrabold uppercase text-[#333333] tracking-tight">
@@ -171,7 +171,7 @@ export default function SignupPage() {
         </div>
 
         {otpNotice && (
-          <div className="mb-4 p-3 rounded-2xl bg-[#F9E2E1] border border-[#333333]/15 text-[#333333] text-xs font-medium">
+          <div className="mb-4 p-3 rounded-2xl bg-[#F0E3DA] border border-[#171717]/[0.12] text-[#333333] text-xs font-medium">
             {otpNotice}
           </div>
         )}
@@ -199,7 +199,7 @@ export default function SignupPage() {
                 pattern="^[A-Za-z\s]{2,60}$"
                 title="Name must only contain alphabetic letters and spaces"
                 placeholder="Your full name"
-                className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
+                className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
               />
             </div>
 
@@ -213,7 +213,7 @@ export default function SignupPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
+                className="w-full px-4 py-3 bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
               />
             </div>
 
@@ -228,36 +228,36 @@ export default function SignupPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a strong password"
-                  className="w-full px-4 py-3 pr-14 bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
+                  className="w-full px-4 py-3 pr-14 bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl text-sm text-[#333333] placeholder-[#333333]/50 focus:outline-none focus:border-[#FF5400] transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-mono uppercase tracking-wider text-[#333333]/70 hover:text-[#FF5400] transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono uppercase tracking-wider text-[#333333]/70 hover:text-[#C83E00] transition-colors"
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
 
-              <div className="mt-2 p-3 bg-[#F8EEE8] border border-[#333333]/12 rounded-2xl">
-                <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] font-mono">
-                  <div className={`flex items-center gap-1.5 ${hasMinLength ? 'text-emerald-700 font-semibold' : 'text-[#333333]/60'}`}>
+              <div className="mt-2 p-3 bg-[#F8EEE8] border border-[#171717]/[0.12] rounded-2xl">
+                <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs font-mono">
+                  <div className={`flex items-center gap-1.5 ${hasMinLength ? 'text-emerald-700 font-semibold' : 'text-[#5C524B]'}`}>
                     <span>{hasMinLength ? '✓' : '○'}</span>
                     <span>8+ chars</span>
                   </div>
-                  <div className={`flex items-center gap-1.5 ${hasUppercase ? 'text-emerald-700 font-semibold' : 'text-[#333333]/60'}`}>
+                  <div className={`flex items-center gap-1.5 ${hasUppercase ? 'text-emerald-700 font-semibold' : 'text-[#5C524B]'}`}>
                     <span>{hasUppercase ? '✓' : '○'}</span>
                     <span>1 uppercase (A-Z)</span>
                   </div>
-                  <div className={`flex items-center gap-1.5 ${hasLowercase ? 'text-emerald-700 font-semibold' : 'text-[#333333]/60'}`}>
+                  <div className={`flex items-center gap-1.5 ${hasLowercase ? 'text-emerald-700 font-semibold' : 'text-[#5C524B]'}`}>
                     <span>{hasLowercase ? '✓' : '○'}</span>
                     <span>1 lowercase (a-z)</span>
                   </div>
-                  <div className={`flex items-center gap-1.5 ${hasNumber ? 'text-emerald-700 font-semibold' : 'text-[#333333]/60'}`}>
+                  <div className={`flex items-center gap-1.5 ${hasNumber ? 'text-emerald-700 font-semibold' : 'text-[#5C524B]'}`}>
                     <span>{hasNumber ? '✓' : '○'}</span>
                     <span>1 number (0-9)</span>
                   </div>
-                  <div className={`flex items-center gap-1.5 col-span-2 ${hasSpecial ? 'text-emerald-700 font-semibold' : 'text-[#333333]/60'}`}>
+                  <div className={`flex items-center gap-1.5 col-span-2 ${hasSpecial ? 'text-emerald-700 font-semibold' : 'text-[#5C524B]'}`}>
                     <span>{hasSpecial ? '✓' : '○'}</span>
                     <span>1 special symbol (!@#$%^&*)</span>
                   </div>
@@ -280,7 +280,7 @@ export default function SignupPage() {
                     href="/terms"
                     target="_blank"
                     onClick={(e: React.MouseEvent<HTMLAnchorElement>) => e.stopPropagation()}
-                    className="text-[#FF5400] font-semibold underline underline-offset-2"
+                    className="text-[#C83E00] font-semibold underline underline-offset-2"
                   >
                     Terms of Service
                   </Link>
@@ -302,7 +302,7 @@ export default function SignupPage() {
                     href="/privacy"
                     target="_blank"
                     onClick={(e: React.MouseEvent<HTMLAnchorElement>) => e.stopPropagation()}
-                    className="text-[#FF5400] font-semibold underline underline-offset-2"
+                    className="text-[#C83E00] font-semibold underline underline-offset-2"
                   >
                     Privacy Policy
                   </Link>
@@ -334,7 +334,7 @@ export default function SignupPage() {
                     setError(null);
                     setOtpNotice(null);
                   }}
-                  className="text-[11px] font-mono uppercase tracking-wider text-[#FF5400] hover:underline"
+                  className="text-xs font-mono uppercase tracking-wider text-[#C83E00] hover:underline"
                 >
                   Change Email
                 </button>
@@ -346,7 +346,7 @@ export default function SignupPage() {
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ''))}
                 placeholder="000000"
-                className="w-full px-4 py-3.5 text-center tracking-[0.4em] font-mono text-lg bg-[#F8EEE8] border border-[#333333]/20 rounded-2xl text-[#333333] placeholder-[#333333]/40 focus:outline-none focus:border-[#FF5400] transition-colors"
+                className="w-full px-4 py-3.5 text-center tracking-[0.4em] font-mono text-lg bg-[#F8EEE8] border border-[#171717]/[0.24] rounded-2xl text-[#333333] placeholder-[#333333]/40 focus:outline-none focus:border-[#FF5400] transition-colors"
                 autoFocus
               />
               <p className="text-xs text-[#333333]/70 mt-2 text-center">
@@ -368,7 +368,7 @@ export default function SignupPage() {
                 type="button"
                 disabled={loading}
                 onClick={handleResendOtp}
-                className="text-xs font-mono uppercase tracking-wider text-[#333333]/75 hover:text-[#FF5400] transition-colors underline underline-offset-4 disabled:opacity-50"
+                className="text-xs font-mono uppercase tracking-wider text-[#333333]/75 hover:text-[#C83E00] transition-colors underline underline-offset-4 disabled:opacity-50"
               >
                 Didn&apos;t receive code? Resend OTP
               </button>
@@ -376,9 +376,9 @@ export default function SignupPage() {
           </form>
         )}
 
-        <div className="mt-7 pt-5 border-t border-[#333333]/12 text-center text-xs text-[#333333]/70">
+        <div className="mt-7 pt-5 border-t border-[#171717]/[0.12] text-center text-xs text-[#333333]/70">
           Already have an account?{' '}
-          <Link href="/login" className="font-bold text-[#FF5400] hover:underline uppercase font-mono tracking-wider">
+          <Link href="/login" className="font-bold text-[#C83E00] hover:underline uppercase font-mono tracking-wider">
             Sign In →
           </Link>
         </div>

@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     if (user.status === 'locked') {
       return NextResponse.json(
         {
-          error: 'Your account has been locked. Please contact support at amberflow2026@gmail.com.',
+          error: 'Your account has been locked. Please contact support at hello@amberflow.space.',
           locked: true,
         },
         { status: 403 }
