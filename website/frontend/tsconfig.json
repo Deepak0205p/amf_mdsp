@@ -27,7 +27,7 @@
         "./src/*"
       ],
       "@amberflow/core/*": [
-        "../../packages/core/src/*"
+        "../../backend/src/core/*"
       ]
     }
   },

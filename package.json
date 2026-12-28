@@ -5,7 +5,7 @@
   "workspaces": [
     "website/frontend",
     "website/portal",
-    "packages/*"
+    "backend"
   ],
   "engines": {
     "node": ">=22"
