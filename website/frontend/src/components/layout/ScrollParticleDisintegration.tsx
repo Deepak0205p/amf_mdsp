@@ -230,7 +230,13 @@ export function ScrollParticleDisintegration() {
           if (s.visibility === 'hidden' || !r.width || !r.height) continue;
 
           const bw = parseFloat(s.borderTopWidth) || 0;
-          if (!isClear(s.backgroundColor) || bw) {
+          const isContainer =
+            el === area ||
+            el.tagName === 'MAIN' ||
+            el.tagName === 'SECTION' ||
+            el.tagName === 'FOOTER' ||
+            r.width >= window.innerWidth * 0.92;
+          if (!isContainer && (!isClear(s.backgroundColor) || bw)) {
             items.push({
               type: 'box',
               x: r.left,
