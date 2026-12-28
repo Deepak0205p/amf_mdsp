@@ -290,20 +290,3 @@
     scroll-behavior: auto !important;
   }
 }
-
-/* Hide default system cursor on desktop where custom cursor is active */
-@media (min-width: 1024px) and (pointer: fine) {
-  *,
-  *::before,
-  *::after,
-  html,
-  body,
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  [role='button'] {
-    cursor: none !important;
-  }
-}

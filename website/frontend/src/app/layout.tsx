@@ -3,7 +3,6 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { SmoothScrollProvider } from '@/components/layout/SmoothScrollProvider';
 import { Navbar } from '@/components/layout/Navbar';
-import { CustomCursor } from '@/components/ui/CustomCursor';
 import { GrainOverlay } from '@/components/ui/GrainOverlay';
 import { LoadingScreen } from '@/components/ui/LoadingScreen';
 import { AuthProvider } from '@/context/AuthContext';
@@ -71,7 +70,6 @@ export default function RootLayout({
           <SmoothScrollProvider>
             <LoadingScreen />
             <GrainOverlay />
-            <CustomCursor />
             <Navbar />
             <main className="flex-grow flex flex-col">{children}</main>
           </SmoothScrollProvider>
