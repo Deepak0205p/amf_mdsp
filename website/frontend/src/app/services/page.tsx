@@ -119,8 +119,8 @@ export default function ServicesOverviewPage() {
       <div className="services-content">
         {/* ============ HERO — clean editorial display headline + direct summary ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-10 sm:pb-12 border-b border-[#171717]/[0.12]">
-          <div className="mx-auto max-w-5xl text-center space-y-5">
-            <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-center">
+          <div className="max-w-5xl text-left space-y-5">
+            <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
               <SectionHeading
                 className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.2rem,4.8vw,4.2rem)] select-none"
                 lineClassName="text-[#C83E00]"
@@ -137,13 +137,12 @@ export default function ServicesOverviewPage() {
               </SectionHeading>
             </h1>
 
-            <p className="mx-auto max-w-2xl font-montreal text-base sm:text-lg text-[#333333] leading-relaxed">
-              End-to-end digital capabilities across high-speed web engineering, cross-platform
-              mobile apps, AI workflow automations, and modern design systems—built with clean
-              architecture and 100% code ownership.
+            <p className="max-w-2xl font-montreal text-base sm:text-lg text-[#333333] leading-relaxed">
+              Fast websites, mobile apps, practical AI automations, and clean design systems—built
+              from scratch, scoped clearly, and delivered with 100% code ownership.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-start gap-3 pt-1">
               <Link
                 href="/start-project"
                 className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white transition-all duration-180 hover:bg-[#C83E00] hover:scale-[1.04] active:scale-[0.97]"
