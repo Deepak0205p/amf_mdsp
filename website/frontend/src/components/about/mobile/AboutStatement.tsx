@@ -42,7 +42,7 @@ export function AboutStatementMobile() {
     <section
       ref={sectionRef}
       aria-label="Who we are"
-      className="bg-studio-cream px-5 py-16"
+      className="bg-studio-cream px-5 py-10"
     >
       <div className="mx-auto flex max-w-lg flex-col items-start gap-6">
         <p data-mob-stmt className={`${styles.eyebrow} text-studio-charcoal/70`}>

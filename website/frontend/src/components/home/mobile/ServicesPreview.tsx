@@ -18,7 +18,7 @@ export function ServicesPreview() {
   return (
     <section
       aria-label="Services preview"
-      className="w-full bg-[#F8EEE8] px-4 py-16"
+      className="w-full bg-[#F8EEE8] px-4 py-10"
     >
       <div className="mx-auto w-full max-w-lg">
         <div className="text-center">

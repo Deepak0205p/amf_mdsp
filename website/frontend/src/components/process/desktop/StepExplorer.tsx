@@ -36,7 +36,7 @@ export function StepExplorer({ activeIndex, onChange }: StepExplorerProps) {
           className={`${styles.sectionShell} ${styles.spacedTop}`}
           aria-labelledby="phases-heading"
         >
-          <div className="max-w-[1400px] mx-auto px-6 sm:px-10 py-16 sm:py-24">
+          <div className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-12">
             <div className={styles.sectionHead}>
               <span className="two26-pill-tag">Phases</span>
               <div className={styles.sectionHeadRow}>

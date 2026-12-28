@@ -18,7 +18,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Introduction"
-      className="relative flex w-full flex-col overflow-hidden bg-[linear-gradient(180deg,#FAE3E2_0%,#FAE3E2_62%,#F8EEE8_100%)] pt-24"
+      className="relative flex w-full flex-col overflow-hidden bg-[linear-gradient(180deg,#FAE3E2_0%,#FAE3E2_62%,#F8EEE8_100%)] pt-14"
     >
       <div className="relative z-10 mx-auto flex w-full flex-col items-center px-4">
         {/* Compact pill row above headline for clean mobile readability */}

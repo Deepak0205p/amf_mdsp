@@ -223,7 +223,7 @@ export function AboutHeroDesktop() {
     <section
       ref={rootRef}
       aria-labelledby="about-hero-title-desktop"
-      className="relative overflow-hidden bg-studio-cream pt-40 pb-24"
+      className="relative overflow-hidden bg-studio-cream pt-40 pb-12"
     >
       <svg
         className="pointer-events-none absolute top-28 right-0 w-[300px] lg:w-[420px]"
@@ -288,7 +288,7 @@ export function AboutHeroDesktop() {
           </MaskedLine>
         </h1>
 
-        <div className="mt-20 flex flex-row items-center justify-between gap-12">
+        <div className="mt-10 flex flex-row items-center justify-between gap-12">
           <div data-hero-btm className="w-[56%]">
             <div
               data-hero-media

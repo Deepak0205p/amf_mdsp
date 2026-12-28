@@ -294,7 +294,7 @@ export function ProjectsSection() {
   }, []);
 
   return (
-    <section aria-label="Featured projects" className="w-full select-none bg-[#F8EEE8] py-28 lg:py-36">
+    <section aria-label="Featured projects" className="w-full select-none bg-[#F8EEE8] py-12 lg:py-14">
       <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
         <div className={styles.sectionHead}>
           <p className={`${styles.eyebrow} ${styles.sectionEyebrowCorner}`}>Featured Projects</p>
@@ -305,7 +305,7 @@ export function ProjectsSection() {
 
         <div
           ref={cardsRef}
-          className="project-cards mt-16 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-3 lg:gap-x-6"
+          className="project-cards mt-8 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-3 lg:gap-x-6"
         >
           {displayProjects.map((project) => {
             const art = hoverArt(project.id);

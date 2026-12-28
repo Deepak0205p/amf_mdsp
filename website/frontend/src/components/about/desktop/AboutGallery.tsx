@@ -78,9 +78,9 @@ export function AboutGalleryDesktop() {
     <section
       ref={rootRef}
       aria-labelledby="about-gallery-title-desktop"
-      className="bg-studio-cream py-28"
+      className="bg-studio-cream py-12"
     >
-      <div className="mx-auto mb-14 flex max-w-[1400px] flex-col gap-6 px-10">
+      <div className="mx-auto mb-8 flex max-w-[1400px] flex-col gap-6 px-10">
         <p className={`${styles.eyebrow} text-studio-charcoal`}>Around the studio</p>
 
         <div ref={headingRef} className={styles.dual}>

@@ -89,7 +89,7 @@ export function StudioMetaDesktop({ blocks }: StudioMetaProps) {
     <section
       ref={rootRef}
       aria-label="Studio details"
-      className="mt-20 border-t border-studio-charcoal/15"
+      className="mt-10 border-t border-studio-charcoal/15"
     >
       <dl className="grid grid-cols-3">
         {blocks.map((block, i) => {

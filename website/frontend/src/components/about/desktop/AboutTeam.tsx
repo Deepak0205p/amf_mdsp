@@ -142,7 +142,7 @@ export function AboutTeamDesktop() {
     <section
       ref={rootRef}
       aria-labelledby="about-team-title-desktop"
-      className="bg-studio-orange py-28"
+      className="bg-studio-orange py-12"
     >
       <div className="mx-auto max-w-[1400px] px-10">
         <header className="relative mb-20 flex flex-col gap-6">

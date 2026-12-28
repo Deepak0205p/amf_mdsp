@@ -28,7 +28,7 @@ export function ProjectsSection() {
   const displayProjects = projectsData.slice(0, 4);
 
   return (
-    <section aria-label="Featured projects" className="w-full bg-[#F8EEE8] px-4 py-16">
+    <section aria-label="Featured projects" className="w-full bg-[#F8EEE8] px-4 py-10">
       <div className="mx-auto w-full max-w-lg">
         <div className="text-center">
           <p className={`${styles.eyebrow} text-[#333333]/75`}>Featured Projects</p>

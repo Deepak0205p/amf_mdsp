@@ -202,7 +202,7 @@ export function FaqSection() {
     <section
       ref={rootRef}
       aria-label="Frequently asked questions"
-      className="w-full select-none bg-[#F8EEE8] px-6 py-28 lg:px-8 lg:py-36"
+      className="w-full select-none bg-[#F8EEE8] px-6 py-12 lg:px-8 lg:py-14"
     >
       <div className="mx-auto grid w-full max-w-[1600px] grid-cols-2 gap-16">
         <div className="sticky top-28 min-h-[70svh] self-start">

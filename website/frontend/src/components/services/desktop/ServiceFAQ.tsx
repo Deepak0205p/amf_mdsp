@@ -167,7 +167,7 @@ export const ServiceFAQ: React.FC<ServiceFAQProps> = ({
   };
 
   return (
-    <section aria-label="Frequently asked questions" className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28">
+    <section aria-label="Frequently asked questions" className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-12">
       <div ref={rootRef} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
         <div className="lg:col-span-4 lg:pr-8">
           <div className="lg:sticky lg:top-32">

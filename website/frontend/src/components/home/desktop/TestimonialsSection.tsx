@@ -237,9 +237,9 @@ export function TestimonialsSection() {
     <section
       ref={rootRef}
       aria-label="Client testimonials"
-      className="w-full select-none bg-[#F8EEE8] px-6 pb-28 pt-24 lg:px-8 lg:pb-36 lg:pt-28"
+      className="w-full select-none bg-[#F8EEE8] px-6 pb-12 pt-14 lg:px-8 lg:pb-16 lg:pt-20"
     >
-      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1600px] flex-col items-center justify-center gap-10 rounded-[2rem] bg-[#FF5400] px-8 py-24">
+      <div className="relative mx-auto flex min-h-[60svh] w-full max-w-[1600px] flex-col items-center justify-center gap-10 rounded-[2rem] bg-[#FF5400] px-8 py-12">
         <p className={`${styles.eyebrow} self-start text-[#FFFFFF]/80`}>Client Feedback</p>
 
         <h2 className={`${styles.displaySection} max-w-[12ch] text-center text-[#FFFFFF]`}>

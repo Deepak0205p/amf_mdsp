@@ -186,7 +186,7 @@ export function ProcessTimeline() {
     <section
       ref={rootRef}
       aria-label="Our process"
-      className="w-full select-none bg-[#F8EEE8] py-28 lg:py-36"
+      className="w-full select-none bg-[#F8EEE8] py-12 lg:py-14"
     >
       <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
         <div className={styles.sectionHead}>
@@ -200,7 +200,7 @@ export function ProcessTimeline() {
           </h2>
         </div>
 
-        <div className="mt-20">
+        <div className="mt-10">
           {processSteps.map((item) => (
             <div
               key={item.title}

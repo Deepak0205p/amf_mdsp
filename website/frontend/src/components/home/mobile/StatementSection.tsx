@@ -10,7 +10,7 @@ export function StatementSection() {
   return (
     <section
       aria-label="About Amber Flow"
-      className="relative flex w-full flex-col items-center bg-[#F8EEE8] px-4 py-16"
+      className="relative flex w-full flex-col items-center bg-[#F8EEE8] px-4 py-10"
     >
       <div className="mx-auto w-full max-w-lg text-center">
         <p className={`${styles.eyebrow} mb-5 text-[#333333]/70`}>A bit about us</p>

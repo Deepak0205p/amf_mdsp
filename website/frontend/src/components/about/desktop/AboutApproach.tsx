@@ -218,7 +218,7 @@ export function AboutApproachDesktop() {
 
         <div
           data-story-block
-          className="mt-24 flex flex-row items-center gap-14"
+          className="mt-10 flex flex-row items-center gap-14"
         >
           <div className="order-2 w-1/2">
             <div

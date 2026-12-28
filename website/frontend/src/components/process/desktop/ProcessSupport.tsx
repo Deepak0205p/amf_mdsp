@@ -14,7 +14,7 @@ export function ProcessSupport() {
     <div ref={scopeRef} className="contents">
       {/* --- Timeline: thin-rule rows ------------------------------------ */}
       <section className={styles.sectionShell} aria-labelledby="timeline-glance-heading">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 py-16 sm:py-24">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-12">
           <div className={styles.sectionHead}>
             <span className="two26-pill-tag">At a glance</span>
             <div className={styles.sectionHeadRow}>
@@ -66,7 +66,7 @@ export function ProcessSupport() {
 
       {/* --- Deliverables: rounded cards + pill chips --------------------- */}
       <section className={styles.sectionShell} aria-labelledby="deliverables-heading">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 py-16 sm:py-24">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-12">
           <div className={styles.sectionHead}>
             <span className="two26-pill-tag">Deliverables</span>
             <div className={styles.sectionHeadRow}>
@@ -111,7 +111,7 @@ export function ProcessSupport() {
 
       {/* --- Big statement block + CTA ------------------------------------ */}
       <section className={styles.sectionShell} aria-labelledby="blueprint-heading">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 py-16 sm:py-24">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-12">
           <div className={styles.statement}>
             <span className="two26-pill-tag">Full breakdown</span>
             <h2 id="blueprint-heading" className={styles.statementTitle} data-reveal-group>

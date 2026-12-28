@@ -50,7 +50,7 @@ export function AboutGalleryMobile() {
     <section
       ref={rootRef}
       aria-labelledby="about-gallery-title-mobile"
-      className="bg-studio-cream py-16"
+      className="bg-studio-cream py-10"
     >
       <div className="mx-auto mb-8 flex max-w-lg flex-col gap-3 px-5">
         <p className={`${styles.eyebrow} text-studio-charcoal`}>Around the studio</p>

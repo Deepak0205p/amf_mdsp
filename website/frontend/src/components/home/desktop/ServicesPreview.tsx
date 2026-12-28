@@ -140,7 +140,7 @@ export function ServicesPreview() {
     <section
       ref={rootRef}
       aria-label="Services preview"
-      className="w-full select-none overflow-hidden bg-[#F8EEE8] py-28 lg:py-36"
+      className="w-full select-none overflow-hidden bg-[#F8EEE8] py-12 lg:py-14"
     >
       <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
         <div className={styles.sectionHead}>
@@ -152,7 +152,7 @@ export function ServicesPreview() {
           </h2>
         </div>
 
-        <div className="relative mt-20">
+        <div className="relative mt-10">
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
             <svg
               className="h-full w-full"
@@ -211,7 +211,7 @@ export function ServicesPreview() {
           </div>
         </div>
 
-        <div className="mt-24 flex justify-center">
+        <div className="mt-10 flex justify-center">
           <Link
             href="/services"
             className="group inline-flex items-center gap-2 rounded-full bg-black py-1.5 pl-6 pr-1.5 text-sm font-medium text-[#F0E3DA] transition-transform duration-200 hover:scale-[1.03]"

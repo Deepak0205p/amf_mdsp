@@ -36,9 +36,9 @@ const TRUST_CARDS = [
 
 export function DesktopWhyTrustUs() {
   return (
-    <section className="bg-[#F8EEE8] text-[#333333] py-24 px-8 border-t border-[#171717]/[0.12]">
+    <section className="bg-[#F8EEE8] text-[#333333] py-12 px-8 border-t border-[#171717]/[0.12]">
       <div className="mx-auto max-w-[1600px]">
-        <div className="flex items-end justify-between gap-8 mb-14">
+        <div className="flex items-end justify-between gap-8 mb-8">
           <div className="space-y-3">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C83E00] font-bold">
               Why Amber Flow

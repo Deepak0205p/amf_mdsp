@@ -5,7 +5,7 @@ import type { ProcessHeroProps } from '../desktop/ProcessHero';
 
 export function ProcessHero({ eyebrow, meta, line1, line2, intro }: ProcessHeroProps) {
   return (
-    <header className="w-full px-5 pt-24 pb-10 bg-[#F8EEE8]">
+    <header className="w-full px-5 pt-14 pb-10 bg-[#F8EEE8]">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
         <span className="inline-flex items-center rounded-full bg-[#333333] px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FFFFFF]">
           {eyebrow}

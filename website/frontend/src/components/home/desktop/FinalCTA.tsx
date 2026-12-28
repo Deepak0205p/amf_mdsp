@@ -240,7 +240,7 @@ export function FinalCTA() {
     <section
       ref={rootRef}
       aria-label="Start a project"
-      className="w-full select-none bg-[#F8EEE8] px-6 py-32 lg:px-8 lg:py-40"
+      className="w-full select-none bg-[#F8EEE8] px-6 py-12 lg:px-8 lg:py-10"
     >
       <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center gap-12 text-center">
         <p className={styles.eyebrow}>Next Step</p>

@@ -30,7 +30,7 @@ export function AboutHeroMobile() {
     <section
       ref={rootRef}
       aria-labelledby="about-hero-title-mobile"
-      className="relative overflow-hidden bg-studio-cream pt-28 pb-14 px-5"
+      className="relative overflow-hidden bg-studio-cream pt-20 pb-14 px-5"
     >
       <div className="mx-auto flex max-w-lg flex-col gap-6">
         <p

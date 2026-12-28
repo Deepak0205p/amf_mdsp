@@ -52,7 +52,7 @@ export function AboutTeamMobile() {
     <section
       ref={rootRef}
       aria-labelledby="about-team-title-mobile"
-      className="bg-studio-orange px-5 py-16"
+      className="bg-studio-orange px-5 py-10"
     >
       <div className="mx-auto max-w-lg">
         <header className="mb-10 flex flex-col items-start gap-4">

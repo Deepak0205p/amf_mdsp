@@ -172,7 +172,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label="Introduction"
-      className="relative flex w-full flex-col overflow-hidden bg-[linear-gradient(180deg,#FAE3E2_0%,#FAE3E2_62%,#F8EEE8_100%)] pt-28 lg:pt-32"
+      className="relative flex w-full flex-col overflow-hidden bg-[linear-gradient(180deg,#FAE3E2_0%,#FAE3E2_62%,#F8EEE8_100%)] pt-20 lg:pt-14"
     >
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-6">
         <div ref={pillsRef} className="relative w-full max-w-[64em] text-center">
@@ -251,7 +251,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div ref={bandRef} className={`${styles.heroBand} z-10 mt-16`}>
+      <div ref={bandRef} className={`${styles.heroBand} z-10 mt-8`}>
         <div className={`${styles.bandBlob} ${styles.blobOne}`} aria-hidden="true" />
         <div className={`${styles.bandBlob} ${styles.blobTwo}`} aria-hidden="true" />
         <ThreeHeroCanvas />
