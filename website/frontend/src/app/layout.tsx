@@ -3,9 +3,9 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { SmoothScrollProvider } from '@/components/layout/SmoothScrollProvider';
 import { Navbar } from '@/components/layout/Navbar';
-import { CustomCursor } from '@/components/ui/CustomCursor';
 import { GrainOverlay } from '@/components/ui/GrainOverlay';
-import { LoadingScreen } from '@/components/ui/LoadingScreen';
+import { Preloader } from '@/components/ui/Preloader';
+import { TopRouteBar } from '@/components/ui/TopRouteBar';
 import { AuthProvider } from '@/context/AuthContext';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans', weight: ['400', '500', '600', '700'] });
@@ -69,9 +69,9 @@ export default function RootLayout({
       <body className="bg-[#F8EEE8] text-[#333333] font-sans min-h-screen flex flex-col antialiased selection:bg-[#FF5400] selection:text-[#171717]">
         <AuthProvider>
           <SmoothScrollProvider>
-            <LoadingScreen />
+            <TopRouteBar />
+            <Preloader />
             <GrainOverlay />
-            <CustomCursor />
             <Navbar />
             <main className="flex-grow flex flex-col">{children}</main>
           </SmoothScrollProvider>
