@@ -33,8 +33,17 @@ export function DesktopNavbar() {
         aria-label="Main"
         className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 py-5 lg:px-8"
       >
-        {/* Left: stroke nav pill links */}
-        <div className="flex items-center gap-2 lg:min-w-[17.25em]">
+        {/* Left: wordmark */}
+        <div className="flex items-center lg:min-w-[12em]">
+          <Link href="/" aria-label="Amber Flow — home">
+            <span className="font-nichrome text-2xl uppercase tracking-normal text-[#FF5400] lg:text-[1.75rem]">
+              Amber&nbsp;Flow
+            </span>
+          </Link>
+        </div>
+
+        {/* Center: stroke nav pill links */}
+        <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
           {NAV_LINKS.map((link) => (
             <StrokeNavLink
               key={link.href}
@@ -46,17 +55,6 @@ export function DesktopNavbar() {
             </StrokeNavLink>
           ))}
         </div>
-
-        {/* Center: wordmark */}
-        <Link
-          href="/"
-          aria-label="Amber Flow — home"
-          className="absolute left-1/2 -translate-x-1/2"
-        >
-          <span className="font-nichrome text-2xl uppercase tracking-normal text-[#FF5400] lg:text-[1.75rem]">
-            Amber&nbsp;Flow
-          </span>
-        </Link>
 
         {/* Right: CTA pill */}
         <div className="flex items-center gap-6 lg:min-w-[17.25em] lg:justify-end">
