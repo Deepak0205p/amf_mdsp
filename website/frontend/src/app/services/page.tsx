@@ -4,11 +4,12 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { servicesData, ServiceCategory } from '@/data/services';
-import { CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { MagneticCta } from '@/components/ui/MagneticCta';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { CapabilitiesGraphic, CapabilityCode } from '@/components/services/CapabilitiesGraphic';
 import { CategoryAnimation } from '@/components/services/CategoryAnimations';
+import { ServiceCardVisual } from '@/components/services/ServiceCardVisual';
 import { Footer } from '@/components/layout/Footer';
 import strokeStyles from '@/common/styles/strokeNavLink.module.css';
 
@@ -206,46 +207,58 @@ export default function ServicesOverviewPage() {
           </div>
         </section>
 
-        {/* ============ CAPABILITIES GRID ============ */}
+        {/* ============ CAPABILITIES GRID — split dark/light editorial cards ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-4 sm:pt-6" aria-label="All services">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
             {filteredServices.map((service) => (
               <article
                 key={service.slug}
-                className="flex flex-col justify-between rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-7"
+                className="grid grid-cols-1 sm:grid-cols-[38%_62%] rounded-2xl overflow-hidden border border-[#171717]/[0.12] bg-[#FFFFFF]"
               >
-                <div>
-                  <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-[1.75rem] leading-[1.05] tracking-[-0.01em] text-[#171717] mb-2.5">
+                {/* Left dark panel: title + unique animation + white CTA pill */}
+                <div className="bg-[#171717] text-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between">
+                  <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-[1.65rem] leading-[1.04] tracking-[-0.01em] text-[#FFFFFF] m-0">
                     {service.title}
                   </h2>
+
+                  <ServiceCardVisual slug={service.slug} />
+
+                  <div>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="group inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] px-5 py-2.5 font-montreal text-xs font-semibold text-[#171717] transition-all duration-180 hover:bg-[#FF5400] active:scale-[0.98] whitespace-nowrap"
+                    >
+                      <span>Explore Capability</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Right white panel: overview + 3 checkmark expertise items */}
+                <div className="bg-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-center">
                   <p
-                    className="font-montreal text-sm leading-relaxed mb-5"
+                    className="font-montreal text-sm leading-relaxed mb-6"
                     style={{ color: '#333333', opacity: 1 }}
                   >
                     {service.overview}
                   </p>
 
-                  <h3 className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#5C524B] mb-3">
-                    Expertise
-                  </h3>
-                  <ul className="space-y-2.5 mb-6 list-none p-0 m-0">
+                  <ul className="space-y-4 list-none p-0 m-0">
                     {service.whatWeOffer.slice(0, 3).map((item) => (
                       <li key={item.title} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className="w-4 h-4 text-[#C83E00] shrink-0 mt-0.5"
+                        <Check
+                          className="w-4 h-4 text-[#C83E00] shrink-0 mt-0.5 stroke-[2.5]"
                           aria-hidden="true"
                         />
-                        <span className="font-montreal text-sm leading-snug text-[#333333]">
-                          <strong className="font-semibold text-[#171717]">{item.title}:</strong>{' '}
-                          {item.description}
-                        </span>
+                        <div className="font-montreal text-sm leading-snug">
+                          <p className="font-semibold text-[#171717] m-0 mb-0.5">{item.title}</p>
+                          <p className="text-[#5C524B] text-[13px] leading-relaxed m-0">
+                            {item.description}
+                          </p>
+                        </div>
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div>
-                  <MagneticCta href={`/services/${service.slug}`} label="Explore Capability" />
                 </div>
               </article>
             ))}
