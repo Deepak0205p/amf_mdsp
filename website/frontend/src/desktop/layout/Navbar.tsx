@@ -15,6 +15,18 @@ const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ];
 
+const normalizePath = (p: string | null) => {
+  if (!p || p === '/') return '/';
+  return p.replace(/\/+$/, '') || '/';
+};
+
+const isActiveRoute = (pathname: string | null, href: string) => {
+  const current = normalizePath(pathname);
+  const target = normalizePath(href);
+  if (target === '/') return current === '/';
+  return current === target || current.startsWith(`${target}/`);
+};
+
 export function DesktopNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -84,16 +96,19 @@ export function DesktopNavbar() {
 
         {/* Center: stroke nav pill links */}
         <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
-          {NAV_LINKS.map((link) => (
-            <StrokeNavLink
-              key={link.href}
-              href={link.href}
-              active={pathname === link.href}
-              aria-current={pathname === link.href ? 'page' : undefined}
-            >
-              {link.label}
-            </StrokeNavLink>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const active = isActiveRoute(pathname, link.href);
+            return (
+              <StrokeNavLink
+                key={link.href}
+                href={link.href}
+                active={active}
+                aria-current={active ? 'page' : undefined}
+              >
+                {link.label}
+              </StrokeNavLink>
+            );
+          })}
         </div>
 
         {/* Right: CTA pill */}
@@ -101,8 +116,8 @@ export function DesktopNavbar() {
           {user ? (
             <StrokeNavLink
               href="/dashboard"
-              active={pathname === '/dashboard'}
-              aria-current={pathname === '/dashboard' ? 'page' : undefined}
+              active={isActiveRoute(pathname, '/dashboard')}
+              aria-current={isActiveRoute(pathname, '/dashboard') ? 'page' : undefined}
             >
               Dashboard
             </StrokeNavLink>

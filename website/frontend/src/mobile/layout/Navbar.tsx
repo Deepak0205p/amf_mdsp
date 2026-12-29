@@ -119,26 +119,33 @@ export function MobileNavbar() {
         aria-hidden={!menuOpen}
       >
         <div className="flex flex-col gap-2 px-5 py-6">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              tabIndex={menuOpen ? 0 : -1}
-              onClick={() => setMenuOpen(false)}
-              className={`font-nichrome text-3xl uppercase leading-tight tracking-normal py-1.5 transition-colors active:text-[#FF5400] ${
-                pathname === link.href ? 'text-[#C83E00]' : 'text-[#333333]'
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const current = (pathname?.replace(/\/+$/, '') || '/');
+            const target = (link.href.replace(/\/+$/, '') || '/');
+            const active = target === '/' ? current === '/' : current === target || current.startsWith(`${target}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                tabIndex={menuOpen ? 0 : -1}
+                onClick={() => setMenuOpen(false)}
+                aria-current={active ? 'page' : undefined}
+                className={`font-nichrome text-3xl uppercase leading-tight tracking-normal py-1.5 transition-colors active:text-[#FF5400] ${
+                  active ? 'text-[#C83E00]' : 'text-[#333333]'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           {user && (
             <Link
               href="/dashboard"
               tabIndex={menuOpen ? 0 : -1}
               onClick={() => setMenuOpen(false)}
+              aria-current={(pathname?.replace(/\/+$/, '') || '/') === '/dashboard' ? 'page' : undefined}
               className={`font-nichrome text-3xl uppercase leading-tight tracking-normal py-1.5 transition-colors active:text-[#FF5400] ${
-                pathname === '/dashboard' ? 'text-[#C83E00]' : 'text-[#333333]'
+                (pathname?.replace(/\/+$/, '') || '/') === '/dashboard' ? 'text-[#C83E00]' : 'text-[#333333]'
               }`}
             >
               Dashboard

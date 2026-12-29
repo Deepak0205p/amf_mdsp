@@ -1,30 +1,13 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo } from 'react';
 import Link from 'next/link';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { servicesData, ServiceCategory } from '@/data/services';
-import { ArrowUpRight, Layers, Shapes, ListChecks } from 'lucide-react';
-import { ServicesPath } from '@/components/services/ServicesPath';
+import { servicesData } from '@/data/services';
+import { ArrowUpRight, CheckCircle2, Layers, Shapes, ListChecks } from 'lucide-react';
 import { ServiceFAQ } from '@/components/services/ServiceFAQ';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { FinalCTA } from '@/components/home/FinalCTA';
 import { Footer } from '@/components/layout/Footer';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-const categories: {
-  id: ServiceCategory | 'ALL';
-  label: string;
-}[] = [
-  { id: 'ALL', label: 'All Capabilities' },
-  { id: 'BUILD', label: 'Engineering & Apps' },
-  { id: 'AI', label: 'AI & Autonomous Agents' },
-  { id: 'CREATE', label: 'Design & Visual Systems' },
-];
 
 /* The five stages every capability in @/data/services.ts follows, in order. */
 const roadmapStages: { num: string; label: string }[] = [
@@ -36,17 +19,6 @@ const roadmapStages: { num: string; label: string }[] = [
 ];
 
 export default function ServicesOverviewPage() {
-  const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'ALL'>('ALL');
-  const filterRef = useRef<HTMLDivElement>(null);
-
-  const filteredServices = useMemo(
-    () =>
-      activeCategory === 'ALL'
-        ? servicesData
-        : servicesData.filter((s) => s.category === activeCategory),
-    [activeCategory],
-  );
-
   /* Unique technologies across every service — used for the full-bleed marquee */
   const techMarquee = useMemo(
     () => Array.from(new Set(servicesData.flatMap((s) => s.technologies))).slice(0, 22),
@@ -75,45 +47,6 @@ export default function ServicesOverviewPage() {
     { icon: ListChecks, value: String(stepsPerService).padStart(2, '0'), label: 'Steps Per Project' },
   ];
 
-  /* Filter pills pop in like the reference's black hero tags
-     (opacity 0 → 1, scale 0.4 → 1, y 20 → 0, 0.55s, stagger 0.1,
-     back.out(2.5)). */
-  useEffect(() => {
-    const filter = filterRef.current;
-    if (!filter) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = gsap.context(() => {
-      const pills = Array.from(filter.querySelectorAll<HTMLElement>('[data-filter-pill]'));
-      if (!pills.length) return;
-
-      gsap.set(pills, {
-        opacity: 0,
-        scale: 0.4,
-        y: 20,
-        transformOrigin: 'center center',
-      });
-
-      gsap.to(pills, {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        duration: 0.55,
-        stagger: 0.1,
-        ease: 'back.out(2.5)',
-        scrollTrigger: {
-          trigger: filter,
-          start: 'top 92%',
-          toggleActions: 'play none none none',
-          invalidateOnRefresh: true,
-        },
-      });
-    }, filter);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <div className="bg-studio-cream min-h-screen text-studio-charcoal">
       <div className="services-content">
@@ -141,43 +74,60 @@ export default function ServicesOverviewPage() {
               className="relative z-10 block max-w-2xl font-montreal text-base sm:text-lg leading-relaxed"
               style={{ color: '#333333', opacity: 1 }}
             >
-              Fast websites, mobile apps, practical AI automations, and clean design systems—built
-              from scratch, scoped clearly, and delivered with 100% code ownership.
+              End-to-end digital capabilities across high-speed web engineering, cross-platform mobile
+              apps, AI workflow automations, and modern design systems—delivering reliable tech
+              infrastructure with world-class execution.
             </p>
-          </div>
-
-          {/* Category filter pills */}
-          <div
-            ref={filterRef}
-            className="flex flex-wrap gap-2.5 mt-8"
-            role="group"
-            aria-label="Filter services by discipline"
-          >
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  data-filter-pill
-                  onClick={() => setActiveCategory(cat.id)}
-                  aria-pressed={isActive}
-                  className={`px-5 py-2.5 rounded-full font-montreal text-xs uppercase tracking-[0.14em] font-medium transition-all duration-180 active:scale-[0.97] ${
-                    isActive
-                      ? 'bg-[#171717] text-white border border-[#171717]'
-                      : 'bg-[#FFFFFF] text-[#171717] border border-[#171717]/[0.24]'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
           </div>
         </section>
 
-        {/* ============ SERVICES — winding orange path with display entries ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-10 sm:pt-12" aria-label="All services">
-          {/* key remounts the path when filters change so the scroll animation re-measures */}
-          <ServicesPath key={activeCategory} services={filteredServices} />
+        {/* ============ CAPABILITIES GRID — 2-column layout matching amberflow.space/services ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-12 sm:pt-16" aria-label="All services">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {servicesData.map((service) => (
+              <article
+                key={service.slug}
+                className="flex flex-col justify-between rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-7 sm:p-9 transition-colors duration-200 hover:border-[#171717]/[0.24]"
+              >
+                <div>
+                  <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-3xl tracking-[-0.01em] text-[#171717] mb-3">
+                    {service.title}
+                  </h2>
+                  <p className="font-montreal text-sm sm:text-base leading-relaxed text-[#333333] mb-6">
+                    {service.overview}
+                  </p>
+
+                  <h3 className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#5C524B] mb-3.5">
+                    Expertise:
+                  </h3>
+                  <ul className="space-y-3 mb-8 list-none p-0 m-0">
+                    {service.whatWeOffer.slice(0, 3).map((item) => (
+                      <li key={item.title} className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className="w-4 h-4 text-[#C83E00] shrink-0 mt-1"
+                          aria-hidden="true"
+                        />
+                        <span className="font-montreal text-sm leading-relaxed text-[#333333]">
+                          <strong className="font-semibold text-[#171717]">{item.title}:</strong>{' '}
+                          {item.description}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-5 py-2.5 font-montreal text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-180 hover:bg-[#C83E00] active:scale-[0.98]"
+                  >
+                    <span>Explore Capability</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
         {/* ============ FULL-BLEED TECH MARQUEE ============ */}
