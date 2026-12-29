@@ -1,12 +1,12 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import { servicesData, ServiceCategory } from '@/data/services';
-import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { ServiceFAQ } from '@/components/services/ServiceFAQ';
+import { servicesData, ServiceCategory } from '@/data/services';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { SectionHeading } from '@/components/services/SectionHeading';
+import { ServiceCardVisual } from '@/components/services/ServiceCardVisual';
 import { TechStackShowcase } from '@/components/services/TechStackShowcase';
-import { FinalCTA } from '@/components/home/FinalCTA';
+import { MagneticCta } from '@/components/ui/MagneticCta';
 import { Footer } from '@/components/layout/Footer';
 
 interface ServicePageProps {
@@ -53,130 +53,129 @@ export default async function IndividualServicePage({ params }: ServicePageProps
   return (
     <div className="bg-studio-cream min-h-screen text-studio-charcoal">
       <div>
-        {/* ============ HERO — eyebrow + huge display service name + intro ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-32 sm:pt-44 pb-14 sm:pb-20 border-b border-studio-charcoal/15">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <span className="two26-pill-tag">{CATEGORY_LABELS[service.category]} • Capability</span>
+        {/* ============ HERO — matching /services two-column editorial layout ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-10 sm:pb-14">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/services"
-              className="group inline-flex items-center gap-2 font-montreal text-xs uppercase tracking-[0.2em] text-studio-charcoal/70 hover:text-[#C83E00] transition-colors"
+              className="inline-flex items-center gap-2 font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#5C524B] transition-colors duration-180 hover:text-[#C83E00]"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to All Services</span>
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>All Services</span>
             </Link>
-          </div>
-
-          <h1 className="mb-8 select-none">
-            <SectionHeading
-              className="font-nichrome uppercase text-studio-charcoal leading-[0.88] tracking-[-0.03em] text-[clamp(2.4rem,7vw,6rem)]"
-              lineClassName="text-studio-charcoal"
-              ghost
-              ghostClassName="text-[#C83E00]"
-            >
-              {service.title}
-            </SectionHeading>
-          </h1>
-
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
-            <p className="max-w-2xl font-montreal text-lg sm:text-xl text-studio-charcoal/85 leading-relaxed">
-              {service.tagline}
-            </p>
-
-            {/* Orange circular CTA — reference's circular arrow button */}
-            <Link href="/start-project" className="group inline-flex items-center gap-4 shrink-0">
-              <span className="w-14 h-14 rounded-full bg-studio-orange text-studio-cream flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                <ArrowUpRight className="w-6 h-6" />
-              </span>
-              <span className="font-montreal text-xs uppercase tracking-[0.16em] font-medium">
-                Start a Project
-              </span>
-            </Link>
-          </div>
-        </section>
-
-        {/* ============ STATEMENT BLOCK — big pull quote ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-16 sm:pt-24">
-          <blockquote className="rounded-[2rem] sm:rounded-[3rem] bg-studio-pink px-8 sm:px-16 py-14 sm:py-20 m-0">
-            <span
-              className="block font-nichrome text-studio-orange text-5xl sm:text-6xl leading-none mb-4"
-              aria-hidden="true"
-            >
-              “
+            <span className="inline-flex items-center rounded-full bg-[#F0E3DA] px-4 py-1.5 font-montreal text-xs font-semibold uppercase tracking-[0.14em] text-[#171717]">
+              {CATEGORY_LABELS[service.category]}
             </span>
-            <SectionHeading
-              className="font-montreal font-medium text-studio-charcoal leading-[1.25] text-[clamp(1.5rem,3.4vw,2.75rem)] max-w-4xl"
-              lineClassName="text-studio-charcoal"
-            >
-              {service.tagline}
-            </SectionHeading>
-          </blockquote>
-        </section>
+          </div>
 
-        {/* ============ OVERVIEW & DELIVERABLES ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28 border-b border-studio-charcoal/15">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-5">
-                Strategic Overview
-              </span>
-              <h2 className="font-nichrome uppercase text-studio-charcoal leading-[0.9] tracking-[-0.02em] text-[clamp(1.9rem,3.8vw,3.2rem)] mb-6">
-                Why this matters for your growth
-              </h2>
-              <p className="font-montreal text-sm sm:text-base text-studio-charcoal/80 leading-relaxed">
+          <div className="grid grid-cols-1 xl:grid-cols-[54%_1fr] items-center gap-8 xl:gap-10">
+            <div className="min-w-0">
+              <h1 aria-label={service.title} className="mb-5 select-none">
+                <SectionHeading
+                  className="font-nichrome font-bold uppercase text-[#171717] leading-[0.96] tracking-[-0.025em] text-[clamp(2.5rem,5.2vw,4.7rem)]"
+                  lineClassName="text-[#171717]"
+                  ghost
+                  ghostClassName="text-[#C83E00]"
+                >
+                  {service.title}
+                </SectionHeading>
+              </h1>
+
+              <p
+                className="max-w-2xl font-montreal text-base sm:text-lg leading-relaxed mb-4"
+                style={{ color: '#171717', opacity: 1 }}
+              >
+                {service.tagline}
+              </p>
+
+              <p
+                className="max-w-2xl font-montreal text-sm sm:text-base leading-relaxed mb-8"
+                style={{ color: '#5C524B', opacity: 1 }}
+              >
                 {service.overview}
               </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <MagneticCta href="/start-project" label="Start a Project" />
+              </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-5">
-                Core Deliverables
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {service.whatWeOffer.map((offer, idx) => (
-                  <div
-                    key={offer.title}
-                    className="rounded-2xl bg-studio-pill border border-studio-charcoal/12 p-6 sm:p-7 transition-colors duration-300 hover:border-studio-orange"
-                  >
-                    <span className="font-montreal text-xs tracking-[0.16em] text-[#C83E00] font-medium block mb-4">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className="font-montreal font-bold uppercase text-studio-charcoal text-sm tracking-wide mb-2 m-0">
-                      {offer.title}
-                    </h3>
-                    <p className="font-montreal text-xs text-studio-charcoal/75 leading-relaxed m-0">
-                      {offer.description}
-                    </p>
-                  </div>
-                ))}
+            {/* Right dark animated showcase card matching /services split cards */}
+            <div className="hidden xl:block [perspective:1200px]">
+              <div className="rounded-2xl bg-[#171717] p-8 flex flex-col justify-between min-h-[300px] border border-[#171717]/[0.12] [transform:translateZ(12px)] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45),0_20px_42px_-12px_rgba(23,23,23,0.18),0_6px_14px_-2px_rgba(23,23,23,0.08)]">
+                <div className="flex items-center justify-between">
+                  <span className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-white/60">
+                    Capability {String(currentIndex + 1).padStart(2, '0')} / {String(servicesData.length).padStart(2, '0')}
+                  </span>
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FF5400]" aria-hidden="true" />
+                </div>
+                <ServiceCardVisual slug={service.slug} />
               </div>
             </div>
           </div>
         </section>
 
-        {/* ============ PROCESS ROADMAP — thin rules + big orange numerals ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28 border-b border-studio-charcoal/15">
-          <div className="mb-12 sm:mb-16">
-            <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-5">
-              Step by Step
-            </span>
-            <h2 className="font-nichrome uppercase text-studio-charcoal leading-[0.9] tracking-[-0.02em] text-[clamp(2.2rem,4.8vw,4rem)]">
+        {/* ============ CORE DELIVERABLES — 3D elevated split cards ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
+          <div className="mb-8">
+            <p className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#C83E00] mb-2 m-0">
+              What&rsquo;s Included
+            </p>
+            <h2 className="font-nichrome font-bold uppercase text-[#171717] leading-[0.95] tracking-[-0.02em] text-[clamp(2rem,4vw,3.4rem)] m-0">
+              Core Deliverables
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 [perspective:1200px]">
+            {service.whatWeOffer.map((offer, idx) => (
+              <article
+                key={offer.title}
+                className="grid grid-cols-[72px_1fr] sm:grid-cols-[84px_1fr] rounded-2xl overflow-hidden border border-[#171717]/[0.12] bg-[#FFFFFF] transition-[transform,box-shadow] duration-200 ease-out [transform:translateZ(10px)] hover:[transform:translateY(-3px)_translateZ(20px)] shadow-[inset_0_2px_10px_rgba(23,23,23,0.06),inset_0_-1px_0_rgba(255,255,255,0.7),0_14px_30px_-10px_rgba(23,23,23,0.12),0_4px_10px_-2px_rgba(23,23,23,0.06)] hover:shadow-[inset_0_2px_12px_rgba(23,23,23,0.08),0_20px_38px_-12px_rgba(23,23,23,0.16)]"
+              >
+                <div className="bg-[#171717] flex items-center justify-center shadow-[inset_-8px_0_16px_-10px_rgba(0,0,0,0.45)]">
+                  <span className="font-nichrome text-2xl sm:text-3xl text-[#FF5400] tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <div className="p-6 sm:p-7 shadow-[inset_6px_0_16px_-10px_rgba(23,23,23,0.08)]">
+                  <h3 className="font-nichrome font-bold uppercase text-xl sm:text-[1.35rem] tracking-[-0.01em] text-[#171717] mb-2 m-0">
+                    {offer.title}
+                  </h3>
+                  <p className="font-montreal text-sm text-[#5C524B] leading-relaxed m-0">
+                    {offer.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ============ EXECUTION ROADMAP — compact elevated steps ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
+          <div className="mb-8">
+            <p className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#C83E00] mb-2 m-0">
+              How We Deliver
+            </p>
+            <h2 className="font-nichrome font-bold uppercase text-[#171717] leading-[0.95] tracking-[-0.02em] text-[clamp(2rem,4vw,3.4rem)] m-0">
               Execution Roadmap
             </h2>
           </div>
 
-          <ol className="list-none m-0 p-0 border-b border-studio-charcoal/15">
+          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 list-none m-0 p-0 [perspective:1200px]">
             {service.processSteps.map((step) => (
               <li
                 key={step.step}
-                className="border-t border-studio-charcoal/15 py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-12 gap-x-8 gap-y-3 items-baseline"
+                className="rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-5 sm:p-6 flex flex-col justify-between transition-[transform,box-shadow] duration-200 ease-out [transform:translateZ(8px)] hover:[transform:translateY(-3px)_translateZ(16px)] shadow-[inset_0_2px_8px_rgba(23,23,23,0.05),0_10px_24px_-10px_rgba(23,23,23,0.1)]"
               >
-                <span className="font-nichrome text-[#C83E00] text-3xl sm:text-4xl sm:col-span-2 leading-none">
-                  {step.step}
-                </span>
-                <h3 className="font-nichrome uppercase text-studio-charcoal text-xl sm:text-2xl tracking-[-0.01em] leading-tight sm:col-span-4 m-0">
-                  {step.title}
-                </h3>
-                <p className="font-montreal text-sm text-studio-charcoal/75 leading-relaxed sm:col-span-6 m-0">
+                <div>
+                  <span className="font-nichrome text-2xl sm:text-3xl text-[#C83E00] block mb-3 tabular-nums">
+                    {step.step}
+                  </span>
+                  <h3 className="font-nichrome font-bold uppercase text-lg leading-tight text-[#171717] mb-2 m-0">
+                    {step.title}
+                  </h3>
+                </div>
+                <p className="font-montreal text-[13px] text-[#5C524B] leading-relaxed m-0">
                   {step.description}
                 </p>
               </li>
@@ -184,18 +183,22 @@ export default async function IndividualServicePage({ params }: ServicePageProps
           </ol>
         </section>
 
-        {/* ============ USE CASES & FEATURES — pill tags ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28 border-b border-studio-charcoal/15">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
-            <div>
-              <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-6">
+        {/* ============ BUILT FOR & STANDOUT FEATURES — dark/light card pair ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 [perspective:1200px]">
+            {/* White elevated card: Built For */}
+            <div className="rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-7 sm:p-8 [transform:translateZ(10px)] shadow-[inset_0_2px_10px_rgba(23,23,23,0.06),0_14px_30px_-10px_rgba(23,23,23,0.1)]">
+              <p className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#C83E00] mb-2 m-0">
+                Ideal Use Cases
+              </p>
+              <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-3xl text-[#171717] mb-5 m-0">
                 Built For
-              </span>
-              <ul className="flex flex-wrap gap-3 list-none m-0 p-0">
+              </h2>
+              <ul className="flex flex-wrap gap-2.5 list-none m-0 p-0">
                 {service.useCases.map((useCase) => (
                   <li
                     key={useCase}
-                    className="px-5 py-2.5 rounded-full bg-studio-pill border border-studio-charcoal/20 font-montreal text-xs sm:text-sm text-studio-charcoal"
+                    className="px-4 py-2 rounded-full bg-[#F0E3DA] font-montreal text-xs sm:text-sm font-medium text-[#171717]"
                   >
                     {useCase}
                   </li>
@@ -203,17 +206,24 @@ export default async function IndividualServicePage({ params }: ServicePageProps
               </ul>
             </div>
 
-            <div>
-              <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-6">
+            {/* Obsidian elevated card: Standout Features */}
+            <div className="rounded-2xl bg-[#171717] text-[#FFFFFF] p-7 sm:p-8 [transform:translateZ(10px)] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45),0_14px_30px_-10px_rgba(23,23,23,0.18)]">
+              <p className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5400] mb-2 m-0">
+                Key Highlights
+              </p>
+              <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-3xl text-[#FFFFFF] mb-5 m-0">
                 Standout Features
-              </span>
-              <ul className="flex flex-wrap gap-3 list-none m-0 p-0">
+              </h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 list-none m-0 p-0">
                 {service.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="px-5 py-2.5 rounded-full bg-black text-studio-pink font-montreal text-xs sm:text-sm shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
-                  >
-                    {feature}
+                  <li key={feature} className="flex items-start gap-2.5">
+                    <Check
+                      className="w-4 h-4 text-[#FF5400] shrink-0 mt-0.5 stroke-[2.5]"
+                      aria-hidden="true"
+                    />
+                    <span className="font-montreal text-sm text-white/90 leading-snug">
+                      {feature}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -222,51 +232,73 @@ export default async function IndividualServicePage({ params }: ServicePageProps
         </section>
 
         {/* ============ TECH STACK ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28 border-b border-studio-charcoal/15">
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
           <TechStackShowcase technologies={service.technologies} />
         </section>
 
-        {/* ============ FAQ ============ */}
-        <div className="border-b border-studio-charcoal/15">
-          <ServiceFAQ
-            faqs={service.faqs}
-            eyebrow="Frequently Asked Questions"
-            heading={`Questions About ${service.title}`}
-          />
-        </div>
-
         {/* ============ PREV / NEXT SERVICE NAVIGATION ============ */}
-        <nav aria-label="Service navigation" className="max-w-[1400px] mx-auto px-6 sm:px-10 py-16 sm:py-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <nav
+          aria-label="Service navigation"
+          className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-6 pb-12"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 [perspective:1200px]">
             <Link
               href={`/services/${prevService.slug}`}
-              className="group rounded-3xl border border-studio-charcoal/12 bg-studio-pill p-7 sm:p-9 transition-colors duration-300 hover:border-studio-orange"
+              className="group rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-8 transition-[transform,box-shadow] duration-200 ease-out [transform:translateZ(8px)] hover:[transform:translateY(-3px)_translateZ(18px)] shadow-[inset_0_2px_8px_rgba(23,23,23,0.05),0_12px_26px_-10px_rgba(23,23,23,0.1)]"
             >
-              <span className="inline-flex items-center gap-2 font-montreal text-xs uppercase tracking-[0.18em] text-studio-charcoal/60 mb-5">
-                <ArrowLeft className="w-3.5 h-3.5 text-[#C83E00]" />
-                Previous
+              <span className="inline-flex items-center gap-2 font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#5C524B] mb-3 group-hover:text-[#C83E00] transition-colors">
+                <ArrowLeft className="w-3.5 h-3.5 text-[#C83E00]" aria-hidden="true" />
+                <span>Previous</span>
               </span>
-              <p className="font-nichrome uppercase text-studio-charcoal leading-[0.92] tracking-[-0.01em] text-[clamp(1.5rem,3vw,2.4rem)] m-0">
+              <p className="font-nichrome font-bold uppercase text-[#171717] leading-[0.96] tracking-[-0.01em] text-[clamp(1.4rem,2.6vw,2.1rem)] m-0">
                 {prevService.title}
               </p>
             </Link>
 
             <Link
               href={`/services/${nextService.slug}`}
-              className="group rounded-3xl border border-studio-charcoal/12 bg-studio-pill p-7 sm:p-9 sm:text-right transition-colors duration-300 hover:border-studio-orange"
+              className="group rounded-2xl border border-[#171717]/[0.12] bg-[#171717] p-6 sm:p-8 sm:text-right transition-[transform,box-shadow] duration-200 ease-out [transform:translateZ(8px)] hover:[transform:translateY(-3px)_translateZ(18px)] shadow-[inset_0_2px_10px_rgba(0,0,0,0.45),0_12px_26px_-10px_rgba(23,23,23,0.16)]"
             >
-              <span className="inline-flex items-center gap-2 font-montreal text-xs uppercase tracking-[0.18em] text-studio-charcoal/60 mb-5 sm:flex sm:justify-end sm:w-full">
+              <span className="inline-flex items-center gap-2 font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-white/65 mb-3 sm:justify-end sm:w-full group-hover:text-[#FF5400] transition-colors">
                 <span>Next</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#C83E00]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#FF5400]" aria-hidden="true" />
               </span>
-              <p className="font-nichrome uppercase text-studio-charcoal leading-[0.92] tracking-[-0.01em] text-[clamp(1.5rem,3vw,2.4rem)] m-0">
+              <p className="font-nichrome font-bold uppercase text-[#FFFFFF] leading-[0.96] tracking-[-0.01em] text-[clamp(1.4rem,2.6vw,2.1rem)] m-0">
                 {nextService.title}
               </p>
             </Link>
           </div>
         </nav>
 
-        <FinalCTA />
+        {/* ============ Closing CTA — matching /services ============ */}
+        <section
+          aria-labelledby="subservice-cta-heading"
+          className="w-full min-h-[520px] px-6 py-20 bg-[#F7EEE8] text-[#333230] flex flex-col items-center justify-center text-center overflow-x-hidden"
+        >
+          <h2
+            id="subservice-cta-heading"
+            className="font-nichrome font-bold uppercase text-[#333230] text-[clamp(36px,6vw,76px)] leading-[1.02] tracking-[-0.03em] max-w-[1152px] mb-12 m-0"
+            style={{ fontFamily: 'var(--font-nichrome), "Inter Tight", sans-serif' }}
+          >
+            Have a project in mind?
+            <span className="block text-[#B83B00]">Let&rsquo;s talk.</span>
+          </h2>
+
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <MagneticCta
+              href="/start-project"
+              label="Start a project"
+              className="text-[1.125rem] h-16 px-2 pl-7"
+            />
+
+            <a
+              href="mailto:hello@amberflow.space"
+              className="inline-flex h-16 items-center justify-center rounded-full border-2 border-[#8A827D] bg-transparent px-8 text-[18px] font-normal text-[#333230] transition-colors duration-180 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#333230] focus-visible:outline-offset-4"
+            >
+              hello@amberflow.space
+            </a>
+          </div>
+        </section>
       </div>
       <Footer />
     </div>
