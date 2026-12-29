@@ -141,18 +141,14 @@ export default function ServicesOverviewPage() {
           </div>
         </section>
 
-        {/* ============ NEXT STEP — Closing CTA ============ */}
+        {/* ============ Closing CTA ============ */}
         <section
           aria-labelledby="services-next-step-heading"
-          className="w-full min-h-[720px] px-6 py-[112px] bg-[#F7EEE8] text-[#333230] flex flex-col items-center justify-center text-center overflow-x-hidden"
+          className="w-full min-h-[560px] px-6 py-24 bg-[#F7EEE8] text-[#333230] flex flex-col items-center justify-center text-center overflow-x-hidden"
         >
-          <p className="font-montreal text-[16px] font-bold uppercase tracking-[0.08em] text-[#333230] mb-6 m-0">
-            NEXT STEP
-          </p>
-
           <h2
             id="services-next-step-heading"
-            className="font-nichrome font-bold uppercase text-[#333230] text-[clamp(44px,8vw,104px)] leading-[1.02] tracking-[-0.03em] max-w-[1152px] mb-14 m-0"
+            className="font-nichrome font-bold uppercase text-[#333230] text-[clamp(36px,6vw,76px)] leading-[1.02] tracking-[-0.03em] max-w-[1152px] mb-12 m-0"
             style={{ fontFamily: 'var(--font-nichrome), "Inter Tight", sans-serif' }}
           >
             Have a project in mind?
@@ -160,17 +156,17 @@ export default function ServicesOverviewPage() {
           </h2>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="mailto:hello@amberflow.space?subject=New%20project"
-              className="inline-flex h-16 items-center justify-center gap-2 rounded-full border-2 border-[#B83B00] bg-[#B83B00] px-9 text-[20px] font-bold text-white transition-colors duration-180 hover:border-[#333230] hover:bg-[#333230] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#333230] focus-visible:outline-offset-4"
+            <Link
+              href="/start-project"
+              className="inline-flex h-16 items-center justify-center gap-2 rounded-full bg-[#B83B00] px-9 text-[20px] font-bold text-white transition-colors duration-180 hover:bg-[#333230] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#333230] focus-visible:outline-offset-4"
             >
               <span>Start a project</span>
               <ArrowUpRight className="w-5 h-5 shrink-0" aria-hidden="true" />
-            </a>
+            </Link>
 
             <a
               href="mailto:hello@amberflow.space"
-              className="inline-flex h-16 items-center justify-center rounded-full border-2 border-[#8A827D] bg-transparent px-8 text-[18px] font-normal text-[#333230] transition-colors duration-180 hover:border-[#333230] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#333230] focus-visible:outline-offset-4"
+              className="inline-flex h-16 items-center justify-center rounded-full border-2 border-[#8A827D] bg-transparent px-8 text-[18px] font-normal text-[#333230] transition-colors duration-180 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#333230] focus-visible:outline-offset-4"
             >
               hello@amberflow.space
             </a>

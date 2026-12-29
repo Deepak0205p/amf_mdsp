@@ -11,14 +11,21 @@ export function MobileFooter() {
 
   return (
     <footer className="relative overflow-hidden bg-[#F8EEE8] text-[#333333] border-t border-[#171717]/[0.12] pt-10 pb-8 px-5">
-      {/* Subtle oversized background wordmark */}
+      {/* Subtle animated background wordmark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-x-0 bottom-3 flex items-center justify-center overflow-hidden z-0"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-3 flex items-center overflow-hidden z-0"
       >
-        <span className="font-nichrome font-bold uppercase tracking-[-0.03em] leading-none whitespace-nowrap text-[22vw] text-[#FF5400]/[0.07]">
-          AMBER FLOW
-        </span>
+        <div className="flex shrink-0 whitespace-nowrap animate-marquee motion-reduce:animate-none">
+          {[0, 1, 2, 3].map((i) => (
+            <span
+              key={i}
+              className="font-nichrome font-bold uppercase tracking-[-0.03em] leading-none text-[22vw] text-[#FF5400]/[0.14] px-6"
+            >
+              AMBER FLOW
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="relative z-10 space-y-8">

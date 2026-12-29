@@ -11,14 +11,21 @@ export function DesktopFooter() {
 
   return (
     <footer className="relative overflow-hidden bg-[#F8EEE8] text-[#333333] border-t border-[#171717]/[0.12] pt-16 pb-10 px-8">
-      {/* Subtle oversized background wordmark behind footer content */}
+      {/* Subtle animated background wordmark behind footer content */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-x-0 bottom-2 flex items-center justify-center overflow-hidden z-0"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-2 flex items-center overflow-hidden z-0"
       >
-        <span className="font-nichrome font-bold uppercase tracking-[-0.03em] leading-none whitespace-nowrap text-[clamp(5.5rem,17vw,16rem)] text-[#FF5400]/[0.07]">
-          AMBER FLOW
-        </span>
+        <div className="flex shrink-0 whitespace-nowrap animate-marquee motion-reduce:animate-none">
+          {[0, 1, 2, 3].map((i) => (
+            <span
+              key={i}
+              className="font-nichrome font-bold uppercase tracking-[-0.03em] leading-none text-[clamp(5.5rem,17vw,16rem)] text-[#FF5400]/[0.14] px-10"
+            >
+              AMBER FLOW
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1600px] space-y-10">
