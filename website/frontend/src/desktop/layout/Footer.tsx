@@ -14,7 +14,7 @@ export function DesktopFooter() {
       {/* Centered oversized background wordmark with navbar letter-roll hover animation */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-x-0 bottom-2 flex items-center justify-center overflow-hidden z-0"
+        className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden z-0"
       >
         <span className="flex overflow-hidden font-nichrome font-bold uppercase tracking-[-0.03em] leading-none whitespace-nowrap text-[clamp(5.5rem,17vw,16rem)] text-[#FF5400]/[0.14]">
           {'AMBER\u00A0FLOW'.split('').map((char, idx) => (
