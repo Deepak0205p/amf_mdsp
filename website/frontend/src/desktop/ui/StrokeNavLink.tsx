@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import Link from 'next/link';
 import gsap from 'gsap';
 import { cn } from '@/lib/utils';
 import styles from '@/common/styles/strokeNavLink.module.css';
@@ -90,7 +89,7 @@ export function DesktopStrokeNavLink({
   }, []);
 
   return (
-    <Link
+    <a
       ref={rootRef}
       href={href}
       onClick={onClick}
@@ -111,6 +110,6 @@ export function DesktopStrokeNavLink({
         </svg>
       </span>
       <span className={styles.label}>{children}</span>
-    </Link>
+    </a>
   );
 }
