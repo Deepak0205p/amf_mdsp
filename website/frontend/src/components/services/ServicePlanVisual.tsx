@@ -66,12 +66,12 @@ interface ServicePlanVisualProps {
   indexLabel?: string;
 }
 
-interface StepNode {
+export interface StepNode {
   label: string;
   Icon: LucideIcon;
 }
 
-const DEFAULT_STEPS: StepNode[] = [
+export const DEFAULT_STEPS: StepNode[] = [
   { label: 'Brief', Icon: MessageSquare },
   { label: 'Audit', Icon: Search },
   { label: 'Goals', Icon: Target },
@@ -94,7 +94,7 @@ const DEFAULT_STEPS: StepNode[] = [
   { label: 'Grow', Icon: TrendingUp },
 ];
 
-const STEPS_BY_SLUG: Record<string, StepNode[]> = {
+export const STEPS_BY_SLUG: Record<string, StepNode[]> = {
   'website-development': [
     { label: 'Brief', Icon: MessageSquare },
     { label: 'Sitemap', Icon: GitBranch },

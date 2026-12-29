@@ -134,7 +134,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
             </h2>
           </div>
 
-          <ExecutionRoadmap steps={service.processSteps} />
+          <ExecutionRoadmap slug={service.slug} steps={service.processSteps} />
         </section>
 
         {/* ============ BUILT FOR & STANDOUT FEATURES — dark/light card pair ============ */}
