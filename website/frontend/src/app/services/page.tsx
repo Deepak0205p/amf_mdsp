@@ -208,14 +208,14 @@ export default function ServicesOverviewPage() {
 
         {/* ============ CAPABILITIES GRID — split dark/light editorial cards ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-4 sm:pt-6" aria-label="All services">
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 [perspective:1200px]">
             {filteredServices.map((service) => (
               <article
                 key={service.slug}
-                className="grid grid-cols-1 sm:grid-cols-[38%_62%] rounded-2xl overflow-hidden border border-[#171717]/[0.12] bg-[#FFFFFF]"
+                className="grid grid-cols-1 sm:grid-cols-[38%_62%] rounded-2xl overflow-hidden border border-[#171717]/[0.12] bg-[#FFFFFF] transition-[transform,box-shadow] duration-200 ease-out [transform:translateZ(12px)] hover:[transform:translateY(-4px)_translateZ(22px)] shadow-[inset_0_2px_10px_rgba(23,23,23,0.06),inset_0_-1px_0_rgba(255,255,255,0.7),0_14px_30px_-10px_rgba(23,23,23,0.12),0_4px_10px_-2px_rgba(23,23,23,0.06)] hover:shadow-[inset_0_2px_12px_rgba(23,23,23,0.08),inset_0_-1px_0_rgba(255,255,255,0.8),0_22px_40px_-12px_rgba(23,23,23,0.16),0_6px_14px_-2px_rgba(23,23,23,0.08)]"
               >
                 {/* Left dark panel: title + text-free contained animation + white CTA pill */}
-                <div className="bg-[#171717] text-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between min-h-[340px]">
+                <div className="bg-[#171717] text-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between min-h-[340px] shadow-[inset_-10px_0_20px_-10px_rgba(0,0,0,0.45),inset_0_2px_10px_rgba(0,0,0,0.35)]">
                   <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-[1.65rem] leading-[1.04] tracking-[-0.01em] text-[#FFFFFF] m-0">
                     {service.title}
                   </h2>
@@ -232,7 +232,7 @@ export default function ServicesOverviewPage() {
                 </div>
 
                 {/* Right white panel: overview + 3 checkmark expertise items */}
-                <div className="bg-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-center">
+                <div className="bg-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-center shadow-[inset_6px_0_16px_-10px_rgba(23,23,23,0.08)]">
                   <p
                     className="font-montreal text-sm leading-relaxed mb-6"
                     style={{ color: '#333333', opacity: 1 }}
