@@ -366,7 +366,7 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
   }, [stepNodes.length]);
 
   return (
-    <div className="af-20-flow relative w-full max-w-[540px] mx-auto select-none">
+    <div className="af-20-flow relative w-full max-w-[640px] mx-auto select-none">
       {/* Compact serpentine track */}
       <svg
         viewBox="0 0 540 352"
@@ -425,7 +425,7 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
             }}
           >
             <div
-              className={`flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition-all duration-300 ${
+              className={`flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border transition-all duration-300 ${
                 isCurrent
                   ? 'bg-[#FF5400] border-[#FF5400] text-[#171717] scale-110 shadow-[0_8px_18px_rgba(255,84,0,0.35)]'
                   : isReached
@@ -433,9 +433,9 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
                   : 'bg-[#FFFFFF] border-[#171717]/[0.14] text-[#171717] scale-100 shadow-[0_3px_10px_rgba(23,23,23,0.07)]'
               }`}
             >
-              <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
             </div>
-            <span className="mt-1 rounded bg-[#F8EEE8]/95 px-1 font-montreal text-[10px] font-semibold leading-none tracking-[0.02em] text-[#333333] whitespace-nowrap">
+            <span className="mt-1.5 rounded bg-[#F8EEE8]/95 px-1.5 font-montreal text-[11px] font-semibold leading-none tracking-[0.02em] text-[#333333] whitespace-nowrap">
               {label}
             </span>
           </div>
