@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { servicesData, ServiceCategory } from '@/data/services';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { SectionHeading } from '@/components/services/SectionHeading';
-import { FinalCTA } from '@/components/home/FinalCTA';
 import { Footer } from '@/components/layout/Footer';
 
 const categories: {
@@ -142,7 +141,41 @@ export default function ServicesOverviewPage() {
           </div>
         </section>
 
-        <FinalCTA />
+        {/* ============ NEXT STEP — Closing CTA ============ */}
+        <section
+          aria-labelledby="services-next-step-heading"
+          className="w-full min-h-[720px] px-6 py-[112px] bg-[#F7EEE8] text-[#333230] flex flex-col items-center justify-center text-center overflow-x-hidden"
+        >
+          <p className="font-montreal text-[16px] font-bold uppercase tracking-[0.08em] text-[#333230] mb-6 m-0">
+            NEXT STEP
+          </p>
+
+          <h2
+            id="services-next-step-heading"
+            className="font-nichrome font-bold uppercase text-[#333230] text-[clamp(44px,8vw,104px)] leading-[1.02] tracking-[-0.03em] max-w-[1152px] mb-14 m-0"
+            style={{ fontFamily: 'var(--font-nichrome), "Inter Tight", sans-serif' }}
+          >
+            Have a project in mind?
+            <span className="block text-[#B83B00]">Let&rsquo;s talk.</span>
+          </h2>
+
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="mailto:hello@amberflow.space?subject=New%20project"
+              className="inline-flex h-16 items-center justify-center gap-2 rounded-full border-2 border-[#B83B00] bg-[#B83B00] px-9 text-[20px] font-bold text-white transition-colors duration-180 hover:border-[#333230] hover:bg-[#333230] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#333230] focus-visible:outline-offset-4"
+            >
+              <span>Start a project</span>
+              <ArrowUpRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+            </a>
+
+            <a
+              href="mailto:hello@amberflow.space"
+              className="inline-flex h-16 items-center justify-center rounded-full border-2 border-[#8A827D] bg-transparent px-8 text-[18px] font-normal text-[#333230] transition-colors duration-180 hover:border-[#333230] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#333230] focus-visible:outline-offset-4"
+            >
+              hello@amberflow.space
+            </a>
+          </div>
+        </section>
       </div>
       <Footer />
     </div>
