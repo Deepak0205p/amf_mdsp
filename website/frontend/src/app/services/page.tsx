@@ -8,6 +8,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { MagneticCta } from '@/components/ui/MagneticCta';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { CapabilitiesGraphic, CapabilityCode } from '@/components/services/CapabilitiesGraphic';
+import { CategoryAnimation } from '@/components/services/CategoryAnimations';
 import { Footer } from '@/components/layout/Footer';
 import strokeStyles from '@/common/styles/strokeNavLink.module.css';
 
@@ -194,11 +195,13 @@ export default function ServicesOverviewPage() {
             </div>
 
             <div className="hidden xl:block min-w-0 w-full">
-              {activeCategory === 'ALL' && (
-                <div className="w-full max-w-[580px] ml-auto">
+              <div className="w-full max-w-[580px] ml-auto">
+                {activeCategory === 'ALL' ? (
                   <CapabilitiesGraphic category="x" />
-                </div>
-              )}
+                ) : (
+                  <CategoryAnimation category={CAPABILITY_MAP[activeCategory] as 'e' | 'a' | 'd'} />
+                )}
+              </div>
             </div>
           </div>
         </section>
