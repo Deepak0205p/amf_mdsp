@@ -137,9 +137,11 @@
 }
 
 @layer components {
-  /* Primary CTA: solid #171717 + #FFFFFF -> hover #C83E00 + #FFFFFF */
+  /* Primary & Accent CTA: unified with navbar MagneticCta (#171717 + #FFFFFF -> hover #C83E00 + scale) */
   .af-btn-primary,
-  .two26-btn-talk {
+  .two26-btn-talk,
+  .af-btn-accent,
+  .two26-btn-orange {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -151,50 +153,24 @@
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.2;
-    border: 1px solid #171717;
-    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    border: none;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
   }
 
   .af-btn-primary:hover,
-  .two26-btn-talk:hover {
+  .two26-btn-talk:hover,
+  .af-btn-accent:hover,
+  .two26-btn-orange:hover {
     background-color: var(--accent-text);
-    border-color: var(--accent-text);
     color: #FFFFFF;
+    transform: scale(1.05);
   }
 
   .af-btn-primary:active,
-  .two26-btn-talk:active {
-    transform: scale(0.98);
-  }
-
-  /* Accent CTA (sparingly, max 1 per view): #FF5400 bg + #171717 text (5.57:1) */
-  .af-btn-accent,
-  .two26-btn-orange {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.625rem 1.375rem;
-    border-radius: 9999px;
-    background-color: var(--accent-brand);
-    color: #171717;
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.2;
-    border: 1px solid var(--accent-brand);
-    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
-  }
-
-  .af-btn-accent:hover,
-  .two26-btn-orange:hover {
-    background-color: var(--accent-hover);
-    border-color: var(--accent-hover);
-    color: #FFFFFF;
-  }
-
+  .two26-btn-talk:active,
   .af-btn-accent:active,
   .two26-btn-orange:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   /* Secondary CTA: subtle #F0E3DA bg + strong border + #171717 text */

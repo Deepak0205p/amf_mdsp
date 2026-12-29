@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { MagneticCta } from '@/components/ui/MagneticCta';
 import styles from '@/common/styles/footer.module.css';
 import { STUDIO_EMAIL, STUDIO_HOURS } from '@/data/agency';
 
@@ -47,10 +47,7 @@ export function DesktopFooter() {
               Jabalpur &amp; Mumbai. Working with founders and teams worldwide.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3">
-              <Link href="/start-project" className="two26-btn-orange !py-2.5 !px-5 text-xs">
-                <span>Start a Project</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
+              <MagneticCta href="/start-project" label="Start a Project" />
               <Link href="/login" className="two26-btn !py-2.5 !px-5 text-xs">
                 <span>Client Portal</span>
               </Link>

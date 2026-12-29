@@ -3,7 +3,8 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { servicesData, ServiceCategory } from '@/data/services';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
+import { MagneticCta } from '@/components/ui/MagneticCta';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { Footer } from '@/components/layout/Footer';
 
@@ -126,15 +127,7 @@ export default function ServicesOverviewPage() {
                 </div>
 
                 <div>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="group inline-flex items-center gap-3 rounded-full bg-[#171717] pl-5 pr-1.5 py-1.5 font-montreal text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-180 hover:bg-[#C83E00] active:scale-[0.98]"
-                  >
-                    <span>Explore Capability</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF5400] text-[#171717] transition-transform duration-180 group-hover:translate-x-0.5">
-                      <ArrowUpRight className="w-4 h-4" />
-                    </span>
-                  </Link>
+                  <MagneticCta href={`/services/${service.slug}`} label="Explore Capability" />
                 </div>
               </article>
             ))}
@@ -156,13 +149,11 @@ export default function ServicesOverviewPage() {
           </h2>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
+            <MagneticCta
               href="/start-project"
-              className="inline-flex h-16 items-center justify-center gap-2 rounded-full bg-[#B83B00] px-9 text-[20px] font-bold text-white transition-colors duration-180 hover:bg-[#333230] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#333230] focus-visible:outline-offset-4"
-            >
-              <span>Start a project</span>
-              <ArrowUpRight className="w-5 h-5 shrink-0" aria-hidden="true" />
-            </Link>
+              label="Start a project"
+              className="text-[1.125rem] h-16 px-2 pl-7"
+            />
 
             <a
               href="mailto:hello@amberflow.space"
