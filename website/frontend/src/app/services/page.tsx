@@ -149,13 +149,13 @@ export default function ServicesOverviewPage() {
               <div className="max-w-5xl text-left space-y-6">
                 <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
                   <SectionHeading
-                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.06] text-[clamp(2.5rem,5.4vw,4.9rem)] xl:text-[clamp(2.8rem,4.1vw,4.5rem)] select-none"
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.06] text-[clamp(2.5rem,5.4vw,4.9rem)] xl:text-[clamp(3.2rem,4.7vw,5.1rem)] select-none"
                     lineClassName="text-[#C83E00]"
                   >
                     Engineered For
                   </SectionHeading>
                   <SectionHeading
-                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.06] text-[clamp(2.3rem,5.2vw,4.8rem)] xl:text-[clamp(2.5rem,3.8vw,4.2rem)] whitespace-nowrap select-none"
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.06] text-[clamp(2.3rem,5.2vw,4.8rem)] xl:text-[clamp(2.8rem,4.3vw,4.7rem)] whitespace-nowrap select-none"
                     lineClassName="text-[#171717]"
                     ghost
                     ghostClassName="text-[#C83E00]"
@@ -176,7 +176,7 @@ export default function ServicesOverviewPage() {
 
               {/* Category filter pills matching navbar StrokeNavLink style */}
               <div
-                className="flex flex-wrap gap-2.5 mt-14 xl:mt-20"
+                className="flex flex-wrap xl:flex-nowrap gap-2.5 mt-20 xl:mt-28"
                 role="group"
                 aria-label="Filter services by discipline"
               >
