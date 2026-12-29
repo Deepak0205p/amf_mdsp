@@ -1,13 +1,23 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { servicesData } from '@/data/services';
+import { servicesData, ServiceCategory } from '@/data/services';
 import { ArrowUpRight, CheckCircle2, Layers, Shapes, ListChecks } from 'lucide-react';
 import { ServiceFAQ } from '@/components/services/ServiceFAQ';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { FinalCTA } from '@/components/home/FinalCTA';
 import { Footer } from '@/components/layout/Footer';
+
+const categories: {
+  id: ServiceCategory | 'ALL';
+  label: string;
+}[] = [
+  { id: 'ALL', label: 'All Capabilities' },
+  { id: 'BUILD', label: 'Engineering & Apps' },
+  { id: 'AI', label: 'AI & Autonomous Agents' },
+  { id: 'CREATE', label: 'Design & Visual Systems' },
+];
 
 /* The five stages every capability in @/data/services.ts follows, in order. */
 const roadmapStages: { num: string; label: string }[] = [
@@ -19,10 +29,14 @@ const roadmapStages: { num: string; label: string }[] = [
 ];
 
 export default function ServicesOverviewPage() {
-  /* Unique technologies across every service — used for the full-bleed marquee */
-  const techMarquee = useMemo(
-    () => Array.from(new Set(servicesData.flatMap((s) => s.technologies))).slice(0, 22),
-    [],
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'ALL'>('ALL');
+
+  const filteredServices = useMemo(
+    () =>
+      activeCategory === 'ALL'
+        ? servicesData
+        : servicesData.filter((s) => s.category === activeCategory),
+    [activeCategory],
   );
 
   /* One representative question per capability, linking to the full service FAQ */
@@ -79,27 +93,42 @@ export default function ServicesOverviewPage() {
               infrastructure with world-class execution.
             </p>
           </div>
+
+          {/* Category filter pills (no hover border) */}
+          <div
+            className="flex flex-wrap gap-2.5 mt-8"
+            role="group"
+            aria-label="Filter services by discipline"
+          >
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveCategory(cat.id)}
+                  aria-pressed={isActive}
+                  className={`px-5 py-2.5 rounded-full font-montreal text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-180 active:scale-[0.97] ${
+                    isActive
+                      ? 'bg-[#171717] text-white border border-[#171717]'
+                      : 'bg-[#FFFFFF] text-[#171717] border border-[#171717]/[0.24]'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
         </section>
 
-        {/* ============ CAPABILITIES GRID — matching homepage editorial card system ============ */}
+        {/* ============ CAPABILITIES GRID ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-10 sm:pt-12" aria-label="All services">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            {servicesData.map((service, index) => (
+            {filteredServices.map((service) => (
               <article
                 key={service.slug}
-                className="flex flex-col justify-between rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-7 transition-colors duration-200 hover:border-[#C83E00]/40"
+                className="flex flex-col justify-between rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-7"
               >
                 <div>
-                  {/* Top metadata row: index + discipline badge */}
-                  <div className="flex items-center justify-between gap-4 mb-4">
-                    <span className="font-nichrome text-2xl leading-none text-[#C83E00] tabular-nums">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="inline-flex items-center rounded-full bg-[#F0E3DA] px-3 py-1 font-montreal text-xs font-semibold uppercase tracking-[0.14em] text-[#171717]">
-                      {service.category}
-                    </span>
-                  </div>
-
                   <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-[1.75rem] leading-[1.05] tracking-[-0.01em] text-[#171717] mb-2.5">
                     {service.title}
                   </h2>
@@ -141,27 +170,6 @@ export default function ServicesOverviewPage() {
                   </Link>
                 </div>
               </article>
-            ))}
-          </div>
-        </section>
-
-        {/* ============ FULL-BLEED TECH MARQUEE ============ */}
-        <section className="mt-24 sm:mt-32 border-y border-studio-charcoal/15 bg-studio-pink/40 py-5 overflow-hidden" aria-label="Technologies we work with">
-          <div className="flex whitespace-nowrap animate-marquee motion-reduce:animate-none">
-            {[0, 1].map((half) => (
-              <div key={half} className="flex shrink-0 items-center" aria-hidden={half === 1}>
-                {techMarquee.map((tech) => (
-                  <span
-                    key={`${half}-${tech}`}
-                    className="font-nichrome uppercase text-xl sm:text-2xl text-studio-charcoal px-6 flex items-center gap-6"
-                  >
-                    <span>{tech}</span>
-                    <span className="text-[#C83E00]" aria-hidden="true">
-                      •
-                    </span>
-                  </span>
-                ))}
-              </div>
             ))}
           </div>
         </section>
