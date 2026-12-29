@@ -164,7 +164,7 @@ export default function ServicesOverviewPage() {
                   className={`px-5 py-2.5 rounded-full font-montreal text-xs uppercase tracking-[0.14em] font-medium transition-all duration-180 active:scale-[0.97] ${
                     isActive
                       ? 'bg-[#171717] text-white border border-[#171717]'
-                      : 'bg-[#FFFFFF] text-[#171717] border border-[#171717]/[0.24] hover:border-[#171717]'
+                      : 'bg-[#FFFFFF] text-[#171717] border border-[#171717]/[0.24]'
                   }`}
                 >
                   {cat.label}
