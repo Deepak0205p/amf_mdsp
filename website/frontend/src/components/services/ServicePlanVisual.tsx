@@ -7,7 +7,6 @@ import {
   Code2,
   ShieldCheck,
   Rocket,
-  ArrowRight,
 } from 'lucide-react';
 
 export interface ProcessStepItem {
@@ -24,194 +23,158 @@ interface ServicePlanVisualProps {
 
 const STEP_ICONS = [Search, Layers, Code2, ShieldCheck, Rocket];
 
-function StepMiniGraphic({ index }: { index: number }) {
-  const i = index % 5;
+// Serpentine S-curve path matching the user's sketch (5 points from top-left to bottom-left)
+const CURVE_PATH =
+  'M 95 45 C 260 45, 430 45, 430 125 C 430 205, 95 170, 95 250 C 95 330, 430 295, 430 375 C 430 455, 190 465, 95 465';
 
-  if (i === 0) {
-    // Discovery / radar scan mini graphic
-    return (
-      <svg viewBox="0 0 64 40" className="w-16 h-10 shrink-0" fill="none" aria-hidden="true">
-        <circle cx="32" cy="20" r="14" stroke="rgba(23,23,23,0.14)" strokeWidth="1.4" />
-        <circle cx="32" cy="20" r="8" stroke="rgba(200,62,0,0.4)" strokeWidth="1.4" className="af-mini-ripple" />
-        <circle cx="32" cy="20" r="3" fill="#FF5400" />
-        <circle cx="44" cy="12" r="2.2" fill="#171717" className="af-mini-blink" />
-        <circle cx="20" cy="27" r="2" fill="#C83E00" className="af-mini-blink" style={{ animationDelay: '-0.5s' }} />
-      </svg>
-    );
-  }
+const NODE_POSITIONS = [
+  { x: 95, y: 45, align: 'right' as const },   // 01 top-left (text to the right)
+  { x: 430, y: 125, align: 'left' as const },  // 02 upper-right (text to the left)
+  { x: 95, y: 250, align: 'right' as const },  // 03 middle-left (text to the right)
+  { x: 430, y: 375, align: 'left' as const },  // 04 lower-right (text to the left)
+  { x: 95, y: 465, align: 'right' as const },  // 05 bottom-left (text to the right)
+];
 
-  if (i === 1) {
-    // Blueprint / wireframe cards mini graphic
-    return (
-      <svg viewBox="0 0 64 40" className="w-16 h-10 shrink-0" fill="none" aria-hidden="true">
-        <rect x="6" y="7" width="52" height="26" rx="5" fill="#FFFFFF" stroke="rgba(23,23,23,0.16)" strokeWidth="1.3" />
-        <rect x="12" y="13" width="16" height="14" rx="3" fill="#F0E3DA" stroke="#C83E00" strokeWidth="1" className="af-mini-pulse" />
-        <rect x="33" y="13" width="19" height="4" rx="2" fill="#171717" className="af-mini-type" />
-        <rect x="33" y="20" width="14" height="3" rx="1.5" fill="rgba(23,23,23,0.3)" className="af-mini-type" style={{ animationDelay: '-0.4s' }} />
-        <rect x="33" y="25" width="10" height="3" rx="1.5" fill="#FF5400" />
-      </svg>
-    );
-  }
-
-  if (i === 2) {
-    // Build / live code lines mini graphic
-    return (
-      <svg viewBox="0 0 64 40" className="w-16 h-10 shrink-0" fill="none" aria-hidden="true">
-        <rect x="6" y="7" width="52" height="26" rx="5" fill="#171717" />
-        <circle cx="13" cy="13" r="1.6" fill="#FF5400" />
-        <circle cx="18" cy="13" r="1.6" fill="rgba(255,255,255,0.4)" />
-        <rect x="12" y="18" width="24" height="2.8" rx="1.4" fill="#FF5400" className="af-mini-type" />
-        <rect x="12" y="23" width="34" height="2.5" rx="1.25" fill="rgba(255,255,255,0.6)" className="af-mini-type" style={{ animationDelay: '-0.3s' }} />
-        <rect x="12" y="27.5" width="20" height="2.5" rx="1.25" fill="rgba(255,255,255,0.35)" className="af-mini-type" style={{ animationDelay: '-0.6s' }} />
-      </svg>
-    );
-  }
-
-  if (i === 3) {
-    // Test / QA checkmarks mini graphic
-    return (
-      <svg viewBox="0 0 64 40" className="w-16 h-10 shrink-0" fill="none" aria-hidden="true">
-        <rect x="6" y="7" width="52" height="26" rx="5" fill="#FFFFFF" stroke="rgba(23,23,23,0.16)" strokeWidth="1.3" />
-        <circle cx="16" cy="15" r="3.5" fill="#FF5400" />
-        <path d="M14.5 15l1 1 2.2-2.2" stroke="#171717" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="23" y="13.5" width="28" height="3" rx="1.5" fill="rgba(23,23,23,0.7)" />
-        <circle cx="16" cy="25" r="3.5" fill="#171717" />
-        <path d="M14.5 25l1 1 2.2-2.2" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="23" y="23.5" width="22" height="3" rx="1.5" fill="rgba(23,23,23,0.35)" />
-        <line x1="6" y1="20" x2="58" y2="20" stroke="#FF5400" strokeWidth="1.2" opacity="0.55" className="af-mini-scan" />
-      </svg>
-    );
-  }
-
-  // Launch / growth bars mini graphic
-  return (
-    <svg viewBox="0 0 64 40" className="w-16 h-10 shrink-0" fill="none" aria-hidden="true">
-      <rect x="10" y="24" width="7" height="10" rx="2" fill="#F0E3DA" className="af-mini-rise" />
-      <rect x="21" y="19" width="7" height="15" rx="2" fill="rgba(23,23,23,0.22)" className="af-mini-rise" style={{ animationDelay: '-0.25s' }} />
-      <rect x="32" y="14" width="7" height="20" rx="2" fill="#C83E00" className="af-mini-rise" style={{ animationDelay: '-0.5s' }} />
-      <rect x="43" y="8" width="7" height="26" rx="2" fill="#FF5400" className="af-mini-rise" style={{ animationDelay: '-0.75s' }} />
-      <path d="M10 21L26 15L38 11L50 6" stroke="#171717" strokeWidth="1.8" strokeLinecap="round" pathLength="100" className="af-mini-draw" />
-    </svg>
-  );
+function shortOneLiner(text: string): string {
+  const firstSentence = text.split(/[.,—]/)[0]?.trim() || text.trim();
+  if (firstSentence.length <= 58) return firstSentence;
+  return `${firstSentence.slice(0, 55).trimEnd()}…`;
 }
 
 export function ServicePlanVisual({ steps }: ServicePlanVisualProps) {
+  const displayedSteps = steps.slice(0, 5);
+
   return (
-    <div className="af-plan-flow relative w-full py-2">
-      {/* Vertical connecting rail */}
-      <div className="relative pl-16 sm:pl-[4.5rem] space-y-5">
-        {/* Base muted line */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[23px] top-6 bottom-6 w-[2px] rounded-full bg-[#171717]/[0.12]"
-        />
-        {/* Animated burnt-orange progress beam */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[23px] top-6 bottom-6 w-[2px] rounded-full origin-top af-plan-beam"
-          style={{
-            background:
-              'linear-gradient(180deg, #FF5400 0%, #C83E00 78%, rgba(255,84,0,0) 100%)',
-          }}
+    <div className="af-serp-flow relative w-full max-w-[540px] mx-auto select-none">
+      {/* Winding SVG path (background track + animated orange beam) */}
+      <svg
+        viewBox="0 0 520 510"
+        className="w-full h-auto block overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        {/* Soft muted base curve */}
+        <path
+          d={CURVE_PATH}
+          stroke="rgba(23,23,23,0.14)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray="6 8"
         />
 
-        {steps.map((s, idx) => {
-          const Icon = STEP_ICONS[idx % STEP_ICONS.length];
-          return (
+        {/* Animated burnt-orange path drawing from start to end */}
+        <path
+          d={CURVE_PATH}
+          stroke="#FF5400"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          pathLength="100"
+          className="af-serp-draw"
+        />
+
+        {/* Subtle traveling pulse packet */}
+        <path
+          d={CURVE_PATH}
+          stroke="#C83E00"
+          strokeWidth="6"
+          strokeLinecap="round"
+          pathLength="100"
+          strokeDasharray="7 93"
+          className="af-serp-pulse"
+        />
+      </svg>
+
+      {/* Positioned step nodes & one-liners anchored directly onto the S-curve */}
+      {displayedSteps.map((s, idx) => {
+        const pos = NODE_POSITIONS[idx];
+        const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+        const leftPct = (pos.x / 520) * 100;
+        const topPct = (pos.y / 510) * 100;
+        const isRight = pos.align === 'right';
+
+        return (
+          <div
+            key={s.step}
+            className="absolute af-serp-step"
+            style={{
+              left: `${leftPct}%`,
+              top: `${topPct}%`,
+              transform: 'translate(-50%, -50%)',
+              animationDelay: `${idx * 0.95}s`,
+            }}
+          >
+            {/* Visual icon circle sitting right on the curve */}
             <div
-              key={s.step}
-              className="relative flex items-center justify-between gap-4 af-plan-step"
-              style={{ animationDelay: `${idx * 0.9}s` }}
+              className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFFFFF] border border-[#171717]/[0.16] text-[#171717] af-serp-node shadow-[0_4px_14px_rgba(23,23,23,0.08)]"
+              style={{ animationDelay: `${idx * 0.95}s` }}
             >
-              {/* Visual icon node sitting directly on the beam */}
-              <div
-                aria-hidden="true"
-                className="absolute -left-16 sm:-left-[4.5rem] top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFFFFF] border border-[#171717]/[0.12] text-[#171717] af-plan-icon-node"
-                style={{ animationDelay: `${idx * 0.9}s` }}
-              >
-                <Icon className="h-5 w-5" strokeWidth={2} />
-                <span className="sr-only">Step {s.step}</span>
-              </div>
-
-              {/* Clean open text content (no box/background) */}
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <span className="font-nichrome text-base font-bold text-[#C83E00] tabular-nums leading-none">
-                    {s.step}
-                  </span>
-                  <ArrowRight
-                    className="h-3 w-3 text-[#C83E00]/60 af-plan-arrow"
-                    style={{ animationDelay: `${idx * 0.9}s` }}
-                    aria-hidden="true"
-                  />
-                  <p className="font-nichrome font-bold uppercase text-lg sm:text-xl text-[#171717] leading-none m-0">
-                    {s.title}
-                  </p>
-                </div>
-                <p className="font-montreal text-xs sm:text-sm text-[#5C524B] leading-relaxed m-0 mt-1">
-                  {s.description}
-                </p>
-              </div>
-
-              {/* Mini animated visual illustrating this exact phase */}
-              <div className="hidden sm:block shrink-0">
-                <StepMiniGraphic index={idx} />
-              </div>
+              <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+              <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#171717] font-montreal text-[10px] font-bold text-[#FFFFFF] tabular-nums">
+                {s.step}
+              </span>
             </div>
-          );
-        })}
-      </div>
+
+            {/* One-liner label positioned cleanly inside the curve bend */}
+            <div
+              className={`absolute top-1/2 -translate-y-1/2 w-[195px] sm:w-[225px] ${
+                isRight ? 'left-full ml-3.5 text-left' : 'right-full mr-3.5 text-right'
+              }`}
+            >
+              <p className="font-nichrome font-bold uppercase text-base sm:text-lg leading-none text-[#171717] m-0">
+                {s.title}
+              </p>
+              <p className="font-montreal text-xs text-[#5C524B] leading-snug m-0 mt-1">
+                {shortOneLiner(s.description)}
+              </p>
+            </div>
+          </div>
+        );
+      })}
 
       <style>{`
-        .af-plan-flow .af-plan-beam { animation: af-plan-beam 4.5s ease-in-out infinite; }
-        .af-plan-flow .af-plan-icon-node { animation: af-plan-icon-node 4.5s ease-in-out infinite; }
-        .af-plan-flow .af-plan-step { animation: af-plan-step 4.5s ease-in-out infinite; }
-        .af-plan-flow .af-plan-arrow { animation: af-plan-arrow 4.5s ease-in-out infinite; }
-        .af-plan-flow .af-mini-ripple { transform-box: fill-box; transform-origin: center; animation: af-mini-ripple 2.4s ease-out infinite; }
-        .af-plan-flow .af-mini-blink { animation: af-mini-blink 1.4s ease-in-out infinite; }
-        .af-plan-flow .af-mini-pulse { transform-box: fill-box; transform-origin: center; animation: af-mini-pulse 2.2s ease-in-out infinite; }
-        .af-plan-flow .af-mini-type { transform-box: fill-box; transform-origin: left; animation: af-mini-type 3.2s ease-out infinite; }
-        .af-plan-flow .af-mini-scan { animation: af-mini-scan 2.8s ease-in-out infinite; }
-        .af-plan-flow .af-mini-rise { transform-box: fill-box; transform-origin: bottom; animation: af-mini-rise 2.4s ease-in-out infinite; }
-        .af-plan-flow .af-mini-draw { stroke-dasharray: 100; animation: af-mini-draw 3.2s ease-in-out infinite; }
-        @keyframes af-plan-beam {
-          0% { transform: scaleY(0); opacity: 0.35; }
-          65%, 85% { transform: scaleY(1); opacity: 1; }
-          100% { transform: scaleY(1); opacity: 0; }
+        .af-serp-flow .af-serp-draw {
+          stroke-dasharray: 100;
+          animation: af-serp-draw 5s ease-in-out infinite;
         }
-        @keyframes af-plan-icon-node {
+        .af-serp-flow .af-serp-pulse {
+          animation: af-serp-pulse 2.8s linear infinite;
+        }
+        .af-serp-flow .af-serp-node {
+          animation: af-serp-node 5s ease-in-out infinite;
+        }
+        .af-serp-flow .af-serp-step {
+          animation: af-serp-step 5s ease-in-out infinite;
+        }
+        @keyframes af-serp-draw {
+          0% { stroke-dashoffset: 100; opacity: 0.4; }
+          65%, 88% { stroke-dashoffset: 0; opacity: 1; }
+          100% { stroke-dashoffset: -100; opacity: 0.25; }
+        }
+        @keyframes af-serp-pulse {
+          from { stroke-dashoffset: 100; }
+          to { stroke-dashoffset: 0; }
+        }
+        @keyframes af-serp-node {
           0%, 100% {
             background-color: #FFFFFF;
-            border-color: rgba(23,23,23,0.14);
+            border-color: rgba(23,23,23,0.16);
             color: #171717;
-            transform: translateY(-50%) scale(1);
-            box-shadow: 0 2px 8px rgba(23,23,23,0.06);
+            transform: scale(1);
           }
           16%, 32% {
             background-color: #FF5400;
             border-color: #FF5400;
             color: #171717;
-            transform: translateY(-50%) scale(1.08);
-            box-shadow: 0 8px 20px rgba(255,84,0,0.28);
+            transform: scale(1.1);
+            box-shadow: 0 10px 24px rgba(255,84,0,0.3);
           }
         }
-        @keyframes af-plan-step {
-          0%, 100% { opacity: 0.72; transform: translateX(0); }
-          16%, 32% { opacity: 1; transform: translateX(4px); }
+        @keyframes af-serp-step {
+          0%, 100% { opacity: 0.8; }
+          16%, 32% { opacity: 1; }
         }
-        @keyframes af-plan-arrow {
-          0%, 100% { opacity: 0.35; transform: translateX(0); }
-          16%, 32% { opacity: 1; transform: translateX(3px); }
-        }
-        @keyframes af-mini-ripple { 0% { transform: scale(0.75); opacity: 0.9; } 100% { transform: scale(1.65); opacity: 0; } }
-        @keyframes af-mini-blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
-        @keyframes af-mini-pulse { 50% { transform: scale(1.06); } }
-        @keyframes af-mini-type { 0% { transform: scaleX(0.15); } 40%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0.15); } }
-        @keyframes af-mini-scan { 0%, 100% { transform: translateY(-10px); opacity: 0; } 20%, 80% { opacity: 0.65; } 50% { transform: translateY(10px); } }
-        @keyframes af-mini-rise { 50% { transform: scaleY(0.62); } }
-        @keyframes af-mini-draw { 0% { stroke-dashoffset: 100; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
         @media (prefers-reduced-motion: reduce) {
-          .af-plan-flow * { animation: none !important; }
+          .af-serp-flow * { animation: none !important; }
         }
       `}</style>
     </div>
