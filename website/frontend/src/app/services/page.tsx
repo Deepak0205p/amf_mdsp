@@ -149,7 +149,7 @@ export default function ServicesOverviewPage() {
           {/* Category filter pills */}
           <div
             ref={filterRef}
-            className="flex flex-wrap gap-2.5 mt-10 pt-6 border-t border-[#171717]/[0.12]"
+            className="flex flex-wrap gap-2.5 mt-8"
             role="group"
             aria-label="Filter services by discipline"
           >
