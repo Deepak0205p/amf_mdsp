@@ -4,7 +4,6 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { servicesData, ServiceCategory } from '@/data/services';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { ServiceFAQ } from '@/components/services/ServiceFAQ';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { FinalCTA } from '@/components/home/FinalCTA';
 import { Footer } from '@/components/layout/Footer';
@@ -28,20 +27,6 @@ export default function ServicesOverviewPage() {
         ? servicesData
         : servicesData.filter((s) => s.category === activeCategory),
     [activeCategory],
-  );
-
-  /* Compact representative FAQ set (top 5), linking to full service FAQs */
-  const faqItems = useMemo(
-    () =>
-      servicesData
-        .filter((s) => s.faqs && s.faqs.length > 0)
-        .slice(0, 5)
-        .map((s) => ({
-          question: s.faqs[0].question,
-          answer: s.faqs[0].answer,
-          href: `/services/${s.slug}`,
-        })),
-    [],
   );
 
   return (
@@ -156,15 +141,6 @@ export default function ServicesOverviewPage() {
             ))}
           </div>
         </section>
-
-        {/* ============ FAQ — compact accordion without top divider ============ */}
-        <div className="mt-10 sm:mt-14">
-          <ServiceFAQ
-            faqs={faqItems}
-            eyebrow="Frequently Asked Questions"
-            heading="Your Questions, Our Answers"
-          />
-        </div>
 
         <FinalCTA />
       </div>
