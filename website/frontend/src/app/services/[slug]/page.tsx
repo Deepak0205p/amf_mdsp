@@ -1,10 +1,10 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { servicesData, ServiceCategory } from '@/data/services';
+import { servicesData } from '@/data/services';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { SectionHeading } from '@/components/services/SectionHeading';
-import { ServiceCardVisual } from '@/components/services/ServiceCardVisual';
+import { ServicePlanVisual } from '@/components/services/ServicePlanVisual';
 import { TechStackShowcase } from '@/components/services/TechStackShowcase';
 import { MagneticCta } from '@/components/ui/MagneticCta';
 import { Footer } from '@/components/layout/Footer';
@@ -14,12 +14,6 @@ interface ServicePageProps {
     slug: string;
   }>;
 }
-
-const CATEGORY_LABELS: Record<ServiceCategory, string> = {
-  BUILD: 'Engineering & Apps',
-  AI: 'AI & Autonomous Agents',
-  CREATE: 'Design & Visual Systems',
-};
 
 export function generateStaticParams() {
   return servicesData.map((service) => ({
@@ -54,21 +48,8 @@ export default async function IndividualServicePage({ params }: ServicePageProps
     <div className="bg-studio-cream min-h-screen text-studio-charcoal">
       <div>
         {/* ============ HERO — matching /services two-column editorial layout ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-10 sm:pb-14">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#5C524B] transition-colors duration-180 hover:text-[#C83E00]"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>All Services</span>
-            </Link>
-            <span className="inline-flex items-center rounded-full bg-[#F0E3DA] px-4 py-1.5 font-montreal text-xs font-semibold uppercase tracking-[0.14em] text-[#171717]">
-              {CATEGORY_LABELS[service.category]}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 xl:grid-cols-[54%_1fr] items-center gap-8 xl:gap-10">
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-10 sm:pb-14">
+          <div className="grid grid-cols-1 xl:grid-cols-[52%_1fr] items-center gap-8 xl:gap-10">
             <div className="min-w-0">
               <h1 aria-label={service.title} className="mb-5 select-none">
                 <SectionHeading
@@ -100,17 +81,13 @@ export default async function IndividualServicePage({ params }: ServicePageProps
               </div>
             </div>
 
-            {/* Right dark animated showcase card matching /services split cards */}
+            {/* Right dark animated service blueprint & process visual */}
             <div className="hidden xl:block [perspective:1200px]">
-              <div className="rounded-2xl bg-[#171717] p-8 flex flex-col justify-between min-h-[300px] border border-[#171717]/[0.12] [transform:translateZ(12px)] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45),0_20px_42px_-12px_rgba(23,23,23,0.18),0_6px_14px_-2px_rgba(23,23,23,0.08)]">
-                <div className="flex items-center justify-between">
-                  <span className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-white/60">
-                    Capability {String(currentIndex + 1).padStart(2, '0')} / {String(servicesData.length).padStart(2, '0')}
-                  </span>
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#FF5400]" aria-hidden="true" />
-                </div>
-                <ServiceCardVisual slug={service.slug} />
-              </div>
+              <ServicePlanVisual
+                title={service.title}
+                steps={service.processSteps}
+                indexLabel={`Capability ${String(currentIndex + 1).padStart(2, '0')} / ${String(servicesData.length).padStart(2, '0')}`}
+              />
             </div>
           </div>
         </section>
@@ -118,9 +95,6 @@ export default async function IndividualServicePage({ params }: ServicePageProps
         {/* ============ CORE DELIVERABLES — 3D elevated split cards ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
           <div className="mb-8">
-            <p className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#C83E00] mb-2 m-0">
-              What&rsquo;s Included
-            </p>
             <h2 className="font-nichrome font-bold uppercase text-[#171717] leading-[0.95] tracking-[-0.02em] text-[clamp(2rem,4vw,3.4rem)] m-0">
               Core Deliverables
             </h2>
@@ -153,9 +127,6 @@ export default async function IndividualServicePage({ params }: ServicePageProps
         {/* ============ EXECUTION ROADMAP — compact elevated steps ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
           <div className="mb-8">
-            <p className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#C83E00] mb-2 m-0">
-              How We Deliver
-            </p>
             <h2 className="font-nichrome font-bold uppercase text-[#171717] leading-[0.95] tracking-[-0.02em] text-[clamp(2rem,4vw,3.4rem)] m-0">
               Execution Roadmap
             </h2>
@@ -188,9 +159,6 @@ export default async function IndividualServicePage({ params }: ServicePageProps
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 [perspective:1200px]">
             {/* White elevated card: Built For */}
             <div className="rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-7 sm:p-8 [transform:translateZ(10px)] shadow-[inset_0_2px_10px_rgba(23,23,23,0.06),0_14px_30px_-10px_rgba(23,23,23,0.1)]">
-              <p className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#C83E00] mb-2 m-0">
-                Ideal Use Cases
-              </p>
               <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-3xl text-[#171717] mb-5 m-0">
                 Built For
               </h2>
@@ -208,9 +176,6 @@ export default async function IndividualServicePage({ params }: ServicePageProps
 
             {/* Obsidian elevated card: Standout Features */}
             <div className="rounded-2xl bg-[#171717] text-[#FFFFFF] p-7 sm:p-8 [transform:translateZ(10px)] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45),0_14px_30px_-10px_rgba(23,23,23,0.18)]">
-              <p className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5400] mb-2 m-0">
-                Key Highlights
-              </p>
               <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-3xl text-[#FFFFFF] mb-5 m-0">
                 Standout Features
               </h2>

@@ -96,6 +96,11 @@ export function DesktopNavbar() {
 
         {/* Center: stroke nav pill links */}
         <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
+          {/^\/services\/[^/]+/.test(normalizePath(pathname)) && (
+            <StrokeNavLink href="/services" className="!px-4">
+              ← Back
+            </StrokeNavLink>
+          )}
           {NAV_LINKS.map((link) => {
             const active = isActiveRoute(pathname, link.href);
             return (
