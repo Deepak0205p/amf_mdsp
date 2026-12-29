@@ -7,8 +7,16 @@ import { servicesData, ServiceCategory } from '@/data/services';
 import { CheckCircle2 } from 'lucide-react';
 import { MagneticCta } from '@/components/ui/MagneticCta';
 import { SectionHeading } from '@/components/services/SectionHeading';
+import { CapabilitiesGraphic, CapabilityCode } from '@/components/services/CapabilitiesGraphic';
 import { Footer } from '@/components/layout/Footer';
 import strokeStyles from '@/common/styles/strokeNavLink.module.css';
+
+const CAPABILITY_MAP: Record<ServiceCategory | 'ALL', CapabilityCode> = {
+  ALL: 'x',
+  BUILD: 'e',
+  AI: 'a',
+  CREATE: 'd',
+};
 
 const SQUIGGLE_PATH =
   'M0 21.5571C0 21.5571 6.56744 2.8501 15.4762 4.44988C25.7691 6.2982 5.66141 21.3471 12.5002 29.1915C22.9246 41.1486 29.3907 -7.93025 42.4603 1.12139C53.3211 8.6432 27.1823 26.7575 37.6982 34.7461C50.754 44.6641 58.0718 -7.92618 67.2619 5.59531C72.4564 13.2381 57.9637 30.3713 67.2619 30.3713C70.8333 30.3713 75 19.753 75 19.753';
@@ -136,49 +144,57 @@ export default function ServicesOverviewPage() {
       <div className="services-content">
         {/* ============ HERO — clean editorial display headline + direct summary ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-6 sm:pb-8">
-          <div className="max-w-5xl text-left space-y-5">
-            <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
-              <SectionHeading
-                className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.5rem,5.4vw,4.9rem)] select-none"
-                lineClassName="text-[#C83E00]"
-              >
-                Engineered For
-              </SectionHeading>
-              <SectionHeading
-                className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.3rem,5.2vw,4.8rem)] whitespace-nowrap select-none"
-                lineClassName="text-[#171717]"
-                ghost
-                ghostClassName="text-[#C83E00]"
-              >
-                Ambitious Businesses
-              </SectionHeading>
-            </h1>
+          <div className="grid grid-cols-1 xl:grid-cols-[54%_1fr] items-center gap-8 xl:gap-10">
+            <div>
+              <div className="max-w-5xl text-left space-y-5">
+                <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
+                  <SectionHeading
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.5rem,5.4vw,4.9rem)] select-none"
+                    lineClassName="text-[#C83E00]"
+                  >
+                    Engineered For
+                  </SectionHeading>
+                  <SectionHeading
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.3rem,5.2vw,4.8rem)] whitespace-nowrap select-none"
+                    lineClassName="text-[#171717]"
+                    ghost
+                    ghostClassName="text-[#C83E00]"
+                  >
+                    Ambitious Businesses
+                  </SectionHeading>
+                </h1>
 
-            <p
-              className="relative z-10 block max-w-2xl font-montreal text-base sm:text-lg leading-relaxed"
-              style={{ color: '#333333', opacity: 1 }}
-            >
-              End-to-end digital capabilities across high-speed web engineering, cross-platform mobile
-              apps, AI workflow automations, and modern design systems—delivering reliable tech
-              infrastructure with world-class execution.
-            </p>
-          </div>
+                <p
+                  className="relative z-10 block max-w-2xl font-montreal text-base sm:text-lg leading-relaxed"
+                  style={{ color: '#333333', opacity: 1 }}
+                >
+                  End-to-end digital capabilities across high-speed web engineering, cross-platform mobile
+                  apps, AI workflow automations, and modern design systems—delivering reliable tech
+                  infrastructure with world-class execution.
+                </p>
+              </div>
 
-          {/* Category filter pills matching navbar StrokeNavLink style */}
-          <div
-            className="flex flex-wrap gap-2.5 mt-8"
-            role="group"
-            aria-label="Filter services by discipline"
-          >
-            {categories.map((cat) => (
-              <CategoryStrokeButton
-                key={cat.id}
-                active={activeCategory === cat.id}
-                onClick={() => setActiveCategory(cat.id)}
+              {/* Category filter pills matching navbar StrokeNavLink style */}
+              <div
+                className="flex flex-wrap gap-2.5 mt-8"
+                role="group"
+                aria-label="Filter services by discipline"
               >
-                {cat.label}
-              </CategoryStrokeButton>
-            ))}
+                {categories.map((cat) => (
+                  <CategoryStrokeButton
+                    key={cat.id}
+                    active={activeCategory === cat.id}
+                    onClick={() => setActiveCategory(cat.id)}
+                  >
+                    {cat.label}
+                  </CategoryStrokeButton>
+                ))}
+              </div>
+            </div>
+
+            <div className="hidden xl:block min-w-0">
+              <CapabilitiesGraphic category={CAPABILITY_MAP[activeCategory]} />
+            </div>
           </div>
         </section>
 
