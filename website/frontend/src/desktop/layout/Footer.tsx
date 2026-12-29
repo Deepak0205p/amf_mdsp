@@ -10,10 +10,20 @@ export function DesktopFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#F8EEE8] text-[#333333] border-t border-[#171717]/[0.12] pt-16 pb-12 px-8">
-      <div className="mx-auto max-w-[1600px] space-y-12">
+    <footer className="relative overflow-hidden bg-[#F8EEE8] text-[#333333] border-t border-[#171717]/[0.12] pt-16 pb-10 px-8">
+      {/* Subtle oversized background wordmark behind footer content */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-2 flex items-center justify-center overflow-hidden z-0"
+      >
+        <span className="font-nichrome font-bold uppercase tracking-[-0.03em] leading-none whitespace-nowrap text-[clamp(5.5rem,17vw,16rem)] text-[#FF5400]/[0.07]">
+          AMBER FLOW
+        </span>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1600px] space-y-10">
         {/* Top Grid */}
-        <div className="grid grid-cols-12 gap-10 pb-12 border-b border-[#171717]/[0.12]">
+        <div className="grid grid-cols-12 gap-10">
           <div className="col-span-5 space-y-4">
             <h2 className="font-nichrome text-5xl uppercase tracking-tight text-[#333333] leading-[0.95]">
               Websites, apps &amp; software built to last.
@@ -126,13 +136,8 @@ export function DesktopFooter() {
           </div>
         </div>
 
-        {/* Monumental Display Wordmark */}
-        <div className="pt-2 flex items-end justify-between gap-6">
-          <div className={styles.lineMask}>
-            <span className={`${styles.line} font-nichrome text-8xl lg:text-9xl uppercase tracking-tight text-[#FF5400] leading-none`}>
-              AMBER FLOW STUDIO
-            </span>
-          </div>
+        {/* Bottom Copyright */}
+        <div className="pt-4 flex items-center justify-end">
           <p className="font-mono text-xs uppercase tracking-widest text-[#333333]/65">
             © {year} Amber Flow Studio · All Rights Reserved
           </p>

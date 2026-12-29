@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { servicesData, ServiceCategory } from '@/data/services';
-import { ArrowUpRight, CheckCircle2, Layers, Shapes, ListChecks } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { ServiceFAQ } from '@/components/services/ServiceFAQ';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { FinalCTA } from '@/components/home/FinalCTA';
@@ -19,15 +19,6 @@ const categories: {
   { id: 'CREATE', label: 'Design & Visual Systems' },
 ];
 
-/* The five stages every capability in @/data/services.ts follows, in order. */
-const roadmapStages: { num: string; label: string }[] = [
-  { num: '01', label: 'Discover' },
-  { num: '02', label: 'Blueprint' },
-  { num: '03', label: 'Build' },
-  { num: '04', label: 'Test & Refine' },
-  { num: '05', label: 'Launch & Handover' },
-];
-
 export default function ServicesOverviewPage() {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'ALL'>('ALL');
 
@@ -39,11 +30,12 @@ export default function ServicesOverviewPage() {
     [activeCategory],
   );
 
-  /* One representative question per capability, linking to the full service FAQ */
+  /* Compact representative FAQ set (top 5), linking to full service FAQs */
   const faqItems = useMemo(
     () =>
       servicesData
         .filter((s) => s.faqs && s.faqs.length > 0)
+        .slice(0, 5)
         .map((s) => ({
           question: s.faqs[0].question,
           answer: s.faqs[0].answer,
@@ -52,20 +44,11 @@ export default function ServicesOverviewPage() {
     [],
   );
 
-  const disciplineCount = useMemo(() => new Set(servicesData.map((s) => s.category)).size, []);
-  const stepsPerService = servicesData[0]?.processSteps.length ?? 5;
-
-  const stats = [
-    { icon: Layers, value: String(servicesData.length).padStart(2, '0'), label: 'Capabilities' },
-    { icon: Shapes, value: String(disciplineCount).padStart(2, '0'), label: 'Disciplines' },
-    { icon: ListChecks, value: String(stepsPerService).padStart(2, '0'), label: 'Steps Per Project' },
-  ];
-
   return (
     <div className="bg-studio-cream min-h-screen text-studio-charcoal">
       <div className="services-content">
         {/* ============ HERO — clean editorial display headline + direct summary ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-10 sm:pb-12 border-b border-[#171717]/[0.12]">
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-6 sm:pb-8">
           <div className="max-w-5xl text-left space-y-5">
             <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
               <SectionHeading
@@ -174,71 +157,8 @@ export default function ServicesOverviewPage() {
           </div>
         </section>
 
-        {/* ============ PROCESS TEASER + STATS ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-20 sm:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-5">
-                How We Work
-              </span>
-              <h2 className="font-nichrome uppercase text-studio-charcoal leading-[0.9] tracking-[-0.02em] text-[clamp(2.2rem,4.6vw,3.8rem)] mb-6">
-                From Brief<br />To Launch
-              </h2>
-              <p className="font-montreal text-sm sm:text-base text-studio-charcoal/80 leading-relaxed max-w-md mb-8">
-                Every capability follows the same clear roadmap, so you always know what is happening next — and what
-                comes after it.
-              </p>
-              <Link href="/process" className="group inline-flex items-center gap-4">
-                <span className="w-12 h-12 rounded-full bg-studio-orange text-studio-cream flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                  <ArrowUpRight className="w-5 h-5" />
-                </span>
-                <span className="font-montreal text-xs uppercase tracking-[0.16em] font-medium">
-                  Explore Our Process
-                </span>
-              </Link>
-            </div>
-
-            <div className="lg:col-span-7">
-              {/* Roadmap stages — thin rules + orange numerals */}
-              <ol className="list-none m-0 p-0 border-b border-studio-charcoal/15">
-                {roadmapStages.map((stage) => (
-                  <li
-                    key={stage.num}
-                    className="border-t border-studio-charcoal/15 py-5 flex items-baseline gap-6 sm:gap-10"
-                  >
-                    <span className="font-nichrome text-[#C83E00] text-2xl sm:text-3xl w-14 shrink-0">
-                      {stage.num}
-                    </span>
-                    <span className="font-nichrome uppercase text-studio-charcoal text-xl sm:text-2xl tracking-[-0.01em]">
-                      {stage.label}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-
-              {/* Stats strip — derived from the services data */}
-              <div className="grid grid-cols-3 gap-4 mt-10">
-                {stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-2xl border border-studio-charcoal/12 bg-studio-pill p-5 sm:p-6"
-                  >
-                    <stat.icon className="w-4 h-4 text-[#C83E00] mb-4" aria-hidden="true" />
-                    <p className="font-nichrome text-studio-charcoal text-3xl sm:text-4xl leading-none mb-2 m-0">
-                      {stat.value}
-                    </p>
-                    <p className="font-montreal text-xs uppercase tracking-[0.14em] text-studio-charcoal/60 m-0">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ============ FAQ — reference thin-rule accordion ============ */}
-        <div className="border-t border-studio-charcoal/15">
+        {/* ============ FAQ — compact accordion without top divider ============ */}
+        <div className="mt-10 sm:mt-14">
           <ServiceFAQ
             faqs={faqItems}
             eyebrow="Frequently Asked Questions"

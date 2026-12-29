@@ -10,8 +10,18 @@ export function MobileFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#F8EEE8] text-[#333333] border-t border-[#171717]/[0.12] pt-10 pb-8 px-5">
-      <div className="space-y-8">
+    <footer className="relative overflow-hidden bg-[#F8EEE8] text-[#333333] border-t border-[#171717]/[0.12] pt-10 pb-8 px-5">
+      {/* Subtle oversized background wordmark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-3 flex items-center justify-center overflow-hidden z-0"
+      >
+        <span className="font-nichrome font-bold uppercase tracking-[-0.03em] leading-none whitespace-nowrap text-[22vw] text-[#FF5400]/[0.07]">
+          AMBER FLOW
+        </span>
+      </div>
+
+      <div className="relative z-10 space-y-8">
         {/* Studio Intro */}
         <div className="space-y-3 pb-7 border-b border-[#171717]/[0.12]">
           <h2 className="font-nichrome text-3xl uppercase tracking-tight text-[#333333] leading-[0.98]">
@@ -101,7 +111,7 @@ export function MobileFooter() {
         </div>
 
         {/* Direct Desk */}
-        <div className="space-y-2 pb-6 border-b border-[#171717]/[0.12]">
+        <div className="space-y-2">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C83E00] font-bold">
             Direct Studio Desk
           </p>
@@ -123,17 +133,10 @@ export function MobileFooter() {
           </div>
         </div>
 
-        {/* Compact Wordmark & Copyright */}
-        <div className="space-y-3">
-          <div className={styles.lineMask}>
-            <span className={`${styles.line} font-nichrome text-5xl uppercase tracking-tight text-[#FF5400] leading-none`}>
-              AMBER FLOW
-            </span>
-          </div>
-          <p className="font-mono text-xs uppercase tracking-widest text-[#333333]/65">
-            © {year} Amber Flow Studio
-          </p>
-        </div>
+        {/* Copyright */}
+        <p className="pt-2 font-mono text-xs uppercase tracking-widest text-[#333333]/65">
+          © {year} Amber Flow Studio
+        </p>
       </div>
     </footer>
   );
