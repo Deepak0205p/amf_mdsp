@@ -334,6 +334,36 @@ const NODE_POSITIONS = [
 
 export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
   const stepNodes = (slug && STEPS_BY_SLUG[slug]) || DEFAULT_STEPS;
+  const [activeIdx, setActiveIdx] = React.useState(-1);
+
+  React.useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActiveIdx(stepNodes.length - 1);
+      return;
+    }
+
+    const CYCLE_MS = 12000;
+    const DRAW_MS = CYCLE_MS * 0.72; // 8640ms forward draw window
+    const HOLD_END_MS = CYCLE_MS * 0.92; // 11040ms hold lit
+    const start = performance.now();
+    let raf = 0;
+
+    const tick = (now: number) => {
+      const elapsed = (now - start) % CYCLE_MS;
+      if (elapsed <= DRAW_MS) {
+        const progress = elapsed / DRAW_MS;
+        setActiveIdx(Math.min(stepNodes.length - 1, Math.floor(progress * stepNodes.length)));
+      } else if (elapsed <= HOLD_END_MS) {
+        setActiveIdx(stepNodes.length - 1);
+      } else {
+        setActiveIdx(-1);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [stepNodes.length]);
 
   return (
     <div className="af-20-flow relative w-full max-w-[540px] mx-auto select-none">
@@ -380,23 +410,28 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
         const pos = NODE_POSITIONS[idx];
         const leftPct = (pos.x / 540) * 100;
         const topPct = (pos.y / 352) * 100;
-        // 19 gaps spread evenly across the 8.5s forward draw window (of a 12s cycle)
-        const delay = `${(idx * 0.44).toFixed(2)}s`;
+        const isReached = idx <= activeIdx;
+        const isCurrent = idx === activeIdx;
 
         return (
           <div
             key={`${slug ?? 'default'}-${label}-${idx}`}
-            className="absolute flex flex-col items-center af-20-step"
+            className="absolute flex flex-col items-center transition-opacity duration-300"
             style={{
               left: `${leftPct}%`,
               top: `${topPct}%`,
               transform: 'translate(-50%, -50%)',
-              animationDelay: delay,
+              opacity: isReached ? 1 : 0.72,
             }}
           >
             <div
-              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#FFFFFF] border border-[#171717]/[0.14] text-[#171717] af-20-node shadow-[0_3px_10px_rgba(23,23,23,0.07)]"
-              style={{ animationDelay: delay }}
+              className={`flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition-all duration-300 ${
+                isCurrent
+                  ? 'bg-[#FF5400] border-[#FF5400] text-[#171717] scale-110 shadow-[0_8px_18px_rgba(255,84,0,0.35)]'
+                  : isReached
+                  ? 'bg-[#FF5400]/90 border-[#FF5400] text-[#171717] scale-100 shadow-[0_3px_10px_rgba(255,84,0,0.2)]'
+                  : 'bg-[#FFFFFF] border-[#171717]/[0.14] text-[#171717] scale-100 shadow-[0_3px_10px_rgba(23,23,23,0.07)]'
+              }`}
             >
               <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </div>
@@ -417,12 +452,6 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
           stroke-dashoffset: 100;
           animation: af-20-pulse 12s linear infinite;
         }
-        .af-20-flow .af-20-node {
-          animation: af-20-node 12s ease-in-out infinite;
-        }
-        .af-20-flow .af-20-step {
-          animation: af-20-step 12s ease-in-out infinite;
-        }
         /* Draws cleanly forward from 01 -> 20 (0% to 72%), holds lit (72% to 92%), then fades out to restart */
         @keyframes af-20-draw {
           0% { stroke-dashoffset: 100; opacity: 0.9; }
@@ -436,25 +465,6 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
           4% { opacity: 1; }
           72% { stroke-dashoffset: 0; opacity: 1; }
           76%, 100% { stroke-dashoffset: 0; opacity: 0; }
-        }
-        @keyframes af-20-node {
-          0%, 100% {
-            background-color: #FFFFFF;
-            border-color: rgba(23,23,23,0.14);
-            color: #171717;
-            transform: scale(1);
-          }
-          5%, 18% {
-            background-color: #FF5400;
-            border-color: #FF5400;
-            color: #171717;
-            transform: scale(1.12);
-            box-shadow: 0 8px 18px rgba(255,84,0,0.3);
-          }
-        }
-        @keyframes af-20-step {
-          0%, 100% { opacity: 0.78; }
-          5%, 18% { opacity: 1; }
         }
         @media (prefers-reduced-motion: reduce) {
           .af-20-flow * { animation: none !important; }
