@@ -215,15 +215,15 @@ export default function ServicesOverviewPage() {
                 key={service.slug}
                 className="grid grid-cols-1 sm:grid-cols-[38%_62%] rounded-2xl overflow-hidden border border-[#171717]/[0.12] bg-[#FFFFFF]"
               >
-                {/* Left dark panel: title + unique animation + white CTA pill */}
-                <div className="bg-[#171717] text-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between">
-                  <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-[1.65rem] leading-[1.04] tracking-[-0.01em] text-[#FFFFFF] m-0">
+                {/* Left dark panel: full-bleed animation covering entire black area */}
+                <div className="relative overflow-hidden bg-[#171717] text-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between min-h-[340px]">
+                  <ServiceCardVisual slug={service.slug} />
+
+                  <h2 className="relative z-10 font-nichrome font-bold uppercase text-2xl sm:text-[1.65rem] leading-[1.04] tracking-[-0.01em] text-[#FFFFFF] m-0">
                     {service.title}
                   </h2>
 
-                  <ServiceCardVisual slug={service.slug} />
-
-                  <div>
+                  <div className="relative z-10 pt-4">
                     <Link
                       href={`/services/${service.slug}`}
                       className="group inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] px-5 py-2.5 font-montreal text-xs font-semibold text-[#171717] transition-all duration-180 hover:bg-[#FF5400] active:scale-[0.98] whitespace-nowrap"
