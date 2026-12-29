@@ -5,6 +5,7 @@ import { servicesData } from '@/data/services';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { ServicePlanVisual } from '@/components/services/ServicePlanVisual';
+import { ExecutionRoadmap } from '@/components/services/ExecutionRoadmap';
 import { TechStackShowcase } from '@/components/services/TechStackShowcase';
 import { MagneticCta } from '@/components/ui/MagneticCta';
 import { Footer } from '@/components/layout/Footer';
@@ -125,7 +126,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
           </div>
         </section>
 
-        {/* ============ EXECUTION ROADMAP — compact elevated steps ============ */}
+        {/* ============ EXECUTION ROADMAP — animated S-curve serpentine ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
           <div className="mb-8">
             <h2 className="font-nichrome font-bold uppercase text-[#171717] leading-[0.95] tracking-[-0.02em] text-[clamp(2rem,4vw,3.4rem)] m-0">
@@ -133,26 +134,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
             </h2>
           </div>
 
-          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 list-none m-0 p-0 [perspective:1200px]">
-            {service.processSteps.map((step) => (
-              <li
-                key={step.step}
-                className="rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-5 sm:p-6 flex flex-col justify-between transition-[transform,box-shadow] duration-200 ease-out [transform:translateZ(8px)] hover:[transform:translateY(-3px)_translateZ(16px)] shadow-[inset_0_2px_8px_rgba(23,23,23,0.05),0_10px_24px_-10px_rgba(23,23,23,0.1)]"
-              >
-                <div>
-                  <span className="font-nichrome text-2xl sm:text-3xl text-[#C83E00] block mb-3 tabular-nums">
-                    {step.step}
-                  </span>
-                  <h3 className="font-nichrome font-bold uppercase text-lg leading-tight text-[#171717] mb-2 m-0">
-                    {step.title}
-                  </h3>
-                </div>
-                <p className="font-montreal text-[13px] text-[#5C524B] leading-relaxed m-0">
-                  {step.description}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <ExecutionRoadmap steps={service.processSteps} />
         </section>
 
         {/* ============ BUILT FOR & STANDOUT FEATURES — dark/light card pair ============ */}
