@@ -1,12 +1,114 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import gsap from 'gsap';
 import { servicesData, ServiceCategory } from '@/data/services';
 import { CheckCircle2 } from 'lucide-react';
 import { MagneticCta } from '@/components/ui/MagneticCta';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { Footer } from '@/components/layout/Footer';
+import strokeStyles from '@/common/styles/strokeNavLink.module.css';
+
+const SQUIGGLE_PATH =
+  'M0 21.5571C0 21.5571 6.56744 2.8501 15.4762 4.44988C25.7691 6.2982 5.66141 21.3471 12.5002 29.1915C22.9246 41.1486 29.3907 -7.93025 42.4603 1.12139C53.3211 8.6432 27.1823 26.7575 37.6982 34.7461C50.754 44.6641 58.0718 -7.92618 67.2619 5.59531C72.4564 13.2381 57.9637 30.3713 67.2619 30.3713C70.8333 30.3713 75 19.753 75 19.753';
+
+const STROKE_WIDTH = 24;
+
+function CategoryStrokeButton({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  const rootRef = useRef<HTMLButtonElement | null>(null);
+  const pathRef = useRef<SVGPathElement | null>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const path = pathRef.current;
+    if (!root || !path) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let length = 0;
+    try {
+      length = path.getTotalLength();
+    } catch {
+      length = 0;
+    }
+    if (!length) return;
+
+    gsap.set(path, {
+      strokeDasharray: length,
+      strokeDashoffset: length,
+      strokeWidth: 0,
+    });
+
+    const tl = gsap.timeline({
+      paused: true,
+      defaults: { ease: 'power1.inOut' },
+    });
+
+    tl.to(path, {
+      strokeDashoffset: 0,
+      strokeWidth: STROKE_WIDTH,
+      duration: 0.5,
+    });
+
+    const handleEnter = () => {
+      if (prefersReducedMotion) {
+        tl.progress(1);
+        return;
+      }
+      tl.timeScale(1).play();
+    };
+
+    const handleLeave = () => {
+      if (prefersReducedMotion) {
+        tl.progress(0);
+        return;
+      }
+      tl.timeScale(1.4).reverse();
+    };
+
+    root.addEventListener('mouseenter', handleEnter);
+    root.addEventListener('mouseleave', handleLeave);
+
+    return () => {
+      root.removeEventListener('mouseenter', handleEnter);
+      root.removeEventListener('mouseleave', handleLeave);
+      tl.kill();
+    };
+  }, []);
+
+  return (
+    <button
+      ref={rootRef}
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`${strokeStyles.link} ${active ? strokeStyles.linkActive : ''}`}
+    >
+      <span className={strokeStyles.stroke} aria-hidden="true">
+        <svg width="100%" height="100%" viewBox="0 0 75 36" fill="none">
+          <path
+            ref={pathRef}
+            d={SQUIGGLE_PATH}
+            stroke="currentColor"
+            strokeWidth={STROKE_WIDTH}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        </svg>
+      </span>
+      <span className={strokeStyles.label}>{children}</span>
+    </button>
+  );
+}
 
 const categories: {
   id: ServiceCategory | 'ALL';
@@ -62,29 +164,21 @@ export default function ServicesOverviewPage() {
             </p>
           </div>
 
-          {/* Category filter pills (no hover border) */}
+          {/* Category filter pills matching navbar StrokeNavLink style */}
           <div
             className="flex flex-wrap gap-2.5 mt-8"
             role="group"
             aria-label="Filter services by discipline"
           >
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  aria-pressed={isActive}
-                  className={`px-5 py-2.5 rounded-full font-montreal text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-180 active:scale-[0.97] ${
-                    isActive
-                      ? 'bg-[#171717] text-white border border-[#171717]'
-                      : 'bg-[#FFFFFF] text-[#171717] border border-[#171717]/[0.24]'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
+            {categories.map((cat) => (
+              <CategoryStrokeButton
+                key={cat.id}
+                active={activeCategory === cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+              >
+                {cat.label}
+              </CategoryStrokeButton>
+            ))}
           </div>
         </section>
 
