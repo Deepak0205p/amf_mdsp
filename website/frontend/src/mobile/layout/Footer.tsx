@@ -10,20 +10,29 @@ export function MobileFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-[#F8EEE8] text-[#333333] border-t border-[#171717]/[0.12] pt-10 pb-8 px-5">
-      {/* Centered oversized background wordmark with subtle shimmer sweep */}
+    <footer className="group relative overflow-hidden bg-[#F8EEE8] text-[#333333] border-t border-[#171717]/[0.12] pt-10 pb-8 px-5">
+      {/* Centered oversized background wordmark with navbar letter-roll hover animation */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-x-0 bottom-3 flex items-center justify-center overflow-hidden z-0"
       >
-        <span
-          className="font-nichrome font-bold uppercase tracking-[-0.03em] leading-none whitespace-nowrap text-[22vw] text-transparent bg-clip-text bg-[length:220%_100%] motion-safe:animate-[shimmer_8s_ease-in-out_infinite]"
-          style={{
-            backgroundImage:
-              'linear-gradient(110deg, rgba(255,84,0,0.08) 0%, rgba(255,84,0,0.08) 38%, rgba(200,62,0,0.22) 50%, rgba(255,84,0,0.08) 62%, rgba(255,84,0,0.08) 100%)',
-          }}
-        >
-          AMBER FLOW
+        <span className="flex overflow-hidden font-nichrome font-bold uppercase tracking-[-0.03em] leading-none whitespace-nowrap text-[22vw] text-[#FF5400]/[0.14]">
+          {'AMBER\u00A0FLOW'.split('').map((char, idx) => (
+            <span key={idx} className="relative inline-block overflow-hidden">
+              <span
+                style={{ transitionDelay: `${idx * 22}ms` }}
+                className="inline-block font-nichrome transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+              >
+                {char}
+              </span>
+              <span
+                style={{ transitionDelay: `${idx * 22}ms` }}
+                className="absolute left-0 top-full inline-block font-nichrome text-[#C83E00]/[0.24] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+              >
+                {char}
+              </span>
+            </span>
+          ))}
         </span>
       </div>
 
