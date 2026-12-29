@@ -5,418 +5,313 @@ import React from 'react';
 export function ServiceCardVisual({ slug }: { slug: string }) {
   return (
     <div
-      className="af-card-anim pointer-events-none absolute inset-0 w-full h-full overflow-hidden"
+      className="af-card-anim relative w-full flex-1 min-h-[152px] flex items-center justify-center overflow-hidden my-3"
       aria-hidden="true"
     >
-      {/* Subtle architectural dot grid spanning the entire black panel */}
+      {/* Subtle warm ambient glow directly on the panel (no box/border) */}
       <div
-        className="absolute inset-0 opacity-[0.18]"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)',
-          backgroundSize: '18px 18px',
-        }}
-      />
-      {/* Warm ambient glow */}
-      <div
-        className="absolute inset-0 af-ca-glow"
+        className="pointer-events-none absolute inset-0 af-ca-glow"
         style={{
           background:
-            'radial-gradient(circle at 55% 50%, rgba(255,84,0,0.24) 0%, rgba(200,62,0,0.08) 42%, transparent 74%)',
+            'radial-gradient(circle at 50% 50%, rgba(255,84,0,0.16) 0%, rgba(200,62,0,0.04) 42%, transparent 68%)',
         }}
       />
 
       {slug === 'website-development' && (
-        <svg viewBox="0 0 280 380" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none">
-          {/* Giant subtle background code glyph */}
-          <text x="14" y="160" fontSize="64" fontWeight="800" fill="rgba(255,255,255,0.045)" fontFamily="monospace">
-            {'</>'}
-          </text>
-          {/* Floating code lines behind */}
-          <g className="af-ca-float-slow" opacity="0.85">
-            <rect x="18" y="96" width="84" height="5" rx="2.5" fill="#FF5400" className="af-ca-type" />
-            <rect x="18" y="109" width="132" height="4" rx="2" fill="rgba(255,255,255,0.28)" className="af-ca-type af-ca-d1" />
-            <rect x="30" y="121" width="104" height="4" rx="2" fill="rgba(255,255,255,0.2)" className="af-ca-type af-ca-d2" />
-            <rect x="30" y="133" width="142" height="4" rx="2" fill="rgba(255,84,0,0.65)" className="af-ca-type af-ca-d3" />
-          </g>
-          {/* Full-width floating browser wireframe */}
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" className="relative z-10 w-full h-full" fill="none">
+          {/* Clean floating browser window with safe margins */}
           <g className="af-ca-float">
-            <rect x="18" y="158" width="244" height="122" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.4" />
-            <line x1="18" y1="182" x2="262" y2="182" stroke="rgba(255,255,255,0.14)" strokeWidth="1.2" />
-            <circle cx="34" cy="170" r="3.5" fill="#FF5400" />
-            <circle cx="47" cy="170" r="3.5" fill="rgba(255,255,255,0.35)" />
-            <circle cx="60" cy="170" r="3.5" fill="rgba(255,255,255,0.18)" />
-            <text x="150" y="173.5" textAnchor="middle" fontSize="9" fontWeight="600" fill="rgba(255,255,255,0.5)" fontFamily="monospace">
-              amberflow.space
-            </text>
-            {/* Inner UI blocks */}
-            <rect x="34" y="198" width="110" height="11" rx="5.5" fill="#FFFFFF" className="af-ca-type" />
-            <rect x="34" y="217" width="128" height="6" rx="3" fill="rgba(255,255,255,0.3)" className="af-ca-type af-ca-d1" />
-            <rect x="34" y="229" width="94" height="6" rx="3" fill="rgba(255,255,255,0.2)" className="af-ca-type af-ca-d2" />
-            <rect x="34" y="246" width="66" height="20" rx="10" fill="#FF5400" className="af-ca-btn-press" />
-            <text x="67" y="259" textAnchor="middle" fontSize="8" fontWeight="800" fill="#171717">LAUNCH</text>
-            <circle cx="67" cy="256" r="10" stroke="#FFFFFF" strokeWidth="1.4" className="af-ca-click-ring" />
-            <rect x="184" y="196" width="62" height="70" rx="8" fill="rgba(255,84,0,0.14)" stroke="#FF5400" strokeWidth="1.2" />
-            <circle cx="215" cy="222" r="12" fill="#FF5400" className="af-ca-pulse" />
-            <text x="215" y="251" textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF">99</text>
-            {/* Sweeping scan line */}
-            <rect x="20" y="184" width="240" height="3" fill="#FF5400" opacity="0.6" className="af-ca-scan" />
+            <rect x="28" y="24" width="184" height="112" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.4" />
+            <line x1="28" y1="46" x2="212" y2="46" stroke="rgba(255,255,255,0.14)" strokeWidth="1.2" />
+            <circle cx="44" cy="35" r="3" fill="#FF5400" />
+            <circle cx="55" cy="35" r="3" fill="rgba(255,255,255,0.35)" />
+            <circle cx="66" cy="35" r="3" fill="rgba(255,255,255,0.18)" />
+            {/* Layout blocks */}
+            <rect x="44" y="60" width="84" height="9" rx="4.5" fill="#FFFFFF" className="af-ca-type" />
+            <rect x="44" y="77" width="96" height="5" rx="2.5" fill="rgba(255,255,255,0.3)" className="af-ca-type af-ca-d1" />
+            <rect x="44" y="88" width="74" height="5" rx="2.5" fill="rgba(255,255,255,0.2)" className="af-ca-type af-ca-d2" />
+            <rect x="44" y="104" width="52" height="16" rx="8" fill="#FF5400" className="af-ca-btn-press" />
+            <circle cx="70" cy="112" r="9" stroke="#FFFFFF" strokeWidth="1.2" className="af-ca-click-ring" />
+            {/* Right column wireframe */}
+            <rect x="154" y="59" width="42" height="61" rx="7" fill="rgba(255,84,0,0.14)" stroke="#FF5400" strokeWidth="1.2" />
+            <circle cx="175" cy="81" r="10" fill="#FF5400" className="af-ca-pulse" />
+            <rect x="163" y="100" width="24" height="4.5" rx="2.25" fill="rgba(255,255,255,0.65)" />
+            {/* Subtle scan line */}
+            <line x1="32" y1="50" x2="208" y2="50" stroke="#FF5400" strokeWidth="1.5" opacity="0.6" className="af-ca-scan" />
+            {/* Minimal cursor */}
             <g className="af-ca-cursor-click">
-              <path d="M74 256l16 8-6.5 2.5-2.5 6.5z" fill="#FFFFFF" stroke="#171717" strokeWidth="1.5" strokeLinejoin="round" />
+              <path d="M74 112l13 6.5-5.5 2-2 5.5z" fill="#FFFFFF" stroke="#171717" strokeWidth="1.2" strokeLinejoin="round" />
             </g>
           </g>
-          {/* Floating metrics text */}
-          <g className="af-ca-badge-pop">
-            <text x="252" y="128" textAnchor="end" fontSize="10" fontWeight="700" fill="#FF5400" fontFamily="monospace">
-              NEXT.JS · 0.4s LCP
-            </text>
-          </g>
-          <text x="256" y="346" textAnchor="end" fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.28)" fontFamily="monospace" letterSpacing="1.4">
-            HTML · TS · EDGE
-          </text>
         </svg>
       )}
 
       {slug === 'mobile-app-development' && (
-        <svg viewBox="0 0 280 380" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none">
-          {/* Concentric ripples */}
-          <circle cx="148" cy="202" r="46" stroke="rgba(255,84,0,0.45)" strokeWidth="1.4" className="af-ca-ripple" />
-          <circle cx="148" cy="202" r="46" stroke="rgba(255,255,255,0.2)" strokeWidth="1.2" className="af-ca-ripple af-ca-d2" />
-          {/* Ambient drifting app cards */}
-          <rect x="22" y="152" width="72" height="104" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)" strokeWidth="1.2" className="af-ca-tilt-l" />
-          <rect x="190" y="146" width="72" height="104" rx="12" fill="rgba(255,84,0,0.1)" stroke="rgba(255,84,0,0.35)" strokeWidth="1.2" className="af-ca-tilt-r" />
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" className="relative z-10 w-full h-full" fill="none">
+          {/* Subtle ripples contained safely inside viewBox */}
+          <circle cx="120" cy="80" r="30" stroke="rgba(255,84,0,0.35)" strokeWidth="1.2" className="af-ca-ripple" />
+          <circle cx="120" cy="80" r="30" stroke="rgba(255,255,255,0.18)" strokeWidth="1.1" className="af-ca-ripple af-ca-d2" />
+          {/* Ghost side cards */}
+          <rect x="46" y="46" width="44" height="68" rx="9" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.1" className="af-ca-tilt-l" />
+          <rect x="150" y="46" width="44" height="68" rx="9" fill="rgba(255,84,0,0.08)" stroke="rgba(255,84,0,0.32)" strokeWidth="1.1" className="af-ca-tilt-r" />
           {/* Main phone */}
           <g className="af-ca-float">
-            <clipPath id="af-mob-full-clip">
-              <rect x="104" y="116" width="88" height="172" rx="14" />
+            <clipPath id="af-mob-clean-clip">
+              <rect x="92" y="24" width="56" height="112" rx="10" />
             </clipPath>
-            <rect x="96" y="108" width="104" height="188" rx="20" fill="rgba(23,23,23,0.92)" stroke="rgba(255,255,255,0.38)" strokeWidth="1.8" />
-            <g clipPath="url(#af-mob-full-clip)">
+            <rect x="86" y="18" width="68" height="124" rx="16" fill="#171717" stroke="rgba(255,255,255,0.38)" strokeWidth="1.6" />
+            <g clipPath="url(#af-mob-clean-clip)">
               <g className="af-ca-feed">
-                <rect x="114" y="138" width="68" height="44" rx="8" fill="#FF5400" />
-                <text x="148" y="164" textAnchor="middle" fontSize="11" fontWeight="800" fill="#171717">60 FPS</text>
-                <rect x="114" y="192" width="68" height="8" rx="4" fill="rgba(255,255,255,0.6)" />
-                <rect x="114" y="206" width="46" height="6" rx="3" fill="rgba(255,255,255,0.28)" />
-                <rect x="114" y="222" width="68" height="44" rx="8" fill="rgba(255,255,255,0.14)" />
-                <text x="148" y="248" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FFFFFF">OFFLINE</text>
-                <rect x="114" y="276" width="68" height="44" rx="8" fill="#FF5400" />
+                <rect x="99" y="39" width="42" height="28" rx="6" fill="#FF5400" />
+                <rect x="99" y="74" width="42" height="6" rx="3" fill="rgba(255,255,255,0.58)" />
+                <rect x="99" y="85" width="28" height="5" rx="2.5" fill="rgba(255,255,255,0.25)" />
+                <rect x="99" y="99" width="42" height="28" rx="6" fill="rgba(255,255,255,0.16)" />
+                <rect x="99" y="134" width="42" height="6" rx="3" fill="rgba(255,255,255,0.5)" />
+                <rect x="99" y="146" width="42" height="28" rx="6" fill="#FF5400" />
               </g>
             </g>
-            <rect x="132" y="118" width="32" height="6" rx="3" fill="#000" />
-            <circle cx="159" cy="121" r="1.8" fill="#FF5400" className="af-ca-blink" />
-            <g className="af-ca-toast">
-              <rect x="78" y="132" width="140" height="28" rx="9" fill="#FFFFFF" />
-              <circle cx="94" cy="146" r="6" fill="#FF5400" />
-              <text x="108" y="150" fontSize="9.5" fontWeight="700" fill="#171717">Order Delivered ✓</text>
-            </g>
+            <rect x="109" y="27" width="22" height="5" rx="2.5" fill="#0B0A09" />
+            <circle cx="127" cy="29.5" r="1.4" fill="#FF5400" className="af-ca-blink" />
+            <rect x="108" y="128" width="24" height="2.5" rx="1.25" fill="rgba(255,255,255,0.45)" />
           </g>
-          <text x="20" y="128" fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.45)" fontFamily="monospace">iOS · ANDROID</text>
-          <text x="260" y="346" textAnchor="end" fontSize="9.5" fontWeight="700" fill="#FF5400" fontFamily="monospace" letterSpacing="1.2">
-            REACT NATIVE
-          </text>
         </svg>
       )}
 
       {slug === 'ai-agents' && (
-        <svg viewBox="0 0 280 380" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none">
-          {/* Full-bleed orbital rings */}
-          <circle cx="140" cy="200" r="108" stroke="rgba(255,255,255,0.1)" strokeWidth="1.2" strokeDasharray="8 10" className="af-ca-spin" />
-          <circle cx="140" cy="200" r="76" stroke="rgba(255,84,0,0.45)" strokeWidth="1.4" strokeDasharray="16 20" className="af-ca-spin-rev" />
-          {/* Curved synapse highways */}
-          <path d="M24 128C76 128 96 172 140 200" stroke="rgba(255,255,255,0.18)" strokeWidth="1.5" />
-          <path d="M24 128C76 128 96 172 140 200" stroke="#FF5400" strokeWidth="2.6" strokeLinecap="round" pathLength="100" strokeDasharray="14 86" className="af-ca-flow-fast" />
-          <path d="M256 122C204 122 184 172 140 200" stroke="rgba(255,255,255,0.18)" strokeWidth="1.5" />
-          <path d="M256 122C204 122 184 172 140 200" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" pathLength="100" strokeDasharray="14 86" className="af-ca-flow-fast af-ca-d1" />
-          <path d="M28 272C76 272 98 228 140 200" stroke="rgba(255,255,255,0.18)" strokeWidth="1.5" />
-          <path d="M28 272C76 272 98 228 140 200" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" pathLength="100" strokeDasharray="14 86" className="af-ca-flow-fast af-ca-d2" />
-          <path d="M252 276C202 276 182 228 140 200" stroke="rgba(255,255,255,0.18)" strokeWidth="1.5" />
-          <path d="M252 276C202 276 182 228 140 200" stroke="#FF5400" strokeWidth="2.6" strokeLinecap="round" pathLength="100" strokeDasharray="14 86" className="af-ca-flow-fast af-ca-d3" />
-          {/* Tool chips */}
-          {[
-            { x: 48, y: 128, label: 'RAG', c: '#FF5400', d: '0s' },
-            { x: 232, y: 122, label: 'CRM', c: '#FFFFFF', d: '-0.5s' },
-            { x: 50, y: 272, label: 'API', c: '#FFFFFF', d: '-1.0s' },
-            { x: 230, y: 276, label: '24/7', c: '#FF5400', d: '-1.5s' },
-          ].map((n) => (
-            <g key={n.label}>
-              <rect x={n.x - 28} y={n.y - 15} width="56" height="30" rx="15" fill="rgba(23,23,23,0.9)" stroke={n.c} strokeWidth="1.4" />
-              <text x={n.x} y={n.y + 4} textAnchor="middle" fontSize="10" fontWeight="800" fill="#FFFFFF" fontFamily="monospace">
-                {n.label}
-              </text>
-              <circle cx={n.x} cy={n.y - 15} r="3.2" fill={n.c} className="af-ca-blink" style={{ animationDelay: n.d }} />
-            </g>
-          ))}
-          {/* Center AI core */}
-          <circle cx="140" cy="200" r="34" stroke="rgba(255,84,0,0.55)" strokeWidth="1.5" className="af-ca-ripple" />
-          <circle cx="140" cy="200" r="28" fill="#FF5400" className="af-ca-pulse" />
-          <path d="M140 182l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#171717" className="af-ca-twinkle" />
-          <text x="256" y="346" textAnchor="end" fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.34)" fontFamily="monospace" letterSpacing="1.2">
-            LLM · TOOL CALL
-          </text>
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" className="relative z-10 w-full h-full" fill="none">
+          <circle cx="120" cy="80" r="56" stroke="rgba(255,255,255,0.12)" strokeWidth="1.2" strokeDasharray="8 8" className="af-ca-spin" />
+          <circle cx="120" cy="80" r="38" stroke="rgba(255,84,0,0.48)" strokeWidth="1.4" strokeDasharray="16 18" className="af-ca-spin-rev" />
+          {/* Curved synapse links */}
+          <path d="M46 42C76 42 92 64 120 80" stroke="rgba(255,255,255,0.18)" strokeWidth="1.4" />
+          <path d="M46 42C76 42 92 64 120 80" stroke="#FF5400" strokeWidth="2.4" strokeLinecap="round" pathLength="100" strokeDasharray="15 85" className="af-ca-flow" />
+          <path d="M194 42C164 42 148 64 120 80" stroke="rgba(255,255,255,0.18)" strokeWidth="1.4" />
+          <path d="M194 42C164 42 148 64 120 80" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" pathLength="100" strokeDasharray="15 85" className="af-ca-flow af-ca-d1" />
+          <path d="M46 118C76 118 92 96 120 80" stroke="rgba(255,255,255,0.18)" strokeWidth="1.4" />
+          <path d="M46 118C76 118 92 96 120 80" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" pathLength="100" strokeDasharray="15 85" className="af-ca-flow af-ca-d2" />
+          <path d="M194 118C164 118 148 96 120 80" stroke="rgba(255,255,255,0.18)" strokeWidth="1.4" />
+          <path d="M194 118C164 118 148 96 120 80" stroke="#FF5400" strokeWidth="2.4" strokeLinecap="round" pathLength="100" strokeDasharray="15 85" className="af-ca-flow af-ca-d3" />
+          {/* Clean outer nodes */}
+          <circle cx="46" cy="42" r="8" fill="#171717" stroke="#FF5400" strokeWidth="1.6" />
+          <circle cx="194" cy="42" r="8" fill="#171717" stroke="#FFFFFF" strokeWidth="1.6" />
+          <circle cx="46" cy="118" r="8" fill="#171717" stroke="#FFFFFF" strokeWidth="1.6" />
+          <circle cx="194" cy="118" r="8" fill="#171717" stroke="#FF5400" strokeWidth="1.6" />
+          {/* Pulsing AI core */}
+          <circle cx="120" cy="80" r="21" stroke="rgba(255,84,0,0.45)" strokeWidth="1.2" className="af-ca-ripple" />
+          <circle cx="120" cy="80" r="18" fill="#FF5400" className="af-ca-pulse" />
+          <path d="M120 69l3.2 7.8L131 80l-7.8 3.2L120 91l-3.2-7.8L109 80l7.8-3.2z" fill="#171717" className="af-ca-twinkle" />
         </svg>
       )}
 
       {slug === 'ai-automation' && (
-        <svg viewBox="0 0 280 380" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none">
-          {/* Background gears */}
-          <circle cx="72" cy="198" r="56" stroke="rgba(255,255,255,0.1)" strokeWidth="8" strokeDasharray="10 10" className="af-ca-spin" />
-          <circle cx="208" cy="198" r="56" stroke="rgba(255,84,0,0.18)" strokeWidth="8" strokeDasharray="10 10" className="af-ca-spin-rev" />
-          {/* Giant infinity workflow track */}
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" className="relative z-10 w-full h-full" fill="none">
+          {/* Precision gears */}
+          <circle cx="64" cy="80" r="32" stroke="rgba(255,255,255,0.12)" strokeWidth="6" strokeDasharray="7 7" className="af-ca-spin" />
+          <circle cx="176" cy="80" r="32" stroke="rgba(255,84,0,0.2)" strokeWidth="6" strokeDasharray="7 7" className="af-ca-spin-rev" />
+          {/* Infinity loop */}
           <path
-            d="M36 198C36 142 94 142 140 198C186 254 244 254 244 198C244 142 186 142 140 198C94 254 36 254 36 198Z"
-            stroke="rgba(255,255,255,0.22)"
-            strokeWidth="2.5"
+            d="M38 80C38 42 80 42 120 80C160 118 202 118 202 80C202 42 160 42 120 80C80 118 38 118 38 80Z"
+            stroke="rgba(255,255,255,0.2)"
+            strokeWidth="2.2"
           />
           <path
-            d="M36 198C36 142 94 142 140 198C186 254 244 254 244 198C244 142 186 142 140 198C94 254 36 254 36 198Z"
+            d="M38 80C38 42 80 42 120 80C160 118 202 118 202 80C202 42 160 42 120 80C80 118 38 118 38 80Z"
             stroke="#FF5400"
-            strokeWidth="4.5"
+            strokeWidth="3.8"
             strokeLinecap="round"
             pathLength="100"
-            strokeDasharray="14 36"
-            className="af-ca-flow-fast"
+            strokeDasharray="13 37"
+            className="af-ca-flow"
           />
           <path
-            d="M36 198C36 142 94 142 140 198C186 254 244 254 244 198C244 142 186 142 140 198C94 254 36 254 36 198Z"
+            d="M38 80C38 42 80 42 120 80C160 118 202 118 202 80C202 42 160 42 120 80C80 118 38 118 38 80Z"
             stroke="#FFFFFF"
-            strokeWidth="2.6"
+            strokeWidth="2.2"
             strokeLinecap="round"
             pathLength="100"
             strokeDasharray="6 44"
-            className="af-ca-flow-fast af-ca-d1"
+            className="af-ca-flow af-ca-d1"
           />
-          {/* Nodes */}
-          <circle cx="36" cy="198" r="20" fill="#171717" stroke="#FFFFFF" strokeWidth="2" />
-          <text x="36" y="202" textAnchor="middle" fontSize="10" fontWeight="800" fill="#FFFFFF">IN</text>
-          <circle cx="140" cy="198" r="24" fill="#FF5400" className="af-ca-pulse" />
-          <text x="140" y="202.5" textAnchor="middle" fontSize="11" fontWeight="800" fill="#171717">AI</text>
-          <circle cx="244" cy="198" r="20" fill="#171717" stroke="#FF5400" strokeWidth="2" />
-          <path d="M236 198l5 5 11-11" stroke="#FF5400" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="20" y="128" fontSize="10" fontWeight="700" fill="#FF5400" fontFamily="monospace">● AUTO SYNC</text>
-          <text x="258" y="346" textAnchor="end" fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.3)" fontFamily="monospace" letterSpacing="1.2">
-            N8N · MAKE · API
-          </text>
+          <circle cx="38" cy="80" r="10" fill="#171717" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="120" cy="80" r="13" fill="#FF5400" className="af-ca-pulse" />
+          <circle cx="120" cy="80" r="4.5" fill="#171717" />
+          <circle cx="202" cy="80" r="10" fill="#171717" stroke="#FF5400" strokeWidth="2" />
+          <path d="M197 80l3.5 3.5 6.5-7" stroke="#FF5400" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
 
       {slug === 'video-production' && (
-        <svg viewBox="0 0 280 380" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none">
-          {/* Viewfinder corners */}
-          <path d="M20 112V94H38M242 94H260V112M20 278V296H38M242 296H260V278" stroke="rgba(255,255,255,0.28)" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="40" cy="116" r="4.5" fill="#FF5400" className="af-ca-blink" />
-          <text x="54" y="120" fontSize="10" fontWeight="800" fill="#FFFFFF" fontFamily="monospace">REC</text>
-          <text x="242" y="120" textAnchor="end" fontSize="10" fontWeight="700" fill="rgba(255,255,255,0.45)" fontFamily="monospace">4K 60FPS</text>
-          {/* Full-width equalizer bars */}
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" className="relative z-10 w-full h-full" fill="none">
+          {/* Minimal viewfinder corners */}
+          <path d="M32 34V22H44M196 22H208V34M32 126V138H44M196 138H208V126" stroke="rgba(255,255,255,0.28)" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Live audio equalizer */}
           {[
-            { x: 26, h: 42, d: '0s', c: 'rgba(255,255,255,0.28)' },
-            { x: 48, h: 78, d: '-0.2s', c: '#FF5400' },
-            { x: 70, h: 58, d: '-0.5s', c: 'rgba(255,255,255,0.6)' },
-            { x: 92, h: 98, d: '-0.1s', c: '#FF5400' },
-            { x: 114, h: 66, d: '-0.7s', c: '#FFFFFF' },
-            { x: 136, h: 112, d: '-0.3s', c: '#FF5400' },
-            { x: 158, h: 72, d: '-0.6s', c: 'rgba(255,255,255,0.72)' },
-            { x: 180, h: 86, d: '-0.18s', c: '#FF5400' },
-            { x: 202, h: 54, d: '-0.48s', c: 'rgba(255,255,255,0.5)' },
-            { x: 224, h: 68, d: '-0.28s', c: '#FF5400' },
-            { x: 246, h: 38, d: '-0.05s', c: 'rgba(255,255,255,0.28)' },
+            { x: 52, h: 32, d: '0s', c: 'rgba(255,255,255,0.32)' },
+            { x: 68, h: 58, d: '-0.22s', c: '#FF5400' },
+            { x: 84, h: 42, d: '-0.48s', c: 'rgba(255,255,255,0.62)' },
+            { x: 100, h: 72, d: '-0.12s', c: '#FF5400' },
+            { x: 116, h: 80, d: '-0.34s', c: '#FFFFFF' },
+            { x: 132, h: 66, d: '-0.58s', c: '#FF5400' },
+            { x: 148, h: 46, d: '-0.18s', c: 'rgba(255,255,255,0.6)' },
+            { x: 164, h: 56, d: '-0.42s', c: '#FF5400' },
+            { x: 180, h: 30, d: '-0.08s', c: 'rgba(255,255,255,0.32)' },
           ].map((b) => (
             <rect
               key={b.x}
               x={b.x}
-              y={192 - b.h / 2}
-              width="10"
+              y={72 - b.h / 2}
+              width="8"
               height={b.h}
-              rx="5"
+              rx="4"
               fill={b.c}
               className="af-ca-wave"
               style={{ animationDelay: b.d }}
             />
           ))}
-          <circle cx="140" cy="192" r="26" fill="rgba(23,23,23,0.85)" stroke="#FF5400" strokeWidth="1.8" className="af-ca-pulse" />
-          <path d="M134 180l18 12-18 12z" fill="#FFFFFF" />
-          {/* Timeline track */}
-          <rect x="24" y="264" width="66" height="14" rx="4" fill="#FF5400" opacity="0.9" />
-          <rect x="96" y="264" width="84" height="14" rx="4" fill="rgba(255,255,255,0.22)" />
-          <rect x="186" y="264" width="70" height="14" rx="4" fill="rgba(255,255,255,0.38)" />
-          <g className="af-ca-playhead-wide">
-            <line x1="28" y1="254" x2="28" y2="288" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
-            <circle cx="28" cy="254" r="4" fill="#FF5400" />
+          {/* Center play emblem */}
+          <circle cx="120" cy="72" r="20" fill="#171717" stroke="#FF5400" strokeWidth="1.8" className="af-ca-pulse" />
+          <path d="M115 63l14 9-14 9z" fill="#FFFFFF" />
+          {/* Timeline track + scrubber */}
+          <rect x="44" y="122" width="44" height="8" rx="3" fill="#FF5400" opacity="0.9" />
+          <rect x="92" y="122" width="54" height="8" rx="3" fill="rgba(255,255,255,0.22)" />
+          <rect x="150" y="122" width="46" height="8" rx="3" fill="rgba(255,255,255,0.4)" />
+          <g className="af-ca-playhead">
+            <line x1="46" y1="115" x2="46" y2="135" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="46" cy="115" r="3" fill="#FF5400" />
           </g>
-          <text x="258" y="346" textAnchor="end" fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.3)" fontFamily="monospace" letterSpacing="1.2">
-            MOTION · 3D · REELS
-          </text>
         </svg>
       )}
 
       {slug === 'content-creation' && (
-        <svg viewBox="0 0 280 380" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none">
-          {/* Background editorial typography */}
-          <text x="12" y="138" fontSize="56" fontWeight="900" fill="rgba(255,255,255,0.045)">
-            STORY
-          </text>
-          <text x="268" y="290" textAnchor="end" fontSize="52" fontWeight="900" fill="rgba(255,84,0,0.06)">
-            COPY
-          </text>
-          {/* Floating tilted card behind */}
-          <rect x="20" y="136" width="196" height="130" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" strokeWidth="1.2" className="af-ca-tilt-l" />
-          {/* Main editorial draft */}
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" className="relative z-10 w-full h-full" fill="none">
+          {/* Stacked sheet silhouette */}
+          <rect x="42" y="34" width="142" height="96" rx="11" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)" strokeWidth="1.2" className="af-ca-tilt-l" />
+          {/* Front editorial sheet */}
           <g className="af-ca-float">
-            <rect x="34" y="122" width="214" height="148" rx="14" fill="rgba(23,23,23,0.9)" stroke="rgba(255,255,255,0.26)" strokeWidth="1.4" />
-            <rect x="54" y="142" width="66" height="20" rx="10" fill="rgba(255,84,0,0.2)" stroke="#FF5400" strokeWidth="1" />
-            <text x="87" y="155" textAnchor="middle" fontSize="9" fontWeight="800" fill="#FF5400" fontFamily="monospace">DRAFT 01</text>
-            <rect x="54" y="176" width="136" height="10" rx="5" fill="#FFFFFF" className="af-ca-type" />
-            <rect x="54" y="198" width="172" height="6" rx="3" fill="rgba(255,255,255,0.48)" className="af-ca-type af-ca-d1" />
-            <rect x="54" y="213" width="150" height="6" rx="3" fill="rgba(255,255,255,0.34)" className="af-ca-type af-ca-d2" />
-            <rect x="54" y="228" width="112" height="6" rx="3" fill="rgba(255,255,255,0.24)" className="af-ca-type af-ca-d3" />
-            <rect x="172" y="224" width="3" height="14" rx="1.5" fill="#FF5400" className="af-ca-blink" />
+            <rect x="54" y="24" width="142" height="108" rx="12" fill="#171717" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+            <circle cx="74" cy="44" r="5" fill="#FF5400" />
+            <rect x="86" y="40" width="44" height="8" rx="4" fill="rgba(255,255,255,0.22)" />
+            <rect x="70" y="62" width="96" height="8" rx="4" fill="#FFFFFF" className="af-ca-type" />
+            <rect x="70" y="80" width="110" height="5" rx="2.5" fill="rgba(255,255,255,0.48)" className="af-ca-type af-ca-d1" />
+            <rect x="70" y="92" width="94" height="5" rx="2.5" fill="rgba(255,255,255,0.34)" className="af-ca-type af-ca-d2" />
+            <rect x="70" y="104" width="64" height="5" rx="2.5" fill="rgba(255,255,255,0.24)" className="af-ca-type af-ca-d3" />
+            <rect x="139" y="101" width="2.5" height="11" rx="1" fill="#FF5400" className="af-ca-blink" />
           </g>
-          {/* Floating badge */}
+          {/* Verification badge */}
           <g className="af-ca-badge-pop">
-            <rect x="178" y="256" width="76" height="28" rx="14" fill="#FF5400" />
-            <text x="216" y="274" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#171717">3.2× CTR</text>
+            <circle cx="192" cy="30" r="12" fill="#FF5400" />
+            <path d="M187 30l3.5 3.5 6.5-7" stroke="#171717" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </g>
-          <text x="258" y="346" textAnchor="end" fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.3)" fontFamily="monospace" letterSpacing="1.2">
-            WEB · CASE STUDY
-          </text>
         </svg>
       )}
 
       {slug === 'ui-ux-design' && (
-        <svg viewBox="0 0 280 380" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none">
-          {/* Full-bleed crosshairs */}
-          <line x1="0" y1="196" x2="280" y2="196" stroke="rgba(255,84,0,0.24)" strokeWidth="1" strokeDasharray="4 5" />
-          <line x1="140" y1="0" x2="140" y2="380" stroke="rgba(255,84,0,0.24)" strokeWidth="1" strokeDasharray="4 5" />
-          {/* Wireframe artboard */}
-          <rect x="28" y="116" width="224" height="160" rx="14" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" strokeDasharray="6 6" />
-          <text x="36" y="108" fontSize="9" fontWeight="700" fill="rgba(255,255,255,0.45)" fontFamily="monospace">Frame / Hero-v2</text>
-          {/* Base wireframe */}
-          <rect x="48" y="138" width="84" height="96" rx="10" stroke="rgba(255,255,255,0.26)" strokeWidth="1.5" strokeDasharray="4 4" />
-          <rect x="148" y="142" width="84" height="12" rx="6" fill="rgba(255,255,255,0.18)" />
-          <rect x="148" y="164" width="66" height="8" rx="4" fill="rgba(255,255,255,0.12)" />
-          <rect x="148" y="196" width="76" height="28" rx="14" stroke="rgba(255,255,255,0.26)" strokeWidth="1.5" />
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" className="relative z-10 w-full h-full" fill="none">
+          <line x1="28" y1="80" x2="212" y2="80" stroke="rgba(255,84,0,0.25)" strokeWidth="1" strokeDasharray="3 4" />
+          <line x1="120" y1="18" x2="120" y2="142" stroke="rgba(255,84,0,0.25)" strokeWidth="1" strokeDasharray="3 4" />
+          {/* Artboard frame */}
+          <rect x="46" y="30" width="148" height="100" rx="10" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.28)" strokeWidth="1.4" strokeDasharray="5 5" />
+          {/* Skeleton wireframe */}
+          <rect x="62" y="48" width="54" height="62" rx="8" stroke="rgba(255,255,255,0.26)" strokeWidth="1.4" strokeDasharray="4 4" />
+          <rect x="128" y="52" width="52" height="9" rx="4.5" fill="rgba(255,255,255,0.2)" />
+          <rect x="128" y="68" width="40" height="6" rx="3" fill="rgba(255,255,255,0.12)" />
+          <rect x="128" y="88" width="48" height="20" rx="10" stroke="rgba(255,255,255,0.28)" strokeWidth="1.4" />
           {/* Polished UI reveal */}
           <g className="af-ca-reveal">
-            <rect x="48" y="138" width="84" height="96" rx="10" fill="#FF5400" />
-            <circle cx="90" cy="186" r="22" fill="#171717" />
-            <circle cx="90" cy="186" r="9" fill="#FFFFFF" />
-            <rect x="148" y="142" width="84" height="12" rx="6" fill="#FFFFFF" />
-            <rect x="148" y="164" width="66" height="8" rx="4" fill="rgba(255,255,255,0.55)" />
-            <rect x="148" y="196" width="76" height="28" rx="14" fill="#FF5400" />
-            <text x="186" y="213.5" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#171717">CTA</text>
+            <rect x="62" y="48" width="54" height="62" rx="8" fill="#FF5400" />
+            <circle cx="89" cy="79" r="14" fill="#171717" />
+            <circle cx="89" cy="79" r="6" fill="#FFFFFF" />
+            <rect x="128" y="52" width="52" height="9" rx="4.5" fill="#FFFFFF" />
+            <rect x="128" y="68" width="40" height="6" rx="3" fill="rgba(255,255,255,0.55)" />
+            <rect x="128" y="88" width="48" height="20" rx="10" fill="#FF5400" />
           </g>
-          {/* Anchor handles */}
-          <rect x="22" y="110" width="12" height="12" rx="2.5" fill="#171717" stroke="#FF5400" strokeWidth="1.8" />
-          <rect x="246" y="110" width="12" height="12" rx="2.5" fill="#171717" stroke="#FF5400" strokeWidth="1.8" />
-          <rect x="22" y="270" width="12" height="12" rx="2.5" fill="#171717" stroke="#FFFFFF" strokeWidth="1.6" />
-          <rect x="246" y="270" width="12" height="12" rx="2.5" fill="#171717" stroke="#FFFFFF" strokeWidth="1.6" />
+          {/* Corner anchor handles */}
+          <rect x="41" y="25" width="10" height="10" rx="2" fill="#171717" stroke="#FF5400" strokeWidth="1.6" />
+          <rect x="189" y="25" width="10" height="10" rx="2" fill="#171717" stroke="#FF5400" strokeWidth="1.6" />
+          <rect x="41" y="125" width="10" height="10" rx="2" fill="#171717" stroke="#FFFFFF" strokeWidth="1.5" />
+          <rect x="189" y="125" width="10" height="10" rx="2" fill="#171717" stroke="#FFFFFF" strokeWidth="1.5" />
           <g className="af-ca-drag">
-            <path d="M188 214l16 8-6.5 2.5-2.5 6.5z" fill="#FFFFFF" stroke="#171717" strokeWidth="1.5" strokeLinejoin="round" />
+            <path d="M150 96l14 7-6 2.5-2.5 6z" fill="#FFFFFF" stroke="#171717" strokeWidth="1.4" strokeLinejoin="round" />
           </g>
-          <text x="258" y="346" textAnchor="end" fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.3)" fontFamily="monospace" letterSpacing="1.2">
-            FIGMA · SYSTEMS
-          </text>
         </svg>
       )}
 
       {slug === 'branding' && (
-        <svg viewBox="0 0 280 380" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none">
-          {/* Full-panel geometric construction grid */}
-          <line x1="0" y1="60" x2="280" y2="340" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-          <line x1="280" y1="60" x2="0" y2="340" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-          <circle cx="140" cy="196" r="102" stroke="rgba(255,255,255,0.12)" strokeWidth="1.2" strokeDasharray="8 8" className="af-ca-spin" />
-          <circle cx="140" cy="196" r="76" stroke="#FF5400" strokeWidth="2" strokeDasharray="34 22" className="af-ca-spin-rev" />
-          <circle cx="140" cy="196" r="52" stroke="rgba(255,255,255,0.25)" strokeWidth="1.2" strokeDasharray="4 6" />
-          {/* Emblem glow + draw */}
-          <circle cx="140" cy="196" r="38" fill="rgba(255,84,0,0.2)" className="af-ca-pulse" />
-          <path d="M108 230L140 156L172 230M119 205H161" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" pathLength="100" className="af-ca-draw" />
-          {/* Swatch pills */}
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" className="relative z-10 w-full h-full" fill="none">
+          <circle cx="120" cy="80" r="56" stroke="rgba(255,255,255,0.14)" strokeWidth="1.2" strokeDasharray="6 6" className="af-ca-spin" />
+          <circle cx="120" cy="80" r="42" stroke="#FF5400" strokeWidth="2" strokeDasharray="28 18" className="af-ca-spin-rev" />
+          <circle cx="120" cy="80" r="29" stroke="rgba(255,255,255,0.28)" strokeWidth="1.2" strokeDasharray="3 5" />
+          <line x1="72" y1="32" x2="168" y2="128" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+          <line x1="168" y1="32" x2="72" y2="128" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+          {/* Monogram mark */}
+          <circle cx="120" cy="80" r="23" fill="rgba(255,84,0,0.2)" className="af-ca-pulse" />
+          <path d="M101 101L120 56L139 101M107.5 86H132.5" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" pathLength="100" className="af-ca-draw" />
+          {/* Pure geometric color swatches */}
           <g className="af-ca-float-slow">
-            <rect x="20" y="132" width="24" height="24" rx="7" fill="#FF5400" />
-            <rect x="20" y="164" width="24" height="24" rx="7" fill="#F8EEE8" />
-            <rect x="20" y="196" width="24" height="24" rx="7" fill="#2A2725" stroke="rgba(255,255,255,0.3)" />
+            <rect x="28" y="46" width="18" height="18" rx="5" fill="#FF5400" />
+            <rect x="28" y="71" width="18" height="18" rx="5" fill="#F8EEE8" />
+            <rect x="28" y="96" width="18" height="18" rx="5" fill="#2A2725" stroke="rgba(255,255,255,0.28)" />
           </g>
-          <g className="af-ca-float">
-            <rect x="202" y="242" width="56" height="40" rx="10" fill="rgba(255,255,255,0.06)" stroke="#FF5400" strokeWidth="1.3" />
-            <text x="230" y="269" textAnchor="middle" fontSize="22" fontWeight="800" fill="#FFFFFF">Aa</text>
-          </g>
-          <text x="258" y="346" textAnchor="end" fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.3)" fontFamily="monospace" letterSpacing="1.2">
-            IDENTITY · GUIDE
-          </text>
         </svg>
       )}
 
       {slug === 'digital-marketing' && (
-        <svg viewBox="0 0 280 380" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none">
-          {/* Expanding radar waves */}
-          <circle cx="140" cy="196" r="32" stroke="#FF5400" strokeWidth="1.8" className="af-ca-ripple" />
-          <circle cx="140" cy="196" r="32" stroke="rgba(255,255,255,0.38)" strokeWidth="1.4" className="af-ca-ripple af-ca-d1" />
-          <circle cx="140" cy="196" r="32" stroke="#FF5400" strokeWidth="1.4" className="af-ca-ripple af-ca-d2" />
-          <circle cx="140" cy="196" r="96" stroke="rgba(255,255,255,0.12)" strokeWidth="1.2" strokeDasharray="6 8" className="af-ca-spin" />
-          <line x1="0" y1="196" x2="280" y2="196" stroke="rgba(255,255,255,0.1)" strokeWidth="1.2" />
-          <line x1="140" y1="80" x2="140" y2="312" stroke="rgba(255,255,255,0.1)" strokeWidth="1.2" />
-          {/* Incoming lead streams */}
-          <path d="M16 108L140 196" stroke="#FF5400" strokeWidth="2.4" strokeLinecap="round" pathLength="100" strokeDasharray="16 84" className="af-ca-flow-fast" />
-          <path d="M264 114L140 196" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" pathLength="100" strokeDasharray="16 84" className="af-ca-flow-fast af-ca-d1" />
-          <path d="M22 284L140 196" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" pathLength="100" strokeDasharray="16 84" className="af-ca-flow-fast af-ca-d2" />
-          <path d="M258 278L140 196" stroke="#FF5400" strokeWidth="2.4" strokeLinecap="round" pathLength="100" strokeDasharray="16 84" className="af-ca-flow-fast af-ca-d3" />
-          {/* Bullseye */}
-          <circle cx="140" cy="196" r="22" fill="#FF5400" className="af-ca-pulse" />
-          <circle cx="140" cy="196" r="11" fill="#171717" />
-          <circle cx="140" cy="196" r="4.5" fill="#FFFFFF" />
-          <g className="af-ca-badge-pop">
-            <rect x="184" y="106" width="76" height="28" rx="14" fill="#FFFFFF" />
-            <text x="222" y="124" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#171717">4.8× ROI</text>
-          </g>
-          <text x="258" y="346" textAnchor="end" fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.3)" fontFamily="monospace" letterSpacing="1.2">
-            GOOGLE · META ADS
-          </text>
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" className="relative z-10 w-full h-full" fill="none">
+          <circle cx="120" cy="80" r="20" stroke="#FF5400" strokeWidth="1.6" className="af-ca-ripple" />
+          <circle cx="120" cy="80" r="20" stroke="rgba(255,255,255,0.4)" strokeWidth="1.3" className="af-ca-ripple af-ca-d1" />
+          <circle cx="120" cy="80" r="20" stroke="#FF5400" strokeWidth="1.3" className="af-ca-ripple af-ca-d2" />
+          <circle cx="120" cy="80" r="52" stroke="rgba(255,255,255,0.14)" strokeWidth="1.2" strokeDasharray="5 7" className="af-ca-spin" />
+          <line x1="60" y1="80" x2="180" y2="80" stroke="rgba(255,255,255,0.14)" strokeWidth="1.1" />
+          <line x1="120" y1="20" x2="120" y2="140" stroke="rgba(255,255,255,0.14)" strokeWidth="1.1" />
+          {/* Incoming signal streams */}
+          <path d="M34 36L120 80" stroke="#FF5400" strokeWidth="2.2" strokeLinecap="round" pathLength="100" strokeDasharray="16 84" className="af-ca-flow" />
+          <path d="M206 36L120 80" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" pathLength="100" strokeDasharray="16 84" className="af-ca-flow af-ca-d1" />
+          <path d="M34 124L120 80" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" pathLength="100" strokeDasharray="16 84" className="af-ca-flow af-ca-d2" />
+          <path d="M206 124L120 80" stroke="#FF5400" strokeWidth="2.2" strokeLinecap="round" pathLength="100" strokeDasharray="16 84" className="af-ca-flow af-ca-d3" />
+          {/* Bullseye center */}
+          <circle cx="120" cy="80" r="16" fill="#FF5400" className="af-ca-pulse" />
+          <circle cx="120" cy="80" r="8" fill="#171717" />
+          <circle cx="120" cy="80" r="3.5" fill="#FFFFFF" />
         </svg>
       )}
 
       {slug === 'seo' && (
-        <svg viewBox="0 0 280 380" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none">
-          {/* Search bar */}
-          <rect x="20" y="108" width="240" height="32" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
-          <circle cx="40" cy="124" r="5.5" stroke="#FF5400" strokeWidth="2" />
-          <line x1="44" y1="128" x2="49" y2="133" stroke="#FF5400" strokeWidth="2" strokeLinecap="round" />
-          <rect x="58" y="120" width="112" height="8" rx="4" fill="rgba(255,255,255,0.68)" className="af-ca-type" />
-          {/* Full-width climbing bars */}
-          <rect x="24" y="232" width="32" height="58" rx="7" fill="rgba(255,255,255,0.16)" className="af-ca-rise" />
-          <rect x="70" y="210" width="32" height="80" rx="7" fill="rgba(255,255,255,0.26)" className="af-ca-rise af-ca-d1" />
-          <rect x="116" y="188" width="32" height="102" rx="7" fill="rgba(255,255,255,0.4)" className="af-ca-rise af-ca-d2" />
-          <rect x="162" y="166" width="32" height="124" rx="7" fill="rgba(255,84,0,0.62)" className="af-ca-rise af-ca-d3" />
-          <rect x="208" y="148" width="38" height="142" rx="8" fill="#FF5400" className="af-ca-rise af-ca-d4" />
-          {/* Trend curve */}
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" className="relative z-10 w-full h-full" fill="none">
+          {/* Minimal magnifying search bar */}
+          <rect x="34" y="22" width="172" height="22" rx="11" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
+          <circle cx="50" cy="33" r="4.5" stroke="#FF5400" strokeWidth="1.8" />
+          <line x1="53.5" y1="36.5" x2="57" y2="40" stroke="#FF5400" strokeWidth="1.8" strokeLinecap="round" />
+          <rect x="66" y="30" width="84" height="6" rx="3" fill="rgba(255,255,255,0.6)" className="af-ca-type" />
+          {/* Climbing wave bars */}
+          <rect x="38" y="106" width="24" height="32" rx="5" fill="rgba(255,255,255,0.18)" className="af-ca-rise" />
+          <rect x="74" y="92" width="24" height="46" rx="5" fill="rgba(255,255,255,0.28)" className="af-ca-rise af-ca-d1" />
+          <rect x="110" y="78" width="24" height="60" rx="5" fill="rgba(255,255,255,0.44)" className="af-ca-rise af-ca-d2" />
+          <rect x="146" y="64" width="24" height="74" rx="5" fill="rgba(255,84,0,0.62)" className="af-ca-rise af-ca-d3" />
+          <rect x="182" y="54" width="26" height="84" rx="6" fill="#FF5400" className="af-ca-rise af-ca-d4" />
+          {/* Clean ascending arrow */}
           <path
-            d="M22 218L84 194L132 178L178 156L230 138"
+            d="M36 96L86 78L128 66L168 50L198 40M184 38L198 40L194 54"
             stroke="#FFFFFF"
-            strokeWidth="3"
+            strokeWidth="2.6"
             strokeLinecap="round"
             strokeLinejoin="round"
             pathLength="100"
             className="af-ca-draw"
           />
-          <g className="af-ca-badge-pop">
-            <rect x="196" y="110" width="62" height="28" rx="14" fill="#FF5400" />
-            <text x="227" y="128" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#171717">#1 ★</text>
-          </g>
-          <text x="258" y="346" textAnchor="end" fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.3)" fontFamily="monospace" letterSpacing="1.2">
-            ORGANIC · RANK
-          </text>
         </svg>
       )}
 
       <style>{`
         .af-card-anim .af-ca-glow{animation:af-ca-glow 4s ease-in-out infinite}
         .af-card-anim .af-ca-spin{transform-box:fill-box;transform-origin:center;animation:af-ca-spin 16s linear infinite}
-        .af-card-anim .af-ca-spin-rev{transform-box:fill-box;transform-origin:center;animation:af-ca-spin 10s linear infinite reverse}
+        .af-card-anim .af-ca-spin-rev{transform-box:fill-box;transform-origin:center;animation:af-ca-spin 11s linear infinite reverse}
         .af-card-anim .af-ca-pulse{transform-box:fill-box;transform-origin:center;animation:af-ca-pulse 2.2s ease-in-out infinite}
-        .af-card-anim .af-ca-float{animation:af-ca-float 3.6s ease-in-out infinite}
-        .af-card-anim .af-ca-float-slow{animation:af-ca-float 5.2s ease-in-out infinite reverse}
-        .af-card-anim .af-ca-scan{animation:af-ca-scan 3.4s ease-in-out infinite}
+        .af-card-anim .af-ca-float{animation:af-ca-float 3.8s ease-in-out infinite}
+        .af-card-anim .af-ca-float-slow{animation:af-ca-float 5s ease-in-out infinite reverse}
+        .af-card-anim .af-ca-scan{animation:af-ca-scan 3.2s ease-in-out infinite}
         .af-card-anim .af-ca-ripple{transform-box:fill-box;transform-origin:center;animation:af-ca-ripple 2.8s ease-out infinite}
-        .af-card-anim .af-ca-flow-fast{animation:af-ca-flow 1.9s linear infinite}
+        .af-card-anim .af-ca-flow{animation:af-ca-flow 2s linear infinite}
         .af-card-anim .af-ca-draw{stroke-dasharray:100;animation:af-ca-draw 3.8s ease-in-out infinite}
-        .af-card-anim .af-ca-wave{transform-box:fill-box;transform-origin:center;animation:af-ca-wave 1.15s ease-in-out infinite}
+        .af-card-anim .af-ca-wave{transform-box:fill-box;transform-origin:center;animation:af-ca-wave 1.2s ease-in-out infinite}
         .af-card-anim .af-ca-type{transform-box:fill-box;transform-origin:left;animation:af-ca-type 3.8s ease-out infinite}
         .af-card-anim .af-ca-rise{transform-box:fill-box;transform-origin:bottom;animation:af-ca-rise 2.8s ease-in-out infinite}
         .af-card-anim .af-ca-blink{animation:af-ca-blink 1.1s step-end infinite}
@@ -426,40 +321,38 @@ export function ServiceCardVisual({ slug }: { slug: string }) {
         .af-card-anim .af-ca-cursor-click{animation:af-ca-cursor-click 3.8s ease-in-out infinite}
         .af-card-anim .af-ca-badge-pop{transform-box:fill-box;transform-origin:center;animation:af-ca-badge-pop 4s ease-in-out infinite}
         .af-card-anim .af-ca-feed{animation:af-ca-feed 5.2s ease-in-out infinite}
-        .af-card-anim .af-ca-toast{animation:af-ca-toast 4.8s ease-in-out infinite}
         .af-card-anim .af-ca-tilt-l{transform-box:fill-box;transform-origin:center;animation:af-ca-tilt-l 4.5s ease-in-out infinite}
         .af-card-anim .af-ca-tilt-r{transform-box:fill-box;transform-origin:center;animation:af-ca-tilt-r 4.5s ease-in-out infinite}
-        .af-card-anim .af-ca-playhead-wide{animation:af-ca-playhead-wide 4.2s linear infinite}
+        .af-card-anim .af-ca-playhead{animation:af-ca-playhead 4.2s linear infinite}
         .af-card-anim .af-ca-reveal{animation:af-ca-reveal 4.4s ease-in-out infinite}
         .af-card-anim .af-ca-drag{animation:af-ca-drag 4.4s ease-in-out infinite}
         .af-card-anim .af-ca-d1{animation-delay:-0.45s}
         .af-card-anim .af-ca-d2{animation-delay:-0.9s}
         .af-card-anim .af-ca-d3{animation-delay:-1.35s}
         .af-card-anim .af-ca-d4{animation-delay:-1.8s}
-        @keyframes af-ca-glow{50%{opacity:.65;transform:scale(1.08)}}
+        @keyframes af-ca-glow{50%{opacity:.6;transform:scale(1.06)}}
         @keyframes af-ca-spin{to{transform:rotate(360deg)}}
-        @keyframes af-ca-pulse{50%{transform:scale(1.13)}}
-        @keyframes af-ca-float{50%{transform:translateY(-6px)}}
-        @keyframes af-ca-scan{0%,100%{transform:translateY(0);opacity:0}15%,85%{opacity:.65}50%{transform:translateY(88px)}}
-        @keyframes af-ca-ripple{0%{transform:scale(.75);opacity:.85}100%{transform:scale(2.2);opacity:0}}
+        @keyframes af-ca-pulse{50%{transform:scale(1.12)}}
+        @keyframes af-ca-float{50%{transform:translateY(-4px)}}
+        @keyframes af-ca-scan{0%,100%{transform:translateY(0);opacity:0}15%,85%{opacity:.65}50%{transform:translateY(76px)}}
+        @keyframes af-ca-ripple{0%{transform:scale(.75);opacity:.85}100%{transform:scale(2.1);opacity:0}}
         @keyframes af-ca-flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
         @keyframes af-ca-draw{0%{stroke-dashoffset:100}42%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
-        @keyframes af-ca-wave{50%{transform:scaleY(.32)}}
+        @keyframes af-ca-wave{50%{transform:scaleY(.35)}}
         @keyframes af-ca-type{0%{transform:scaleX(.08)}32%,86%{transform:scaleX(1)}100%{transform:scaleX(.08)}}
-        @keyframes af-ca-rise{50%{transform:scaleY(.58)}}
+        @keyframes af-ca-rise{50%{transform:scaleY(.6)}}
         @keyframes af-ca-blink{50%{opacity:0}}
         @keyframes af-ca-twinkle{50%{transform:rotate(90deg) scale(.62)}}
         @keyframes af-ca-btn-press{0%,42%,60%,100%{transform:scale(1)}48%,54%{transform:scale(.88)}}
-        @keyframes af-ca-click-ring{0%,45%{transform:scale(.5);opacity:0}48%{opacity:.95}70%,100%{transform:scale(2.6);opacity:0}}
-        @keyframes af-ca-cursor-click{0%,100%{transform:translate(30px,14px)}42%,62%{transform:translate(0,0)}}
-        @keyframes af-ca-badge-pop{0%,18%,100%{transform:translateY(4px) scale(.86);opacity:.65}30%,78%{transform:translateY(-2px) scale(1);opacity:1}}
-        @keyframes af-ca-feed{0%,15%{transform:translateY(0)}45%,70%{transform:translateY(-64px)}95%,100%{transform:translateY(0)}}
-        @keyframes af-ca-toast{0%,20%,84%,100%{opacity:0;transform:translateY(-16px)}32%,74%{opacity:1;transform:translateY(0)}}
-        @keyframes af-ca-tilt-l{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-10deg) translateY(-4px)}}
-        @keyframes af-ca-tilt-r{0%,100%{transform:rotate(7deg) translateY(0)}50%{transform:rotate(10deg) translateY(-4px)}}
-        @keyframes af-ca-playhead-wide{0%{transform:translateX(0)}100%{transform:translateX(224px)}}
+        @keyframes af-ca-click-ring{0%,45%{transform:scale(.5);opacity:0}48%{opacity:.9}70%,100%{transform:scale(2.2);opacity:0}}
+        @keyframes af-ca-cursor-click{0%,100%{transform:translate(24px,12px)}42%,62%{transform:translate(0,0)}}
+        @keyframes af-ca-badge-pop{0%,18%,100%{transform:translateY(3px) scale(.88);opacity:.7}30%,78%{transform:translateY(0) scale(1);opacity:1}}
+        @keyframes af-ca-feed{0%,15%{transform:translateY(0)}45%,70%{transform:translateY(-60px)}95%,100%{transform:translateY(0)}}
+        @keyframes af-ca-tilt-l{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-9deg) translateY(-3px)}}
+        @keyframes af-ca-tilt-r{0%,100%{transform:rotate(6deg)}50%{transform:rotate(9deg) translateY(-3px)}}
+        @keyframes af-ca-playhead{0%{transform:translateX(0)}100%{transform:translateX(148px)}}
         @keyframes af-ca-reveal{0%,18%{opacity:0}42%,86%{opacity:1}100%{opacity:0}}
-        @keyframes af-ca-drag{0%,100%{transform:translate(-28px,-18px)}40%,72%{transform:translate(0,0)}}
+        @keyframes af-ca-drag{0%,100%{transform:translate(-22px,-14px)}40%,72%{transform:translate(0,0)}}
         @media (prefers-reduced-motion: reduce){.af-card-anim *{animation:none!important}}
       `}</style>
     </div>
