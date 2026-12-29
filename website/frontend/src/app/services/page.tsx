@@ -144,18 +144,18 @@ export default function ServicesOverviewPage() {
       <div className="services-content">
         {/* ============ HERO — clean editorial display headline + direct summary ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-6 sm:pb-8">
-          <div className="grid grid-cols-1 xl:grid-cols-[50%_1fr] items-center gap-8 xl:gap-6">
+          <div className="grid grid-cols-1 xl:grid-cols-[52%_1fr] items-start gap-8 xl:gap-6">
             <div className="min-w-0">
               <div className="max-w-5xl text-left space-y-6">
                 <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
                   <SectionHeading
-                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.06] text-[clamp(2.5rem,5.4vw,4.9rem)] xl:text-[clamp(3.2rem,4.7vw,5.1rem)] select-none"
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.0] text-[clamp(2.5rem,5.4vw,4.9rem)] xl:text-[clamp(2.7rem,3.9vw,4.3rem)] xl:scale-y-[1.22] xl:origin-top-left xl:mb-2.5 select-none"
                     lineClassName="text-[#C83E00]"
                   >
                     Engineered For
                   </SectionHeading>
                   <SectionHeading
-                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.06] text-[clamp(2.3rem,5.2vw,4.8rem)] xl:text-[clamp(2.8rem,4.3vw,4.7rem)] whitespace-nowrap select-none"
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.0] text-[clamp(2.3rem,5.2vw,4.8rem)] xl:text-[clamp(2.45rem,3.6vw,4rem)] xl:scale-y-[1.22] xl:origin-top-left xl:mb-2 whitespace-nowrap select-none"
                     lineClassName="text-[#171717]"
                     ghost
                     ghostClassName="text-[#C83E00]"
@@ -165,7 +165,7 @@ export default function ServicesOverviewPage() {
                 </h1>
 
                 <p
-                  className="relative z-10 block max-w-2xl font-montreal text-base sm:text-lg leading-relaxed"
+                  className="relative z-10 block max-w-2xl font-montreal text-base sm:text-lg leading-relaxed pt-1"
                   style={{ color: '#333333', opacity: 1 }}
                 >
                   End-to-end digital capabilities across high-speed web engineering, cross-platform mobile
@@ -176,7 +176,7 @@ export default function ServicesOverviewPage() {
 
               {/* Category filter pills matching navbar StrokeNavLink style */}
               <div
-                className="flex flex-wrap xl:flex-nowrap gap-2.5 mt-20 xl:mt-28"
+                className="flex flex-wrap xl:flex-nowrap gap-2.5 mt-16 xl:mt-24"
                 role="group"
                 aria-label="Filter services by discipline"
               >
@@ -194,7 +194,7 @@ export default function ServicesOverviewPage() {
 
             <div className="hidden xl:block min-w-0 w-full">
               {activeCategory === 'ALL' && (
-                <div className="w-full scale-[1.06] origin-center">
+                <div className="w-full max-w-[580px] ml-auto">
                   <CapabilitiesGraphic category="x" />
                 </div>
               )}
