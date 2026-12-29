@@ -81,33 +81,46 @@ export default function ServicesOverviewPage() {
           </div>
         </section>
 
-        {/* ============ CAPABILITIES GRID — 2-column layout matching amberflow.space/services ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-12 sm:pt-16" aria-label="All services">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {servicesData.map((service) => (
+        {/* ============ CAPABILITIES GRID — matching homepage editorial card system ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-10 sm:pt-12" aria-label="All services">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {servicesData.map((service, index) => (
               <article
                 key={service.slug}
-                className="flex flex-col justify-between rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-7 sm:p-9 transition-colors duration-200 hover:border-[#171717]/[0.24]"
+                className="flex flex-col justify-between rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-7 transition-colors duration-200 hover:border-[#C83E00]/40"
               >
                 <div>
-                  <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-3xl tracking-[-0.01em] text-[#171717] mb-3">
+                  {/* Top metadata row: index + discipline badge */}
+                  <div className="flex items-center justify-between gap-4 mb-4">
+                    <span className="font-nichrome text-2xl leading-none text-[#C83E00] tabular-nums">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="inline-flex items-center rounded-full bg-[#F0E3DA] px-3 py-1 font-montreal text-xs font-semibold uppercase tracking-[0.14em] text-[#171717]">
+                      {service.category}
+                    </span>
+                  </div>
+
+                  <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-[1.75rem] leading-[1.05] tracking-[-0.01em] text-[#171717] mb-2.5">
                     {service.title}
                   </h2>
-                  <p className="font-montreal text-sm sm:text-base leading-relaxed text-[#333333] mb-6">
+                  <p
+                    className="font-montreal text-sm leading-relaxed mb-5"
+                    style={{ color: '#333333', opacity: 1 }}
+                  >
                     {service.overview}
                   </p>
 
-                  <h3 className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#5C524B] mb-3.5">
-                    Expertise:
+                  <h3 className="font-montreal text-xs font-semibold uppercase tracking-[0.16em] text-[#5C524B] mb-3">
+                    Expertise
                   </h3>
-                  <ul className="space-y-3 mb-8 list-none p-0 m-0">
+                  <ul className="space-y-2.5 mb-6 list-none p-0 m-0">
                     {service.whatWeOffer.slice(0, 3).map((item) => (
                       <li key={item.title} className="flex items-start gap-2.5">
                         <CheckCircle2
-                          className="w-4 h-4 text-[#C83E00] shrink-0 mt-1"
+                          className="w-4 h-4 text-[#C83E00] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
-                        <span className="font-montreal text-sm leading-relaxed text-[#333333]">
+                        <span className="font-montreal text-sm leading-snug text-[#333333]">
                           <strong className="font-semibold text-[#171717]">{item.title}:</strong>{' '}
                           {item.description}
                         </span>
@@ -119,10 +132,12 @@ export default function ServicesOverviewPage() {
                 <div>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-5 py-2.5 font-montreal text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-180 hover:bg-[#C83E00] active:scale-[0.98]"
+                    className="group inline-flex items-center gap-3 rounded-full bg-[#171717] pl-5 pr-1.5 py-1.5 font-montreal text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-180 hover:bg-[#C83E00] active:scale-[0.98]"
                   >
                     <span>Explore Capability</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF5400] text-[#171717] transition-transform duration-180 group-hover:translate-x-0.5">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
                   </Link>
                 </div>
               </article>
