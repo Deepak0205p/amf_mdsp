@@ -175,21 +175,7 @@ export default function ServicesOverviewPage() {
         </section>
 
         {/* ============ SERVICES — winding orange path with display entries ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-20 sm:pt-28" aria-label="All services">
-          <div className="text-center mb-14 sm:mb-20">
-            <span className="block font-montreal text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-studio-charcoal/70 mb-5">
-              Our Services
-            </span>
-            <h2>
-              <SectionHeading
-                className="font-nichrome uppercase text-studio-charcoal leading-[0.9] tracking-[-0.02em] text-[clamp(2.6rem,6vw,5rem)]"
-                lineClassName="text-studio-charcoal"
-              >
-                The Full Lineup
-              </SectionHeading>
-            </h2>
-          </div>
-
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-10 sm:pt-12" aria-label="All services">
           {/* key remounts the path when filters change so the scroll animation re-measures */}
           <ServicesPath key={activeCategory} services={filteredServices} />
         </section>
