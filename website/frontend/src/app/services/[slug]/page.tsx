@@ -84,6 +84,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
             {/* Right dark animated service blueprint & process visual */}
             <div className="hidden xl:block [perspective:1200px]">
               <ServicePlanVisual
+                slug={service.slug}
                 title={service.title}
                 steps={service.processSteps}
                 indexLabel={`Capability ${String(currentIndex + 1).padStart(2, '0')} / ${String(servicesData.length).padStart(2, '0')}`}
