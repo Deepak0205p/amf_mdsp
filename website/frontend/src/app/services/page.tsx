@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import gsap from 'gsap';
 import { servicesData, ServiceCategory } from '@/data/services';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { MagneticCta } from '@/components/ui/MagneticCta';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { CapabilitiesGraphic, CapabilityCode } from '@/components/services/CapabilitiesGraphic';
@@ -224,13 +223,11 @@ export default function ServicesOverviewPage() {
                   <ServiceCardVisual slug={service.slug} />
 
                   <div>
-                    <Link
+                    <MagneticCta
                       href={`/services/${service.slug}`}
-                      className="group inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] px-5 py-2.5 font-montreal text-xs font-semibold text-[#171717] transition-all duration-180 hover:bg-[#FF5400] active:scale-[0.98] whitespace-nowrap"
-                    >
-                      <span>Explore Capability</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </Link>
+                      label="Explore Capability"
+                      className="!bg-[#FFFFFF] !text-[#171717] hover:!text-[#FFFFFF]"
+                    />
                   </div>
                 </div>
 
