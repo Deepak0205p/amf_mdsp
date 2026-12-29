@@ -51,7 +51,7 @@ export function DesktopMagneticCta({
 
     const handleEnter = () => {
       if (fill) {
-        gsap.to(fill, { scale: 10, duration: 0.55, ease: 'power2.out', overwrite: 'auto' });
+        gsap.to(fill, { scale: 18, duration: 0.55, ease: 'power2.out', overwrite: 'auto' });
       }
       if (arrowEl) {
         gsap.set(arrowEl, { transformOrigin: 'center center' });

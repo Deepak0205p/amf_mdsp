@@ -226,7 +226,7 @@ export default function ServicesOverviewPage() {
                     <MagneticCta
                       href={`/services/${service.slug}`}
                       label="Explore Capability"
-                      className="!bg-[#FFFFFF] !text-[#171717] hover:!text-[#FFFFFF]"
+                      className="!bg-[#FFFFFF] !text-[#171717] hover:!bg-[#C83E00] hover:!text-[#FFFFFF]"
                     />
                   </div>
                 </div>
