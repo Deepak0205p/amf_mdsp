@@ -143,19 +143,19 @@ export default function ServicesOverviewPage() {
     <div className="bg-studio-cream min-h-screen text-studio-charcoal">
       <div className="services-content">
         {/* ============ HERO — clean editorial display headline + direct summary ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-6 sm:pb-8">
-          <div className="grid grid-cols-1 xl:grid-cols-[54%_1fr] items-center gap-8 xl:gap-10">
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-6 sm:pb-8">
+          <div className="grid grid-cols-1 xl:grid-cols-[50%_1fr] items-center gap-8 xl:gap-6">
             <div className="min-w-0">
-              <div className="max-w-5xl text-left space-y-5">
+              <div className="max-w-5xl text-left space-y-6">
                 <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
                   <SectionHeading
-                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.5rem,5.4vw,4.9rem)] xl:text-[clamp(2.4rem,3.6vw,4rem)] select-none"
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.06] text-[clamp(2.5rem,5.4vw,4.9rem)] xl:text-[clamp(2.8rem,4.1vw,4.5rem)] select-none"
                     lineClassName="text-[#C83E00]"
                   >
                     Engineered For
                   </SectionHeading>
                   <SectionHeading
-                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.3rem,5.2vw,4.8rem)] xl:text-[clamp(2.2rem,3.4vw,3.9rem)] whitespace-nowrap select-none"
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.06] text-[clamp(2.3rem,5.2vw,4.8rem)] xl:text-[clamp(2.5rem,3.8vw,4.2rem)] whitespace-nowrap select-none"
                     lineClassName="text-[#171717]"
                     ghost
                     ghostClassName="text-[#C83E00]"
@@ -176,7 +176,7 @@ export default function ServicesOverviewPage() {
 
               {/* Category filter pills matching navbar StrokeNavLink style */}
               <div
-                className="flex flex-wrap gap-2.5 mt-8"
+                className="flex flex-wrap gap-2.5 mt-14 xl:mt-20"
                 role="group"
                 aria-label="Filter services by discipline"
               >
@@ -192,9 +192,11 @@ export default function ServicesOverviewPage() {
               </div>
             </div>
 
-            <div className="hidden xl:block min-w-0 xl:pl-4 overflow-hidden">
+            <div className="hidden xl:block min-w-0 w-full">
               {activeCategory === 'ALL' && (
-                <CapabilitiesGraphic category="x" />
+                <div className="w-full scale-[1.06] origin-center">
+                  <CapabilitiesGraphic category="x" />
+                </div>
               )}
             </div>
           </div>
