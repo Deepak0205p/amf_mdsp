@@ -136,12 +136,12 @@ export function ServicePlanVisual(_props: ServicePlanVisualProps) {
               left: `${leftPct}%`,
               top: `${topPct}%`,
               transform: 'translate(-50%, -50%)',
-              animationDelay: `${idx * 0.28}s`,
+              animationDelay: `${idx * 0.65}s`,
             }}
           >
             <div
               className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#FFFFFF] border border-[#171717]/[0.14] text-[#171717] af-20-node shadow-[0_3px_10px_rgba(23,23,23,0.07)]"
-              style={{ animationDelay: `${idx * 0.28}s` }}
+              style={{ animationDelay: `${idx * 0.65}s` }}
             >
               <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </div>
@@ -155,16 +155,16 @@ export function ServicePlanVisual(_props: ServicePlanVisualProps) {
       <style>{`
         .af-20-flow .af-20-draw {
           stroke-dasharray: 100;
-          animation: af-20-draw 6s ease-in-out infinite;
+          animation: af-20-draw 13s ease-in-out infinite;
         }
         .af-20-flow .af-20-pulse {
-          animation: af-20-pulse 3.6s linear infinite;
+          animation: af-20-pulse 9s linear infinite;
         }
         .af-20-flow .af-20-node {
-          animation: af-20-node 6s ease-in-out infinite;
+          animation: af-20-node 13s ease-in-out infinite;
         }
         .af-20-flow .af-20-step {
-          animation: af-20-step 6s ease-in-out infinite;
+          animation: af-20-step 13s ease-in-out infinite;
         }
         @keyframes af-20-draw {
           0% { stroke-dashoffset: 100; opacity: 0.35; }
