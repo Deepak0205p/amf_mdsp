@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export type CapabilityCode = 'x' | 'e' | 'a' | 'd';
 
@@ -10,7 +10,6 @@ export function CapabilitiesGraphic({ category = 'x' }: { category?: CapabilityC
   const rootRef = useRef<HTMLDivElement | null>(null);
   const svgWrapRef = useRef<HTMLDivElement | null>(null);
   const selectedRef = useRef<CapabilityCode>(category);
-  const [userPaused, setUserPaused] = useState(false);
 
   // Sync incoming category prop to the node dimming helper
   useEffect(() => {
@@ -55,8 +54,7 @@ export function CapabilitiesGraphic({ category = 'x' }: { category?: CapabilityC
         started = true;
         root.classList.add('intro');
       }
-      root.dataset.offscreen = visible ? '0' : '1';
-      root.classList.toggle('paused', root.dataset.userPaused === '1' || !visible);
+      root.classList.toggle('paused', !visible);
     });
     observer.observe(root);
 
@@ -69,34 +67,12 @@ export function CapabilitiesGraphic({ category = 'x' }: { category?: CapabilityC
     };
   }, []);
 
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    root.dataset.userPaused = userPaused ? '1' : '0';
-    root.classList.toggle('paused', userPaused || root.dataset.offscreen === '1');
-  }, [userPaused]);
-
   return (
     <div id="af-cap" ref={rootRef}>
       <div
         ref={svgWrapRef}
         dangerouslySetInnerHTML={{ __html: CAPABILITIES_SVG }}
       />
-      <button
-        type="button"
-        className="af-pause"
-        onClick={() => setUserPaused((p) => !p)}
-        style={{
-          minHeight: '44px',
-          border: 0,
-          background: 'none',
-          textDecoration: 'underline',
-          cursor: 'pointer',
-          font: 'inherit',
-        }}
-      >
-        {userPaused ? 'Play animation' : 'Pause animation'}
-      </button>
       <style>{`
         #af-cap .float{animation:af-float 6s ease-in-out infinite}
         #af-cap .spin{animation:af-spin 30s linear infinite;transform-origin:360px 310px}

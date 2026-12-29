@@ -145,17 +145,17 @@ export default function ServicesOverviewPage() {
         {/* ============ HERO — clean editorial display headline + direct summary ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-6 sm:pb-8">
           <div className="grid grid-cols-1 xl:grid-cols-[54%_1fr] items-center gap-8 xl:gap-10">
-            <div>
+            <div className="min-w-0">
               <div className="max-w-5xl text-left space-y-5">
                 <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
                   <SectionHeading
-                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.5rem,5.4vw,4.9rem)] select-none"
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.5rem,5.4vw,4.9rem)] xl:text-[clamp(2.4rem,3.6vw,4rem)] select-none"
                     lineClassName="text-[#C83E00]"
                   >
                     Engineered For
                   </SectionHeading>
                   <SectionHeading
-                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.3rem,5.2vw,4.8rem)] whitespace-nowrap select-none"
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.3rem,5.2vw,4.8rem)] xl:text-[clamp(2.2rem,3.4vw,3.9rem)] whitespace-nowrap select-none"
                     lineClassName="text-[#171717]"
                     ghost
                     ghostClassName="text-[#C83E00]"
@@ -192,8 +192,10 @@ export default function ServicesOverviewPage() {
               </div>
             </div>
 
-            <div className="hidden xl:block min-w-0">
-              <CapabilitiesGraphic category={CAPABILITY_MAP[activeCategory]} />
+            <div className="hidden xl:block min-w-0 xl:pl-4 overflow-hidden">
+              {activeCategory === 'ALL' && (
+                <CapabilitiesGraphic category="x" />
+              )}
             </div>
           </div>
         </section>
