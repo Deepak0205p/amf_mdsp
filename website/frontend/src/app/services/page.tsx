@@ -143,9 +143,9 @@ export default function ServicesOverviewPage() {
     <div className="bg-studio-cream min-h-screen text-studio-charcoal">
       <div className="services-content">
         {/* ============ HERO — clean editorial display headline + direct summary ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-6 sm:pb-8">
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-4 sm:pb-6">
           <div className="grid grid-cols-1 xl:grid-cols-[52%_1fr] items-start gap-8 xl:gap-6">
-            <div className="min-w-0">
+            <div className="min-w-0 xl:pt-8">
               <div className="max-w-5xl text-left space-y-6">
                 <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
                   <SectionHeading
@@ -165,18 +165,19 @@ export default function ServicesOverviewPage() {
                 </h1>
 
                 <p
-                  className="relative z-10 block max-w-2xl font-montreal text-base sm:text-lg leading-relaxed pt-1"
+                  className="relative z-10 block max-w-2xl font-montreal text-base sm:text-lg leading-relaxed pt-2"
                   style={{ color: '#333333', opacity: 1 }}
                 >
-                  End-to-end digital capabilities across high-speed web engineering, cross-platform mobile
-                  apps, AI workflow automations, and modern design systems—delivering reliable tech
-                  infrastructure with world-class execution.
+                  From high-speed custom websites and cross-platform mobile apps to practical AI agents,
+                  workflow automations, branding, and growth systems—we scope every engagement clearly,
+                  build from scratch with clean architecture, and ship reliable digital infrastructure you
+                  fully own.
                 </p>
               </div>
 
               {/* Category filter pills matching navbar StrokeNavLink style */}
               <div
-                className="flex flex-wrap xl:flex-nowrap gap-2.5 mt-16 xl:mt-24"
+                className="flex flex-wrap xl:flex-nowrap gap-2.5 mt-16 xl:mt-28"
                 role="group"
                 aria-label="Filter services by discipline"
               >
@@ -203,7 +204,7 @@ export default function ServicesOverviewPage() {
         </section>
 
         {/* ============ CAPABILITIES GRID ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-10 sm:pt-12" aria-label="All services">
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-4 sm:pt-6" aria-label="All services">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {filteredServices.map((service) => (
               <article
