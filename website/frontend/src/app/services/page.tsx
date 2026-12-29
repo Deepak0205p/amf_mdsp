@@ -139,13 +139,13 @@ export default function ServicesOverviewPage() {
           <div className="max-w-5xl text-left space-y-5">
             <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
               <SectionHeading
-                className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.2rem,4.8vw,4.2rem)] select-none"
+                className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.5rem,5.4vw,4.9rem)] select-none"
                 lineClassName="text-[#C83E00]"
               >
                 Engineered For
               </SectionHeading>
               <SectionHeading
-                className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2rem,4.6vw,4.2rem)] whitespace-nowrap select-none"
+                className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.3rem,5.2vw,4.8rem)] whitespace-nowrap select-none"
                 lineClassName="text-[#171717]"
                 ghost
                 ghostClassName="text-[#C83E00]"
