@@ -62,6 +62,7 @@ export function ScrollParticleDisintegration() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (pathname?.startsWith('/services')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const cv = document.createElement('canvas');
