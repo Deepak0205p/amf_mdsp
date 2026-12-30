@@ -1,10 +1,25 @@
 export interface PhaseProcess {
   title: string;
+  description: string;
   points: string[];
+  icon:
+    | 'compass'
+    | 'layout'
+    | 'scope'
+    | 'wireframe'
+    | 'palette'
+    | 'review'
+    | 'code'
+    | 'features'
+    | 'speed'
+    | 'launch'
+    | 'seo'
+    | 'handover';
 }
 
 export interface RoadmapPhase {
   badge: string;
+  number: string;
   title: string;
   summary: string;
   processes: PhaseProcess[];
@@ -16,87 +31,115 @@ export const PHASE_ROADMAPS: Record<string, RoadmapPhase[]> = {
   'website-development': [
     {
       badge: 'Phase 1',
+      number: '01',
       title: 'Plan',
-      summary: 'We agree on what to build and why.',
+      summary: 'We agree on what to build and why before any design starts.',
       processes: [
         {
           title: 'Discovery',
-          points: ['your goals', 'your audience', 'competitor review'],
+          description: 'We map your business goals, target buyers, and market positioning.',
+          points: ['Your goals & KPIs', 'Audience personas', 'Competitor review'],
+          icon: 'compass',
         },
         {
           title: 'Sitemap',
-          points: ['page list', 'navigation'],
+          description: 'We organize every page and user path so visitors convert smoothly.',
+          points: ['Complete page list', 'Clear navigation flow'],
+          icon: 'layout',
         },
         {
           title: 'Scope',
-          points: ['features', 'priorities'],
+          description: 'We lock exact deliverables, features, and build priorities.',
+          points: ['Feature breakdown', 'Milestone priorities'],
+          icon: 'scope',
         },
       ],
-      youGet: 'sitemap and scope document',
-      weNeed: 'business details, examples you like',
+      youGet: 'Sitemap & locked project scope document',
+      weNeed: 'Business details, goals, and reference sites you like',
     },
     {
       badge: 'Phase 2',
+      number: '02',
       title: 'Design',
-      summary: 'You see it before we build it.',
+      summary: 'You see and approve the exact look before we write a line of code.',
       processes: [
         {
           title: 'Wireframes',
-          points: ['page layouts', 'content order'],
+          description: 'We structure each page layout for clarity, hierarchy, and action.',
+          points: ['Section-by-section layouts', 'Content reading order'],
+          icon: 'wireframe',
         },
         {
           title: 'Visual design',
-          points: ['colours and fonts', 'desktop and mobile screens'],
+          description: 'We apply your brand typography, palette, and crisp UI styling.',
+          points: ['Colours & fonts system', 'Desktop & mobile screens'],
+          icon: 'palette',
         },
         {
           title: 'Review',
-          points: ['your feedback', 'final approval'],
+          description: 'We walk through the screens together and refine every detail.',
+          points: ['Structured feedback pass', 'Final design sign-off'],
+          icon: 'review',
         },
       ],
-      youGet: 'approved designs',
-      weNeed: 'logo, brand assets, feedback',
+      youGet: 'Approved desktop & mobile UI designs',
+      weNeed: 'Logo, brand assets, and timely feedback',
     },
     {
       badge: 'Phase 3',
+      number: '03',
       title: 'Build',
-      summary: 'We turn the design into a working site.',
+      summary: 'We turn approved designs into a fast, responsive, editable website.',
       processes: [
         {
           title: 'Development',
-          points: ['pages', 'responsive layouts'],
+          description: 'We build clean, accessible, mobile-first pages that load fast.',
+          points: ['Pixel-accurate pages', 'Responsive layouts'],
+          icon: 'code',
         },
         {
-          title: 'Content and features',
-          points: ['editing system', 'forms', 'integrations'],
+          title: 'Content & features',
+          description: 'We connect easy content editing, lead forms, and required tools.',
+          points: ['Editing system (CMS)', 'Validated forms', 'Third-party integrations'],
+          icon: 'features',
         },
         {
           title: 'Testing',
-          points: ['browsers and devices', 'speed'],
+          description: 'We verify performance, usability, and polish across real devices.',
+          points: ['Browsers & mobile QA', 'Speed optimization'],
+          icon: 'speed',
         },
       ],
-      youGet: 'a preview link to try',
-      weNeed: 'text, images, account access',
+      youGet: 'Interactive live preview link to test',
+      weNeed: 'Final text, images, and tool/account access',
     },
     {
       badge: 'Phase 4',
+      number: '04',
       title: 'Launch',
-      summary: 'We go live and support you.',
+      summary: 'We ship safely to production, configure search, and support you.',
       processes: [
         {
           title: 'Go live',
-          points: ['domain', 'security (HTTPS)'],
+          description: 'We connect your domain and verify SSL security headers.',
+          points: ['Custom domain setup', 'HTTPS security'],
+          icon: 'launch',
         },
         {
           title: 'Search setup',
-          points: ['page titles', 'sitemap submission'],
+          description: 'We prepare your site so Google indexes and reads it cleanly.',
+          points: ['Page titles & meta', 'Sitemap submission'],
+          icon: 'seo',
         },
         {
           title: 'Handover',
-          points: ['training', 'support'],
+          description: 'We give you full ownership, clear documentation, and support.',
+          points: ['Walkthrough training', 'Post-launch support'],
+          icon: 'handover',
         },
       ],
-      youGet: 'live website and access details',
-      weNeed: 'domain access, final sign-off',
+      youGet: 'Live website, credentials & handover guide',
+      weNeed: 'Domain access & final launch sign-off',
     },
   ],
 };
