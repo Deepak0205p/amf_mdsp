@@ -2,7 +2,7 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { servicesData } from '@/data/services';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { ServicePlanVisual } from '@/components/services/ServicePlanVisual';
 import { ExecutionRoadmap } from '@/components/services/ExecutionRoadmap';
@@ -103,48 +103,6 @@ export default async function IndividualServicePage({ params }: ServicePageProps
           </div>
 
           <ExecutionRoadmap slug={service.slug} steps={service.processSteps} />
-        </section>
-
-        {/* ============ BUILT FOR & STANDOUT FEATURES — dark/light card pair ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 [perspective:1200px]">
-            {/* White elevated card: Built For */}
-            <div className="rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-7 sm:p-8 [transform:translateZ(10px)] shadow-[inset_0_2px_10px_rgba(23,23,23,0.06),0_14px_30px_-10px_rgba(23,23,23,0.1)]">
-              <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-3xl text-[#171717] mb-5 m-0">
-                Built For
-              </h2>
-              <ul className="flex flex-wrap gap-2.5 list-none m-0 p-0">
-                {service.useCases.map((useCase) => (
-                  <li
-                    key={useCase}
-                    className="px-4 py-2 rounded-full bg-[#F0E3DA] font-montreal text-xs sm:text-sm font-medium text-[#171717]"
-                  >
-                    {useCase}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Obsidian elevated card: Standout Features */}
-            <div className="rounded-2xl bg-[#171717] text-[#FFFFFF] p-7 sm:p-8 [transform:translateZ(10px)] shadow-[inset_0_2px_12px_rgba(0,0,0,0.45),0_14px_30px_-10px_rgba(23,23,23,0.18)]">
-              <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-3xl text-[#FFFFFF] mb-5 m-0">
-                Standout Features
-              </h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 list-none m-0 p-0">
-                {service.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5">
-                    <Check
-                      className="w-4 h-4 text-[#FF5400] shrink-0 mt-0.5 stroke-[2.5]"
-                      aria-hidden="true"
-                    />
-                    <span className="font-montreal text-sm text-white/90 leading-snug">
-                      {feature}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </section>
 
         {/* ============ TECH STACK ============ */}
