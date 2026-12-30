@@ -30,16 +30,16 @@ export function ServiceRoadmap({ slug }: ServiceRoadmapProps) {
   if (!desktopSvg && !mobileSvg) return null;
 
   return (
-    <div className="w-full">
+    <div className="w-full font-montreal">
       {desktopSvg && (
         <div
-          className="hidden md:block w-full max-w-[800px] mx-auto [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+          className="hidden md:block w-full max-w-[800px] mx-auto font-montreal [&>svg]:w-full [&>svg]:h-auto [&>svg]:block [&>svg_text]:font-montreal"
           dangerouslySetInnerHTML={{ __html: desktopSvg }}
         />
       )}
       {mobileSvg && (
         <div
-          className="md:hidden w-full max-w-[420px] mx-auto [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+          className="md:hidden w-full max-w-[420px] mx-auto font-montreal [&>svg]:w-full [&>svg]:h-auto [&>svg]:block [&>svg_text]:font-montreal"
           dangerouslySetInnerHTML={{ __html: mobileSvg }}
         />
       )}
