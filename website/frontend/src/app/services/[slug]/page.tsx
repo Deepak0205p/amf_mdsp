@@ -49,8 +49,8 @@ export default async function IndividualServicePage({ params }: ServicePageProps
     <div className="bg-studio-cream min-h-screen text-studio-charcoal">
       <div>
         {/* ============ HERO — matching /services two-column editorial layout ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-10 sm:pb-14">
-          <div className="grid grid-cols-1 xl:grid-cols-[52%_1fr] items-center gap-8 xl:gap-10">
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-20 sm:pt-24 pb-4 sm:pb-6">
+          <div className="grid grid-cols-1 xl:grid-cols-[52%_1fr] items-center gap-6 xl:gap-10">
             <div className="min-w-0">
               <h1 aria-label={service.title} className="mb-5 select-none">
                 <SectionHeading
@@ -90,7 +90,7 @@ export default async function IndividualServicePage({ params }: ServicePageProps
         </section>
 
         {/* ============ EXECUTION ROADMAP ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-6 sm:pt-8 pb-10 sm:pb-14">
           <div className="mb-8">
             <h2 className="font-nichrome font-bold uppercase text-[#171717] leading-[0.95] tracking-[-0.02em] text-[clamp(2rem,4vw,3.4rem)] m-0">
               Execution Roadmap

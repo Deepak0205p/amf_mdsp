@@ -223,7 +223,7 @@ function buildSvgMarkup(slug: string, shId: string, phId: string): string {
 
   const ariaLabel = list.map((s) => s.split(':')[1]).join(', ');
   return (
-    `<svg class="afd" viewBox="0 0 827 700" role="img" aria-label="${ariaLabel}">` +
+    `<svg class="afd" viewBox="0 40 827 595" role="img" aria-label="${ariaLabel}">` +
     `<defs><filter id="${shId}" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#6b2f10" flood-opacity=".1"/></filter></defs>` +
     C(413, 350, 217, 'none', `stroke="${B}" stroke-width="2"`) +
     links +
