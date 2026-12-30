@@ -69,19 +69,28 @@ export async function nextSequenceNumber(prefix: DocPrefix): Promise<string> {
   const year = new Date().getFullYear();
   const key = `${prefix}-${year}`;
 
+  const db = getFirestoreDb();
+  if (db) {
+    const ref = db.collection('counters').doc(key);
+    const nextSeq = await db.runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      const current = snap.exists ? Number(snap.data()?.seq || 0) : 0;
+      const next = current + 1;
+      tx.set(ref, { id: key, prefix, year, seq: next }, { merge: true });
+      return next;
+    });
+    return `${prefix}-${year}-${String(nextSeq).padStart(4, '0')}`;
+  }
+
+  if (process.env.NODE_ENV === 'production' || process.env.REQUIRE_FIRESTORE === 'true') {
+    throw new Error(
+      'Firestore is unavailable in production; refusing to generate sequence number from local JSON.'
+    );
+  }
+
   const counters = readJsonStore<CounterMap>('counters.json', {});
   const nextSeq = (counters[key] || 0) + 1;
   counters[key] = nextSeq;
   writeJsonStore('counters.json', counters);
-
-  try {
-    const db = getFirestoreDb();
-    if (db) {
-      await db.collection('counters').doc(key).set({ id: key, prefix, year, seq: nextSeq }, { merge: true });
-    }
-  } catch {
-    // Local counter already persisted
-  }
-
   return `${prefix}-${year}-${String(nextSeq).padStart(4, '0')}`;
 }

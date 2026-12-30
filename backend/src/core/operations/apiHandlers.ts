@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { checkRole, checkViewer, guardFailureResponse } from '../auth/guards';
+import { checkWriteFreeze } from '../firebase/runtime';
 import { createUser, findUserByEmail, listAllUsers, updateUserStatus } from '../auth/userStore';
 import { logAudit, listAuditLogs } from '../audit/auditStore';
 import { strongPasswordSchema } from '../utils/validation';
@@ -69,6 +70,8 @@ const patchLeadSchema = z.object({
 });
 
 export async function handlePatchLead(request: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const json = await request.json();
@@ -85,6 +88,8 @@ export async function handlePatchLead(request: Request) {
 }
 
 export async function handleSyncSheet(_request?: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const report = await syncGoogleSheetsLeads(guard.viewer);
@@ -132,6 +137,8 @@ const createProposalSchema = z.object({
 });
 
 export async function handlePostProposal(request: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const json = await request.json();
@@ -151,6 +158,8 @@ const respondProposalSchema = z.object({
 });
 
 export async function handlePatchProposal(request: Request, id: string) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const json = await request.json();
@@ -185,6 +194,8 @@ const patchTemplateSchema = z.object({
 });
 
 export async function handlePatchTemplate(request: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const json = await request.json();
@@ -221,6 +232,8 @@ const createDocumentSchema = z.object({
 });
 
 export async function handlePostDocument(request: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const json = await request.json();
@@ -270,6 +283,8 @@ const createTaskSchema = z.object({
 });
 
 export async function handlePostTask(request: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const json = await request.json();
@@ -300,6 +315,8 @@ const patchTaskSchema = z.object({
 });
 
 export async function handlePatchTask(request: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkRole('admin', 'employee');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const json = await request.json();
@@ -326,6 +343,8 @@ export async function handleGetNotifications(_request?: Request) {
 }
 
 export async function handlePatchNotifications(request: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const json = await request.json().catch(() => ({}));
@@ -370,6 +389,8 @@ const patchSettingsSchema = z.object({
 });
 
 export async function handlePatchSettings(request: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const json = await request.json();
@@ -402,6 +423,8 @@ const employeeSchema = z.object({
 });
 
 export async function handlePostAdminEmployee(request: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const { viewer } = guard;
@@ -465,6 +488,8 @@ export async function handleUserLockToggle(
   idOrLock: string | boolean,
   maybeLock?: boolean
 ) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const id = typeof requestOrId === 'string' ? requestOrId : String(idOrLock);
   const lock = typeof requestOrId === 'string' ? Boolean(idOrLock) : Boolean(maybeLock);
 
@@ -574,6 +599,8 @@ const createProjectSchema = z.object({
 });
 
 export async function handlePostProject(request: Request) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkRole('admin');
   if (!guard.ok) return guardFailureResponse(guard.reason);
 
@@ -644,6 +671,8 @@ const projectPatchSchema = z.discriminatedUnion('action', [
 ]);
 
 export async function handlePatchProject(request: Request, id: string) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
   const viewer = guard.viewer;
@@ -716,6 +745,8 @@ const signContractSchema = z.object({
 });
 
 export async function handleSignContract(request: Request, projectId: string) {
+  const frozen = checkWriteFreeze();
+  if (frozen) return frozen;
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
 

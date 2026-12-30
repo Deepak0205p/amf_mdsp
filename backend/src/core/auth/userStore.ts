@@ -38,13 +38,21 @@ function getUsersFilePath(): string {
 }
 
 function buildDefaultSeedUsers(): User[] {
+  if (process.env.ALLOW_SEED_USERS !== 'true') {
+    return [];
+  }
+  const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!adminEmail || !adminPassword) {
+    return [];
+  }
   const now = new Date().toISOString();
   return [
     {
       id: 'usr_seed_admin',
-      name: 'Aarav Mehta',
-      email: 'admin@amberflow.space',
-      passwordHash: bcrypt.hashSync('Admin@2026!', 10),
+      name: process.env.SEED_ADMIN_NAME?.trim() || 'Studio Admin',
+      email: adminEmail,
+      passwordHash: bcrypt.hashSync(adminPassword, 10),
       role: 'admin',
       status: 'active',
       emailVerified: true,
@@ -53,49 +61,6 @@ function buildDefaultSeedUsers(): User[] {
         skills: ['System Architecture', 'Next.js', 'AI Agents'],
         capacityHoursWeek: 40,
       },
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: 'usr_seed_employee',
-      name: 'Riya Sharma',
-      email: 'dev@amberflow.space',
-      passwordHash: bcrypt.hashSync('Employee@2026!', 10),
-      role: 'employee',
-      status: 'active',
-      emailVerified: true,
-      employeeMeta: {
-        title: 'Senior Full-Stack Engineer',
-        skills: ['Next.js', 'TypeScript', 'UI Systems', 'GSAP'],
-        capacityHoursWeek: 35,
-      },
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: 'usr_seed_employee_2',
-      name: 'Kabir Verma',
-      email: 'design@amberflow.space',
-      passwordHash: bcrypt.hashSync('Employee@2026!', 10),
-      role: 'employee',
-      status: 'active',
-      emailVerified: true,
-      employeeMeta: {
-        title: 'Product & Brand Designer',
-        skills: ['Design Systems', 'Figma', 'Motion'],
-        capacityHoursWeek: 30,
-      },
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: 'usr_seed_client',
-      name: 'Vikram Singhania',
-      email: 'client@acme.io',
-      passwordHash: bcrypt.hashSync('Client@2026!', 10),
-      role: 'user',
-      status: 'active',
-      emailVerified: true,
       createdAt: now,
       updatedAt: now,
     },

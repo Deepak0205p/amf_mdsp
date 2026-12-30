@@ -88,7 +88,7 @@ export async function POST(request: Request) {
     const otp = crypto.randomInt(100000, 999999).toString();
     const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
 
-    savePendingOtp({
+    await savePendingOtp({
       email: normalizedEmail,
       name: recipientName,
       passwordHash,
