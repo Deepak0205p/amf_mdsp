@@ -5,7 +5,9 @@ import { servicesData } from '@/data/services';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { ExecutionRoadmap } from '@/components/services/ExecutionRoadmap';
+import { PhaseRoadmap } from '@/components/services/PhaseRoadmap';
 import { ServiceRoadmap } from '@/components/services/ServiceRoadmap';
+import { getPhaseRoadmap } from '@/data/phaseRoadmaps';
 import { TechStackShowcase } from '@/components/services/TechStackShowcase';
 import { MagneticCta } from '@/components/ui/MagneticCta';
 import { Footer } from '@/components/layout/Footer';
@@ -97,7 +99,14 @@ export default async function IndividualServicePage({ params }: ServicePageProps
             </h2>
           </div>
 
-          <ExecutionRoadmap slug={service.slug} steps={service.processSteps} />
+          {(() => {
+            const phaseData = getPhaseRoadmap(service.slug);
+            return phaseData ? (
+              <PhaseRoadmap data={phaseData} />
+            ) : (
+              <ExecutionRoadmap slug={service.slug} steps={service.processSteps} />
+            );
+          })()}
         </section>
 
         {/* ============ TECH STACK ============ */}
