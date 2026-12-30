@@ -524,6 +524,23 @@ export default function WorkWorkbenchPage() {
                   <span>Log Mins</span>
                 </button>
               </div>
+              <div className="space-y-2 max-h-40 overflow-y-auto pt-2 border-t border-[#333333]/12">
+                {selectedTask.timeLogs.length === 0 ? (
+                  <p className="font-mono text-[10px] text-[#333333]/65">No time logs recorded yet.</p>
+                ) : (
+                  selectedTask.timeLogs.map((log) => (
+                    <div key={log.id} className="rounded-2xl bg-[#FDF8F5] border border-[#333333]/12 p-3 text-xs">
+                      <div className="flex justify-between font-mono text-[10px] text-[#333333]/65 mb-1">
+                        <span className="font-bold text-[#333333]">
+                          {log.userName} · {log.minutes}m
+                        </span>
+                        <span>{timeAgo(log.at)}</span>
+                      </div>
+                      <p className="text-[#333333]/85">{log.note}</p>
+                    </div>
+                  ))
+                )}
+              </div>
             </div>
 
             {/* Comments Thread */}
