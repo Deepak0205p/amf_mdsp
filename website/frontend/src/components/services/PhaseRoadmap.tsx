@@ -24,6 +24,12 @@ interface PhaseRoadmapProps {
   data: RoadmapPhase[];
 }
 
+function PhaseIcon({ index, className }: { index: number; className?: string }) {
+  const icons = [Compass, Palette, Code2, Rocket];
+  const Icon = icons[index] ?? Compass;
+  return <Icon className={className} strokeWidth={2.2} aria-hidden="true" />;
+}
+
 function ProcessIcon({ icon }: { icon: PhaseProcess['icon'] }) {
   const props = { className: 'h-4 w-4 shrink-0', strokeWidth: 2.2, 'aria-hidden': true as const };
   switch (icon) {
@@ -57,31 +63,17 @@ function ProcessIcon({ icon }: { icon: PhaseProcess['icon'] }) {
 function PhaseDetailContent({ phase }: { phase: RoadmapPhase }) {
   return (
     <div className="pr-panel">
-      {/* Detail header */}
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-[#171717]/15 pb-5">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center rounded-md bg-[#C83E00] px-2.5 py-1 font-nichrome text-xs font-bold uppercase tracking-[0.12em] text-[#FFFFFF]">
-              {phase.badge}
-            </span>
-            <span className="font-nichrome text-xs font-bold uppercase tracking-[0.12em] text-[#5C524B] tabular-nums">
-              Step {phase.number} of 04
-            </span>
-          </div>
-          <h3 className="mt-3 font-nichrome text-2xl sm:text-3xl font-bold uppercase tracking-[-0.015em] text-[#171717] m-0">
-            {phase.title}
-          </h3>
-          <p className="mt-1.5 font-montreal text-sm sm:text-base text-[#333333] leading-relaxed m-0">
-            {phase.summary}
-          </p>
-        </div>
-
-        <span
-          aria-hidden="true"
-          className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#171717]/15 bg-[#F8EEE8] font-nichrome text-xl font-bold text-[#171717] tabular-nums"
+      {/* Clean detail header — no Phase badge, Step X of 04, or 01 box */}
+      <div className="mb-6 border-b border-[#171717]/15 pb-5">
+        <h3 className="font-nichrome text-2xl sm:text-3xl font-bold uppercase tracking-[-0.015em] text-[#171717] m-0">
+          {phase.title}
+        </h3>
+        <p
+          className="mt-1.5 font-montreal text-sm sm:text-[16px] text-[#333333] leading-relaxed m-0"
+          style={{ color: '#333333' }}
         >
-          {phase.number}
-        </span>
+          {phase.summary}
+        </p>
       </div>
 
       {/* 3 numbered processes with visual icons & clear sub-points */}
@@ -101,7 +93,10 @@ function PhaseDetailContent({ phase }: { phase: RoadmapPhase }) {
                   <span className="font-nichrome text-xs font-bold text-[#C83E00] tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h4 className="font-nichrome text-base sm:text-lg font-bold uppercase tracking-[0.01em] text-[#171717] m-0">
+                  <h4
+                    className="font-nichrome text-[16px] sm:text-lg font-bold uppercase tracking-[0.01em] text-[#171717] m-0"
+                    style={{ color: '#171717' }}
+                  >
                     {proc.title}
                   </h4>
                 </div>
@@ -112,7 +107,7 @@ function PhaseDetailContent({ phase }: { phase: RoadmapPhase }) {
                   {proc.points.map((pt) => (
                     <li
                       key={pt}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#171717]/12 bg-[#FFFFFF] px-3 py-1 font-montreal text-xs font-medium text-[#171717]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#171717]/15 bg-[#FFFFFF] px-3 py-1 font-montreal text-xs font-medium text-[#171717]"
                     >
                       <span
                         aria-hidden="true"
@@ -165,7 +160,6 @@ export function PhaseRoadmap({ data }: PhaseRoadmapProps) {
   if (!data || data.length === 0) return null;
 
   const activePhase = data[activeIndex] ?? data[0];
-  const progressPct = data.length > 1 ? (activeIndex / (data.length - 1)) * 100 : 100;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
     let next = idx;
@@ -190,50 +184,20 @@ export function PhaseRoadmap({ data }: PhaseRoadmapProps) {
 
   return (
     <div className="pr-root w-full">
-      {/* ============ DESKTOP: 35% calendar rail + cards / 65% detail panel ============ */}
+      {/* ============ DESKTOP: 35% vertical phase cards with dashed connectors / 65% detail panel ============ */}
       <div className="hidden md:grid md:grid-cols-[36%_1fr] gap-6 lg:gap-8 items-start">
-        {/* Left calendar-style vertical timeline with visible connecting dots */}
         <div
           role="tablist"
           aria-label="Project phases"
           aria-orientation="vertical"
-          className="relative pl-9 flex flex-col gap-3.5"
+          className="flex flex-col"
         >
-          {/* Visible vertical rail OUTSIDE the cards */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-[11px] top-8 bottom-8 w-[2px] bg-[#171717]/20"
-          >
-            <div
-              className="w-full bg-[#C83E00] transition-all duration-300 ease-out"
-              style={{ height: `${progressPct}%` }}
-            />
-          </div>
-
           {data.map((phase, idx) => {
             const isActive = idx === activeIndex;
-            const isReached = idx <= activeIndex;
+            const connectorActive = idx < activeIndex;
 
             return (
-              <div key={phase.badge} className="relative">
-                {/* Connecting milestone dot on the rail */}
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute -left-[32px] top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full border-2 transition-all duration-200 ${
-                    isActive
-                      ? 'border-[#C83E00] bg-[#C83E00] ring-4 ring-[#C83E00]/20 scale-110'
-                      : isReached
-                        ? 'border-[#171717] bg-[#171717]'
-                        : 'border-[#171717]/35 bg-[#FFFFFF]'
-                  }`}
-                >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      isActive || isReached ? 'bg-[#FFFFFF]' : 'bg-[#171717]/35'
-                    }`}
-                  />
-                </span>
-
+              <div key={phase.badge} className="flex flex-col">
                 <button
                   id={`${baseId}-tab-${idx}`}
                   role="tab"
@@ -243,37 +207,25 @@ export function PhaseRoadmap({ data }: PhaseRoadmapProps) {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveIndex(idx)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
-                  className={`group flex w-full items-start gap-3.5 text-left rounded-2xl border-2 p-4 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C83E00] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F8EEE8] ${
+                  className={`flex w-full items-start gap-3.5 text-left rounded-2xl border-2 p-4 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C83E00] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F8EEE8] ${
                     isActive
                       ? 'border-[#C83E00] bg-[#FFFFFF] shadow-[0_14px_30px_-14px_rgba(200,62,0,0.28)]'
-                      : 'border-[#171717]/15 bg-[#FFFFFF] hover:border-[#171717]/40 shadow-[0_6px_16px_-12px_rgba(23,23,23,0.12)]'
+                      : 'border-[#171717]/15 bg-[#FFFFFF] shadow-[0_6px_16px_-12px_rgba(23,23,23,0.12)]'
                   }`}
                 >
-                  {/* Calendar-style date/number tile */}
+                  {/* Icon badge replacing PH 01 tile */}
                   <span
-                    className={`flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl border transition-colors ${
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
                       isActive
-                        ? 'border-[#C83E00] bg-[#C83E00] text-[#FFFFFF]'
-                        : 'border-[#171717]/15 bg-[#F8EEE8] text-[#171717] group-hover:bg-[#171717] group-hover:text-[#FFFFFF]'
+                        ? 'bg-[#C83E00] text-[#FFFFFF]'
+                        : 'bg-[#F0E3DA] text-[#171717]'
                     }`}
                   >
-                    <span className="font-nichrome text-[9px] font-bold uppercase tracking-[0.1em] opacity-85 leading-none">
-                      PH
-                    </span>
-                    <span className="font-nichrome text-lg font-bold leading-tight tabular-nums">
-                      {phase.number}
-                    </span>
+                    <PhaseIcon index={idx} className="h-5 w-5" />
                   </span>
 
                   <span className="min-w-0 flex-1">
-                    <span
-                      className={`inline-block font-nichrome text-[11px] font-bold uppercase tracking-[0.12em] ${
-                        isActive ? 'text-[#C83E00]' : 'text-[#5C524B]'
-                      }`}
-                    >
-                      {phase.badge}
-                    </span>
-                    <span className="mt-0.5 block font-nichrome text-lg lg:text-xl font-bold uppercase tracking-[-0.01em] text-[#171717] leading-tight">
+                    <span className="block font-nichrome text-lg lg:text-xl font-bold uppercase tracking-[-0.01em] text-[#171717] leading-tight">
                       {phase.title}
                     </span>
                     <span className="mt-1 block font-montreal text-xs text-[#333333] leading-snug">
@@ -281,6 +233,17 @@ export function PhaseRoadmap({ data }: PhaseRoadmapProps) {
                     </span>
                   </span>
                 </button>
+
+                {/* Dashed vertical connector between cards (no dots) — light gray -> dark gray */}
+                {idx < data.length - 1 && (
+                  <div aria-hidden="true" className="flex justify-center py-2">
+                    <span
+                      className={`h-7 border-l-2 border-dashed transition-colors duration-300 ${
+                        connectorActive ? 'border-[#333333]' : 'border-[#BDB5AE]'
+                      }`}
+                    />
+                  </div>
+                )}
               </div>
             );
           })}
@@ -297,26 +260,15 @@ export function PhaseRoadmap({ data }: PhaseRoadmapProps) {
         </div>
       </div>
 
-      {/* ============ MOBILE: Accordion (< 768px) with visible rail + dots ============ */}
-      <div className="md:hidden relative pl-8 space-y-3">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[9px] top-6 bottom-6 w-[2px] bg-[#171717]/20"
-        />
+      {/* ============ MOBILE: Accordion (< 768px) with dashed connectors (no dots) ============ */}
+      <div className="md:hidden flex flex-col">
         {data.map((phase, idx) => {
           const isOpen = idx === activeIndex;
+          const connectorActive = activeIndex > idx;
           const panelId = `${baseId}-acc-panel-${idx}`;
           const btnId = `${baseId}-acc-btn-${idx}`;
           return (
-            <div key={`${phase.badge}-m`} className="relative">
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute -left-[30px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 ${
-                  isOpen
-                    ? 'border-[#C83E00] bg-[#C83E00] ring-4 ring-[#C83E00]/20'
-                    : 'border-[#171717]/35 bg-[#FFFFFF]'
-                }`}
-              />
+            <div key={`${phase.badge}-m`} className="flex flex-col">
               <div
                 className={`rounded-2xl border-2 transition-colors ${
                   isOpen
@@ -334,25 +286,20 @@ export function PhaseRoadmap({ data }: PhaseRoadmapProps) {
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className={`flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-lg border ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors ${
                         isOpen
-                          ? 'border-[#C83E00] bg-[#C83E00] text-[#FFFFFF]'
-                          : 'border-[#171717]/15 bg-[#F8EEE8] text-[#171717]'
+                          ? 'bg-[#C83E00] text-[#FFFFFF]'
+                          : 'bg-[#F0E3DA] text-[#171717]'
                       }`}
                     >
-                      <span className="font-nichrome text-[8px] font-bold uppercase leading-none opacity-85">
-                        PH
-                      </span>
-                      <span className="font-nichrome text-sm font-bold leading-tight tabular-nums">
-                        {phase.number}
-                      </span>
+                      <PhaseIcon index={idx} className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <span className="block font-nichrome text-[11px] font-bold uppercase tracking-[0.12em] text-[#C83E00]">
-                        {phase.badge}
-                      </span>
                       <span className="block font-nichrome text-lg font-bold uppercase text-[#171717] leading-tight">
                         {phase.title}
+                      </span>
+                      <span className="block font-montreal text-xs text-[#333333] leading-snug">
+                        {phase.summary}
                       </span>
                     </div>
                   </div>
@@ -375,6 +322,16 @@ export function PhaseRoadmap({ data }: PhaseRoadmapProps) {
                   </div>
                 )}
               </div>
+
+              {idx < data.length - 1 && (
+                <div aria-hidden="true" className="flex justify-center py-1.5">
+                  <span
+                    className={`h-5 border-l-2 border-dashed transition-colors duration-300 ${
+                      connectorActive ? 'border-[#333333]' : 'border-[#BDB5AE]'
+                    }`}
+                  />
+                </div>
+              )}
             </div>
           );
         })}
