@@ -421,25 +421,33 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
               left: `${leftPct}%`,
               top: `${topPct}%`,
               transform: 'translate(-50%, -50%)',
-              opacity: isReached ? 1 : 0.72,
+              opacity: isReached ? 1 : 0.78,
             }}
           >
             <div
-              className={`flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border transition-all duration-300 ${
+              className={`flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border transition-all duration-300 ease-out ${
                 isCurrent
-                  ? 'bg-[#c84000] border-[#c84000] text-[#ffffff] scale-110 shadow-[0_8px_18px_rgba(200,64,0,0.35)]'
+                  ? 'bg-[#c84000] border-[#c84000] text-[#ffffff] scale-110 ring-4 ring-[#c84000]/20 shadow-[0_10px_22px_-4px_rgba(200,64,0,0.42)]'
                   : isReached
                   ? idx % 3 === 0
-                    ? 'bg-[#c84000] border-[#c84000] text-[#ffffff] scale-100 shadow-[0_3px_10px_rgba(200,64,0,0.2)]'
+                    ? 'bg-[#c84000] border-[#c84000] text-[#ffffff] scale-100 shadow-[0_4px_12px_-2px_rgba(200,64,0,0.28)]'
                     : idx % 3 === 1
-                    ? 'bg-[#1b1a19] border-[#1b1a19] text-[#ffffff] scale-100 shadow-[0_3px_10px_rgba(60,30,10,.16)]'
-                    : 'bg-[#e6d5c8] border-[#e6d5c8] text-[#1b1a19] scale-100 shadow-[0_3px_10px_rgba(60,30,10,.14)]'
-                  : 'bg-[#ffffff] border-[#1b1a19]/[0.14] text-[#1b1a19] scale-100 shadow-[0_3px_10px_rgba(60,30,10,.14)]'
+                    ? 'bg-[#1b1a19] border-[#1b1a19] text-[#ffffff] scale-100 shadow-[0_4px_12px_-2px_rgba(60,30,10,0.2)]'
+                    : 'bg-[#e6d5c8] border-[#1b1a19]/10 text-[#1b1a19] scale-100 shadow-[0_4px_10px_-2px_rgba(60,30,10,0.14)]'
+                  : 'bg-[#ffffff] border-[#1b1a19]/[0.12] text-[#1b1a19] scale-100 shadow-[0_2px_8px_rgba(60,30,10,0.08)]'
               }`}
             >
               <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
             </div>
-            <span className="mt-1.5 rounded bg-[#f7eee8]/95 px-1.5 font-montreal text-[11px] font-semibold leading-none tracking-[0.02em] text-[#3b3835] whitespace-nowrap">
+            <span
+              className={`mt-1.5 rounded bg-[#f7eee8]/95 px-1.5 py-0.5 font-montreal text-[11px] font-semibold leading-none tracking-[0.02em] whitespace-nowrap transition-colors duration-300 ${
+                isCurrent
+                  ? 'text-[#1b1a19]'
+                  : isReached
+                  ? 'text-[#3b3835]'
+                  : 'text-[#5c524b]'
+              }`}
+            >
               {label}
             </span>
           </div>
