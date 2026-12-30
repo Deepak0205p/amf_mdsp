@@ -374,30 +374,43 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
         fill="none"
         aria-hidden="true"
       >
-        {/* Base dotted track */}
+        <defs>
+          <mask id="af-20-progress-mask">
+            <path
+              d={CURVE_PATH}
+              stroke="#ffffff"
+              strokeWidth="8"
+              strokeLinecap="round"
+              pathLength="100"
+              className="af-20-draw"
+            />
+          </mask>
+        </defs>
+
+        {/* Base light-grey dashed track */}
         <path
           d={CURVE_PATH}
-          stroke="rgba(60,30,10,.16)"
+          stroke="rgba(27,26,25,0.16)"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray="4 7"
         />
 
-        {/* Animated burnt-orange path drawing forward strictly start -> end */}
+        {/* Animated dark-grey dashed progress line revealed strictly start -> end */}
         <path
           d={CURVE_PATH}
-          stroke="#c84000"
-          strokeWidth="3"
+          stroke="#3b3835"
+          strokeWidth="2.75"
           strokeLinecap="round"
-          pathLength="100"
-          className="af-20-draw"
+          strokeDasharray="4 7"
+          mask="url(#af-20-progress-mask)"
         />
 
         {/* Single traveling pulse packet moving strictly forward */}
         <path
           d={CURVE_PATH}
-          stroke="#c84000"
-          strokeWidth="5"
+          stroke="#1b1a19"
+          strokeWidth="4.5"
           strokeLinecap="round"
           pathLength="100"
           strokeDasharray="4 96"
