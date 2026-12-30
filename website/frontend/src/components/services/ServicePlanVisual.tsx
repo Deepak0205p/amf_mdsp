@@ -429,7 +429,11 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
                 isCurrent
                   ? 'bg-[#c84000] border-[#c84000] text-[#ffffff] scale-110 shadow-[0_8px_18px_rgba(200,64,0,0.35)]'
                   : isReached
-                  ? 'bg-[#c84000]/90 border-[#c84000] text-[#ffffff] scale-100 shadow-[0_3px_10px_rgba(200,64,0,0.2)]'
+                  ? idx % 3 === 0
+                    ? 'bg-[#c84000] border-[#c84000] text-[#ffffff] scale-100 shadow-[0_3px_10px_rgba(200,64,0,0.2)]'
+                    : idx % 3 === 1
+                    ? 'bg-[#1b1a19] border-[#1b1a19] text-[#ffffff] scale-100 shadow-[0_3px_10px_rgba(60,30,10,.16)]'
+                    : 'bg-[#e6d5c8] border-[#e6d5c8] text-[#1b1a19] scale-100 shadow-[0_3px_10px_rgba(60,30,10,.14)]'
                   : 'bg-[#ffffff] border-[#1b1a19]/[0.14] text-[#1b1a19] scale-100 shadow-[0_3px_10px_rgba(60,30,10,.14)]'
               }`}
             >
