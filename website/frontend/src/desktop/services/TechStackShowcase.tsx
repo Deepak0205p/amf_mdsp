@@ -218,7 +218,7 @@ export const TechStackShowcase: React.FC<TechStackShowcaseProps> = ({ technologi
                   <path
                     data-tech-fill-path
                     d={SQUIGGLE_PATH}
-                    stroke="#FF5400"
+                    stroke="#c84000"
                     strokeWidth="200"
                     strokeLinecap="round"
                     style={{ strokeWidth: 0, strokeDasharray: 2000, strokeDashoffset: 2000 }}
@@ -226,7 +226,7 @@ export const TechStackShowcase: React.FC<TechStackShowcaseProps> = ({ technologi
                 </svg>
               </span>
 
-              <span className="relative z-10 w-9 h-9 shrink-0 rounded-full bg-studio-cream border border-studio-orange/40 text-[#C83E00] flex items-center justify-center transition-colors duration-300 group-hover:bg-studio-orange group-hover:text-studio-cream group-hover:border-studio-orange">
+              <span className="relative z-10 w-9 h-9 shrink-0 rounded-full bg-studio-cream border border-[#c84000]/40 text-[#c84000] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#c84000] group-hover:text-studio-cream group-hover:border-[#c84000]">
                 <Icon className="w-4 h-4" />
               </span>
               <p className="relative z-10 font-montreal text-sm font-medium text-studio-charcoal tracking-tight leading-tight m-0 transition-colors duration-300 group-hover:text-studio-cream">
