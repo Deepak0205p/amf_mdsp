@@ -145,7 +145,7 @@ export async function handlePostProposal(request: Request) {
   const parsed = createProposalSchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.errors[0]?.message || 'Invalid proposal data.' },
+      { error: parsed.error.issues[0]?.message || 'Invalid proposal data.' },
       { status: 400 }
     );
   }
@@ -240,7 +240,7 @@ export async function handlePostDocument(request: Request) {
   const parsed = createDocumentSchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.errors[0]?.message || 'Invalid document payload.' },
+      { error: parsed.error.issues[0]?.message || 'Invalid document payload.' },
       { status: 400 }
     );
   }
@@ -291,7 +291,7 @@ export async function handlePostTask(request: Request) {
   const parsed = createTaskSchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.errors[0]?.message || 'Invalid task data.' },
+      { error: parsed.error.issues[0]?.message || 'Invalid task data.' },
       { status: 400 }
     );
   }
@@ -433,7 +433,7 @@ export async function handlePostAdminEmployee(request: Request) {
   const parsed = employeeSchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.errors[0]?.message || 'Invalid employee data.' },
+      { error: parsed.error.issues[0]?.message || 'Invalid employee data.' },
       { status: 400 }
     );
   }
@@ -608,7 +608,7 @@ export async function handlePostProject(request: Request) {
   const parsed = createProjectSchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.errors[0]?.message || 'Invalid project data.' },
+      { error: parsed.error.issues[0]?.message || 'Invalid project data.' },
       { status: 400 }
     );
   }
@@ -681,7 +681,7 @@ export async function handlePatchProject(request: Request, id: string) {
   const parsed = projectPatchSchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.errors[0]?.message || 'Invalid project update payload.' },
+      { error: parsed.error.issues[0]?.message || 'Invalid project update payload.' },
       { status: 400 }
     );
   }
@@ -754,7 +754,7 @@ export async function handleSignContract(request: Request, projectId: string) {
   const parsed = signContractSchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.errors[0]?.message || 'Invalid signature payload.' },
+      { error: parsed.error.issues[0]?.message || 'Invalid signature payload.' },
       { status: 400 }
     );
   }
