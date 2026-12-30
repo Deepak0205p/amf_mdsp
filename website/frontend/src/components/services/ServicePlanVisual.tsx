@@ -396,25 +396,15 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
           strokeDasharray="4 7"
         />
 
-        {/* Animated dark-grey dashed progress line revealed strictly start -> end */}
+        {/* Animated dark-grey dashed progress line — dashes softly glow one by one */}
         <path
           d={CURVE_PATH}
-          stroke="#3b3835"
-          strokeWidth="2.75"
+          stroke="#5c524b"
+          strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray="4 7"
           mask="url(#af-20-progress-mask)"
-        />
-
-        {/* Single traveling pulse packet moving strictly forward */}
-        <path
-          d={CURVE_PATH}
-          stroke="#1b1a19"
-          strokeWidth="4.5"
-          strokeLinecap="round"
-          pathLength="100"
-          strokeDasharray="4 96"
-          className="af-20-pulse"
+          style={{ filter: 'drop-shadow(0 0 2.5px rgba(92,82,75,0.45))' }}
         />
       </svg>
 
