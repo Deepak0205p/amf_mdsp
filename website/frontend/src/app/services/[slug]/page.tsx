@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SectionHeading } from '@/components/services/SectionHeading';
 import { ServicePlanVisual } from '@/components/services/ServicePlanVisual';
 import { ExecutionRoadmap } from '@/components/services/ExecutionRoadmap';
+import { ServiceRoadmap } from '@/components/services/ServiceRoadmap';
 import { TechStackShowcase } from '@/components/services/TechStackShowcase';
 import { MagneticCta } from '@/components/ui/MagneticCta';
 import { Footer } from '@/components/layout/Footer';
@@ -102,7 +103,11 @@ export default async function IndividualServicePage({ params }: ServicePageProps
             </h2>
           </div>
 
-          <ExecutionRoadmap slug={service.slug} steps={service.processSteps} />
+          {service.slug === 'website-development' ? (
+            <ServiceRoadmap slug={service.slug} />
+          ) : (
+            <ExecutionRoadmap slug={service.slug} steps={service.processSteps} />
+          )}
         </section>
 
         {/* ============ TECH STACK ============ */}
