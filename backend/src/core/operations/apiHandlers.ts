@@ -347,7 +347,7 @@ export async function handlePatchNotifications(request: Request) {
   if (frozen) return frozen;
   const guard = await checkViewer();
   if (!guard.ok) return guardFailureResponse(guard.reason);
-  const json = await request.json().catch(() => ({}));
+  const json = (await request.json().catch(() => ({}))) as { id?: unknown };
   const notifications = await markNotificationsRead(
     guard.viewer,
     typeof json?.id === 'string' ? json.id : undefined

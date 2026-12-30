@@ -1,4 +1,5 @@
 // Client-safe helper: builds a printable, self-contained signed contract copy & audit certificate.
+/// <reference lib="dom" />
 import type { Contract, Invoice, Project } from './types';
 
 function escapeHtml(value: string): string {
