@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { servicesData } from '@/data/services';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SectionHeading } from '@/components/services/SectionHeading';
-import { ServicePlanVisual } from '@/components/services/ServicePlanVisual';
 import { ExecutionRoadmap } from '@/components/services/ExecutionRoadmap';
 import { ServiceRoadmap } from '@/components/services/ServiceRoadmap';
 import { TechStackShowcase } from '@/components/services/TechStackShowcase';
@@ -84,33 +83,22 @@ export default async function IndividualServicePage({ params }: ServicePageProps
             </div>
 
             {/* Right animated service diagram */}
-            <div className="hidden xl:block [perspective:1200px]">
-              {service.slug === 'website-development' ? (
-                <ServiceRoadmap slug={service.slug} />
-              ) : (
-                <ServicePlanVisual
-                  slug={service.slug}
-                  title={service.title}
-                  steps={service.processSteps}
-                  indexLabel={`Capability ${String(currentIndex + 1).padStart(2, '0')} / ${String(servicesData.length).padStart(2, '0')}`}
-                />
-              )}
+            <div className="hidden xl:block">
+              <ServiceRoadmap slug={service.slug} />
             </div>
           </div>
         </section>
 
-        {/* ============ EXECUTION ROADMAP — animated S-curve serpentine ============ */}
-        {service.slug !== 'website-development' && (
-          <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
-            <div className="mb-8">
-              <h2 className="font-nichrome font-bold uppercase text-[#171717] leading-[0.95] tracking-[-0.02em] text-[clamp(2rem,4vw,3.4rem)] m-0">
-                Execution Roadmap
-              </h2>
-            </div>
+        {/* ============ EXECUTION ROADMAP ============ */}
+        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
+          <div className="mb-8">
+            <h2 className="font-nichrome font-bold uppercase text-[#171717] leading-[0.95] tracking-[-0.02em] text-[clamp(2rem,4vw,3.4rem)] m-0">
+              Execution Roadmap
+            </h2>
+          </div>
 
-            <ExecutionRoadmap slug={service.slug} steps={service.processSteps} />
-          </section>
-        )}
+          <ExecutionRoadmap slug={service.slug} steps={service.processSteps} />
+        </section>
 
         {/* ============ TECH STACK ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">

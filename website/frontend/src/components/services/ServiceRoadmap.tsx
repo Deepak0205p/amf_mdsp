@@ -25,6 +25,60 @@ const S: Record<string, string[]> = {
     'window:Build',
     'search:Launch',
   ],
+  'mobile-app-development': [
+    'flow|Users,Features,Scope:Plan',
+    'phone:Design',
+    'window:Build',
+    'media:Launch',
+  ],
+  'ai-agents': [
+    'search:Discover',
+    'window:Train',
+    'steps|Ask,Answer,Handoff,Score:Test',
+    'flow|Ask,Think,Act:Launch',
+  ],
+  'ai-automation': [
+    'search:Audit',
+    'steps|Trigger,Rules,Branch,Approve:Map',
+    'flow|Trigger,Process,Done:Automate',
+    'window:Run',
+  ],
+  'video-production': [
+    'flow|Goal,Audience,Message:Brief',
+    'window:Script',
+    'media:Produce',
+    'phone:Deliver',
+  ],
+  'content-creation': [
+    'search:Research',
+    'steps|Topics,Tone,Dates,Approve:Plan',
+    'window:Create',
+    'phone:Publish',
+  ],
+  'ui-ux-design': [
+    'search:Research',
+    'window:Wireframe',
+    'steps|Grid,Type,Screens,Test:Design',
+    'flow|Specs,Files,Ship:Handover',
+  ],
+  branding: [
+    'search:Discover',
+    'steps|Mood,Ideas,Logo,Pick:Explore',
+    'media:Design',
+    'window:Deliver',
+  ],
+  'digital-marketing': [
+    'flow|Offer,Audience,Budget:Audit',
+    'window:Setup',
+    'phone:Launch',
+    'search:Improve',
+  ],
+  seo: [
+    'window:Audit',
+    'flow|Crawl,Repair,Verify:Fix',
+    'steps|Titles,Pages,Links,Content:Optimise',
+    'search:Grow',
+  ],
 };
 
 function buildSvgMarkup(slug: string, shId: string, phId: string): string {
