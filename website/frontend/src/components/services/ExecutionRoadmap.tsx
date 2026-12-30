@@ -267,26 +267,26 @@ export function ExecutionRoadmap({ slug }: ExecutionRoadmapProps) {
   return (
     <div className="w-full">
       {/* Live active step bar with description */}
-      <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-[#171717]/10 bg-[#FFFFFF] px-5 py-4 shadow-[0_6px_20px_-10px_rgba(23,23,23,0.08)]">
+      <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-[#1b1a19]/10 bg-[#ffffff] px-5 py-4 shadow-[0_6px_20px_-10px_rgba(60,30,10,.14)]">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <span className="mt-1.5 sm:mt-0 inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-[#FF5400]" />
+          <span className="mt-1.5 sm:mt-0 inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-[#c84000]" />
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
-              <span className="font-nichrome text-xs uppercase tracking-[0.14em] text-[#C83E00] tabular-nums">
+              <span className="font-nichrome text-xs uppercase tracking-[0.14em] text-[#c84000] tabular-nums">
                 {String(activeCount || 1).padStart(2, '0')} / {nodes.length}
               </span>
-              <span className="font-nichrome text-sm font-bold uppercase tracking-[0.06em] text-[#171717]">
+              <span className="font-nichrome text-sm font-bold uppercase tracking-[0.06em] text-[#1b1a19]">
                 {activeNode?.label}
               </span>
             </div>
-            <p className="font-montreal text-sm text-[#5C524B] mt-0.5 m-0">
+            <p className="font-montreal text-sm text-[#5c524b] mt-0.5 m-0">
               {activeDesc}
             </p>
           </div>
         </div>
-        <div className="h-1.5 w-full sm:w-40 shrink-0 overflow-hidden rounded-full bg-[#171717]/10">
+        <div className="h-1.5 w-full sm:w-40 shrink-0 overflow-hidden rounded-full bg-[#1b1a19]/10">
           <div
-            className="h-full rounded-full bg-[#FF5400]"
+            className="h-full rounded-full bg-[#c84000]"
             style={{ width: `${Math.round(progress * 100)}%` }}
           />
         </div>
@@ -304,7 +304,7 @@ export function ExecutionRoadmap({ slug }: ExecutionRoadmapProps) {
         >
           <path
             d={SERPENTINE_PATH}
-            stroke="#171717"
+            stroke="#1b1a19"
             strokeOpacity="0.13"
             strokeWidth="2.5"
             strokeDasharray="6 8"
@@ -313,7 +313,7 @@ export function ExecutionRoadmap({ slug }: ExecutionRoadmapProps) {
           <path
             d={SERPENTINE_PATH}
             pathLength={100}
-            stroke="#FF5400"
+            stroke="#c84000"
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeDasharray="100"
@@ -342,16 +342,16 @@ export function ExecutionRoadmap({ slug }: ExecutionRoadmapProps) {
                     <div
                       className={`relative flex h-13 w-13 lg:h-14 lg:w-14 items-center justify-center rounded-full border-2 transition-all duration-300 ${
                         isActive
-                          ? 'border-[#FF5400] bg-[#FFFFFF] text-[#C83E00] shadow-[0_10px_28px_-6px_rgba(255,84,0,0.38)]'
-                          : 'border-[#171717]/15 bg-[#F8EEE8] text-[#5C524B]'
-                      } ${isCurrent ? 'scale-110 ring-4 ring-[#FF5400]/20' : 'scale-100'}`}
+                          ? 'border-[#c84000] bg-[#ffffff] text-[#c84000] shadow-[0_10px_28px_-6px_rgba(200,64,0,0.38)]'
+                          : 'border-[#1b1a19]/15 bg-[#f7eee8] text-[#5c524b]'
+                      } ${isCurrent ? 'scale-110 ring-4 ring-[#c84000]/20' : 'scale-100'}`}
                     >
                       <Icon className="h-5 w-5" strokeWidth={2} />
                       <span
                         className={`absolute -top-2 -right-2 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 font-nichrome text-[10px] font-bold tabular-nums transition-colors duration-300 ${
                           isActive
-                            ? 'bg-[#171717] text-[#F8EEE8]'
-                            : 'bg-[#E6D9D0] text-[#5C524B]'
+                            ? 'bg-[#1b1a19] text-[#f7eee8]'
+                            : 'bg-[#e6d5c8] text-[#5c524b]'
                         }`}
                       >
                         {String(item.idx + 1).padStart(2, '0')}
@@ -359,12 +359,12 @@ export function ExecutionRoadmap({ slug }: ExecutionRoadmapProps) {
                     </div>
                     <span
                       className={`mt-2 font-nichrome text-xs lg:text-[13px] font-bold uppercase tracking-[0.06em] transition-colors duration-300 ${
-                        isActive ? 'text-[#171717]' : 'text-[#5C524B]'
+                        isActive ? 'text-[#1b1a19]' : 'text-[#5c524b]'
                       }`}
                     >
                       {item.label}
                     </span>
-                    <span className="mt-0.5 font-montreal text-[11px] leading-snug text-[#5C524B] max-w-[170px] line-clamp-2">
+                    <span className="mt-0.5 font-montreal text-[11px] leading-snug text-[#5c524b] max-w-[170px] line-clamp-2">
                       {item.desc}
                     </span>
                   </li>
@@ -388,29 +388,29 @@ export function ExecutionRoadmap({ slug }: ExecutionRoadmapProps) {
               key={`${slug}-m-${idx}`}
               className={`flex items-start gap-3 rounded-xl border px-3.5 py-3 transition-colors duration-300 ${
                 isActive
-                  ? 'border-[#FF5400]/50 bg-[#FFFFFF]'
-                  : 'border-[#171717]/10 bg-[#F8EEE8]'
+                  ? 'border-[#c84000]/50 bg-[#ffffff]'
+                  : 'border-[#1b1a19]/10 bg-[#f7eee8]'
               }`}
             >
               <span
                 className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                   isActive
-                    ? 'bg-[#FF5400]/12 text-[#C83E00]'
-                    : 'bg-[#171717]/[0.06] text-[#5C524B]'
+                    ? 'bg-[#c84000]/12 text-[#c84000]'
+                    : 'bg-[#1b1a19]/[0.06] text-[#5c524b]'
                 }`}
               >
                 <Icon className="h-4 w-4" strokeWidth={2} />
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-nichrome text-[10px] text-[#C83E00] tabular-nums leading-none">
+                  <span className="font-nichrome text-[10px] text-[#c84000] tabular-nums leading-none">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span className="font-nichrome text-xs font-bold uppercase text-[#171717]">
+                  <span className="font-nichrome text-xs font-bold uppercase text-[#1b1a19]">
                     {item.label}
                   </span>
                 </div>
-                <p className="font-montreal text-[12px] leading-snug text-[#5C524B] mt-0.5 m-0">
+                <p className="font-montreal text-[12px] leading-snug text-[#5c524b] mt-0.5 m-0">
                   {desc}
                 </p>
               </div>

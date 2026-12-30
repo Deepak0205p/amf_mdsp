@@ -377,7 +377,7 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
         {/* Base dotted track */}
         <path
           d={CURVE_PATH}
-          stroke="rgba(23,23,23,0.16)"
+          stroke="rgba(60,30,10,.16)"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray="4 7"
@@ -386,7 +386,7 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
         {/* Animated burnt-orange path drawing forward strictly start -> end */}
         <path
           d={CURVE_PATH}
-          stroke="#FF5400"
+          stroke="#c84000"
           strokeWidth="3"
           strokeLinecap="round"
           pathLength="100"
@@ -396,7 +396,7 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
         {/* Single traveling pulse packet moving strictly forward */}
         <path
           d={CURVE_PATH}
-          stroke="#C83E00"
+          stroke="#c84000"
           strokeWidth="5"
           strokeLinecap="round"
           pathLength="100"
@@ -427,15 +427,15 @@ export function ServicePlanVisual({ slug }: ServicePlanVisualProps) {
             <div
               className={`flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border transition-all duration-300 ${
                 isCurrent
-                  ? 'bg-[#FF5400] border-[#FF5400] text-[#171717] scale-110 shadow-[0_8px_18px_rgba(255,84,0,0.35)]'
+                  ? 'bg-[#c84000] border-[#c84000] text-[#ffffff] scale-110 shadow-[0_8px_18px_rgba(200,64,0,0.35)]'
                   : isReached
-                  ? 'bg-[#FF5400]/90 border-[#FF5400] text-[#171717] scale-100 shadow-[0_3px_10px_rgba(255,84,0,0.2)]'
-                  : 'bg-[#FFFFFF] border-[#171717]/[0.14] text-[#171717] scale-100 shadow-[0_3px_10px_rgba(23,23,23,0.07)]'
+                  ? 'bg-[#c84000]/90 border-[#c84000] text-[#ffffff] scale-100 shadow-[0_3px_10px_rgba(200,64,0,0.2)]'
+                  : 'bg-[#ffffff] border-[#1b1a19]/[0.14] text-[#1b1a19] scale-100 shadow-[0_3px_10px_rgba(60,30,10,.14)]'
               }`}
             >
               <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
             </div>
-            <span className="mt-1.5 rounded bg-[#F8EEE8]/95 px-1.5 font-montreal text-[11px] font-semibold leading-none tracking-[0.02em] text-[#333333] whitespace-nowrap">
+            <span className="mt-1.5 rounded bg-[#f7eee8]/95 px-1.5 font-montreal text-[11px] font-semibold leading-none tracking-[0.02em] text-[#3b3835] whitespace-nowrap">
               {label}
             </span>
           </div>
