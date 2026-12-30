@@ -94,38 +94,6 @@ export default async function IndividualServicePage({ params }: ServicePageProps
           </div>
         </section>
 
-        {/* ============ CORE DELIVERABLES — 3D elevated split cards ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
-          <div className="mb-8">
-            <h2 className="font-nichrome font-bold uppercase text-[#171717] leading-[0.95] tracking-[-0.02em] text-[clamp(2rem,4vw,3.4rem)] m-0">
-              Core Deliverables
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 [perspective:1200px]">
-            {service.whatWeOffer.map((offer, idx) => (
-              <article
-                key={offer.title}
-                className="grid grid-cols-[72px_1fr] sm:grid-cols-[84px_1fr] rounded-2xl overflow-hidden border border-[#171717]/[0.12] bg-[#FFFFFF] transition-[transform,box-shadow] duration-200 ease-out [transform:translateZ(10px)] hover:[transform:translateY(-3px)_translateZ(20px)] shadow-[inset_0_2px_10px_rgba(23,23,23,0.06),inset_0_-1px_0_rgba(255,255,255,0.7),0_14px_30px_-10px_rgba(23,23,23,0.12),0_4px_10px_-2px_rgba(23,23,23,0.06)] hover:shadow-[inset_0_2px_12px_rgba(23,23,23,0.08),0_20px_38px_-12px_rgba(23,23,23,0.16)]"
-              >
-                <div className="bg-[#171717] flex items-center justify-center shadow-[inset_-8px_0_16px_-10px_rgba(0,0,0,0.45)]">
-                  <span className="font-nichrome text-2xl sm:text-3xl text-[#FF5400] tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <div className="p-6 sm:p-7 shadow-[inset_6px_0_16px_-10px_rgba(23,23,23,0.08)]">
-                  <h3 className="font-nichrome font-bold uppercase text-xl sm:text-[1.35rem] tracking-[-0.01em] text-[#171717] mb-2 m-0">
-                    {offer.title}
-                  </h3>
-                  <p className="font-montreal text-sm text-[#5C524B] leading-relaxed m-0">
-                    {offer.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
         {/* ============ EXECUTION ROADMAP — animated S-curve serpentine ============ */}
         <section className="max-w-[1400px] mx-auto px-6 sm:px-10 py-10 sm:py-14">
           <div className="mb-8">
