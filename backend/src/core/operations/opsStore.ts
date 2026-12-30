@@ -1194,7 +1194,9 @@ export async function syncGoogleSheetsLeads(viewer: Viewer): Promise<{
         signal: AbortSignal.timeout(10000),
       });
       if (res.ok) {
-        const data = await res.json();
+        const data = (await res.json()) as {
+          rows?: Array<{ sheetName?: string; data?: Record<string, unknown> }>;
+        };
         const rows = Array.isArray(data?.rows) ? data.rows : [];
         fetched = rows.length;
         for (const row of rows) {

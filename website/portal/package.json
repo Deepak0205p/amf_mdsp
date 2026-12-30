@@ -9,7 +9,6 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@amberflow/core": "*",
     "clsx": "^2.1.1",
     "framer-motion": "11.11.17",
     "lucide-react": "^0.453.0",
@@ -17,7 +16,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^2.5.4",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "20.19.43",

@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     const result = verifyOtpSchema.safeParse(json);
 
     if (!result.success) {
-      const firstError = result.error.errors[0]?.message || 'Invalid input';
+      const firstError = result.error.issues[0]?.message || 'Invalid input';
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const verification = verifyAndConsumeOtp(normalizedEmail, otp, 'password_reset');
+      const verification = await verifyAndConsumeOtp(normalizedEmail, otp, 'password_reset');
       if (!verification.success) {
         return NextResponse.json(
           { error: verification.error || 'Invalid or expired verification code' },
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
     }
 
     // Verify and consume the OTP
-    const verification = verifyAndConsumeOtp(normalizedEmail, otp, 'signup');
+    const verification = await verifyAndConsumeOtp(normalizedEmail, otp, 'signup');
     if (!verification.success || !verification.record) {
       return NextResponse.json(
         { error: verification.error || 'Invalid or expired verification code' },

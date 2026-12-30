@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     const result = sendOtpSchema.safeParse(json);
 
     if (!result.success) {
-      const firstError = result.error.errors[0]?.message || 'Invalid input';
+      const firstError = result.error.issues[0]?.message || 'Invalid input';
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
     const otp = crypto.randomInt(100000, 999999).toString();
     const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
 
-    savePendingOtp({
+    await savePendingOtp({
       email: normalizedEmail,
       name: recipientName,
       passwordHash,

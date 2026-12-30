@@ -86,6 +86,18 @@ export async function logAudit(entry: AuditEntry): Promise<void> {
     at: new Date().toISOString(),
   };
 
+  const db = getFirestoreDb();
+  if (db) {
+    await db.collection('auditLog').doc(record.id).set(record);
+    return;
+  }
+
+  if (process.env.NODE_ENV === 'production' || process.env.REQUIRE_FIRESTORE === 'true') {
+    throw new Error(
+      'Firestore is unavailable in production; refusing to write audit log to local JSON.'
+    );
+  }
+
   try {
     const existing = readJsonStore<AuditRecord[]>(AUDIT_FILE, buildSeedAuditLogs());
     existing.unshift(record);
@@ -93,18 +105,27 @@ export async function logAudit(entry: AuditEntry): Promise<void> {
   } catch (error) {
     console.warn('Local audit append failed:', error);
   }
-
-  try {
-    const db = getFirestoreDb();
-    if (db) {
-      await db.collection('auditLog').doc(record.id).set(record);
-    }
-  } catch {
-    // Local audit already written
-  }
 }
 
 export async function listAuditLogs(limit = 100): Promise<AuditRecord[]> {
+  const db = getFirestoreDb();
+  if (db) {
+    const snap = await db.collection('auditLog').orderBy('at', 'desc').limit(limit).get();
+    return snap.docs.map((doc) => {
+      const r = doc.data() as AuditRecord;
+      return {
+        ...r,
+        actorEmail: r.actorEmail || r.actorName || r.actorRole || 'system',
+      };
+    });
+  }
+
+  if (process.env.NODE_ENV === 'production' || process.env.REQUIRE_FIRESTORE === 'true') {
+    throw new Error(
+      'Firestore is unavailable in production; refusing to read audit logs from local JSON.'
+    );
+  }
+
   const existing = readJsonStore<AuditRecord[]>(AUDIT_FILE, []);
   const rows = existing.length === 0 ? buildSeedAuditLogs() : existing;
   if (existing.length === 0) {
