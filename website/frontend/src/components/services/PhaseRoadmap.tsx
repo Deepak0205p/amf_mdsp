@@ -90,9 +90,6 @@ function PhaseDetailContent({ phase }: { phase: RoadmapPhase }) {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-2.5">
-                  <span className="font-nichrome text-xs font-bold text-[#C83E00] tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
                   <h4
                     className="font-nichrome text-[16px] sm:text-lg font-bold uppercase tracking-[0.01em] text-[#171717] m-0"
                     style={{ color: '#171717' }}
