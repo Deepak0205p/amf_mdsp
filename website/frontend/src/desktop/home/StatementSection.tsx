@@ -26,6 +26,10 @@ export function StatementSection() {
     'We believe high-impact engineering needs absolute focus. That is why we keep our team tight and our technical standards relentless, so every digital product gets our undivided attention and sub-second precision from line zero to global deployment.';
 
   useEffect(() => {
+    // Avoid GSAP ScrollTrigger pin DOM-wrapping on mobile during initial hydration
+    // before useIsMobile() swaps to MobileStatementSection (prevents removeChild crash).
+    if (window.matchMedia('(max-width: 767px)').matches) return;
+
     const section = sectionRef.current;
     const para = paraRef.current;
     if (!section || !para) return;
@@ -145,7 +149,7 @@ export function StatementSection() {
     });
 
     return () => {
-      tl.scrollTrigger?.kill();
+      tl.scrollTrigger?.kill(true);
       tl.kill();
     };
   }, [statementText]);
