@@ -4,6 +4,7 @@ import React, { useCallback } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { MagneticCta } from '@/components/ui/MagneticCta';
+import { ContactDiagram } from '@/components/contact/ContactDiagram';
 import { STUDIO_EMAIL } from '@/data/agency';
 
 interface ContactHubHeroProps {
@@ -200,145 +201,9 @@ export function ContactHubHero({ formId = 'contact-form' }: ContactHubHeroProps)
           </div>
         </div>
 
-        {/* Right Column — Desktop/Tablet: Hub-and-spoke diagram matching /services/ */}
-        <div
-          className="hidden md:block relative w-full max-w-[600px] h-[460px] mx-auto xl:ml-auto xl:mr-0 select-none"
-          aria-label="Quick contact channels connected to Amber Flow"
-        >
-          {/* Rings, dotted orbit, curved beige lines + moving orange dash */}
-          <svg
-            viewBox="0 0 600 460"
-            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-            fill="none"
-            aria-hidden="true"
-          >
-            {/* Outer beige orbit ring */}
-            <g className="ch-spin ch-rev">
-              <circle cx={HUB_CENTER.x} cy={HUB_CENTER.y} r="176" stroke="#E6D5C8" strokeWidth="2" />
-              <circle cx={HUB_CENTER.x} cy={HUB_CENTER.y + 176} r="6.5" fill="#1B1A19" />
-              <circle cx={HUB_CENTER.x - 176} cy={HUB_CENTER.y} r="6.5" fill="#C84000" />
-            </g>
-
-            {/* Inner dotted orange orbit */}
-            <g className="ch-spin">
-              <circle
-                cx={HUB_CENTER.x}
-                cy={HUB_CENTER.y}
-                r="108"
-                stroke="#C84000"
-                strokeWidth="2"
-                strokeDasharray="4 11"
-              />
-              <circle cx={HUB_CENTER.x + 108} cy={HUB_CENTER.y} r="7" fill="#C84000" />
-            </g>
-
-            {/* Curved connectors + animated moving orange dash */}
-            {CONNECTORS.map((d, idx) => (
-              <g key={idx}>
-                <path
-                  d={d}
-                  stroke="#E6D5C8"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                <path
-                  d={d}
-                  pathLength={100}
-                  stroke="#C84000"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  strokeDasharray="8 92"
-                  className="ch-pulse"
-                  style={{ animationDelay: `${-idx * 0.65}s` }}
-                />
-              </g>
-            ))}
-
-            {/* Soft pulsing ripples around center hub */}
-            <circle cx={HUB_CENTER.x} cy={HUB_CENTER.y} r="54" fill="#C84000" className="ch-ripple" />
-            <circle
-              cx={HUB_CENTER.x}
-              cy={HUB_CENTER.y}
-              r="54"
-              fill="#C84000"
-              className="ch-ripple"
-              style={{ animationDelay: '-1.5s' }}
-            />
-          </svg>
-
-          {/* Center orange "A" hub */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
-          >
-            <div className="ch-beat flex h-24 w-24 items-center justify-center rounded-full bg-[#C84000] shadow-[0_14px_32px_-8px_rgba(200,64,0,0.45)]">
-              <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none">
-                <path
-                  d="M16 49 L32 14 L48 49 M22.5 36.5 H41.5"
-                  stroke="#FFFFFF"
-                  strokeWidth="6.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-          </div>
-
-          {/* 4 clickable floating cards */}
-          {HUB_CARDS.map((card) => {
-            const Mockup = card.Mockup;
-            const inner = (
-              <>
-                <div className="overflow-hidden rounded-xl">
-                  <Mockup />
-                </div>
-                <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
-                  <div className="min-w-0">
-                    <span
-                      className="block font-nichrome text-[15px] font-bold uppercase tracking-[0.01em] leading-tight truncate"
-                      style={{ color: '#171717' }}
-                    >
-                      {card.label}
-                    </span>
-                    <span
-                      className="block font-montreal text-[11px] leading-tight truncate mt-0.5"
-                      style={{ color: '#4A423C' }}
-                    >
-                      {card.sublabel}
-                    </span>
-                  </div>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F0E3DA] text-[#C83E00] transition-colors duration-200 group-hover:bg-[#C83E00] group-hover:text-[#FFFFFF]">
-                    <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.4]" aria-hidden="true" />
-                  </span>
-                </div>
-              </>
-            );
-
-            const cls = `group block w-[198px] rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-2.5 transition-shadow duration-200 shadow-[inset_0_2px_8px_rgba(23,23,23,0.04),0_14px_30px_-10px_rgba(23,23,23,0.14),0_4px_10px_-2px_rgba(23,23,23,0.06)] hover:shadow-[0_20px_38px_-12px_rgba(200,64,0,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C83E00] focus-visible:outline-offset-4`;
-
-            return (
-              <div
-                key={card.id}
-                className={`absolute z-20 ${card.positionClass}`}
-              >
-                <div className="ch-float" style={{ animationDelay: card.floatDelay }}>
-                  {card.isScroll ? (
-                    <a href={card.href} onClick={scrollToForm} className={cls}>
-                      {inner}
-                    </a>
-                  ) : card.href.startsWith('mailto:') ? (
-                    <a href={card.href} className={cls}>
-                      {inner}
-                    </a>
-                  ) : (
-                    <Link href={card.href} className={cls}>
-                      {inner}
-                    </Link>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+        {/* Right Column — Desktop/Tablet: Exact infographic from amberflow-contact.html */}
+        <div className="hidden md:block w-full max-w-[640px] mx-auto xl:ml-auto xl:mr-0">
+          <ContactDiagram />
         </div>
 
         {/* Mobile (< md): 2x2 grid of clickable cards */}
