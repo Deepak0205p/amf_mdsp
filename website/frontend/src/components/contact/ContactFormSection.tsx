@@ -13,7 +13,7 @@ interface FieldErrors {
 }
 
 const INPUT_BASE =
-  'w-full rounded-xl border border-[#171717]/20 bg-[#F8EEE8]/70 px-4 py-3 font-montreal text-[15px] text-[#171717] placeholder:text-[#5C524B]/70 transition-colors duration-150 focus:border-[#C83E00] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#C83E00]/20';
+  'w-full rounded-xl border border-[#171717]/20 bg-[#F8EEE8]/70 px-4 py-3 font-montreal text-[15px] text-[#171717] placeholder:text-[#5C524B]/70 transition-colors duration-150 focus:border-[#171717]/20 focus:bg-[#FFFFFF] focus:outline-none focus-visible:outline-none focus:ring-0';
 
 const LABEL_BASE =
   'mb-1.5 block font-montreal text-[13px] font-semibold tracking-[0.02em] text-[#171717]';
@@ -171,7 +171,7 @@ export function ContactFormSection() {
               onSubmit={handleSubmit}
               noValidate
               aria-label="Contact form"
-              className="rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-8 shadow-[inset_0_2px_10px_rgba(23,23,23,0.04),0_14px_30px_-10px_rgba(23,23,23,0.12)]"
+              className="cf-form rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-8 shadow-[inset_0_2px_10px_rgba(23,23,23,0.04),0_14px_30px_-10px_rgba(23,23,23,0.12)]"
             >
               {submitError && (
                 <div
@@ -427,6 +427,15 @@ export function ContactFormSection() {
           </ul>
         </aside>
       </div>
+      <style>{`
+        .cf-form input:focus,
+        .cf-form input:focus-visible,
+        .cf-form textarea:focus,
+        .cf-form textarea:focus-visible {
+          outline: none !important;
+          box-shadow: none !important;
+        }
+      `}</style>
     </section>
   );
 }

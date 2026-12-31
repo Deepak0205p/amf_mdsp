@@ -45,8 +45,7 @@ function buildContactSvgMarkup(shId: string, phId: string): string {
     mail: () => [
       200,
       137,
-      card(200, 137) +
-        `<g class="pp">` +
+      `<g class="pp">` +
         R(52, 42, 96, 62, 8, O) +
         P('M56 48L100 78L144 48', W, 4) +
         '</g>' +
