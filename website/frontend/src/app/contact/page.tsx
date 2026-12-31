@@ -1,10 +1,26 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { Send, Clock, MessagesSquare } from 'lucide-react';
 import { ContactHubHero } from '@/components/contact/ContactHubHero';
 import { ContactFormSection } from '@/components/contact/ContactFormSection';
 import { MagneticCta } from '@/components/ui/MagneticCta';
 import { Footer } from '@/components/layout/Footer';
+import { ContactView } from '@/components/contact/ContactView';
 import { STUDIO_EMAIL } from '@/data/agency';
+
+export const metadata: Metadata = {
+  title: 'Contact — Amber Flow',
+  description:
+    'Start a project with Amber Flow Studio. Tell us what you are building and we will reply within 24 business hours.',
+  alternates: { canonical: '/contact' },
+  openGraph: {
+    title: 'Contact — Amber Flow',
+    description:
+      'Start a project with Amber Flow Studio. Reply within 24 business hours.',
+    url: 'https://amberflow.space/contact',
+    type: 'website',
+  },
+};
 
 const NEXT_STEPS = [
   {
@@ -29,6 +45,7 @@ const NEXT_STEPS = [
 
 export default function ContactPage() {
   return (
+    <ContactView>
     <div className="min-h-screen bg-[#F8EEE8] text-[#171717] overflow-x-hidden">
       {/* Section 1: Hero with Hub Diagram & 4 Clickable Channel Cards */}
       <ContactHubHero formId="contact-form" />
@@ -39,12 +56,12 @@ export default function ContactPage() {
       {/* Section 3: What Happens Next — smooth zig-zag roadmap, no serial numbers */}
       <section
         aria-labelledby="what-happens-next-heading"
-        className="w-full max-w-[1400px] mx-auto px-5 sm:px-10 py-10 sm:py-16"
+        className="w-full max-w-[1400px] 2xl:max-w-[1560px] mx-auto px-5 sm:px-10 py-10 sm:py-16 2xl:py-20"
       >
         <div className="mb-10">
           <h2
             id="what-happens-next-heading"
-            className="font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.98] text-[clamp(2rem,4vw,3.2rem)] m-0"
+            className="font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.98] text-[clamp(2rem,4vw,3.2rem)] 2xl:text-[3.6rem] m-0"
             style={{ color: '#171717' }}
           >
             What happens <span style={{ color: '#C83E00' }}>next</span>
@@ -83,9 +100,9 @@ export default function ContactPage() {
               return (
                 <li
                   key={step.id}
-                  className={`flex md:block items-start gap-4 ${isMiddle ? 'md:mt-20' : 'md:mt-0'}`}
+                  className={`flex md:block items-start gap-4 ${isMiddle ? 'md:mt-16 lg:mt-20' : 'md:mt-0'}`}
                 >
-                  <div className="w-full rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-7 shadow-[inset_0_2px_8px_rgba(23,23,23,0.04),0_14px_28px_-12px_rgba(23,23,23,0.12)]">
+                  <div className="af-card-elevate w-full rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-7 shadow-[inset_0_2px_8px_rgba(23,23,23,0.04),0_14px_28px_-12px_rgba(23,23,23,0.12)]">
                     <span
                       className={`inline-flex h-11 w-11 items-center justify-center rounded-xl mb-4 ${
                         isMiddle
@@ -150,5 +167,6 @@ export default function ContactPage() {
 
       <Footer />
     </div>
+    </ContactView>
   );
 }

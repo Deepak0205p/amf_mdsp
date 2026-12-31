@@ -96,11 +96,13 @@ export function DesktopNavbar() {
         </div>
 
         {/* Center: stroke nav pill links */}
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
+        <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 lg:gap-2">
           {/^\/services\/[^/]+/.test(normalizePath(pathname)) && (
-            <StrokeNavLink href="/services" className="!px-4">
-              ← Back
-            </StrokeNavLink>
+            <span className="hidden lg:inline-flex">
+              <StrokeNavLink href="/services" className="!px-4">
+                ← Back
+              </StrokeNavLink>
+            </span>
           )}
           {NAV_LINKS.map((link) => {
             const active = isActiveRoute(pathname, link.href);

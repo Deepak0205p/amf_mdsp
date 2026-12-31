@@ -1,156 +1,161 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { MagneticCta } from '@/components/ui/MagneticCta';
+import { ArrowUpRight, ChevronDown, Mail, MapPin } from 'lucide-react';
 import { STUDIO_EMAIL } from '@/data/agency';
+
+interface FooterGroupProps {
+  id: string;
+  title: string;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+}
+
+function FooterAccordion({ id, title, defaultOpen = false, children }: FooterGroupProps) {
+  const [open, setOpen] = useState(defaultOpen);
+
+  return (
+    <div className="border-b border-[#171717]/[0.12]">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={`${id}-panel`}
+        onClick={() => setOpen((o) => !o)}
+        className="flex min-h-[54px] w-full items-center justify-between py-3 text-left active:scale-[0.99] transition-transform duration-150 ease-out"
+      >
+        <span className="font-nichrome text-[15px] font-bold uppercase tracking-[0.12em] text-[#171717]">
+          {title}
+        </span>
+        <ChevronDown
+          aria-hidden="true"
+          className={`h-5 w-5 text-[#C83E00] transition-transform duration-200 ${
+            open ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
+
+      {open && (
+        <div id={`${id}-panel`} className="pb-4 pt-1">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function MobileFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="group relative overflow-hidden bg-[#F8EEE8] text-[#171717] border-t border-[#171717]/[0.12] pt-10 pb-8 px-5">
-      {/* Centered oversized background wordmark with navbar letter-roll hover animation */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden z-0"
-      >
-        <span className="flex overflow-hidden font-nichrome font-bold uppercase tracking-[-0.03em] leading-none whitespace-nowrap text-[22vw] text-[#FF5400]/[0.14]">
-          {'AMBER\u00A0FLOW'.split('').map((char, idx) => (
-            <span key={idx} className="relative inline-block overflow-hidden">
-              <span
-                style={{ transitionDelay: `${idx * 22}ms` }}
-                className="inline-block font-nichrome transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
-              >
-                {char}
-              </span>
-              <span
-                style={{ transitionDelay: `${idx * 22}ms` }}
-                className="absolute left-0 top-full inline-block font-nichrome text-[#C83E00]/[0.24] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
-              >
-                {char}
-              </span>
-            </span>
-          ))}
+    <footer
+      className="bg-[#F8EEE8] text-[#171717] border-t border-[#171717]/[0.12] px-4 pt-10"
+      style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 2rem)' }}
+    >
+      {/* Studio intro */}
+      <div className="pb-7 border-b border-[#171717]/[0.12]">
+        <span className="block font-nichrome text-xs font-bold uppercase tracking-[0.16em] text-[#C83E00] mb-2">
+          Amber Flow Studio
         </span>
+        <h2 className="font-nichrome text-[clamp(1.75rem,7.5vw,2.25rem)] font-bold uppercase leading-[1.0] tracking-[-0.02em] text-[#171717] m-0 [text-wrap:balance]">
+          Websites, apps &amp; software built to last.
+        </h2>
+        <p className="mt-2.5 font-montreal text-sm text-[#5C524B] leading-relaxed m-0">
+          Jabalpur &amp; Bhopal. Partnering with founders and teams worldwide.
+        </p>
+
+        <Link
+          href="/start-project"
+          className="mt-5 inline-flex min-h-[54px] w-full items-center justify-between rounded-full bg-[#171717] pl-6 pr-2 font-montreal text-[15px] font-semibold text-[#FFFFFF] active:scale-[0.97] active:brightness-95 transition-all duration-150 ease-out"
+        >
+          <span>Start a Project</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF5400] text-[#171717]">
+            <ArrowUpRight className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+          </span>
+        </Link>
       </div>
 
-      <div className="relative z-10 space-y-8">
-        {/* Studio Intro */}
-        <div className="space-y-3 pb-7 border-b border-[#171717]/[0.12]">
-          <h2 className="font-nichrome text-3xl uppercase tracking-tight text-[#171717] leading-[0.98] m-0">
-            Websites, apps &amp; software built to last.
-          </h2>
-          <p className="font-montreal text-xs text-[#333333] leading-relaxed m-0">
-            Jabalpur &amp; Bhopal. Working with founders and teams worldwide.
-          </p>
-          <div className="pt-2 flex flex-col gap-2.5">
-            <MagneticCta href="/start-project" label="Start a Project" className="w-full" />
-            <div className="grid grid-cols-2 gap-2.5">
-              <Link
-                href="/login"
-                className="inline-flex h-10 items-center justify-center rounded-full border border-[#171717]/20 bg-[#FFFFFF]/80 px-3 font-montreal text-xs font-semibold text-[#171717]"
-              >
-                Client Portal
-              </Link>
-              <Link
-                href="/portal/login"
-                className="inline-flex h-10 items-center justify-center rounded-full border border-[#171717]/20 bg-[#FFFFFF]/80 px-3 font-montreal text-xs font-semibold text-[#171717]"
-              >
-                Team Portal
-              </Link>
+      {/* Collapsible single-column groups */}
+      <div>
+        <FooterAccordion id="mf-nav" title="Navigation" defaultOpen>
+          <ul className="flex flex-col list-none m-0 p-0">
+            {[
+              { href: '/', label: 'Home' },
+              { href: '/services', label: 'Services' },
+              { href: '/about', label: 'About' },
+              { href: '/work', label: 'Work' },
+              { href: '/contact', label: 'Contact' },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="flex min-h-[48px] items-center font-montreal text-[15px] font-medium text-[#171717] active:text-[#C83E00]"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </FooterAccordion>
+
+        <FooterAccordion id="mf-portals" title="Portals">
+          <ul className="flex flex-col list-none m-0 p-0">
+            {[
+              { href: '/login', label: 'Client Sign In' },
+              { href: '/dashboard', label: 'Client Dashboard' },
+              { href: '/portal/login', label: 'Team Portal' },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="flex min-h-[48px] items-center font-montreal text-[15px] font-medium text-[#171717] active:text-[#C83E00]"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </FooterAccordion>
+
+        <FooterAccordion id="mf-contact" title="Contact" defaultOpen>
+          <div className="flex flex-col gap-1">
+            <a
+              href={`mailto:${STUDIO_EMAIL}`}
+              className="flex min-h-[48px] items-center gap-3 font-montreal text-[15px] font-semibold text-[#171717] active:text-[#C83E00]"
+            >
+              <Mail className="h-4 w-4 text-[#C83E00] shrink-0" aria-hidden="true" />
+              <span>{STUDIO_EMAIL}</span>
+            </a>
+            <div className="flex min-h-[44px] items-center gap-3 font-montreal text-sm text-[#5C524B]">
+              <MapPin className="h-4 w-4 text-[#C83E00] shrink-0" aria-hidden="true" />
+              <span>Jabalpur &amp; Bhopal · Reply within 24 business hours</span>
             </div>
           </div>
-        </div>
+        </FooterAccordion>
+      </div>
 
-        {/* Compact 2-Column Links */}
-        <div className="grid grid-cols-2 gap-6 pb-7 border-b border-[#171717]/[0.12]">
-          <div className="space-y-2.5">
-            <p className="font-nichrome text-xs uppercase tracking-[0.16em] text-[#C83E00] font-bold m-0">
-              Navigation
-            </p>
-            <ul className="space-y-2 text-xs font-montreal font-medium list-none m-0 p-0">
-              <li>
-                <Link href="/" className="active:text-[#C83E00]">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="active:text-[#C83E00]">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="active:text-[#C83E00]">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="active:text-[#C83E00]">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-2.5">
-            <p className="font-nichrome text-xs uppercase tracking-[0.16em] text-[#C83E00] font-bold m-0">
-              Portals
-            </p>
-            <ul className="space-y-2 text-xs font-montreal font-medium list-none m-0 p-0">
-              <li>
-                <Link href="/login" className="active:text-[#C83E00]">
-                  Client Sign In
-                </Link>
-              </li>
-              <li>
-                <Link href="/dashboard" className="active:text-[#C83E00]">
-                  Client Dashboard
-                </Link>
-              </li>
-              <li>
-                <Link href="/portal/login" className="active:text-[#C83E00]">
-                  Team Portal
-                </Link>
-              </li>
-              <li>
-                <Link href="/work" className="active:text-[#C83E00]">
-                  Work
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Contact */}
-        <div className="space-y-2">
-          <p className="font-nichrome text-xs uppercase tracking-[0.16em] text-[#C83E00] font-bold m-0">
-            Contact
-          </p>
-          <p className="font-montreal text-sm font-semibold text-[#171717] m-0">
-            <a href={`mailto:${STUDIO_EMAIL}`} className="active:text-[#C83E00]">
-              {STUDIO_EMAIL}
-            </a>
-          </p>
-          <p className="font-montreal text-xs text-[#5C524B] m-0">
-            Jabalpur &amp; Bhopal · Reply within 24 business hours
-          </p>
-          <div className="pt-1 flex items-center gap-4 font-montreal text-xs font-medium text-[#5C524B]">
-            <Link href="/privacy" className="active:text-[#C83E00]">
-              Privacy
-            </Link>
-            <Link href="/terms" className="active:text-[#C83E00]">
-              Terms
-            </Link>
-          </div>
-        </div>
-
-        {/* Copyright */}
-        <p className="pt-2 font-montreal text-xs font-medium text-[#5C524B] m-0">
+      {/* Legal row */}
+      <div className="pt-6 flex flex-wrap items-center justify-between gap-2">
+        <p className="font-montreal text-xs font-medium text-[#5C524B] m-0">
           © {year} Amber Flow Studio
         </p>
+        <div className="flex items-center gap-1">
+          <Link
+            href="/privacy"
+            className="inline-flex min-h-[48px] items-center px-2.5 font-montreal text-xs font-medium text-[#5C524B] active:text-[#C83E00]"
+          >
+            Privacy
+          </Link>
+          <Link
+            href="/terms"
+            className="inline-flex min-h-[48px] items-center px-2.5 font-montreal text-xs font-medium text-[#5C524B] active:text-[#C83E00]"
+          >
+            Terms
+          </Link>
+        </div>
       </div>
     </footer>
   );
 }
+
 export default MobileFooter;

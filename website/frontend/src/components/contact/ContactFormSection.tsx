@@ -121,7 +121,7 @@ export function ContactFormSection() {
     <section
       id="contact-form"
       aria-labelledby="contact-form-heading"
-      className="w-full max-w-[1400px] mx-auto px-5 sm:px-10 py-10 sm:py-14 scroll-mt-24"
+      className="w-full max-w-[1400px] 2xl:max-w-[1560px] mx-auto px-5 sm:px-10 py-10 sm:py-14 2xl:py-16 scroll-mt-24"
     >
       <div className="mb-8">
         <h2
@@ -133,7 +133,7 @@ export function ContactFormSection() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[60%_1fr] gap-6 lg:gap-8 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-[58%_1fr] lg:grid-cols-[60%_1fr] gap-6 lg:gap-8 items-start">
         {/* Left 60%: Form Card */}
         <div>
           {submitted ? (

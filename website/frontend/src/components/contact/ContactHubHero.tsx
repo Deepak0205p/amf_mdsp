@@ -160,9 +160,9 @@ export function ContactHubHero({ formId = 'contact-form' }: ContactHubHeroProps)
   return (
     <section
       aria-labelledby="contact-hero-heading"
-      className="af-contact-hero w-full max-w-[1400px] mx-auto px-5 sm:px-10 pt-24 sm:pt-28 pb-10 sm:pb-14"
+      className="af-contact-hero w-full max-w-[1400px] 2xl:max-w-[1560px] mx-auto px-5 sm:px-10 pt-24 sm:pt-28 2xl:pt-32 pb-10 sm:pb-14"
     >
-      <div className="grid grid-cols-1 xl:grid-cols-[50%_1fr] items-center gap-10 xl:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-[48%_1fr] xl:grid-cols-[50%_1fr] items-center gap-10 md:gap-6 xl:gap-8 2xl:gap-12">
         {/* Left Column: H1, one line, CTA button, email link */}
         <div className="min-w-0">
           <h1
