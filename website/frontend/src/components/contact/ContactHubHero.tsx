@@ -3,6 +3,7 @@
 import React, { useCallback } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { MagneticCta } from '@/components/ui/MagneticCta';
 import { STUDIO_EMAIL } from '@/data/agency';
 
 interface ContactHubHeroProps {
@@ -161,15 +162,8 @@ export function ContactHubHero({ formId = 'contact-form' }: ContactHubHeroProps)
       className="af-contact-hero w-full max-w-[1400px] mx-auto px-5 sm:px-10 pt-24 sm:pt-28 pb-10 sm:pb-14"
     >
       <div className="grid grid-cols-1 xl:grid-cols-[50%_1fr] items-center gap-10 xl:gap-8">
-        {/* Left Column: Eyebrow, H1, one line, CTA button, email link */}
+        {/* Left Column: H1, one line, CTA button, email link */}
         <div className="min-w-0">
-          <span
-            className="inline-flex items-center rounded-full bg-[#F0E3DA] border border-[#171717]/10 px-3.5 py-1.5 font-montreal text-xs font-semibold uppercase tracking-[0.14em] mb-5"
-            style={{ color: '#C83E00' }}
-          >
-            Get in touch
-          </span>
-
           <h1
             id="contact-hero-heading"
             className="font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.98] text-[clamp(2.65rem,9vw,4.9rem)] xl:text-[clamp(3.3rem,4.6vw,4.85rem)] xl:scale-y-[1.12] xl:origin-top-left m-0"
@@ -190,16 +184,11 @@ export function ContactHubHero({ formId = 'contact-form' }: ContactHubHeroProps)
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
-            <button
-              type="button"
+            <MagneticCta
+              href="#contact-form"
+              label="Send a message"
               onClick={scrollToForm}
-              className="group inline-flex h-[52px] items-center gap-3 rounded-full bg-[#171717] pl-6 pr-2 font-montreal text-[15px] font-semibold text-[#FFFFFF] transition-colors duration-200 hover:bg-[#C83E00] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C83E00] focus-visible:outline-offset-4"
-            >
-              <span>Send a message</span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FF5400] text-[#171717] transition-transform duration-200 group-hover:rotate-45">
-                <ArrowUpRight className="h-4 w-4 stroke-[2.4]" aria-hidden="true" />
-              </span>
-            </button>
+            />
 
             <a
               href={`mailto:${STUDIO_EMAIL}`}

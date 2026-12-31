@@ -1,4 +1,5 @@
 import React from 'react';
+import { Send, Clock, MessagesSquare } from 'lucide-react';
 import { ContactHubHero } from '@/components/contact/ContactHubHero';
 import { ContactFormSection } from '@/components/contact/ContactFormSection';
 import { MagneticCta } from '@/components/ui/MagneticCta';
@@ -7,17 +8,20 @@ import { STUDIO_EMAIL } from '@/data/agency';
 
 const NEXT_STEPS = [
   {
-    number: '01',
+    id: 'send',
+    Icon: Send,
     title: 'You send a message',
     description: 'Share what you want to build, your goals, or any questions you have.',
   },
   {
-    number: '02',
+    id: 'reply',
+    Icon: Clock,
     title: 'We reply within 24 business hours',
     description: 'You hear back directly from our team with clear next steps.',
   },
   {
-    number: '03',
+    id: 'discuss',
+    Icon: MessagesSquare,
     title: 'We discuss your project',
     description: 'We align on scope, direction, and how we can work together.',
   },
@@ -32,12 +36,12 @@ export default function ContactPage() {
       {/* Section 2: Form (60%) & Single Studio Details Card (40%) */}
       <ContactFormSection />
 
-      {/* Section 3: What Happens Next */}
+      {/* Section 3: What Happens Next — smooth zig-zag roadmap, no serial numbers */}
       <section
         aria-labelledby="what-happens-next-heading"
-        className="w-full max-w-[1400px] mx-auto px-5 sm:px-10 py-10 sm:py-14"
+        className="w-full max-w-[1400px] mx-auto px-5 sm:px-10 py-10 sm:py-16"
       >
-        <div className="mb-8">
+        <div className="mb-10">
           <h2
             id="what-happens-next-heading"
             className="font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.98] text-[clamp(2rem,4vw,3.2rem)] m-0"
@@ -47,33 +51,68 @@ export default function ContactPage() {
           </h2>
         </div>
 
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-5 list-none m-0 p-0">
-          {NEXT_STEPS.map((step) => (
-            <li
-              key={step.number}
-              className="rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-7 shadow-[inset_0_2px_8px_rgba(23,23,23,0.04),0_12px_26px_-12px_rgba(23,23,23,0.1)]"
-            >
-              <span
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0E3DA] font-nichrome text-sm font-bold tabular-nums mb-4"
-                style={{ color: '#C83E00' }}
-              >
-                {step.number}
-              </span>
-              <h3
-                className="font-nichrome text-lg sm:text-xl font-bold uppercase tracking-[-0.01em] leading-tight m-0 mb-2"
-                style={{ color: '#171717' }}
-              >
-                {step.title}
-              </h3>
-              <p
-                className="font-montreal text-sm leading-relaxed m-0"
-                style={{ color: '#333333' }}
-              >
-                {step.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <div className="relative">
+          {/* Desktop smooth curving zig-zag connector behind the 3 staggered cards */}
+          <svg
+            viewBox="0 0 1200 260"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="pointer-events-none hidden md:block absolute inset-0 h-full w-full"
+            fill="none"
+          >
+            <path
+              d="M 190 78 C 360 78, 410 182, 600 182 C 790 182, 840 78, 1010 78"
+              stroke="#C83E00"
+              strokeOpacity="0.45"
+              strokeWidth="2.5"
+              strokeDasharray="8 8"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* Mobile vertical dashed connector */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none md:hidden absolute left-7 top-8 bottom-8 border-l-2 border-dashed border-[#C83E00]/45"
+          />
+
+          <ol className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 list-none m-0 p-0">
+            {NEXT_STEPS.map((step, idx) => {
+              const Icon = step.Icon;
+              const isMiddle = idx === 1;
+              return (
+                <li
+                  key={step.id}
+                  className={`flex md:block items-start gap-4 ${isMiddle ? 'md:mt-20' : 'md:mt-0'}`}
+                >
+                  <div className="w-full rounded-2xl border border-[#171717]/[0.12] bg-[#FFFFFF] p-6 sm:p-7 shadow-[inset_0_2px_8px_rgba(23,23,23,0.04),0_14px_28px_-12px_rgba(23,23,23,0.12)]">
+                    <span
+                      className={`inline-flex h-11 w-11 items-center justify-center rounded-xl mb-4 ${
+                        isMiddle
+                          ? 'bg-[#C83E00] text-[#FFFFFF]'
+                          : 'bg-[#F0E3DA] text-[#C83E00]'
+                      }`}
+                    >
+                      <Icon className="h-5 w-5 stroke-[2.2]" aria-hidden="true" />
+                    </span>
+                    <h3
+                      className="font-nichrome text-lg sm:text-xl font-bold uppercase tracking-[-0.01em] leading-tight m-0 mb-2"
+                      style={{ color: '#171717' }}
+                    >
+                      {step.title}
+                    </h3>
+                    <p
+                      className="font-montreal text-sm leading-relaxed m-0"
+                      style={{ color: '#333333' }}
+                    >
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </section>
 
       {/* Section 4: Closing CTA matching /services/ */}

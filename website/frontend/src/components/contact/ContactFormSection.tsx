@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, CheckCircle2, Clock, Copy, Mail, MapPin, MessageSquare } from 'lucide-react';
+import { ArrowUpRight, Check, CheckCircle2, Copy, Mail, MapPin, MessageSquare } from 'lucide-react';
 import { servicesData } from '@/data/services';
 import { STUDIO_EMAIL } from '@/data/agency';
 import { submitLeadToSheet } from '@/lib/submitLead';
@@ -247,10 +247,7 @@ export function ContactFormSection() {
 
               <div className="mt-4 sm:mt-5">
                 <label htmlFor="contact-phone" className={LABEL_BASE} style={{ color: '#171717' }}>
-                  Phone / WhatsApp{' '}
-                  <span className="font-normal" style={{ color: '#5C524B' }}>
-                    (optional)
-                  </span>
+                  Phone
                 </label>
                 <input
                   id="contact-phone"
@@ -263,13 +260,10 @@ export function ContactFormSection() {
                 />
               </div>
 
-              {/* Optional Service Chips (all 10 services) */}
+              {/* Service Chips (all 10 services) */}
               <fieldset className="mt-5 border-0 p-0 m-0">
                 <legend className={`${LABEL_BASE} mb-2.5`} style={{ color: '#171717' }}>
-                  Service{' '}
-                  <span className="font-normal" style={{ color: '#5C524B' }}>
-                    (optional)
-                  </span>
+                  Service
                 </legend>
                 <div className="flex flex-wrap gap-2">
                   {servicesData.map((svc) => {
@@ -307,7 +301,7 @@ export function ContactFormSection() {
                     setMessage(e.target.value);
                     if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                   }}
-                  className={`${INPUT_BASE} resize-y min-h-[120px] ${errors.message ? 'border-[#C83E00]' : ''}`}
+                  className="w-full rounded-xl border-0 bg-[#F8EEE8]/70 px-4 py-3 font-montreal text-[15px] text-[#171717] placeholder:text-[#5C524B]/70 resize-y min-h-[120px] outline-none ring-0 hover:border-0 focus:border-0 focus:outline-none focus:ring-0 focus:bg-[#F8EEE8]"
                   placeholder="Tell us about your project, goals, or questions..."
                 />
                 {errors.message && (
@@ -389,27 +383,6 @@ export function ContactFormSection() {
               </div>
             </li>
 
-            {/* Working Hours */}
-            <li className="flex items-start gap-3.5 pb-5 border-b border-[#171717]/10">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0E3DA] text-[#C83E00]">
-                <Clock className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />
-              </span>
-              <div>
-                <span
-                  className="block font-montreal text-xs font-semibold uppercase tracking-[0.12em] mb-1"
-                  style={{ color: '#5C524B' }}
-                >
-                  Hours
-                </span>
-                <p
-                  className="font-montreal text-[15px] font-semibold m-0"
-                  style={{ color: '#171717' }}
-                >
-                  Mon–Fri 10:00–18:00 IST
-                </p>
-              </div>
-            </li>
-
             {/* Response time */}
             <li className="flex items-start gap-3.5 pb-5 border-b border-[#171717]/10">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0E3DA] text-[#C83E00]">
@@ -447,7 +420,7 @@ export function ContactFormSection() {
                   className="font-montreal text-[15px] font-semibold m-0"
                   style={{ color: '#171717' }}
                 >
-                  Jabalpur &amp; Mumbai
+                  Jabalpur &amp; Bhopal
                 </p>
               </div>
             </li>

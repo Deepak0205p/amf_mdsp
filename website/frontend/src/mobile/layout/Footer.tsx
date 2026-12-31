@@ -43,7 +43,7 @@ export function MobileFooter() {
             Websites, apps &amp; software built to last.
           </h2>
           <p className="text-xs text-[#333333]/75 leading-relaxed">
-            Jabalpur &amp; Mumbai. Working with founders and teams worldwide.
+            Jabalpur &amp; Bhopal. Working with founders and teams worldwide.
           </p>
           <div className="pt-2 flex flex-col gap-2.5">
             <MagneticCta href="/start-project" label="Start a Project" className="w-full" />

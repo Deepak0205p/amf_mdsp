@@ -44,7 +44,7 @@ export function DesktopFooter() {
               Websites, apps &amp; software built to last.
             </h2>
             <p className="text-sm text-[#333333]/75 max-w-md leading-relaxed">
-              Jabalpur &amp; Mumbai. Working with founders and teams worldwide.
+              Jabalpur &amp; Bhopal. Working with founders and teams worldwide.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <MagneticCta href="/start-project" label="Start a Project" />
