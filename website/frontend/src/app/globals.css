@@ -134,6 +134,24 @@
     outline: 2px solid var(--accent-text);
     outline-offset: 2px;
   }
+
+  /* Subtle site-wide micro-interactions (GPU-only) */
+  button:not(:disabled),
+  a[role='button'] {
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  button:not(:disabled):active,
+  a[role='button']:active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button:not(:disabled):active,
+    a[role='button']:active {
+      transform: none;
+    }
+  }
 }
 
 @layer components {

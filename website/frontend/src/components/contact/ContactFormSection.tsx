@@ -319,10 +319,10 @@ export function ContactFormSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group mt-6 inline-flex h-[54px] w-full items-center justify-between rounded-full bg-[#171717] pl-6 pr-2 font-montreal text-[15px] font-semibold text-[#FFFFFF] transition-colors duration-200 hover:bg-[#C83E00] disabled:opacity-60 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C83E00] focus-visible:outline-offset-4"
+                className="group mt-6 inline-flex h-[54px] items-center gap-5 rounded-full bg-[#171717] pl-7 pr-2 font-montreal text-[15px] font-semibold text-[#FFFFFF] transition-colors duration-200 hover:bg-[#C83E00] disabled:opacity-60 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C83E00] focus-visible:outline-offset-4"
               >
                 <span>{isSubmitting ? 'Sending...' : 'Send message'}</span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FF5400] text-[#171717]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FF5400] text-[#171717] transition-transform duration-200 group-hover:rotate-45">
                   <ArrowUpRight className="h-4 w-4 stroke-[2.4]" aria-hidden="true" />
                 </span>
               </button>
@@ -434,6 +434,12 @@ export function ContactFormSection() {
         .cf-form textarea:focus-visible {
           outline: none !important;
           box-shadow: none !important;
+          border-color: rgba(23, 23, 23, 0.2) !important;
+        }
+        .cf-form textarea:focus,
+        .cf-form textarea:focus-visible,
+        .cf-form textarea:hover {
+          border-color: transparent !important;
         }
       `}</style>
     </section>
