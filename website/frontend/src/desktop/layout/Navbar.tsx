@@ -95,57 +95,41 @@ export function DesktopNavbar() {
           </Link>
         </div>
 
-        {/* Center: stroke nav pill links with matching diagonal brush-stroke blur */}
+        {/* Center: stroke nav pill links */}
         <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-24 -inset-y-12 z-0 backdrop-blur-md"
-            style={BRUSH_BLUR_STYLE}
-          />
-          <div className="relative z-10 flex items-center gap-2">
-            {/^\/services\/[^/]+/.test(normalizePath(pathname)) && (
-              <StrokeNavLink href="/services" className="!px-4">
-                ← Back
+          {/^\/services\/[^/]+/.test(normalizePath(pathname)) && (
+            <StrokeNavLink href="/services" className="!px-4">
+              ← Back
+            </StrokeNavLink>
+          )}
+          {NAV_LINKS.map((link) => {
+            const active = isActiveRoute(pathname, link.href);
+            return (
+              <StrokeNavLink
+                key={link.href}
+                href={link.href}
+                active={active}
+                aria-current={active ? 'page' : undefined}
+              >
+                {link.label}
               </StrokeNavLink>
-            )}
-            {NAV_LINKS.map((link) => {
-              const active = isActiveRoute(pathname, link.href);
-              return (
-                <StrokeNavLink
-                  key={link.href}
-                  href={link.href}
-                  active={active}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  {link.label}
-                </StrokeNavLink>
-              );
-            })}
-          </div>
+            );
+          })}
         </div>
 
-        {/* Right: CTA pill with matching diagonal brush-stroke blur */}
-        <div className="relative flex items-center gap-6 lg:min-w-[17.25em] lg:justify-end">
-          <div className="relative inline-flex items-center">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-20 -inset-y-11 z-0 backdrop-blur-md"
-              style={BRUSH_BLUR_STYLE}
-            />
-            <div className="relative z-10">
-              {user ? (
-                <StrokeNavLink
-                  href="/dashboard"
-                  active={isActiveRoute(pathname, '/dashboard')}
-                  aria-current={isActiveRoute(pathname, '/dashboard') ? 'page' : undefined}
-                >
-                  Dashboard
-                </StrokeNavLink>
-              ) : (
-                <MagneticCta href="/start-project" label="Start a Project" />
-              )}
-            </div>
-          </div>
+        {/* Right: CTA pill */}
+        <div className="flex items-center gap-6 lg:min-w-[17.25em] lg:justify-end">
+          {user ? (
+            <StrokeNavLink
+              href="/dashboard"
+              active={isActiveRoute(pathname, '/dashboard')}
+              aria-current={isActiveRoute(pathname, '/dashboard') ? 'page' : undefined}
+            >
+              Dashboard
+            </StrokeNavLink>
+          ) : (
+            <MagneticCta href="/start-project" label="Start a Project" />
+          )}
         </div>
       </nav>
     </header>
