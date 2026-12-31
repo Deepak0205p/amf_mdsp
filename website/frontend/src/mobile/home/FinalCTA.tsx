@@ -1,49 +1,47 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import styles from '@/common/styles/home.module.css';
+import { MagneticCta } from '@/components/ui/MagneticCta';
+import { STUDIO_EMAIL } from '@/data/agency';
 
 export function FinalCTA() {
   return (
     <section
-      aria-label="Start a project"
-      className="w-full bg-[#F8EEE8] px-4 py-20"
+      aria-labelledby="final-cta-heading-mobile"
+      className="w-full bg-[#F8EEE8] px-4 py-10"
     >
-      <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-7 text-center">
-        <p className={styles.eyebrow}>Next Step</p>
-
-        <h2 className={`${styles.displayHero} text-[#333333]`}>
-          Okay, that&rsquo;s enough website.{' '}
-          <span className="text-[#C83E00]">Let&rsquo;s talk.</span>
-        </h2>
-
-        <p className="max-w-sm text-[15px] leading-relaxed text-[#333333]/80">
-          Tell us about your product, your timeline, or what you want to build. We&rsquo;ll get
-          back to you with honest feedback within 24 hours.
-        </p>
-
-        <div className="flex w-full max-w-xs flex-col items-center gap-4">
-          <Link
-            href="/start-project"
-            aria-label="Start a project with Amber Flow"
-            className="flex min-h-[56px] w-full items-center justify-between rounded-full bg-[#FF5400] py-2 pl-7 pr-2 text-base font-bold text-[#FFFFFF] shadow-[0_12px_28px_rgba(255,84,0,0.28)] active:scale-[0.98]"
+      <div className="relative overflow-hidden rounded-3xl bg-[#171717] px-6 py-14 text-center shadow-[0_18px_40px_-16px_rgba(23,23,23,0.3)]">
+        <div className="relative z-10 flex flex-col items-center">
+          <h2
+            id="final-cta-heading-mobile"
+            className="font-nichrome font-bold uppercase text-[#FFFFFF] text-[clamp(2.1rem,10vw,3rem)] leading-[0.98] tracking-[-0.02em] m-0"
           >
-            <span>Start a Project</span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-[#F0E3DA]">
-              <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-            </span>
-          </Link>
+            Have a project in mind?
+            <span className="block text-[#FF5400] mt-1">Let&rsquo;s talk.</span>
+          </h2>
 
-          <a
-            href="mailto:hello@amberflow.space"
-            className={`${styles.pillBase} inline-flex min-h-[44px] items-center border border-[rgba(51,51,51,0.25)] text-[#333333] active:border-[#FF5400] active:text-[#C83E00]`}
-          >
-            hello@amberflow.space
-          </a>
+          <p className="mt-4 max-w-sm font-montreal text-sm text-white/75 leading-relaxed m-0">
+            Custom websites, mobile apps, and practical AI automations built to last.
+          </p>
+
+          <div className="mt-8 flex w-full flex-col gap-3">
+            <MagneticCta
+              href="/start-project"
+              label="Start a project"
+              className="w-full justify-center !bg-[#FFFFFF] !text-[#171717]"
+            />
+
+            <a
+              href={`mailto:${STUDIO_EMAIL}`}
+              className="inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-white/25 bg-transparent px-5 font-montreal text-sm font-medium text-[#FFFFFF]"
+            >
+              {STUDIO_EMAIL}
+            </a>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
+export default FinalCTA;

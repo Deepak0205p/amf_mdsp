@@ -3,14 +3,13 @@
 import React from 'react';
 import Link from 'next/link';
 import { MagneticCta } from '@/components/ui/MagneticCta';
-import styles from '@/common/styles/footer.module.css';
-import { STUDIO_EMAIL, STUDIO_HOURS_SHORT } from '@/data/agency';
+import { STUDIO_EMAIL } from '@/data/agency';
 
 export function MobileFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="group relative overflow-hidden bg-[#F8EEE8] text-[#333333] border-t border-[#171717]/[0.12] pt-10 pb-8 px-5">
+    <footer className="group relative overflow-hidden bg-[#F8EEE8] text-[#171717] border-t border-[#171717]/[0.12] pt-10 pb-8 px-5">
       {/* Centered oversized background wordmark with navbar letter-roll hover animation */}
       <div
         aria-hidden="true"
@@ -39,20 +38,26 @@ export function MobileFooter() {
       <div className="relative z-10 space-y-8">
         {/* Studio Intro */}
         <div className="space-y-3 pb-7 border-b border-[#171717]/[0.12]">
-          <h2 className="font-nichrome text-3xl uppercase tracking-tight text-[#333333] leading-[0.98]">
+          <h2 className="font-nichrome text-3xl uppercase tracking-tight text-[#171717] leading-[0.98] m-0">
             Websites, apps &amp; software built to last.
           </h2>
-          <p className="text-xs text-[#333333]/75 leading-relaxed">
+          <p className="font-montreal text-xs text-[#333333] leading-relaxed m-0">
             Jabalpur &amp; Bhopal. Working with founders and teams worldwide.
           </p>
           <div className="pt-2 flex flex-col gap-2.5">
             <MagneticCta href="/start-project" label="Start a Project" className="w-full" />
             <div className="grid grid-cols-2 gap-2.5">
-              <Link href="/login" className="two26-btn !py-2.5 !px-3 text-xs justify-center">
-                <span>Client Portal</span>
+              <Link
+                href="/login"
+                className="inline-flex h-10 items-center justify-center rounded-full border border-[#171717]/20 bg-[#FFFFFF]/80 px-3 font-montreal text-xs font-semibold text-[#171717]"
+              >
+                Client Portal
               </Link>
-              <Link href="/portal/login" className="two26-btn !py-2.5 !px-3 text-xs justify-center">
-                <span>Team Portal</span>
+              <Link
+                href="/portal/login"
+                className="inline-flex h-10 items-center justify-center rounded-full border border-[#171717]/20 bg-[#FFFFFF]/80 px-3 font-montreal text-xs font-semibold text-[#171717]"
+              >
+                Team Portal
               </Link>
             </div>
           </div>
@@ -61,10 +66,10 @@ export function MobileFooter() {
         {/* Compact 2-Column Links */}
         <div className="grid grid-cols-2 gap-6 pb-7 border-b border-[#171717]/[0.12]">
           <div className="space-y-2.5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C83E00] font-bold">
+            <p className="font-nichrome text-xs uppercase tracking-[0.16em] text-[#C83E00] font-bold m-0">
               Navigation
             </p>
-            <ul className="space-y-2 text-xs font-medium">
+            <ul className="space-y-2 text-xs font-montreal font-medium list-none m-0 p-0">
               <li>
                 <Link href="/" className="active:text-[#C83E00]">
                   Home
@@ -77,7 +82,7 @@ export function MobileFooter() {
               </li>
               <li>
                 <Link href="/about" className="active:text-[#C83E00]">
-                  About Studio
+                  About
                 </Link>
               </li>
               <li>
@@ -89,10 +94,10 @@ export function MobileFooter() {
           </div>
 
           <div className="space-y-2.5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C83E00] font-bold">
+            <p className="font-nichrome text-xs uppercase tracking-[0.16em] text-[#C83E00] font-bold m-0">
               Portals
             </p>
-            <ul className="space-y-2 text-xs font-medium">
+            <ul className="space-y-2 text-xs font-montreal font-medium list-none m-0 p-0">
               <li>
                 <Link href="/login" className="active:text-[#C83E00]">
                   Client Sign In
@@ -110,27 +115,27 @@ export function MobileFooter() {
               </li>
               <li>
                 <Link href="/work" className="active:text-[#C83E00]">
-                  Case Studies
+                  Work
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Direct Desk */}
+        {/* Contact */}
         <div className="space-y-2">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C83E00] font-bold">
-            Direct Studio Desk
+          <p className="font-nichrome text-xs uppercase tracking-[0.16em] text-[#C83E00] font-bold m-0">
+            Contact
           </p>
-          <p className="text-sm font-semibold text-[#171717]">
+          <p className="font-montreal text-sm font-semibold text-[#171717] m-0">
             <a href={`mailto:${STUDIO_EMAIL}`} className="active:text-[#C83E00]">
               {STUDIO_EMAIL}
             </a>
           </p>
-          <p className="text-xs font-mono text-[#5C524B]">
-            {STUDIO_HOURS_SHORT} · SLA &lt; 24h
+          <p className="font-montreal text-xs text-[#5C524B] m-0">
+            Jabalpur &amp; Bhopal · Reply within 24 business hours
           </p>
-          <div className="pt-1 flex items-center gap-4 text-xs font-mono uppercase tracking-wider text-[#5C524B]">
+          <div className="pt-1 flex items-center gap-4 font-montreal text-xs font-medium text-[#5C524B]">
             <Link href="/privacy" className="active:text-[#C83E00]">
               Privacy
             </Link>
@@ -141,7 +146,7 @@ export function MobileFooter() {
         </div>
 
         {/* Copyright */}
-        <p className="pt-2 font-mono text-xs uppercase tracking-widest text-[#333333]/65">
+        <p className="pt-2 font-montreal text-xs font-medium text-[#5C524B] m-0">
           © {year} Amber Flow Studio
         </p>
       </div>
