@@ -73,11 +73,6 @@ export function DesktopFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/process" className="hover:text-[#C83E00] transition-colors">
-                  4-Step Process
-                </Link>
-              </li>
-              <li>
                 <Link href="/about" className="hover:text-[#C83E00] transition-colors">
                   About the Studio
                 </Link>

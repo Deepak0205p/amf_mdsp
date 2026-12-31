@@ -8,7 +8,6 @@
 // Data
 export * from '../data/agency';
 export * from '../data/countries';
-export * from '../data/process';
 export * from '../data/projects';
 export * from '../data/services';
 export * from '../data/stateDistrictPostalData';
