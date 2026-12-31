@@ -52,16 +52,16 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 
-/* Reference-style field primitives (cream/pink palette, pill fields,
-   tiny uppercase labels) — pure styling; all register()/hooks untouched. */
+/* Editorial field primitives matching redesigned pages (cream canvas, white focus,
+   soft halo focus ring, mono labels) — pure styling; all register()/hooks untouched. */
 const INPUT_CLS =
-  'w-full rounded-full border border-studio-charcoal/20 bg-studio-cream px-5 py-3.5 text-sm text-studio-charcoal placeholder:text-studio-charcoal/35 transition-colors duration-200 focus:border-studio-orange focus:outline-none focus:ring-2 focus:ring-studio-orange/25';
+  'w-full min-h-[48px] rounded-xl border border-[#171717]/18 bg-[#F8EEE8]/65 px-4 py-3 font-montreal text-sm text-[#171717] placeholder:text-[#5C524B]/70 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:border-[#171717]/30 focus:border-[#171717]/35 focus:bg-[#FFFFFF] focus:shadow-[0_0_0_4px_rgba(200,62,0,0.10)] focus:outline-none';
 const TEXTAREA_CLS =
-  'w-full rounded-3xl border border-studio-charcoal/20 bg-studio-cream px-5 py-3.5 text-sm text-studio-charcoal placeholder:text-studio-charcoal/35 transition-colors duration-200 focus:border-studio-orange focus:outline-none focus:ring-2 focus:ring-studio-orange/25';
+  'w-full rounded-xl border border-[#171717]/18 bg-[#F8EEE8]/65 px-4 py-3 font-montreal text-sm text-[#171717] placeholder:text-[#5C524B]/70 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#171717]/30 focus:border-[#171717]/35 focus:bg-[#FFFFFF] focus:shadow-[0_0_0_4px_rgba(200,62,0,0.10)] focus:outline-none';
 const SELECT_CLS =
-  'w-full appearance-none rounded-full border border-studio-charcoal/20 bg-studio-cream px-5 py-3.5 pr-12 text-sm text-studio-charcoal transition-colors duration-200 focus:border-studio-orange focus:outline-none focus:ring-2 focus:ring-studio-orange/25 cursor-pointer';
+  'w-full min-h-[48px] appearance-none rounded-xl border border-[#171717]/18 bg-[#F8EEE8]/65 px-4 py-3 pr-11 font-montreal text-sm text-[#171717] transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#171717]/30 focus:border-[#171717]/35 focus:bg-[#FFFFFF] focus:shadow-[0_0_0_4px_rgba(200,62,0,0.10)] focus:outline-none cursor-pointer';
 const LABEL_CLS =
-  'mb-2 block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-studio-charcoal/60';
+  'mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#171717]/75';
 const ERR_CLS = 'mt-1.5 block text-xs font-medium text-[#C83E00]';
 
 export default function StartProjectPage() {
@@ -610,27 +610,43 @@ export default function StartProjectPage() {
           mode="lines"
         />
 
-        <ScrollReveal className="max-w-xl space-y-3">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-studio-charcoal/60">
-            Project Brief
-          </p>
-          <p className="text-base leading-relaxed text-studio-charcoal/80 sm:text-lg">
-            Share your project details with us below. Our founding engineers will thoroughly study your requirements and share a transparent scope, timeline, and fixed-price proposal within 24 hours.
-          </p>
+        <ScrollReveal className="flex flex-col gap-4 border-t border-[#171717]/12 pt-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl space-y-2">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C83E00]">
+                00 — Project Brief
+              </span>
+              <span className="h-px w-8 bg-[#171717]/20" aria-hidden="true" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C524B]">
+                ~2 Min Intake
+              </span>
+            </div>
+            <p className="font-montreal text-base leading-relaxed text-[#333333] sm:text-[17px]">
+              Share your project details below. Our founding engineers review every brief and return a clear scope, timeline, and fixed-price proposal within 24 hours.
+            </p>
+          </div>
+          {!submitted && (
+            <div className="flex items-baseline gap-1.5 font-mono text-xs tabular-nums text-[#5C524B] sm:shrink-0">
+              <span className="text-[10px] uppercase tracking-[0.18em]">Step</span>
+              <span className="font-semibold text-[#171717]">0{currentStep}</span>
+              <span className="text-[#171717]/30">/</span>
+              <span>05</span>
+            </div>
+          )}
         </ScrollReveal>
 
-        {/* Step Indicator Bar — thin progress rule + black-pill steps with orange accent */}
+        {/* Editorial Stepper Bar — hairline progress rule + sliding layoutId active pill */}
         {!submitted && (
           <div className="max-w-3xl mx-auto space-y-4" ref={stepperRef}>
-            <div className="h-px w-full bg-studio-charcoal/15" aria-hidden="true">
-              {/* Reference progress rule — it draws in (scaleX 0 → step / 5). */}
+            <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-[#171717]/10" aria-hidden="true">
+              {/* Reference progress rule — draws in (scaleX 0 → step / 5). */}
               <div
                 ref={progressRef}
-                className="h-px w-full origin-left bg-studio-orange"
+                className="h-full w-full origin-left bg-[#FF5400]"
                 style={{ transform: 'scaleX(0)' }}
               />
             </div>
-            <ol className="flex flex-wrap items-center justify-center gap-2 sm:justify-between">
+            <ol className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#171717]/12 bg-[#FFFFFF]/80 p-1.5 backdrop-blur-sm sm:flex-nowrap sm:justify-between">
               {[1, 2, 3, 4, 5].map((stepNum) => {
                 const isActive = stepNum === currentStep;
                 const isDone = stepNum < currentStep;
@@ -639,7 +655,7 @@ export default function StartProjectPage() {
                   stepNum === 1 ? 'Contact' : stepNum === 2 ? 'Scope' : stepNum === 3 ? 'Budget' : stepNum === 4 ? 'Vision' : 'Review';
 
                 return (
-                  <li key={stepNum} className="min-w-[104px] flex-1">
+                  <li key={stepNum} className="min-w-[92px] flex-1">
                     <button
                       type="button"
                       onClick={() => jumpToStep(stepNum)}
@@ -648,24 +664,39 @@ export default function StartProjectPage() {
                       aria-label={`Step ${stepNum}: ${stepLabel}`}
                       data-step-pill
                       data-step-active={isActive ? 'true' : undefined}
-                      className={`flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-xs font-mono font-semibold uppercase tracking-[0.16em] transition-[color,background-color,border-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00] ${isActive
-                        ? 'border-studio-charcoal bg-studio-charcoal text-studio-pink shadow-[0_8px_20px_rgba(51,51,51,0.18)]'
-                        : isDone
-                          ? 'border-studio-charcoal/15 bg-studio-pink text-studio-charcoal hover:border-studio-charcoal/40'
-                          : canClick
-                            ? 'border-studio-charcoal/15 bg-transparent text-studio-charcoal/60 hover:border-studio-charcoal/40 hover:text-studio-charcoal'
-                            : 'border-studio-charcoal/10 bg-transparent text-studio-charcoal/30 cursor-not-allowed'
-                        }`}
+                      className={`relative flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00] ${
+                        isActive
+                          ? 'text-[#FFFFFF]'
+                          : isDone
+                            ? 'text-[#171717] hover:bg-[#F8EEE8]'
+                            : canClick
+                              ? 'text-[#5C524B] hover:bg-[#F8EEE8] hover:text-[#171717]'
+                              : 'text-[#171717]/30 cursor-not-allowed'
+                      }`}
                     >
-                      {isDone ? (
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#C83E00]" aria-hidden="true" />
-                      ) : (
-                        <span
-                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${isActive ? 'bg-studio-orange' : 'bg-studio-charcoal/30'}`}
+                      {isActive && (
+                        <motion.span
+                          layoutId="startProjectActiveStep"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-xl bg-[#171717] shadow-[0_6px_16px_rgba(23,23,23,0.18)]"
                           aria-hidden="true"
                         />
                       )}
-                      {stepLabel}
+                      <span className="relative z-10 flex items-center gap-1.5">
+                        {isDone ? (
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#C83E00]" aria-hidden="true" />
+                        ) : (
+                          <span
+                            className={`text-[9px] tabular-nums ${
+                              isActive ? 'text-[#FF5400]' : 'text-[#171717]/35'
+                            }`}
+                            aria-hidden="true"
+                          >
+                            0{stepNum}
+                          </span>
+                        )}
+                        <span>{stepLabel}</span>
+                      </span>
                     </button>
                   </li>
                 );
@@ -676,7 +707,7 @@ export default function StartProjectPage() {
 
         {/* Centered Main Form Container */}
         <div className="max-w-3xl mx-auto w-full" ref={wizardRef}>
-          <div className="p-6 sm:p-10 rounded-3xl border border-studio-charcoal/15 bg-studio-pill relative">
+          <div className="relative rounded-3xl border border-[#171717]/12 bg-[#FFFFFF] p-6 shadow-[0_24px_60px_-28px_rgba(23,23,23,0.10)] sm:p-10">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
@@ -1620,54 +1651,59 @@ export default function StartProjectPage() {
 
                 {/* Error Banner */}
                 {submitError && (
-                  <div role="alert" className="mt-4 rounded-2xl border border-studio-orange/30 bg-studio-pink px-4 py-3 text-xs font-medium text-studio-charcoal">
+                  <div role="alert" className="mt-5 rounded-xl border border-[#C83E00]/25 bg-[#F8EEE8] px-4 py-3 text-xs font-medium text-[#C83E00]">
                     {submitError}
                   </div>
                 )}
 
                 {/* Wizard Nav Controls */}
-                <div className="mt-8 pt-5 border-t border-studio-charcoal/15 flex items-center justify-between">
+                <div className="mt-8 flex items-center justify-between border-t border-[#171717]/12 pt-6">
                   {currentStep > 1 ? (
-                    <button
+                    <motion.button
+                      whileTap={{ scale: 0.96 }}
                       type="button"
                       onClick={prevStep}
                       disabled={isSubmitting}
-                      className="group inline-flex items-center gap-2 rounded-full border border-studio-charcoal/20 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-[0.16em] text-studio-charcoal/70 transition-colors duration-300 hover:border-studio-charcoal hover:text-studio-charcoal disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]"
+                      className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-full border border-[#171717]/18 bg-[#FFFFFF] pl-2 pr-5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#171717]/80 transition-colors duration-200 hover:border-[#171717]/40 hover:bg-[#F8EEE8] hover:text-[#171717] disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]"
                     >
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-studio-charcoal text-studio-pink transition-transform duration-300 group-hover:-translate-x-0.5" aria-hidden="true">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#171717] text-[#F8EEE8] transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden="true">
                         <ArrowLeft className="w-3.5 h-3.5" />
                       </span>
                       Back
-                    </button>
+                    </motion.button>
                   ) : <div />}
 
                   {currentStep < 5 ? (
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.96 }}
                       type="button"
                       onClick={nextStep}
                       disabled={isSubmitting}
-                      className="two26-btn-talk group disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]"
+                      className="two26-btn-talk group min-h-[46px] disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]"
                     >
                       <span>Next Step</span>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-studio-orange text-white transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF5400] text-white transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
                         <ArrowRight className="h-4 w-4" />
                       </span>
-                    </button>
+                    </motion.button>
                   ) : (
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.96 }}
                       type="submit"
                       disabled={isSubmitting}
-                      className="two26-btn-talk group disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]"
+                      className="two26-btn-talk group min-h-[46px] disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]"
                     >
                       <span>{isSubmitting ? 'Submitting Brief...' : 'Submit Brief'}</span>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-studio-orange text-white transition-transform duration-300 group-hover:rotate-45" aria-hidden="true">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF5400] text-white transition-transform duration-200 group-hover:rotate-12" aria-hidden="true">
                         {isSubmitting ? (
                           <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />
                         ) : (
                           <Send className="h-4 w-4" />
                         )}
                       </span>
-                    </button>
+                    </motion.button>
                   )}
                 </div>
               </form>
