@@ -99,7 +99,7 @@ export function DesktopNavbar() {
         <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-16 -inset-y-8 z-0 backdrop-blur-md"
+            className="pointer-events-none absolute -inset-x-24 -inset-y-12 z-0 backdrop-blur-md"
             style={BRUSH_BLUR_STYLE}
           />
           <div className="relative z-10 flex items-center gap-2">
@@ -129,7 +129,7 @@ export function DesktopNavbar() {
           <div className="relative inline-flex items-center">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-14 -inset-y-8 z-0 backdrop-blur-md"
+              className="pointer-events-none absolute -inset-x-20 -inset-y-11 z-0 backdrop-blur-md"
               style={BRUSH_BLUR_STYLE}
             />
             <div className="relative z-10">
