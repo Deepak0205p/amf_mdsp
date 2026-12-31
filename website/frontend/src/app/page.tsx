@@ -2,7 +2,6 @@ import React from 'react';
 import { HeroSection } from '@/components/home/HeroSection';
 import { TechStackMarquee } from '@/components/home/TechStackMarquee';
 import { StatementSection } from '@/components/home/StatementSection';
-import { ShowcaseSlider } from '@/components/home/ShowcaseSlider';
 import { ProjectsSection } from '@/components/home/ProjectsSection';
 import { ServicesPreview } from '@/components/home/ServicesPreview';
 import { WhyTrustUs } from '@/components/home/WhyTrustUs';
@@ -24,9 +23,6 @@ export default function HomePage() {
 
       {/* 2. Pinned Scrubbed About Statement with Character Flare & Pop-in Pills */}
       <StatementSection />
-
-      {/* 3. Infinite Showcase Marquee Slider */}
-      <ShowcaseSlider />
 
       {/* 4. Projects Section with Two26 Center Clip-Mask Expansion on Scroll */}
       <ProjectsSection />

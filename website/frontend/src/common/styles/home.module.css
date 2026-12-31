@@ -144,12 +144,14 @@
 .heroBand {
   position: relative;
   width: 100%;
-  height: clamp(300px, 44vw, 640px);
+  height: clamp(240px, 32vw, 440px);
   overflow: hidden;
   background:
-    radial-gradient(58% 72% at 76% 30%, rgba(255, 84, 0, 0.34) 0%, rgba(255, 84, 0, 0) 62%),
+    radial-gradient(58% 72% at 76% 38%, rgba(255, 84, 0, 0.34) 0%, rgba(255, 84, 0, 0) 62%),
     radial-gradient(52% 62% at 18% 74%, rgba(255, 84, 0, 0.2) 0%, rgba(255, 84, 0, 0) 60%),
-    linear-gradient(180deg, #F0E3DA 0%, #fae3e2 55%, #f8eee8 100%);
+    linear-gradient(180deg, rgba(250, 227, 226, 0) 0%, #fae3e2 40%, #f8eee8 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 100%);
 }
 
 /* Fine dot texture so the band reads as a deliberate surface, not a blur. */

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from '@/common/styles/home.module.css';
@@ -9,189 +9,169 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const LETTER_ANIM_SPAN = 85;
-const LETTER_STAGE_DURATION = 3.5;
-
-const ORANGE_FLARE_SHADOW =
-  '0.6px 0.6px 0 #FF5400, -0.6px -0.6px 0 #FF5400, 0.6px -0.6px 0 #FF5400, -0.6px 0.6px 0 #FF5400';
+const PRINCIPLES = [
+  {
+    num: '01',
+    title: 'Relentless Focus',
+    detail: 'Tight senior teams with zero handoff bloat—every pixel and endpoint gets direct ownership.',
+  },
+  {
+    num: '02',
+    title: 'Clean Architecture',
+    detail: 'Bespoke, typed codebases engineered from scratch for maintainability and long-term velocity.',
+  },
+  {
+    num: '03',
+    title: 'Sub-Second Speed',
+    detail: 'Edge-first rendering, lean bundles, and 60fps motion tuned from line zero to deployment.',
+  },
+] as const;
 
 export function StatementSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const paraRef = useRef<HTMLParagraphElement>(null);
-  const pill1Ref = useRef<HTMLDivElement>(null);
-  const pill2Ref = useRef<HTMLDivElement>(null);
-  const pill3Ref = useRef<HTMLDivElement>(null);
-
-  const statementText =
-    'We believe high-impact engineering needs absolute focus. That is why we keep our team tight and our technical standards relentless, so every digital product gets our undivided attention and sub-second precision from line zero to global deployment.';
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const para = paraRef.current;
-    if (!section || !para) return;
-
-    const pills = [pill1Ref.current, pill2Ref.current, pill3Ref.current].filter(
-      Boolean
-    ) as HTMLElement[];
+    if (!section) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const words = statementText.split(' ');
-    para.innerHTML = words
-      .map(
-        (word) =>
-          `<span class="about-word" style="display:inline-block;white-space:nowrap">${word
-            .split('')
-            .map((c) => `<span class="about-char" style="display:inline-block">${c}</span>`)
-            .join('')}&nbsp;</span>`
-      )
-      .join('');
-
-    const chars = Array.from(para.querySelectorAll<HTMLElement>('.about-char'));
+    const items = Array.from(section.querySelectorAll<HTMLElement>('.about-reveal'));
 
     if (reduced) {
-      chars.forEach((c) => {
-        c.style.color = '#333333';
-      });
-      pills.forEach((p) => gsap.set(p, { opacity: 1, scale: 1, y: 0 }));
+      gsap.set(items, { opacity: 1, y: 0 });
       return;
     }
 
-    gsap.set(section, {
-      willChange: 'transform',
-      backfaceVisibility: 'hidden',
-      force3D: true,
-    });
-
-    chars.forEach((c) => {
-      gsap.set(c, {
-        color: 'rgba(51,51,51,0.14)',
-        scale: 1,
-        rotation: 0,
-        transformOrigin: 'center center',
-      });
-    });
-
-    if (pills.length) {
-      gsap.set(pills, {
-        opacity: 0,
-        scale: 0.6,
-        y: 24,
-        transformOrigin: 'center center',
-      });
-    }
-
-    const getPinDistance = () => {
-      const width = window.innerWidth;
-      if (width < 992) return 1550;
-      return 2200;
-    };
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: () => `+=${getPinDistance()}`,
-        pin: true,
-        pinSpacing: true,
-        scrub: window.innerWidth < 992 ? 0.6 : 0.8,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        fastScrollEnd: true,
-        preventOverlaps: true,
-      },
-    });
-
-    const totalChars = chars.length;
-
-    chars.forEach((char, i) => {
-      const startTime = (i / totalChars) * LETTER_ANIM_SPAN;
-      const tilt = gsap.utils.random(-4, 4);
-
-      tl.to(
-        char,
-        {
-          color: '#FF5400',
-          scale: 1.12,
-          rotation: tilt,
-          textShadow: ORANGE_FLARE_SHADOW,
-          duration: LETTER_STAGE_DURATION,
-          ease: 'power1.out',
+    const tween = gsap.fromTo(
+      items,
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        stagger: 0.09,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 80%',
+          once: true,
         },
-        startTime
-      );
-
-      tl.to(
-        char,
-        {
-          color: '#333333',
-          scale: 1,
-          rotation: 0,
-          textShadow: '0px 0px 0px rgba(51,51,51,0)',
-          duration: LETTER_STAGE_DURATION,
-          ease: 'power1.inOut',
-        },
-        startTime + LETTER_STAGE_DURATION
-      );
-    });
-
-    const pillMilestones = [35, 72, 96];
-    pills.forEach((p, idx) => {
-      tl.to(
-        p,
-        { opacity: 1, scale: 1, y: 0, duration: 6, ease: 'back.out(2)' },
-        pillMilestones[idx] ?? 96
-      );
-    });
+      }
+    );
 
     return () => {
-      tl.scrollTrigger?.kill();
-      tl.kill();
+      tween.scrollTrigger?.kill();
+      tween.kill();
     };
-  }, [statementText]);
+  }, []);
 
   return (
     <section
       ref={sectionRef}
       aria-label="About Amber Flow"
-      className="relative flex min-h-screen w-full select-none items-center justify-center overflow-hidden bg-[#F8EEE8] px-8 py-20"
+      className="relative w-full overflow-hidden bg-[#F8EEE8] px-6 py-24 lg:px-12 lg:py-32"
     >
-      <div className="relative mx-auto w-full max-w-[1100px] text-center">
-        <p className={`${styles.eyebrow} mb-12 text-[#333333]/70`}>A bit about us</p>
+      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        {/* Left: Bold editorial statement */}
+        <div className="lg:col-span-6">
+          <p className={`${styles.eyebrow} about-reveal mb-5 text-[#5C524B]`}>
+            A bit about us
+          </p>
 
-        <div className="pointer-events-none">
-          <div
-            className="pointer-events-auto absolute top-[6%] left-[4%] z-20"
-            style={{ transform: 'rotate(-7deg)' }}
-          >
-            <span ref={pill1Ref} className={`${styles.pillBase} ${styles.pillOrange}`}>
-              Relentless Focus
+          <h2 className="about-reveal font-nichrome text-[clamp(3.25rem,6.2vw,5.5rem)] uppercase leading-[0.9] tracking-normal text-[#171717]">
+            Small Team.
+            <span className="block text-[#C83E00]">Sharp Code.</span>
+          </h2>
+
+          <p className="about-reveal mt-6 max-w-lg text-lg leading-relaxed text-[#333333]">
+            No layers of account managers, no recycled templates—just senior engineers and
+            designers shipping fast digital products end to end.
+          </p>
+
+          <div className="about-reveal mt-8 flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#171717]/15 bg-white/75 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-[#171717]">
+              <span className="h-2 w-2 rounded-full bg-[#FF5400]" aria-hidden="true" />
+              India · Global Clients
             </span>
-          </div>
-          <div
-            className="pointer-events-auto absolute right-[3%] top-[44%] z-20"
-            style={{ transform: 'rotate(6deg)' }}
-          >
-            <span ref={pill2Ref} className={`${styles.pillBase} ${styles.pillOrange}`}>
-              Clean Architecture
-            </span>
-          </div>
-          <div
-            className="pointer-events-auto absolute bottom-[4%] left-[14%] z-20"
-            style={{ transform: 'rotate(-5deg)' }}
-          >
-            <span ref={pill3Ref} className={`${styles.pillBase} ${styles.pillOrange}`}>
-              No Mediocre Code
+            <span className="inline-flex items-center rounded-full border border-[#171717]/15 bg-white/75 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-[#5C524B]">
+              Web · Mobile · AI
             </span>
           </div>
         </div>
 
-        <p
-          ref={paraRef}
-          className={`${styles.displayPara} mx-auto max-w-[16ch] text-center text-[#333333]`}
+        {/* Right: Interactive studio principles stack */}
+        <div
+          className="about-reveal flex flex-col gap-3.5 lg:col-span-6"
+          onMouseLeave={() => setActiveIdx(null)}
         >
-          {statementText}
-        </p>
+          {PRINCIPLES.map((item, idx) => {
+            const isActive = activeIdx === idx;
+            return (
+              <button
+                key={item.num}
+                type="button"
+                onMouseEnter={() => setActiveIdx(idx)}
+                onMouseLeave={() => setActiveIdx(null)}
+                onClick={() => setActiveIdx((prev) => (prev === idx ? null : idx))}
+                aria-expanded={isActive}
+                className={`group relative w-full overflow-hidden rounded-2xl border p-6 text-left transition-[background-color,border-color,color,box-shadow,transform] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isActive
+                    ? '-translate-y-0.5 border-[#FF5400]/35 bg-[#FAE3E2] text-[#171717] shadow-[0_14px_32px_-14px_rgba(255,84,0,0.22)]'
+                    : 'border-[#171717]/10 bg-white/80 text-[#333333] shadow-[0_2px_10px_-6px_rgba(23,23,23,0.06)]'
+                }`}
+              >
+                {/* Left interactive accent bar */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-[#FF5400] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+                    isActive ? 'scale-y-100 opacity-100' : 'scale-y-[0.22] opacity-45'
+                  }`}
+                />
+
+                <div className="flex items-center justify-between gap-4 pl-2">
+                  <div className="flex items-center gap-4">
+                    <span
+                      className={`font-mono text-sm font-bold leading-none tracking-widest transition-colors duration-300 ${
+                        isActive ? 'text-[#C83E00]' : 'text-[#5C524B]'
+                      }`}
+                    >
+                      {item.num}
+                    </span>
+                    <span className="font-nichrome text-2xl uppercase leading-none tracking-normal sm:text-3xl">
+                      {item.title}
+                    </span>
+                  </div>
+
+                  {/* Interactive + / × affordance */}
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-sm font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive
+                        ? 'rotate-45 border-[#FF5400] bg-[#FF5400] text-white'
+                        : 'border-[#171717]/12 bg-[#F8EEE8] text-[#5C524B]'
+                    }`}
+                  >
+                    +
+                  </span>
+                </div>
+
+                <div
+                  className={`grid pl-2 transition-[grid-template-rows,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isActive ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="pt-3 text-sm leading-relaxed text-[#4A433E]">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

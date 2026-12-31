@@ -27,6 +27,38 @@ const isActiveRoute = (pathname: string | null, href: string) => {
   return current === target || current.startsWith(`${target}/`);
 };
 
+const BRUSH_BLUR_MASK =
+  'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 260 90%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3Cfilter id=%27f%27 x=%27-20%25%27 y=%27-20%25%27 width=%27140%25%27 height=%27140%25%27%3E%3CfeGaussianBlur stdDeviation=%274.5%27/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%27url(%23f)%27 stroke=%27%23000%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Cpath d=%27M24 58 L78 16%27 stroke-width=%2715%27/%3E%3Cpath d=%27M48 64 L112 18%27 stroke-width=%2717%27/%3E%3Cpath d=%27M76 68 L148 20%27 stroke-width=%2718%27/%3E%3Cpath d=%27M106 72 L182 24%27 stroke-width=%2718%27/%3E%3Cpath d=%27M136 74 L214 28%27 stroke-width=%2717%27/%3E%3Cpath d=%27M168 74 L240 34%27 stroke-width=%2715%27/%3E%3C/g%3E%3C/svg%3E")';
+
+const BRUSH_BLUR_STYLE: React.CSSProperties = {
+  backgroundColor: 'rgba(255, 255, 255, 0.28)',
+  WebkitMaskImage: BRUSH_BLUR_MASK,
+  maskImage: BRUSH_BLUR_MASK,
+  WebkitMaskSize: '100% 100%',
+  maskSize: '100% 100%',
+  WebkitMaskRepeat: 'no-repeat',
+  maskRepeat: 'no-repeat',
+};
+
+const BRUSH_SHADOW_STYLE: React.CSSProperties = {
+  filter: 'drop-shadow(0 6px 14px rgba(23, 23, 23, 0.14))',
+};
+
+function BrushBlurBackdrop({ className }: { className: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute z-0 ${className}`}
+      style={BRUSH_SHADOW_STYLE}
+    >
+      <span
+        className="block h-full w-full backdrop-blur-md"
+        style={BRUSH_BLUR_STYLE}
+      />
+    </span>
+  );
+}
+
 export function DesktopNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -52,21 +84,7 @@ export function DesktopNavbar() {
             aria-label="Amber Flow — home"
             className="group relative inline-flex items-center px-3 py-1.5 -mx-3 transition-transform duration-180 active:scale-[0.97]"
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-9 -inset-y-5 z-0 backdrop-blur-md"
-              style={{
-                backgroundColor: 'rgba(248, 238, 232, 0.28)',
-                WebkitMaskImage:
-                  'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 260 90%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3Cfilter id=%27f%27 x=%27-20%25%27 y=%27-20%25%27 width=%27140%25%27 height=%27140%25%27%3E%3CfeGaussianBlur stdDeviation=%274.5%27/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%27url(%23f)%27 stroke=%27%23000%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Cpath d=%27M24 58 L78 16%27 stroke-width=%2715%27/%3E%3Cpath d=%27M48 64 L112 18%27 stroke-width=%2717%27/%3E%3Cpath d=%27M76 68 L148 20%27 stroke-width=%2718%27/%3E%3Cpath d=%27M106 72 L182 24%27 stroke-width=%2718%27/%3E%3Cpath d=%27M136 74 L214 28%27 stroke-width=%2717%27/%3E%3Cpath d=%27M168 74 L240 34%27 stroke-width=%2715%27/%3E%3C/g%3E%3C/svg%3E")',
-                maskImage:
-                  'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 260 90%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3Cfilter id=%27f%27 x=%27-20%25%27 y=%27-20%25%27 width=%27140%25%27 height=%27140%25%27%3E%3CfeGaussianBlur stdDeviation=%274.5%27/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%27url(%23f)%27 stroke=%27%23000%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Cpath d=%27M24 58 L78 16%27 stroke-width=%2715%27/%3E%3Cpath d=%27M48 64 L112 18%27 stroke-width=%2717%27/%3E%3Cpath d=%27M76 68 L148 20%27 stroke-width=%2718%27/%3E%3Cpath d=%27M106 72 L182 24%27 stroke-width=%2718%27/%3E%3Cpath d=%27M136 74 L214 28%27 stroke-width=%2717%27/%3E%3Cpath d=%27M168 74 L240 34%27 stroke-width=%2715%27/%3E%3C/g%3E%3C/svg%3E")',
-                WebkitMaskSize: '100% 100%',
-                maskSize: '100% 100%',
-                WebkitMaskRepeat: 'no-repeat',
-                maskRepeat: 'no-repeat',
-              }}
-            />
+            <BrushBlurBackdrop className="-inset-x-9 -inset-y-5" />
             <span
               aria-hidden="true"
               className="relative z-10 flex overflow-hidden font-nichrome text-2xl uppercase tracking-normal text-[#FF5400] lg:text-[1.75rem]"
@@ -94,41 +112,49 @@ export function DesktopNavbar() {
           </Link>
         </div>
 
-        {/* Center: stroke nav pill links */}
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
-          {/^\/services\/[^/]+/.test(normalizePath(pathname)) && (
-            <StrokeNavLink href="/services" className="!px-4">
-              ← Back
-            </StrokeNavLink>
-          )}
-          {NAV_LINKS.map((link) => {
-            const active = isActiveRoute(pathname, link.href);
-            return (
-              <StrokeNavLink
-                key={link.href}
-                href={link.href}
-                active={active}
-                aria-current={active ? 'page' : undefined}
-              >
-                {link.label}
+        {/* Center: stroke nav pill links with diagonal brush-stroke blur */}
+        <div className="absolute left-1/2 -translate-x-1/2">
+          <BrushBlurBackdrop className="-inset-x-14 -inset-y-7" />
+          <div className="relative z-10 flex items-center gap-2">
+            {/^\/services\/[^/]+/.test(normalizePath(pathname)) && (
+              <StrokeNavLink href="/services" className="!px-4">
+                ← Back
               </StrokeNavLink>
-            );
-          })}
+            )}
+            {NAV_LINKS.map((link) => {
+              const active = isActiveRoute(pathname, link.href);
+              return (
+                <StrokeNavLink
+                  key={link.href}
+                  href={link.href}
+                  active={active}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {link.label}
+                </StrokeNavLink>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Right: CTA pill */}
+        {/* Right: CTA pill with diagonal brush-stroke blur */}
         <div className="flex items-center gap-6 lg:min-w-[17.25em] lg:justify-end">
-          {user ? (
-            <StrokeNavLink
-              href="/dashboard"
-              active={isActiveRoute(pathname, '/dashboard')}
-              aria-current={isActiveRoute(pathname, '/dashboard') ? 'page' : undefined}
-            >
-              Dashboard
-            </StrokeNavLink>
-          ) : (
-            <MagneticCta href="/start-project" label="Start a Project" />
-          )}
+          <div className="relative inline-flex items-center">
+            <BrushBlurBackdrop className="-inset-x-9 -inset-y-6" />
+            <div className="relative z-10">
+              {user ? (
+                <StrokeNavLink
+                  href="/dashboard"
+                  active={isActiveRoute(pathname, '/dashboard')}
+                  aria-current={isActiveRoute(pathname, '/dashboard') ? 'page' : undefined}
+                >
+                  Dashboard
+                </StrokeNavLink>
+              ) : (
+                <MagneticCta href="/start-project" label="Start a Project" />
+              )}
+            </div>
+          </div>
         </div>
       </nav>
     </header>
