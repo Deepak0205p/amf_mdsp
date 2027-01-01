@@ -10,6 +10,8 @@ import { CapabilitiesGraphic, CapabilityCode } from '@/components/services/Capab
 import { CategoryAnimation } from '@/components/services/CategoryAnimations';
 import { ServiceCardVisual } from '@/components/services/ServiceCardVisual';
 import { Footer } from '@/components/layout/Footer';
+import { useIsMobile } from '@/lib/useIsMobile';
+import { ServicesPageMobile } from '@/mobile/services/ServicesPageMobile';
 import strokeStyles from '@/common/styles/strokeNavLink.module.css';
 
 const CAPABILITY_MAP: Record<ServiceCategory | 'ALL', CapabilityCode> = {
@@ -130,6 +132,7 @@ const categories: {
 ];
 
 export default function ServicesOverviewPage() {
+  const isMobile = useIsMobile();
   const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'ALL'>('ALL');
 
   const filteredServices = useMemo(
@@ -140,14 +143,18 @@ export default function ServicesOverviewPage() {
     [activeCategory],
   );
 
+  if (isMobile) {
+    return <ServicesPageMobile />;
+  }
+
   return (
     <div className="bg-studio-cream min-h-screen text-studio-charcoal">
       <div className="services-content">
         {/* ============ HERO — clean editorial display headline + direct summary ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-4 sm:pb-6">
-          <div className="grid grid-cols-1 xl:grid-cols-[58%_1fr] items-start gap-8 xl:gap-6">
+        <section className="max-w-[1400px] 2xl:max-w-[1560px] mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-4 sm:pb-6 2xl:pt-32 2xl:pb-8">
+          <div className="grid grid-cols-1 md:grid-cols-[58%_1fr] items-center xl:items-start gap-8 md:gap-6 lg:gap-8 xl:gap-6 2xl:gap-12">
             <div className="min-w-0 xl:pt-6">
-              <div className="max-w-5xl text-left space-y-6">
+              <div className="max-w-5xl text-left space-y-5 xl:space-y-6">
                 <h1 aria-label="From strategy to live product" className="flex flex-col items-start">
                   <SectionHeading
                     className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(3rem,6.5vw,5.6rem)] xl:text-[clamp(3.2rem,5vw,5.5rem)] select-none"
@@ -164,7 +171,7 @@ export default function ServicesOverviewPage() {
                 </h1>
 
                 <p
-                  className="relative z-10 block max-w-xl font-montreal text-base sm:text-lg leading-relaxed pt-2"
+                  className="relative z-10 block max-w-xl font-montreal text-[15px] lg:text-[16px] xl:text-lg leading-relaxed pt-2"
                   style={{ color: '#333333', opacity: 1 }}
                 >
                   Custom websites, mobile apps, and workflow automations built from scratch with
@@ -174,7 +181,7 @@ export default function ServicesOverviewPage() {
 
               {/* Category filter pills matching navbar StrokeNavLink style */}
               <div
-                className="flex flex-wrap xl:flex-nowrap gap-2.5 mt-16 xl:mt-28"
+                className="flex flex-wrap xl:flex-nowrap gap-2.5 mt-8 lg:mt-14 xl:mt-28"
                 role="group"
                 aria-label="Filter services by discipline"
               >
@@ -190,8 +197,8 @@ export default function ServicesOverviewPage() {
               </div>
             </div>
 
-            <div className="hidden xl:block min-w-0 w-full">
-              <div className="w-full max-w-[580px] ml-auto">
+            <div className="hidden md:block min-w-0 w-full">
+              <div className="w-full max-w-[380px] lg:max-w-[460px] xl:max-w-[580px] 2xl:max-w-[660px] ml-auto">
                 {activeCategory === 'ALL' ? (
                   <CapabilitiesGraphic category="x" />
                 ) : (
@@ -202,16 +209,16 @@ export default function ServicesOverviewPage() {
           </div>
         </section>
 
-        {/* ============ CAPABILITIES GRID — split dark/light editorial cards ============ */}
-        <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-4 sm:pt-6" aria-label="All services">
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 [perspective:1200px]">
+        {/* ============ CAPABILITIES GRID — 2-col vertical cards on md tablet, wide split on lg, 2-col split on xl/2xl ============ */}
+        <section className="max-w-[1400px] 2xl:max-w-[1560px] mx-auto px-6 sm:px-10 pt-4 sm:pt-6" aria-label="All services">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-6 2xl:gap-8 [perspective:1200px]">
             {filteredServices.map((service) => (
               <article
                 key={service.slug}
-                className="grid grid-cols-1 sm:grid-cols-[38%_62%] rounded-2xl overflow-hidden border border-[#171717]/[0.12] bg-[#FFFFFF] transition-[transform,box-shadow] duration-200 ease-out [transform:translateZ(12px)] hover:[transform:translateY(-4px)_translateZ(22px)] shadow-[inset_0_2px_10px_rgba(23,23,23,0.06),inset_0_-1px_0_rgba(255,255,255,0.7),0_14px_30px_-10px_rgba(23,23,23,0.12),0_4px_10px_-2px_rgba(23,23,23,0.06)] hover:shadow-[inset_0_2px_12px_rgba(23,23,23,0.08),inset_0_-1px_0_rgba(255,255,255,0.8),0_22px_40px_-12px_rgba(23,23,23,0.16),0_6px_14px_-2px_rgba(23,23,23,0.08)]"
+                className="af-card-elevate grid grid-cols-1 lg:grid-cols-[34%_66%] xl:grid-cols-[38%_62%] rounded-2xl overflow-hidden border border-[#171717]/[0.12] bg-[#FFFFFF] transition-[transform,box-shadow] duration-200 ease-out xl:[transform:translateZ(12px)] xl:hover:[transform:translateY(-4px)_translateZ(22px)] shadow-[inset_0_2px_10px_rgba(23,23,23,0.06),inset_0_-1px_0_rgba(255,255,255,0.7),0_14px_30px_-10px_rgba(23,23,23,0.12),0_4px_10px_-2px_rgba(23,23,23,0.06)] hover:shadow-[inset_0_2px_12px_rgba(23,23,23,0.08),inset_0_-1px_0_rgba(255,255,255,0.8),0_22px_40px_-12px_rgba(23,23,23,0.16),0_6px_14px_-2px_rgba(23,23,23,0.08)]"
               >
                 {/* Left dark panel: title + text-free contained animation + white CTA pill */}
-                <div className="bg-[#171717] text-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between min-h-[340px] shadow-[inset_-10px_0_20px_-10px_rgba(0,0,0,0.45),inset_0_2px_10px_rgba(0,0,0,0.35)]">
+                <div className="bg-[#171717] text-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between min-h-[260px] lg:min-h-[300px] xl:min-h-[340px] shadow-[inset_-10px_0_20px_-10px_rgba(0,0,0,0.45),inset_0_2px_10px_rgba(0,0,0,0.35)]">
                   <h2 className="font-nichrome font-bold uppercase text-2xl sm:text-[1.65rem] leading-[1.04] tracking-[-0.01em] text-[#FFFFFF] m-0">
                     {service.title}
                   </h2>

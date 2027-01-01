@@ -57,7 +57,6 @@ function BrushBlurBackdrop({ className }: { className: string }) {
     </span>
   );
 }
-
 export function DesktopNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -114,11 +113,13 @@ export function DesktopNavbar() {
         {/* Center: stroke nav pill links with diagonal brush-stroke blur */}
         <div className="absolute left-1/2 -translate-x-1/2">
           <BrushBlurBackdrop className="-inset-x-14 -inset-y-7" />
-          <div className="relative z-10 flex items-center gap-2">
+          <div className="relative z-10 flex items-center gap-1.5 lg:gap-2">
             {/^\/services\/[^/]+/.test(normalizePath(pathname)) && (
-              <StrokeNavLink href="/services" className="!px-4">
-                ← Back
-              </StrokeNavLink>
+              <span className="hidden lg:inline-flex">
+                <StrokeNavLink href="/services" className="!px-4">
+                  ← Back
+                </StrokeNavLink>
+              </span>
             )}
             {NAV_LINKS.map((link) => {
               const active = isActiveRoute(pathname, link.href);

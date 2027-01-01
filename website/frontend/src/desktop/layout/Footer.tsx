@@ -3,14 +3,13 @@
 import React from 'react';
 import Link from 'next/link';
 import { MagneticCta } from '@/components/ui/MagneticCta';
-import styles from '@/common/styles/footer.module.css';
-import { STUDIO_EMAIL, STUDIO_HOURS } from '@/data/agency';
+import { STUDIO_EMAIL } from '@/data/agency';
 
 export function DesktopFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-[#F8EEE8] text-[#333333] border-t border-[#171717]/[0.12] pt-10 pb-44 lg:pb-56 px-8">
+    <footer className="relative overflow-hidden bg-[#F8EEE8] text-[#171717] border-t border-[#171717]/[0.12] pt-10 pb-44 lg:pb-56 px-8">
 
       {/* Bottom-aligned oversized outlined wordmark (Auric-style) with letter-roll hover */}
       <div
@@ -45,32 +44,38 @@ export function DesktopFooter() {
         </span>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1600px] space-y-4">
+      <div className="relative z-10 mx-auto max-w-[1400px] space-y-6">
         {/* Top Grid */}
         <div className="grid grid-cols-12 gap-10">
           <div className="col-span-5 space-y-4">
-            <h2 className="font-nichrome text-5xl uppercase tracking-tight text-[#333333] leading-[0.95]">
+            <h2 className="font-nichrome text-5xl uppercase tracking-tight text-[#171717] leading-[0.95] m-0">
               Websites, apps &amp; software built to last.
             </h2>
-            <p className="text-sm text-[#333333]/75 max-w-md leading-relaxed">
-              Jabalpur &amp; Mumbai. Working with founders and teams worldwide.
+            <p className="font-montreal text-sm text-[#333333] max-w-md leading-relaxed m-0">
+              Jabalpur &amp; Bhopal. Working with founders and teams worldwide.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <MagneticCta href="/start-project" label="Start a Project" />
-              <Link href="/login" className="two26-btn !py-2.5 !px-5 text-xs">
-                <span>Client Portal</span>
+              <Link
+                href="/login"
+                className="inline-flex h-10 items-center rounded-full border border-[#171717]/20 bg-[#FFFFFF]/80 px-5 font-montreal text-xs font-semibold text-[#171717] transition-colors hover:border-[#171717] hover:bg-[#FFFFFF]"
+              >
+                Client Portal
               </Link>
-              <Link href="/portal/login" className="two26-btn !py-2.5 !px-5 text-xs">
-                <span>Staff &amp; Admin Portal</span>
+              <Link
+                href="/portal/login"
+                className="inline-flex h-10 items-center rounded-full border border-[#171717]/20 bg-[#FFFFFF]/80 px-5 font-montreal text-xs font-semibold text-[#171717] transition-colors hover:border-[#171717] hover:bg-[#FFFFFF]"
+              >
+                Team Portal
               </Link>
             </div>
           </div>
 
           <div className="col-span-2 space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C83E00] font-bold">
+            <p className="font-nichrome text-xs uppercase tracking-[0.16em] text-[#C83E00] font-bold m-0">
               Navigation
             </p>
-            <ul className="space-y-2 text-sm font-medium">
+            <ul className="space-y-2.5 text-sm font-montreal font-medium list-none m-0 p-0">
               <li>
                 <Link href="/" className="hover:text-[#C83E00] transition-colors">
                   Home
@@ -83,27 +88,27 @@ export function DesktopFooter() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-[#C83E00] transition-colors">
-                  About the Studio
+                  About
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-[#C83E00] transition-colors">
-                  Contact &amp; Inquiry
+                  Contact
                 </Link>
               </li>
               <li>
                 <Link href="/start-project" className="hover:text-[#C83E00] transition-colors">
-                  Interactive Brief
+                  Start a Project
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="col-span-2 space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C83E00] font-bold">
+            <p className="font-nichrome text-xs uppercase tracking-[0.16em] text-[#C83E00] font-bold m-0">
               Portals
             </p>
-            <ul className="space-y-2 text-sm font-medium">
+            <ul className="space-y-2.5 text-sm font-montreal font-medium list-none m-0 p-0">
               <li>
                 <Link href="/login" className="hover:text-[#C83E00] transition-colors">
                   Client Sign In
@@ -121,27 +126,27 @@ export function DesktopFooter() {
               </li>
               <li>
                 <Link href="/work" className="hover:text-[#C83E00] transition-colors">
-                  Case Studies
+                  Work
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="col-span-3 space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C83E00] font-bold">
-              Direct Studio Desk
+            <p className="font-nichrome text-xs uppercase tracking-[0.16em] text-[#C83E00] font-bold m-0">
+              Contact
             </p>
-            <p className="text-sm font-semibold text-[#171717]">
+            <p className="font-montreal text-sm font-semibold text-[#171717] m-0">
               <a href={`mailto:${STUDIO_EMAIL}`} className="hover:text-[#C83E00] transition-colors">
                 {STUDIO_EMAIL}
               </a>
             </p>
-            <p className="text-xs font-mono text-[#5C524B]">
-              {STUDIO_HOURS}
+            <p className="font-montreal text-xs text-[#5C524B] m-0 leading-relaxed">
+              Jabalpur &amp; Bhopal
               <br />
-              Response SLA: Under 24 Hours
+              Reply within 24 business hours
             </p>
-            <div className="pt-2 flex items-center gap-4 text-xs font-mono uppercase tracking-wider text-[#5C524B]">
+            <div className="pt-2 flex items-center gap-4 font-montreal text-xs font-medium text-[#5C524B]">
               <Link href="/privacy" className="hover:text-[#C83E00] transition-colors">
                 Privacy Policy
               </Link>
@@ -153,9 +158,12 @@ export function DesktopFooter() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-4 border-t border-[#171717]/[0.12] pt-4 flex items-center justify-between">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#333333]/65">
-            © {year} Amber Flow Studio · All Rights Reserved
+        <div className="mt-4 pt-4 border-t border-[#171717]/10 flex items-center justify-between gap-4">
+          <p className="font-montreal text-xs font-medium text-[#5C524B] m-0">
+            Amber Flow Studio · Jabalpur &amp; Bhopal
+          </p>
+          <p className="font-montreal text-xs font-medium text-[#5C524B] m-0">
+            © {year} Amber Flow Studio. All rights reserved.
           </p>
         </div>
       </div>

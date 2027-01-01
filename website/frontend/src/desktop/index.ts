@@ -42,11 +42,7 @@ export { SocialLinksDesktop as SocialLinks } from './contact/SocialLinks';
 export { StudioMetaDesktop as StudioMeta } from './contact/StudioMeta';
 
 // Process
-export { ProcessHero } from './process/ProcessHero';
-export { ProcessMarquee } from './process/ProcessMarquee';
-export { ProcessSupport } from './process/ProcessSupport';
-export { StepExplorer } from './process/StepExplorer';
-export { WindingTimeline } from './process/WindingTimeline';
+
 
 // Services
 export { SectionHeading } from './services/SectionHeading';

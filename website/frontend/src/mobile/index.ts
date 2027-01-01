@@ -40,19 +40,18 @@ export { ArrowCircleMobile as ArrowCircle } from './contact/ArrowCircle';
 export { DecorGraphicMobile as DecorGraphic } from './contact/DecorGraphic';
 export { SocialLinksMobile as SocialLinks } from './contact/SocialLinks';
 export { StudioMetaMobile as StudioMeta } from './contact/StudioMeta';
+export { ContactPageMobile } from './contact/ContactPageMobile';
 
 // Process
-export { ProcessHero } from './process/ProcessHero';
-export { ProcessMarquee } from './process/ProcessMarquee';
-export { ProcessSupport } from './process/ProcessSupport';
-export { StepExplorer } from './process/StepExplorer';
-export { WindingTimeline } from './process/WindingTimeline';
+
 
 // Services
 export { SectionHeading } from './services/SectionHeading';
 export { ServiceFAQ } from './services/ServiceFAQ';
 export { ServicesPath } from './services/ServicesPath';
 export { TechStackShowcase } from './services/TechStackShowcase';
+export { ServicesPageMobile } from './services/ServicesPageMobile';
+export { ServiceDetailPageMobile } from './services/ServiceDetailPageMobile';
 
 // Dashboard
 export { MobileActivityFeed as ActivityFeed } from './dashboard/ActivityFeed';
