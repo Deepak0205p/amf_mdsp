@@ -1,14 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { attachMagneticDualHeading, prefersReducedMotion } from '@/components/about/motion';
+import React, { useEffect, useRef, useState } from 'react';
 import styles from '@/common/styles/about.module.css';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const TILE_CLASSES = [
   styles.tile1,
@@ -23,81 +16,49 @@ const TILE_CLASSES = [
 
 export function AboutGalleryDesktop() {
   const rootRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLDivElement>(null);
-  const ghostRef = useRef<HTMLSpanElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const root = rootRef.current;
-    const heading = headingRef.current;
-    const ghost = ghostRef.current;
-    if (!root) return;
+    const el = rootRef.current;
+    if (!el) return;
 
-    if (prefersReducedMotion()) return;
-
-    let detachMagnetic: (() => void) | null = null;
-
-    const ctx = gsap.context(() => {
-      const tiles = Array.from(root.querySelectorAll<HTMLElement>('[data-gallery-tile]'));
-
-      if (tiles.length) {
-        gsap.set(tiles, {
-          opacity: 0,
-          scale: 0.6,
-          y: 30,
-          transformOrigin: 'center center',
-        });
-
-        gsap.to(tiles, {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.08,
-          ease: 'back.out(2.2)',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-            invalidateOnRefresh: true,
-          },
-        });
-      }
-    }, root);
-
-    if (heading && ghost) {
-      detachMagnetic = attachMagneticDualHeading(ghost, heading);
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setVisible(true);
+      return;
     }
 
-    return () => {
-      detachMagnetic?.();
-      ctx.revert();
-    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section
       ref={rootRef}
       aria-labelledby="about-gallery-title-desktop"
-      className="bg-studio-cream py-12"
+      className="bg-studio-cream py-16"
     >
-      <div className="mx-auto mb-8 flex max-w-[1400px] flex-col gap-6 px-10">
-        <p className={`${styles.eyebrow} text-studio-charcoal`}>Around the studio</p>
-
-        <div ref={headingRef} className={styles.dual}>
-          <h2
-            id="about-gallery-title-desktop"
-            className={`${styles.sectionHeading} ${styles.dualBase} max-w-[10ch]`}
-          >
-            Behind the build
-          </h2>
-          <span
-            ref={ghostRef}
-            aria-hidden="true"
-            className={`${styles.sectionHeading} ${styles.dualGhost} max-w-[10ch]`}
-          >
-            Behind the build
-          </span>
-        </div>
+      <div className="mx-auto mb-8 flex max-w-[1400px] flex-col gap-3 px-10">
+        <p className={`${styles.eyebrow} text-[#C83E00]`}>Around the studio</p>
+        <h2
+          id="about-gallery-title-desktop"
+          className={`${styles.sectionHeading} text-[#171717]`}
+        >
+          Behind the build
+        </h2>
       </div>
 
       <div
@@ -109,8 +70,12 @@ export function AboutGalleryDesktop() {
         {TILE_CLASSES.map((tileClass, index) => (
           <div
             key={index}
-            data-gallery-tile
-            className={`${styles.tile} ${tileClass}`}
+            style={{
+              transitionDelay: visible ? `${index * 55}ms` : '0ms',
+            }}
+            className={`${styles.tile} ${tileClass} transition-all duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              visible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-4 opacity-0 scale-95'
+            }`}
             aria-hidden="true"
           />
         ))}

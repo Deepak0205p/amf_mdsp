@@ -139,7 +139,10 @@ export function FaqSection() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-2xl pr-12 pt-3.5 text-base leading-relaxed text-[#333333]">
+                    <p
+                      className="max-w-2xl pr-12 pt-3.5 text-base leading-relaxed"
+                      style={{ color: '#333333' }}
+                    >
                       {faq.a}
                     </p>
                   </div>

@@ -89,16 +89,7 @@ export function ProcessTimeline() {
 
           {/* Live interactive sprint preview box */}
           <div className="mt-8 rounded-3xl border border-[#171717]/[0.1] bg-[#F8EEE8] p-7">
-            <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#C83E00]">
-                Phase {current.step} · {current.time}
-              </span>
-              <span className="rounded-full bg-[#171717] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
-                {current.deliverable}
-              </span>
-            </div>
-
-            <h3 className="mt-5 font-nichrome text-3xl uppercase leading-none text-[#171717]">
+            <h3 className="font-nichrome text-3xl uppercase leading-none text-[#171717]">
               {current.title}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-[#4A433E]">
@@ -119,7 +110,7 @@ export function ProcessTimeline() {
         <div className="relative lg:col-span-7">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-5 top-6 bottom-6 hidden w-[2px] bg-[#171717]/10 sm:block"
+            className="pointer-events-none absolute left-[30px] top-8 bottom-8 hidden w-[2px] bg-[#171717]/10 sm:block"
           />
 
           <div className="flex flex-col gap-4">
@@ -143,30 +134,18 @@ export function ProcessTimeline() {
                   }`}
                 >
                   <span
-                    className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-bold tabular-nums transition-all duration-300 ${
+                    aria-hidden="true"
+                    className={`relative z-10 mt-2 h-3.5 w-3.5 shrink-0 rounded-full border-2 transition-all duration-300 ${
                       isActive
-                        ? 'scale-110 border-[#FF5400] bg-[#FF5400] text-white shadow-[0_6px_18px_-4px_rgba(255,84,0,0.45)]'
-                        : 'border-[#171717]/15 bg-white text-[#5C524B]'
+                        ? 'scale-125 border-[#FF5400] bg-[#FF5400] shadow-[0_0_0_4px_rgba(255,84,0,0.18)]'
+                        : 'border-[#171717]/25 bg-white'
                     }`}
-                  >
-                    {item.step}
-                  </span>
+                  />
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-nichrome text-2xl uppercase leading-none text-[#171717] sm:text-3xl">
-                        {item.title}
-                      </h3>
-                      <span
-                        className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors duration-300 ${
-                          isActive
-                            ? 'bg-[#171717] text-white'
-                            : 'bg-white text-[#5C524B]'
-                        }`}
-                      >
-                        {item.time}
-                      </span>
-                    </div>
+                    <h3 className="font-nichrome text-2xl uppercase leading-none text-[#171717] sm:text-3xl">
+                      {item.title}
+                    </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#4A433E]">
                       {item.description}
                     </p>

@@ -4,8 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
-import styles from '@/common/styles/home.module.css';
+import { ArrowUpRight, Mail } from 'lucide-react';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -13,245 +12,55 @@ if (typeof window !== 'undefined') {
 
 export function FinalCTA() {
   const rootRef = useRef<HTMLElement>(null);
-  const btnRef = useRef<HTMLAnchorElement>(null);
-  const fillRef = useRef<HTMLSpanElement>(null);
-  const innerRef = useRef<HTMLSpanElement>(null);
-  const contentRef = useRef<HTMLSpanElement>(null);
-  const arrowRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const card = cardRef.current;
+    if (!root || !card) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     const ctx = gsap.context(() => {
-      const lines = Array.from(root.querySelectorAll<HTMLElement>('[data-cta-line]'));
-      const rises = Array.from(root.querySelectorAll<HTMLElement>('[data-cta-rise]'));
-      const rings = Array.from(root.querySelectorAll<HTMLElement>('[data-cta-ring]'));
-
-      if (rings.length) {
+      if (!prefersReduced) {
+        const items = Array.from(root.querySelectorAll<HTMLElement>('[data-cta-reveal]'));
         gsap.fromTo(
-          rings,
-          { scale: 0.82, opacity: 0.35 },
+          items,
+          { opacity: 0, y: 20 },
           {
-            scale: 1.08,
             opacity: 1,
-            ease: 'none',
+            y: 0,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform',
             scrollTrigger: {
               trigger: root,
-              start: 'top bottom',
-              end: 'bottom bottom',
-              scrub: 1,
+              start: 'top 80%',
+              once: true,
             },
           }
         );
       }
-
-      gsap.set(lines, { y: '115%', opacity: 0 });
-      if (rises.length) {
-        gsap.set(rises, {
-          opacity: 0,
-          scale: 0.4,
-          y: 20,
-          transformOrigin: 'center center',
-        });
-      }
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: root,
-          start: 'top 80%',
-          toggleActions: 'play none none none',
-          invalidateOnRefresh: true,
-        },
-      });
-
-      tl.to(
-        lines,
-        {
-          y: '0%',
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'back.out(1.6)',
-        },
-        0
-      );
-
-      if (rises.length) {
-        tl.to(
-          rises,
-          {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            duration: 0.55,
-            stagger: 0.08,
-            ease: 'back.out(2.5)',
-          },
-          0.2
-        );
-      }
     }, root);
 
-    return () => ctx.revert();
-  }, []);
+    if (prefersReduced || !finePointer) {
+      return () => ctx.revert();
+    }
 
-  useEffect(() => {
-    const btn = btnRef.current;
-    if (!btn) return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-    if (prefersReducedMotion || !finePointer) return;
-
-    const fill = fillRef.current;
-    const inner = innerRef.current;
-    const content = contentRef.current;
-    const arrow = arrowRef.current;
-
-    let arrowLoop: gsap.core.Timeline | null = null;
-
-    if (fill) gsap.set(fill, { transformOrigin: 'center center', scale: 0 });
-    if (arrow) gsap.set(arrow, { transformOrigin: 'center center', rotation: 0 });
-
-    const handleEnter = () => {
-      if (fill) {
-        gsap.to(fill, {
-          scale: 10,
-          duration: 0.55,
-          ease: 'power2.out',
-          overwrite: 'auto',
-        });
-      }
-
-      if (arrow) {
-        gsap.set(arrow, { transformOrigin: 'center center' });
-        if (arrowLoop) arrowLoop.kill();
-
-        arrowLoop = gsap.timeline({ repeat: -1, repeatDelay: 0.2 });
-        arrowLoop
-          .to(arrow, {
-            rotation: -25,
-            duration: 0.22,
-            ease: 'power2.out',
-          })
-          .to(arrow, {
-            rotation: 0,
-            duration: 0.4,
-            ease: 'back.out(2.5)',
-          });
-      }
-
-      if (content) {
-        gsap.to(content, {
-          scale: 1.06,
-          duration: 0.3,
-          ease: 'power2.out',
-          overwrite: 'auto',
-        });
-      }
+    const onMove = (e: MouseEvent) => {
+      const rect = card.getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / rect.width) * 100;
+      const py = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--cx', `${px}%`);
+      card.style.setProperty('--cy', `${py}%`);
     };
 
-    const handleMove = (event: MouseEvent) => {
-      const rect = btn.getBoundingClientRect();
-      const currentX = Number(gsap.getProperty(btn, 'x')) || 0;
-      const currentY = Number(gsap.getProperty(btn, 'y')) || 0;
-
-      const originCenterX = rect.left - currentX + rect.width / 2;
-      const originCenterY = rect.top - currentY + rect.height / 2;
-
-      const deltaX = event.clientX - originCenterX;
-      const deltaY = event.clientY - originCenterY;
-
-      gsap.to(btn, {
-        x: deltaX * 0.35,
-        y: deltaY * 0.35,
-        duration: 0.3,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      });
-
-      if (inner) {
-        gsap.to(inner, {
-          x: deltaX * 0.15,
-          y: deltaY * 0.15,
-          duration: 0.3,
-          ease: 'power2.out',
-          overwrite: 'auto',
-        });
-      }
-    };
-
-    const handleLeave = () => {
-      if (arrowLoop) {
-        arrowLoop.kill();
-        arrowLoop = null;
-      }
-
-      if (arrow) {
-        gsap.to(arrow, {
-          rotation: 0,
-          duration: 0.35,
-          ease: 'power2.out',
-          overwrite: 'auto',
-        });
-      }
-
-      gsap.to(btn, {
-        x: 0,
-        y: 0,
-        duration: 0.8,
-        ease: 'elastic.out(1.1, 0.4)',
-        overwrite: 'auto',
-      });
-
-      if (inner) {
-        gsap.to(inner, {
-          x: 0,
-          y: 0,
-          duration: 0.8,
-          ease: 'elastic.out(1.1, 0.4)',
-          overwrite: 'auto',
-        });
-      }
-
-      if (content) {
-        gsap.to(content, {
-          scale: 1,
-          duration: 0.3,
-          ease: 'power2.out',
-          overwrite: 'auto',
-        });
-      }
-
-      if (fill) {
-        gsap.to(fill, {
-          scale: 0,
-          duration: 0.45,
-          ease: 'power2.out',
-          overwrite: 'auto',
-        });
-      }
-    };
-
-    btn.addEventListener('mouseenter', handleEnter);
-    btn.addEventListener('mousemove', handleMove);
-    btn.addEventListener('mouseleave', handleLeave);
-
+    card.addEventListener('mousemove', onMove);
     return () => {
-      btn.removeEventListener('mouseenter', handleEnter);
-      btn.removeEventListener('mousemove', handleMove);
-      btn.removeEventListener('mouseleave', handleLeave);
-      if (arrowLoop) arrowLoop.kill();
-      const targets: Element[] = [btn];
-      if (fill) targets.push(fill);
-      if (inner) targets.push(inner);
-      if (content) targets.push(content);
-      if (arrow) targets.push(arrow);
-      gsap.killTweensOf(targets);
-      gsap.set(targets, { clearProps: 'transform' });
+      card.removeEventListener('mousemove', onMove);
+      ctx.revert();
     };
   }, []);
 
@@ -259,81 +68,86 @@ export function FinalCTA() {
     <section
       ref={rootRef}
       aria-label="Start a project"
-      className="relative w-full select-none overflow-hidden border-t border-[#171717]/[0.1] bg-[#F8EEE8] px-6 py-20 lg:px-8 lg:py-24"
+      className="w-full select-none bg-[#F8EEE8] px-6 py-16 lg:px-8 lg:py-20"
     >
-      {/* Layered radial glow, dot-grid texture & orbital rings */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 75% 65% at 50% 48%, rgba(255, 84, 0, 0.13) 0%, rgba(250, 227, 226, 0.7) 48%, transparent 82%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-55"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(51, 51, 51, 0.18) 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
-          WebkitMaskImage: 'radial-gradient(65% 65% at 50% 50%, #000 10%, transparent 100%)',
-          maskImage: 'radial-gradient(65% 65% at 50% 50%, #000 10%, transparent 100%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        data-cta-ring
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FF5400]/[0.18]"
-      />
-      <div
-        aria-hidden="true"
-        data-cta-ring
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[740px] w-[740px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#171717]/[0.08]"
-      />
+        ref={cardRef}
+        className="relative mx-auto w-full max-w-[1600px] overflow-hidden rounded-3xl bg-[linear-gradient(125deg,#1A1614_0%,#2A1912_52%,#5C230C_100%)] px-8 py-14 shadow-[0_32px_80px_-28px_rgba(23,23,23,0.5)] sm:px-12 lg:px-16 lg:py-20"
+      >
+        {/* Subtle dot matrix + cursor-follow amber spotlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-25"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(248, 238, 232, 0.28) 1px, transparent 1px)',
+            backgroundSize: '26px 26px',
+            WebkitMaskImage: 'radial-gradient(80% 80% at 70% 50%, #000 15%, transparent 100%)',
+            maskImage: 'radial-gradient(80% 80% at 70% 50%, #000 15%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            background:
+              'radial-gradient(560px circle at var(--cx, 78%) var(--cy, 50%), rgba(255, 84, 0, 0.24), transparent 70%)',
+          }}
+        />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col items-center gap-8 text-center">
-        <h2 className={`${styles.displayHero} max-w-[14ch] text-[#333333]`}>
-          <span className={`${styles.ctaLineMask} -mt-[0.06em] pt-[0.06em]`}>
-            <span className={styles.ctaLine} data-cta-line>
-              Okay, that&rsquo;s enough website.{' '}
-              <span className="text-[#C83E00]">Let&rsquo;s talk.</span>
-            </span>
-          </span>
-        </h2>
-
-        <p data-cta-rise className="max-w-xl text-base leading-relaxed text-[#333333]/80">
-          Tell us about your product, your timeline, or what you want to build. We&rsquo;ll get
-          back to you with honest feedback within 24 hours.
-        </p>
-
-        <div className="mt-2 flex flex-col items-center gap-8">
-          <span data-cta-rise className="inline-block">
-            <Link
-              ref={btnRef}
-              href="/start-project"
-              aria-label="Start a project with Amber Flow"
-              className={`${styles.circleCta} ${styles.displaySmall}`}
+        <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Bold split headline & readable subtext */}
+          <div className="lg:col-span-7">
+            <h2
+              data-cta-reveal
+              className="font-nichrome text-5xl uppercase leading-[0.94] tracking-tight sm:text-6xl lg:text-[4.5rem]"
+              style={{ color: '#F8EEE8' }}
             >
-              <span ref={fillRef} className={styles.circleCtaFill} aria-hidden="true" />
+              Okay, that&rsquo;s enough website.{' '}
+              <span style={{ color: '#ff5400ff' }}>Let&rsquo;s talk.</span>
+            </h2>
 
-              <span ref={innerRef} className={styles.circleCtaInner}>
-                <span ref={contentRef} className={styles.circleCtaContent}>
-                  <span>Start a Project</span>
-                  <span ref={arrowRef} className="inline-flex" aria-hidden="true">
-                    <ArrowUpRight className="h-5 w-5" />
-                  </span>
-                </span>
-              </span>
-            </Link>
-          </span>
+            <p
+              data-cta-reveal
+              className="mt-5 max-w-xl text-base leading-relaxed"
+              style={{ color: 'rgba(248, 238, 232, 0.78)' }}
+            >
+              Tell us about your product, your timeline, or what you want to build. We&rsquo;ll
+              get back to you within 24 hours.
+            </p>
+          </div>
 
-          <a
-            href="mailto:hello@amberflow.space"
-            data-cta-rise
-            className={`${styles.pillBase} border border-[rgba(51,51,51,0.25)] text-[#333333] transition-colors duration-300 hover:border-[#FF5400] hover:text-[#C83E00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E00]`}
+          {/* Right: Action stack */}
+          <div
+            data-cta-reveal
+            className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end"
           >
-            hello@amberflow.space
-          </a>
+            <div className="flex flex-wrap items-center gap-3.5 lg:justify-end">
+              <Link
+                href="/start-project"
+                className="group/btn inline-flex items-center gap-3 rounded-full bg-[#FF5400] py-2.5 pl-6 pr-2.5 text-sm font-semibold uppercase tracking-wider text-[#171717] transition-all duration-200 hover:bg-white active:scale-[0.98]"
+              >
+                <span>Start a Project</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#171717] text-[#F8EEE8] transition-transform duration-300 group-hover/btn:rotate-45">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </Link>
+
+              <a
+                href="mailto:hello@amberflow.space"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-5 py-3.5 text-sm font-medium text-[#F8EEE8] backdrop-blur-sm transition-colors duration-200 hover:border-[#FF5400] hover:text-[#FF5400]"
+              >
+                <Mail className="h-4 w-4 text-[#FF5400]" aria-hidden="true" />
+                <span>hello@amberflow.space</span>
+              </a>
+            </div>
+
+            <span
+              className="font-mono text-xs uppercase tracking-wider"
+              style={{ color: 'rgba(240, 227, 218, 0.6)' }}
+            >
+              Direct reply from founders within 24h
+            </span>
+          </div>
         </div>
       </div>
     </section>

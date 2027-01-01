@@ -76,11 +76,6 @@ export function MobileFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/process" className="active:text-[#C83E00]">
-                  4-Step Process
-                </Link>
-              </li>
-              <li>
                 <Link href="/about" className="active:text-[#C83E00]">
                   About Studio
                 </Link>

@@ -48,7 +48,7 @@ export function TestimonialsSection() {
   const handlePrev = () => setCurrentIndex((prev) => (prev - 1 + total) % total);
 
   return (
-    <section aria-label="Client testimonials" className="w-full bg-[#F8EEE8] px-4 py-12">
+    <section aria-label="Client testimonials" className="w-full bg-[#FFFFFF] px-4 py-12">
       <div className="relative mx-auto flex w-full max-w-lg flex-col gap-6 overflow-hidden rounded-3xl border border-[#FF5400]/20 bg-[linear-gradient(135deg,#FFF6F0_0%,#FAE3E2_48%,#F7CBB8_100%)] px-5 py-10 text-[#171717]">
         <h2 className={`${styles.displaySection} text-center text-[#171717]`}>
           What Founders Say

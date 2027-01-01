@@ -14,7 +14,7 @@ const CONTRASTS = [
   {
     insteadOf: 'Recycled templates & bloat',
     amberFlow: '100% repo & IP ownership',
-    detail: 'Custom code built from scratch—zero proprietary lock-in.',
+    detail: 'Custom code built from scratch, with zero proprietary lock-in.',
   },
   {
     insteadOf: 'Radio silence until launch',
@@ -38,8 +38,8 @@ export function StatementSection() {
         </h2>
 
         <p className="mt-4 text-[15px] leading-relaxed text-[#333333]">
-          No layers of account managers, no recycled templates—just senior engineers and designers
-          shipping fast digital products end to end.
+          No layers of account managers and no recycled templates. Just senior engineers and
+          designers shipping fast digital products end to end.
         </p>
 
         <div className="mt-7 rounded-2xl border border-[#171717]/[0.1] bg-white p-5 text-[#171717]">

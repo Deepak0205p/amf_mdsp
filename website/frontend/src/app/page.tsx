@@ -1,7 +1,5 @@
 import React from 'react';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
-import { CursorFollower } from '@/components/ui/CursorFollower';
-import { ScrollVelocityEffects } from '@/components/ui/ScrollVelocityEffects';
 import { HeroSection } from '@/components/home/HeroSection';
 import { StatementSection } from '@/components/home/StatementSection';
 import { ProjectsSection } from '@/components/home/ProjectsSection';
@@ -18,8 +16,6 @@ export default function HomePage() {
   return (
     <>
       <ScrollProgressBar />
-      <CursorFollower />
-      <ScrollVelocityEffects />
 
       {/* 1. Primary Hero Section with Entrance Animations, Pills & Curved Marquee */}
       <HeroSection />

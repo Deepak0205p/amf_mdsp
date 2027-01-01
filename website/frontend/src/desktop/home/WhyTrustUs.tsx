@@ -9,7 +9,7 @@ const TRUST_CARDS = [
     index: '01',
     title: 'Built From Scratch',
     description:
-      'Custom-engineered around your goals—never generic templates or bloated themes.',
+      'Custom-engineered around your goals, never generic templates or bloated themes.',
     icon: Code2,
   },
   {
@@ -21,16 +21,16 @@ const TRUST_CARDS = [
   },
   {
     index: '03',
-    title: 'Practical AI Automation',
+    title: 'Smart Workflow Automation',
     description:
-      'AI integrated only where it cuts real manual work across your workflows.',
+      'Automation integrated only where it cuts real manual work across your workflows.',
     icon: Cpu,
   },
   {
     index: '04',
     title: 'Direct Founder Access',
     description:
-      'Work directly with the builders shipping your product—no middle layers.',
+      'Work directly with the builders shipping your product, with no middle layers.',
     icon: Users,
   },
 ];

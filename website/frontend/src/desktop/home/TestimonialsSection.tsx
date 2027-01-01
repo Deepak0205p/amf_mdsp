@@ -135,7 +135,7 @@ export function TestimonialsSection() {
     <section
       ref={rootRef}
       aria-label="Client testimonials"
-      className="w-full select-none bg-[#F8EEE8] px-6 py-12 lg:px-8 lg:py-16"
+      className="w-full select-none bg-[#FFFFFF] px-6 py-12 lg:px-8 lg:py-16"
     >
       <div className="relative mx-auto w-full max-w-[1600px] overflow-hidden rounded-3xl border border-[#FF5400]/20 bg-[linear-gradient(135deg,#FFF6F0_0%,#FAE3E2_48%,#F7CBB8_100%)] px-6 py-14 text-[#171717] shadow-[0_28px_70px_-28px_rgba(200,62,0,0.22)] lg:px-12 lg:py-16">
         {/* Ambient gradient glow orbs */}

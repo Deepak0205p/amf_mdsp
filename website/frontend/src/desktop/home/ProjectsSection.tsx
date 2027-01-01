@@ -202,40 +202,17 @@ export function ProjectsSection() {
         const handleEnter = () => {
           hoverTl.timeScale(1).play();
         };
-        const handleMove = (e: MouseEvent) => {
-          const rect = card.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width;
-          const py = (e.clientY - rect.top) / rect.height;
-          gsap.to(card, {
-            rotateY: (px - 0.5) * 9,
-            rotateX: (0.5 - py) * 9,
-            y: -6,
-            duration: 0.35,
-            ease: 'power2.out',
-            overwrite: 'auto',
-          });
-        };
         const handleLeave = () => {
           hoverTl.timeScale(1.3).reverse();
-          gsap.to(card, {
-            rotateX: 0,
-            rotateY: 0,
-            y: 0,
-            duration: 0.75,
-            ease: 'elastic.out(1, 0.45)',
-            overwrite: 'auto',
-          });
         };
 
         card.addEventListener('mouseenter', handleEnter);
-        card.addEventListener('mousemove', handleMove);
         card.addEventListener('mouseleave', handleLeave);
 
         cleanups.push(() => {
           card.removeEventListener('mouseenter', handleEnter);
-          card.removeEventListener('mousemove', handleMove);
           card.removeEventListener('mouseleave', handleLeave);
-          const hoverTargets: Element[] = [card];
+          const hoverTargets: Element[] = [];
           if (fg) hoverTargets.push(fg);
           if (maskBrush) hoverTargets.push(maskBrush);
           if (arrow) hoverTargets.push(arrow);
@@ -329,7 +306,6 @@ export function ProjectsSection() {
               <div key={project.id} className={styles.projectCardClipMask}>
                 <article
                   data-project-card
-                  data-cursor="View"
                   className={`project-card ${styles.projectCard} group flex w-full flex-col`}
                   aria-label={project.title}
                 >
