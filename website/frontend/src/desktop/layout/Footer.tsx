@@ -9,24 +9,33 @@ export function DesktopFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="group relative overflow-hidden bg-[#F8EEE8] text-[#171717] border-t border-[#171717]/[0.12] pt-16 pb-10 px-8">
-      {/* Centered oversized background wordmark with navbar letter-roll hover animation */}
+    <footer className="relative overflow-hidden bg-[#F8EEE8] text-[#171717] border-t border-[#171717]/[0.12] pt-10 pb-44 lg:pb-56 px-8">
+
+      {/* Bottom-aligned oversized outlined wordmark (Auric-style) with letter-roll hover */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden z-0"
+        className="select-none absolute inset-x-0 bottom-0 flex items-end justify-center overflow-hidden z-0"
       >
-        <span className="flex overflow-hidden font-nichrome font-bold uppercase tracking-[-0.03em] leading-none whitespace-nowrap text-[clamp(5.5rem,17vw,16rem)] text-[#FF5400]/[0.14]">
+        <span className="group/wordmark flex overflow-hidden font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.8] whitespace-nowrap text-[clamp(5.5rem,16.5vw,15rem)] -mb-[0.04em]">
           {'AMBER\u00A0FLOW'.split('').map((char, idx) => (
             <span key={idx} className="relative inline-block overflow-hidden">
               <span
-                style={{ transitionDelay: `${idx * 22}ms` }}
-                className="inline-block font-nichrome transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                style={{
+                  transitionDelay: `${idx * 22}ms`,
+                  color: 'transparent',
+                  WebkitTextStroke: '1.25px rgba(255,84,0,1)',
+                }}
+                className="inline-block font-nichrome transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/wordmark:-translate-y-full"
               >
                 {char}
               </span>
               <span
-                style={{ transitionDelay: `${idx * 22}ms` }}
-                className="absolute left-0 top-full inline-block font-nichrome text-[#C83E00]/[0.24] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                style={{
+                  transitionDelay: `${idx * 22}ms`,
+                  color: 'transparent',
+                  WebkitTextStroke: '1.25px rgba(255,84,0,1)',
+                }}
+                className="absolute left-0 top-full inline-block font-nichrome transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/wordmark:-translate-y-full"
               >
                 {char}
               </span>
@@ -35,7 +44,7 @@ export function DesktopFooter() {
         </span>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1400px] space-y-12">
+      <div className="relative z-10 mx-auto max-w-[1400px] space-y-6">
         {/* Top Grid */}
         <div className="grid grid-cols-12 gap-10">
           <div className="col-span-5 space-y-4">
@@ -74,7 +83,7 @@ export function DesktopFooter() {
               </li>
               <li>
                 <Link href="/services" className="hover:text-[#C83E00] transition-colors">
-                  Services
+                  Services &amp; Capabilities
                 </Link>
               </li>
               <li>
@@ -149,7 +158,7 @@ export function DesktopFooter() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="pt-6 border-t border-[#171717]/10 flex items-center justify-between gap-4">
+        <div className="mt-4 pt-4 border-t border-[#171717]/10 flex items-center justify-between gap-4">
           <p className="font-montreal text-xs font-medium text-[#5C524B] m-0">
             Amber Flow Studio · Jabalpur &amp; Bhopal
           </p>

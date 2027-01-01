@@ -1,249 +1,159 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useEffect, useRef, useState } from 'react';
 import styles from '@/common/styles/home.module.css';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-const processSteps = [
+const PROCESS_STEPS = [
   {
     step: '01',
-    title: 'ARCHITECTURE & STRATEGY',
+    title: 'Architecture & Strategy',
     description:
-      'Deep dive technical discovery, system architecture blueprints, and clean UI design tokens definition.',
+      'Technical discovery, system blueprints, and clean UI design tokens before a single line of app code is written.',
     time: 'Week 1',
+    deliverable: 'Spec & Design Tokens',
   },
   {
     step: '02',
-    title: 'DESIGN & COMPONENT PROTOTYPING',
+    title: 'Design & Prototyping',
     description:
-      'Building interactive high-fidelity prototypes, fluid animation timings, and visual design systems in Figma.',
+      'High-fidelity interactive prototypes, fluid motion timings, and a modular component system in Figma.',
     time: 'Week 2',
+    deliverable: 'Clickable Prototype',
   },
   {
     step: '03',
-    title: 'FULL-STACK ENGINEERING',
+    title: 'Full-Stack Engineering',
     description:
-      'Next.js App Router integration, AI agent workflows setup, sub-100ms API endpoints, and QA testing.',
+      'Next.js App Router, AI agent workflows, sub-100ms API endpoints, and automated QA on live staging.',
     time: 'Week 3–4',
+    deliverable: 'Live Staging App',
   },
   {
     step: '04',
-    title: 'LAUNCH & OPTIMIZATION',
+    title: 'Launch & Optimization',
     description:
-      'Global CDN deployment, Core Web Vitals audit, speed optimization, and 30-day post-launch support.',
+      'Global edge CDN deployment, Core Web Vitals tuning, and 30 days of dedicated post-launch support.',
     time: 'Week 5',
+    deliverable: 'Production + 30d Care',
   },
-];
+] as const;
 
 export function ProcessTimeline() {
   const rootRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [activeIdx, setActiveIdx] = useState<number>(0);
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = rootRef.current;
+    if (!el) return;
 
-    const ctx = gsap.context(() => {
-      const headingLines = Array.from(
-        root.querySelectorAll<HTMLElement>('[data-process-heading-line]')
-      );
-      gsap.set(headingLines, { y: '115%', opacity: 0 });
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setVisible(true);
+      return;
+    }
 
-      const headingTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: root,
-          start: 'top 80%',
-          toggleActions: 'play none none none',
-          invalidateOnRefresh: true,
-        },
-      });
-      headingTl.timeScale(0.75);
-      headingTl.to(
-        headingLines,
-        {
-          y: '0%',
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'back.out(1.4)',
-        },
-        0
-      );
-
-      const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-process-row]'));
-
-      rows.forEach((row) => {
-        const rule = row.querySelector<HTMLElement>('[data-process-rule]');
-        const number = row.querySelector<HTMLElement>('[data-process-number]');
-        const title = row.querySelector<HTMLElement>('[data-process-title]');
-        const desc = row.querySelector<HTMLElement>('[data-process-desc]');
-        const pill = row.querySelector<HTMLElement>('[data-process-pill]');
-
-        if (rule) {
-          gsap.set(rule, { scaleX: 0, transformOrigin: 'left center', opacity: 1 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
         }
-        if (number) {
-          gsap.set(number, {
-            opacity: 0,
-            scale: 0.4,
-            y: 20,
-            transformOrigin: 'center center',
-          });
-        }
-        if (title) {
-          gsap.set(title, { y: '115%', opacity: 0 });
-        }
-        if (desc) {
-          gsap.set(desc, { opacity: 0, y: 15 });
-        }
-        if (pill) {
-          gsap.set(pill, {
-            opacity: 0,
-            scale: 0.4,
-            y: 20,
-            transformOrigin: 'center center',
-          });
-        }
+      },
+      { threshold: 0.08 }
+    );
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: row,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-            invalidateOnRefresh: true,
-          },
-        });
-
-        if (rule) {
-          tl.to(rule, { scaleX: 1, duration: 0.85, ease: 'power3.out' }, 0);
-        }
-
-        if (number) {
-          tl.to(
-            number,
-            {
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              duration: 0.55,
-              ease: 'back.out(2.5)',
-            },
-            0.05
-          );
-        }
-
-        if (title) {
-          tl.to(
-            title,
-            {
-              y: '0%',
-              opacity: 1,
-              duration: 0.85,
-              ease: 'back.out(1.4)',
-            },
-            0.1
-          );
-        }
-
-        if (desc) {
-          tl.to(
-            desc,
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.5,
-              ease: 'back.out(1.6)',
-            },
-            0.25
-          );
-        }
-
-        if (pill) {
-          tl.to(
-            pill,
-            {
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              duration: 0.55,
-              ease: 'back.out(2.5)',
-            },
-            0.35
-          );
-        }
-      });
-    }, root);
-
-    return () => ctx.revert();
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
+
+  const current = PROCESS_STEPS[activeIdx];
+  const progressPct = ((activeIdx + 1) / PROCESS_STEPS.length) * 100;
 
   return (
     <section
       ref={rootRef}
       aria-label="Our process"
-      className="w-full select-none bg-[#F8EEE8] py-12 lg:py-14"
+      className="w-full select-none border-t border-[#171717]/[0.12] bg-[#FFFFFF] py-20"
     >
-      <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
-        <div className={styles.sectionHead}>
-          <p className={`${styles.eyebrow} ${styles.sectionEyebrowCorner}`}>Our Method</p>
-          <h2 className={`${styles.displaySection} max-w-[16ch] text-center text-[#333333]`}>
-            <span className={`${styles.lineMask} -mt-[0.06em] pt-[0.06em]`}>
-              <span className={styles.lineInner} data-process-heading-line>
-                From Blueprint To Deployment
-              </span>
-            </span>
+      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+        {/* Left sticky column: Heading + live active sprint preview */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+          <p className={`${styles.eyebrow} mb-3 text-[#C83E00]`}>Our Method</p>
+          <h2 className={`${styles.displaySection} text-[#171717]`}>
+            From Blueprint To Deployment
           </h2>
+
+          {/* Live interactive sprint preview box */}
+          <div className="mt-8 rounded-3xl border border-[#171717]/[0.1] bg-[#F8EEE8] p-7">
+            <h3 className="font-nichrome text-3xl uppercase leading-none text-[#171717]">
+              {current.title}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-[#4A433E]">
+              {current.description}
+            </p>
+
+            {/* Progress bar */}
+            <div className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-[#171717]/10">
+              <div
+                className="h-full rounded-full bg-[linear-gradient(90deg,#FF5400_0%,#C83E00_100%)] transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+          </div>
         </div>
 
-        <div className="mt-10">
-          {processSteps.map((item) => (
-            <div
-              key={item.title}
-              data-process-row
-              className={`${styles.processRow} group grid grid-cols-12 items-start gap-x-6 gap-y-3 py-9 lg:gap-x-8`}
-            >
-              <span data-process-rule className={styles.processRule} aria-hidden="true" />
+        {/* Right column: Vertical connected step list */}
+        <div className="relative lg:col-span-7">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[30px] top-8 bottom-8 hidden w-[2px] bg-[#171717]/10 sm:block"
+          />
 
-              <p
-                data-process-number
-                className={`${styles.processNumber} ${styles.displayMedium} col-span-1 text-[#C83E00]`}
-                aria-hidden="true"
-              >
-                {item.step}
-              </p>
-
-              <h3 className={`${styles.processTitleMask} -mt-[0.06em] col-span-4 pt-[0.06em]`}>
-                <span
-                  data-process-title
-                  className={`${styles.processTitleLine} ${styles.displayMedium} block text-[#333333] transition-colors duration-300 group-hover:text-[#C83E00]`}
+          <div className="flex flex-col gap-4">
+            {PROCESS_STEPS.map((item, idx) => {
+              const isActive = activeIdx === idx;
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onClick={() => setActiveIdx(idx)}
+                  style={{
+                    transitionDelay: visible ? `${idx * 70}ms` : '0ms',
+                  }}
+                  className={`group relative flex w-full items-start gap-5 rounded-2xl border p-6 text-left transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+                  } ${
+                    isActive
+                      ? 'border-[#FF5400]/45 bg-[#FAE3E2]/65 shadow-[0_14px_34px_-16px_rgba(200,62,0,0.2)]'
+                      : 'border-[#171717]/[0.1] bg-[#F8EEE8]/55 hover:border-[#FF5400]/30 hover:bg-[#F8EEE8]'
+                  }`}
                 >
-                  {item.title}
-                </span>
-              </h3>
+                  <span
+                    aria-hidden="true"
+                    className={`relative z-10 mt-2 h-3.5 w-3.5 shrink-0 rounded-full border-2 transition-all duration-300 ${
+                      isActive
+                        ? 'scale-125 border-[#FF5400] bg-[#FF5400] shadow-[0_0_0_4px_rgba(255,84,0,0.18)]'
+                        : 'border-[#171717]/25 bg-white'
+                    }`}
+                  />
 
-              <p
-                data-process-desc
-                className={`${styles.processDesc} col-span-5 max-w-2xl text-base leading-relaxed text-[#333333]/75`}
-              >
-                {item.description}
-              </p>
-
-              <div
-                className="col-span-2 justify-self-end"
-                style={{ transform: 'rotate(-4deg)' }}
-              >
-                <span data-process-pill className={`${styles.pillBase} ${styles.pillBlack}`}>
-                  {item.time}
-                </span>
-              </div>
-            </div>
-          ))}
-          <div className="border-b border-[rgba(51,51,51,0.22)]" aria-hidden="true" />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-nichrome text-2xl uppercase leading-none text-[#171717] sm:text-3xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#4A433E]">
+                      {item.description}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

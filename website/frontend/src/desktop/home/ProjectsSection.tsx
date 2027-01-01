@@ -25,23 +25,14 @@ interface HoverArt {
   to: string;
 }
 
-const HOVER_ART: Record<string, HoverArt> = {
-  apexflow: { brush: '#FF5400', from: '#FF5400', to: '#1A0E05' },
-  'kuro-ai': { brush: '#A970FF', from: '#7A3CFF', to: '#0C0714' },
-  'veloce-mobile': { brush: '#F0E3DA', from: '#F0E3DA', to: '#241013' },
-  'luxe-commerce': { brush: '#FFC24A', from: '#FFD25A', to: '#33200F' },
+const VG_HOVER_ART: HoverArt = {
+  brush: '#F0E3DA',
+  from: '#F0E3DA',
+  to: '#241013',
 };
 
-function hoverArt(id: string): HoverArt {
-  const known = HOVER_ART[id];
-  if (known) return known;
-  let h = 0;
-  for (let i = 0; i < id.length; i += 1) h = (h * 31 + id.charCodeAt(i)) % 360;
-  return {
-    brush: `hsl(${h}, 85%, 62%)`,
-    from: `hsl(${h}, 85%, 58%)`,
-    to: `hsl(${(h + 40) % 360}, 60%, 10%)`,
-  };
+function hoverArt(): HoverArt {
+  return VG_HOVER_ART;
 }
 
 function coverStyle(id: string) {
@@ -66,7 +57,7 @@ export function ProjectsSection() {
   const cardsRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
-  const displayProjects = projectsData.slice(0, 4);
+  const displayProjects = projectsData.slice(0, 3);
 
   useEffect(() => {
     const root = cardsRef.current;
@@ -294,21 +285,20 @@ export function ProjectsSection() {
   }, []);
 
   return (
-    <section aria-label="Featured projects" className="w-full select-none bg-[#F8EEE8] py-12 lg:py-14">
+    <section aria-label="Featured projects" className="w-full select-none bg-[#F8EEE8] py-8 lg:py-10">
       <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
         <div className={styles.sectionHead}>
-          <p className={`${styles.eyebrow} ${styles.sectionEyebrowCorner}`}>Featured Projects</p>
           <h2 className={`${styles.displaySection} text-center text-[#333333]`}>
-            Built With Precision
+            Projects Built With Precision
           </h2>
         </div>
 
         <div
           ref={cardsRef}
-          className="project-cards mt-8 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-3 lg:gap-x-6"
+          className="project-cards mt-5 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-3 lg:gap-x-6"
         >
           {displayProjects.map((project) => {
-            const art = hoverArt(project.id);
+            const art = hoverArt();
             const maskId = `amf-desktop-project-mask-${project.id}`;
             const gradId = `amf-desktop-project-grad-${project.id}`;
 
@@ -320,7 +310,7 @@ export function ProjectsSection() {
                   aria-label={project.title}
                 >
                   <div
-                    className="relative h-[440px] w-full overflow-hidden rounded-3xl lg:h-[500px]"
+                    className="relative h-[380px] w-full overflow-hidden rounded-3xl lg:h-[420px]"
                     style={{ backgroundColor: '#101010' }}
                   >
                     <div
@@ -409,7 +399,7 @@ export function ProjectsSection() {
                     </span>
                   </div>
 
-                  <div className="mt-5 flex items-center gap-4">
+                  <div className="mt-3.5 flex items-center gap-4">
                     <span className={styles.logoChip} aria-hidden="true">
                       {monogram(project.title)}
                     </span>
@@ -438,15 +428,7 @@ export function ProjectsSection() {
           })}
         </div>
 
-        <div ref={endRef} className="relative mt-28 flex flex-col items-center gap-8">
-          <p className={`${styles.displayPara} max-w-[14ch] text-center uppercase text-[#C83E00]`}>
-            <span className={`${styles.projectLineMask} -mt-[0.06em] pt-[0.06em]`}>
-              <span className={styles.projectLine} data-project-line>
-                Built with precision
-              </span>
-            </span>
-          </p>
-
+        <div ref={endRef} className="relative mt-12 flex flex-col items-center">
           <span data-project-btn className="inline-block">
             <MagneticCta href="/work" label="See all projects" />
           </span>

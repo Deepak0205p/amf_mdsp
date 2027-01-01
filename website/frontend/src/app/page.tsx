@@ -1,10 +1,9 @@
 import React from 'react';
+import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
 import { HeroSection } from '@/components/home/HeroSection';
-import { TechStackMarquee } from '@/components/home/TechStackMarquee';
 import { StatementSection } from '@/components/home/StatementSection';
-import { ShowcaseSlider } from '@/components/home/ShowcaseSlider';
 import { ProjectsSection } from '@/components/home/ProjectsSection';
-import { ServicesPreview } from '@/components/home/ServicesPreview';
+import { CapabilitiesShowcase } from '@/components/home/CapabilitiesShowcase';
 import { WhyTrustUs } from '@/components/home/WhyTrustUs';
 import { ProvenTrackRecord } from '@/components/home/ProvenTrackRecord';
 import { TestimonialsSection } from '@/components/home/TestimonialsSection';
@@ -16,23 +15,19 @@ import { Footer } from '@/components/layout/Footer';
 export default function HomePage() {
   return (
     <>
+      <ScrollProgressBar />
+
       {/* 1. Primary Hero Section with Entrance Animations, Pills & Curved Marquee */}
       <HeroSection />
-
-      {/* 1b. Craft & Technology Stack Marquee (from original amberflow.space) */}
-      <TechStackMarquee />
 
       {/* 2. Pinned Scrubbed About Statement with Character Flare & Pop-in Pills */}
       <StatementSection />
 
-      {/* 3. Infinite Showcase Marquee Slider */}
-      <ShowcaseSlider />
-
       {/* 4. Projects Section with Two26 Center Clip-Mask Expansion on Scroll */}
       <ProjectsSection />
 
-      {/* 5. Services Section */}
-      <ServicesPreview />
+      {/* 5. Interactive Core Capabilities Showcase */}
+      <CapabilitiesShowcase />
 
       {/* 5b. Why Clients Trust Us (from original amberflow.space) */}
       <WhyTrustUs />

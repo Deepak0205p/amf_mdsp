@@ -8,11 +8,15 @@ import styles from '@/common/styles/home.module.css';
 
 const MARQUEE_PHRASES = [
   'AMBER FLOW',
-  'SUB-SECOND PERFORMANCE',
-  'NO TEMPLATES',
-  'AI AUTOMATION',
-  'CLEAN CODE ONLY',
+  'MODERN SAAS PLATFORM',
+  'REALTIME AI AUTOMATION',
+  'FINTECH MOBILE SUITE',
+  'HIGH-VOLUME E-COMMERCE',
+  'CREATIVE STUDIO WEB',
 ];
+
+const RIBBON_PATH =
+  'M-40 245C140 90 420 85 720 165S1240 265 1480 105';
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -37,6 +41,8 @@ export function HeroSection() {
     }
 
     let tween: gsap.core.Tween | null = null;
+    let rafId = 0;
+    let retries = 0;
     let cancelled = false;
 
     const start = () => {
@@ -44,12 +50,21 @@ export function HeroSection() {
 
       const pathLength = path.getTotalLength();
       const textLength = text.getComputedTextLength();
-      if (!pathLength || !textLength) return;
+      if (!pathLength || !textLength) {
+        if (retries < 30) {
+          retries += 1;
+          rafId = window.requestAnimationFrame(start);
+        }
+        return;
+      }
 
-      if (textLength < pathLength * 1.06) {
+      if (textLength < pathLength * 1.06 && ribbonSets < 12) {
         setRibbonSets((n) => (n < 12 ? n + 1 : n));
         return;
       }
+
+      tween?.kill();
+      textPath.setAttribute('startOffset', '0');
 
       const setLength = textLength / ribbonSets;
       const state = { offset: 0 };
@@ -86,6 +101,7 @@ export function HeroSection() {
 
     return () => {
       cancelled = true;
+      if (rafId) window.cancelAnimationFrame(rafId);
       tween?.kill();
       window.removeEventListener('resize', onResize);
     };
@@ -172,28 +188,28 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label="Introduction"
-      className="relative flex w-full flex-col overflow-hidden bg-[linear-gradient(180deg,#FAE3E2_0%,#FAE3E2_62%,#F8EEE8_100%)] pt-20 lg:pt-14"
+      className="relative flex w-full flex-col overflow-hidden bg-[linear-gradient(180deg,#FAE3E2_0%,#FAE3E2_62%,#F8EEE8_100%)] pt-28 lg:pt-32"
     >
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-6">
         <div ref={pillsRef} className="relative w-full max-w-[64em] text-center">
-          <div
-            className="hero-pill pointer-events-auto absolute top-[30%] left-[8%] z-20"
+          {/* <div
+            className="hero-pill pointer-events-auto absolute top-[30%] left-[-20%] z-20"
             style={{ transform: 'rotate(-7deg)' }}
           >
             <span className={`${styles.pillBase} ${styles.pillBlack}`}>Independent Studio</span>
           </div>
           <div
-            className="hero-pill pointer-events-auto absolute top-[8%] right-[22%] z-20"
+            className="hero-pill pointer-events-auto absolute top-[8%] right-[-18%] z-20"
             style={{ transform: 'rotate(3deg)' }}
           >
             <span className={`${styles.pillBase} ${styles.pillBlack}`}>Engineering &amp; AI</span>
           </div>
           <div
-            className="hero-pill pointer-events-auto absolute bottom-[-6%] right-[10%] z-20"
+            className="hero-pill pointer-events-auto absolute bottom-[-6%] right-[-10%] z-20"
             style={{ transform: 'rotate(-5deg)' }}
           >
             <span className={`${styles.pillBase} ${styles.pillBlack}`}>Sub-Second Precision</span>
-          </div>
+          </div> */}
 
           <div ref={linesRef}>
             <h1
@@ -207,7 +223,7 @@ export function HeroSection() {
                   className="-mt-[0.06em] block overflow-hidden pt-[0.06em]"
                 >
                   <span
-                    className={`hero-heading-line block ${i === 2 ? 'text-[#171717]' : 'text-[#C83E00]'}`}
+                    className={`hero-heading-line block ${i === 2 ? 'text-[#171717]' : 'text-[#EB4323]'}`}
                   >
                     {line}
                   </span>
@@ -251,20 +267,9 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div ref={bandRef} className={`${styles.heroBand} z-10 mt-8`}>
-        <div className={`${styles.bandBlob} ${styles.blobOne}`} aria-hidden="true" />
-        <div className={`${styles.bandBlob} ${styles.blobTwo}`} aria-hidden="true" />
-        <ThreeHeroCanvas />
-        <div className="pointer-events-none absolute inset-0 flex items-end justify-center pb-10">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#5C524B]">
-            Interactive · Particle Field
-          </p>
-        </div>
-      </div>
-
-      <div className="relative z-10 -mt-[6vw] w-full overflow-hidden">
+      <div className="relative z-20 mt-14 w-full overflow-x-clip">
         <svg
-          viewBox="0 0 1440 300"
+          viewBox="0 0 1440 340"
           preserveAspectRatio="xMidYMid meet"
           className="block h-auto w-full overflow-visible"
           aria-hidden="true"
@@ -273,12 +278,12 @@ export function HeroSection() {
             <path
               id="amber-hero-ribbon-curve"
               ref={ribbonPathRef}
-              d="M-40 210C190 120 470 78 715 60C940 44 1170 52 1440 82"
+              d={RIBBON_PATH}
               fill="none"
             />
             <mask id="amber-hero-ribbon-mask" maskUnits="userSpaceOnUse">
               <path
-                d="M-40 210C190 120 470 78 715 60C940 44 1170 52 1440 82"
+                d={RIBBON_PATH}
                 stroke="#FFFFFF"
                 strokeWidth="170"
                 strokeLinecap="round"
@@ -288,8 +293,8 @@ export function HeroSection() {
           </defs>
 
           <path
-            d="M-40 210C190 120 470 78 715 60C940 44 1170 52 1440 82"
-            stroke="#FF5400"
+            d={RIBBON_PATH}
+            stroke="#f6712eff"
             strokeWidth="120"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -304,7 +309,7 @@ export function HeroSection() {
               className={styles.ribbonText}
               dominantBaseline="central"
             >
-              <textPath ref={ribbonTextPathRef} href="#amber-hero-ribbon-curve" startOffset="0">
+              <textPath ref={ribbonTextPathRef} href="#amber-hero-ribbon-curve">
                 {Array.from({ length: ribbonSets })
                   .flatMap(() => MARQUEE_PHRASES.map((p) => `${p}  •`))
                   .join('   ')}
@@ -312,6 +317,12 @@ export function HeroSection() {
             </text>
           </g>
         </svg>
+      </div>
+
+      <div ref={bandRef} className={`${styles.heroBand} z-10 -mt-[18vw]`}>
+        <div className={`${styles.bandBlob} ${styles.blobOne}`} aria-hidden="true" />
+        <div className={`${styles.bandBlob} ${styles.blobTwo}`} aria-hidden="true" />
+        <ThreeHeroCanvas />
       </div>
     </section>
   );

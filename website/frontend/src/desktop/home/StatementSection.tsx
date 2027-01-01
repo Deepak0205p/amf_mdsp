@@ -1,201 +1,146 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowUpRight } from 'lucide-react';
 import styles from '@/common/styles/home.module.css';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const LETTER_ANIM_SPAN = 85;
-const LETTER_STAGE_DURATION = 3.5;
-
-const ORANGE_FLARE_SHADOW =
-  '0.6px 0.6px 0 #FF5400, -0.6px -0.6px 0 #FF5400, 0.6px -0.6px 0 #FF5400, -0.6px 0.6px 0 #FF5400';
+const CONTRASTS = [
+  {
+    insteadOf: '4-week handoff chains',
+    amberFlow: 'Direct builder access',
+    detail: 'Talk straight to the engineers & designers shipping your product.',
+  },
+  {
+    insteadOf: 'Recycled templates & bloat',
+    amberFlow: '100% repo & IP ownership',
+    detail: 'Custom code built from scratch, with zero proprietary lock-in.',
+  },
+  {
+    insteadOf: 'Radio silence until launch',
+    amberFlow: 'Weekly live staging builds',
+    detail: 'Test real, clickable progress on a live URL every single week.',
+  },
+] as const;
 
 export function StatementSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const paraRef = useRef<HTMLParagraphElement>(null);
-  const pill1Ref = useRef<HTMLDivElement>(null);
-  const pill2Ref = useRef<HTMLDivElement>(null);
-  const pill3Ref = useRef<HTMLDivElement>(null);
-
-  const statementText =
-    'We believe high-impact engineering needs absolute focus. That is why we keep our team tight and our technical standards relentless, so every digital product gets our undivided attention and sub-second precision from line zero to global deployment.';
 
   useEffect(() => {
-    // Avoid GSAP ScrollTrigger pin DOM-wrapping on mobile during initial hydration
-    // before useIsMobile() swaps to MobileStatementSection (prevents removeChild crash).
-    if (window.matchMedia('(max-width: 767px)').matches) return;
-
     const section = sectionRef.current;
-    const para = paraRef.current;
-    if (!section || !para) return;
-
-    const pills = [pill1Ref.current, pill2Ref.current, pill3Ref.current].filter(
-      Boolean
-    ) as HTMLElement[];
+    if (!section) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const words = statementText.split(' ');
-    para.innerHTML = words
-      .map(
-        (word) =>
-          `<span class="about-word" style="display:inline-block;white-space:nowrap">${word
-            .split('')
-            .map((c) => `<span class="about-char" style="display:inline-block">${c}</span>`)
-            .join('')}&nbsp;</span>`
-      )
-      .join('');
-
-    const chars = Array.from(para.querySelectorAll<HTMLElement>('.about-char'));
+    const items = Array.from(section.querySelectorAll<HTMLElement>('.about-reveal'));
 
     if (reduced) {
-      chars.forEach((c) => {
-        c.style.color = '#333333';
-      });
-      pills.forEach((p) => gsap.set(p, { opacity: 1, scale: 1, y: 0 }));
+      gsap.set(items, { opacity: 1, y: 0 });
       return;
     }
 
-    gsap.set(section, {
-      willChange: 'transform',
-      backfaceVisibility: 'hidden',
-      force3D: true,
-    });
-
-    chars.forEach((c) => {
-      gsap.set(c, {
-        color: 'rgba(51,51,51,0.14)',
-        scale: 1,
-        rotation: 0,
-        transformOrigin: 'center center',
-      });
-    });
-
-    if (pills.length) {
-      gsap.set(pills, {
-        opacity: 0,
-        scale: 0.6,
-        y: 24,
-        transformOrigin: 'center center',
-      });
-    }
-
-    const getPinDistance = () => {
-      const width = window.innerWidth;
-      if (width < 992) return 1550;
-      return 2200;
-    };
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: () => `+=${getPinDistance()}`,
-        pin: true,
-        pinSpacing: true,
-        scrub: window.innerWidth < 992 ? 0.6 : 0.8,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        fastScrollEnd: true,
-        preventOverlaps: true,
-      },
-    });
-
-    const totalChars = chars.length;
-
-    chars.forEach((char, i) => {
-      const startTime = (i / totalChars) * LETTER_ANIM_SPAN;
-      const tilt = gsap.utils.random(-4, 4);
-
-      tl.to(
-        char,
-        {
-          color: '#FF5400',
-          scale: 1.12,
-          rotation: tilt,
-          textShadow: ORANGE_FLARE_SHADOW,
-          duration: LETTER_STAGE_DURATION,
-          ease: 'power1.out',
+    const tween = gsap.fromTo(
+      items,
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        stagger: 0.09,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 80%',
+          once: true,
         },
-        startTime
-      );
-
-      tl.to(
-        char,
-        {
-          color: '#333333',
-          scale: 1,
-          rotation: 0,
-          textShadow: '0px 0px 0px rgba(51,51,51,0)',
-          duration: LETTER_STAGE_DURATION,
-          ease: 'power1.inOut',
-        },
-        startTime + LETTER_STAGE_DURATION
-      );
-    });
-
-    const pillMilestones = [35, 72, 96];
-    pills.forEach((p, idx) => {
-      tl.to(
-        p,
-        { opacity: 1, scale: 1, y: 0, duration: 6, ease: 'back.out(2)' },
-        pillMilestones[idx] ?? 96
-      );
-    });
+      }
+    );
 
     return () => {
-      tl.scrollTrigger?.kill(true);
-      tl.kill();
+      tween.scrollTrigger?.kill();
+      tween.kill();
     };
-  }, [statementText]);
+  }, []);
 
   return (
     <section
       ref={sectionRef}
       aria-label="About Amber Flow"
-      className="relative flex min-h-screen w-full select-none items-center justify-center overflow-hidden bg-[#F8EEE8] px-8 py-20"
+      className="relative w-full overflow-hidden border-b border-[#171717]/[0.12] bg-[#F8EEE8] px-6 py-20 lg:px-12 lg:py-24"
     >
-      <div className="relative mx-auto w-full max-w-[1100px] text-center">
-        <p className={`${styles.eyebrow} mb-12 text-[#333333]/70`}>A bit about us</p>
+      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        {/* Left: Bold editorial statement */}
+        <div className="lg:col-span-5">
+          <p className={`${styles.eyebrow} about-reveal mb-5 text-[#5C524B]`}>
+            A bit about us
+          </p>
 
-        <div className="pointer-events-none">
-          <div
-            className="pointer-events-auto absolute top-[6%] left-[4%] z-20"
-            style={{ transform: 'rotate(-7deg)' }}
-          >
-            <span ref={pill1Ref} className={`${styles.pillBase} ${styles.pillOrange}`}>
-              Relentless Focus
-            </span>
-          </div>
-          <div
-            className="pointer-events-auto absolute right-[3%] top-[44%] z-20"
-            style={{ transform: 'rotate(6deg)' }}
-          >
-            <span ref={pill2Ref} className={`${styles.pillBase} ${styles.pillOrange}`}>
-              Clean Architecture
-            </span>
-          </div>
-          <div
-            className="pointer-events-auto absolute bottom-[4%] left-[14%] z-20"
-            style={{ transform: 'rotate(-5deg)' }}
-          >
-            <span ref={pill3Ref} className={`${styles.pillBase} ${styles.pillOrange}`}>
-              No Mediocre Code
-            </span>
-          </div>
+          <h2 className="about-reveal font-nichrome text-[clamp(3.25rem,5.8vw,5.25rem)] uppercase leading-[0.9] tracking-normal text-[#171717]">
+            Small Team.
+            <span className="block text-[#C83E00]">Sharp Code.</span>
+          </h2>
+
+          <p className="about-reveal mt-6 max-w-md text-lg leading-relaxed text-[#333333]">
+            No layers of account managers and no recycled templates. Just senior engineers and
+            designers shipping fast digital products end to end.
+          </p>
         </div>
 
-        <p
-          ref={paraRef}
-          className={`${styles.displayPara} mx-auto max-w-[16ch] text-center text-[#333333]`}
-        >
-          {statementText}
-        </p>
+        {/* Right: Warm editorial studio difference card */}
+        <div className="about-reveal lg:col-span-7">
+          <div className="rounded-3xl border border-[#171717]/[0.1] bg-white p-7 text-[#171717] shadow-[0_20px_50px_-24px_rgba(200,62,0,0.14)] sm:p-9">
+            <div className="grid grid-cols-1 gap-2 border-b border-[#171717]/[0.08] pb-4 sm:grid-cols-12 sm:items-center sm:gap-4">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#5C524B] sm:col-span-5">
+                Typical Agency
+              </span>
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#C83E00] sm:col-span-7">
+                Amber Flow
+              </span>
+            </div>
+
+            <div className="divide-y divide-[#171717]/[0.08]">
+              {CONTRASTS.map((row) => (
+                <div
+                  key={row.amberFlow}
+                  className="group grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-center sm:gap-4"
+                >
+                  <div className="sm:col-span-5">
+                    <span className="text-sm font-medium text-[#5C524B]/75 line-through decoration-[#5C524B]/45">
+                      {row.insteadOf}
+                    </span>
+                  </div>
+                  <div className="sm:col-span-7">
+                    <p className="font-nichrome text-2xl font-bold uppercase tracking-normal text-[#C83E00] transition-transform duration-300 ease-out group-hover:translate-x-1">
+                      {row.amberFlow}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#4A433E]">
+                      {row.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#171717]/[0.08] pt-5">
+              <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#5C524B]">
+                Typical launch: <strong className="font-bold text-[#171717]">3–6 weeks</strong>
+              </span>
+              <Link
+                href="/start-project"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors duration-200 hover:bg-[#FF5400] hover:text-[#171717]"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

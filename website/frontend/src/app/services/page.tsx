@@ -152,34 +152,30 @@ export default function ServicesOverviewPage() {
       <div className="services-content">
         {/* ============ HERO — clean editorial display headline + direct summary ============ */}
         <section className="max-w-[1400px] 2xl:max-w-[1560px] mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-4 sm:pb-6 2xl:pt-32 2xl:pb-8">
-          <div className="grid grid-cols-1 md:grid-cols-[54%_1fr] xl:grid-cols-[52%_1fr] items-center xl:items-start gap-8 md:gap-6 lg:gap-8 xl:gap-6 2xl:gap-12">
-            <div className="min-w-0 xl:pt-8">
+          <div className="grid grid-cols-1 md:grid-cols-[58%_1fr] items-center xl:items-start gap-8 md:gap-6 lg:gap-8 xl:gap-6 2xl:gap-12">
+            <div className="min-w-0 xl:pt-6">
               <div className="max-w-5xl text-left space-y-5 xl:space-y-6">
-                <h1 aria-label="Engineered for ambitious businesses" className="flex flex-col items-start">
+                <h1 aria-label="From strategy to live product" className="flex flex-col items-start">
                   <SectionHeading
-                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.0] text-[clamp(2.3rem,4.8vw,4.9rem)] xl:text-[clamp(2.7rem,3.9vw,4.3rem)] 2xl:text-[clamp(3.6rem,4vw,5.1rem)] xl:scale-y-[1.22] xl:origin-top-left xl:mb-2.5 select-none"
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(3rem,6.5vw,5.6rem)] xl:text-[clamp(3.2rem,5vw,5.5rem)] select-none"
                     lineClassName="text-[#C83E00]"
                   >
-                    Engineered For
+                    From Strategy
                   </SectionHeading>
                   <SectionHeading
-                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[1.0] text-[clamp(2.1rem,4.5vw,4.8rem)] xl:text-[clamp(2.45rem,3.6vw,4rem)] 2xl:text-[clamp(3.3rem,3.7vw,4.7rem)] xl:scale-y-[1.22] xl:origin-top-left xl:mb-2 xl:whitespace-nowrap [text-wrap:balance] select-none"
+                    className="block font-nichrome font-bold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.7rem,6vw,5.2rem)] xl:text-[clamp(2.85rem,4.4vw,4.9rem)] whitespace-nowrap select-none"
                     lineClassName="text-[#171717]"
-                    ghost
-                    ghostClassName="text-[#C83E00]"
                   >
-                    Ambitious Businesses
+                    To Live Product
                   </SectionHeading>
                 </h1>
 
                 <p
-                  className="relative z-10 block max-w-2xl font-montreal text-[15px] lg:text-[16px] xl:text-lg leading-relaxed pt-2"
+                  className="relative z-10 block max-w-xl font-montreal text-[15px] lg:text-[16px] xl:text-lg leading-relaxed pt-2"
                   style={{ color: '#333333', opacity: 1 }}
                 >
-                  From high-speed custom websites and cross-platform mobile apps to practical AI agents,
-                  workflow automations, branding, and growth systems—we scope every engagement clearly,
-                  build from scratch with clean architecture, and ship reliable digital infrastructure you
-                  fully own.
+                  Custom websites, mobile apps, and workflow automations built from scratch with
+                  clean architecture and full code ownership.
                 </p>
               </div>
 

@@ -1,15 +1,8 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useEffect, useRef, useState } from 'react';
 import { teamData } from '@/data/team';
-import { MaskedLine, prefersReducedMotion } from '@/components/about/motion';
 import styles from '@/common/styles/about.module.css';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const AVATAR_VARIANTS = [styles.founderA, styles.founderB, styles.founderC];
 
@@ -23,177 +16,104 @@ function initialsOf(name: string) {
 
 export function AboutTeamDesktop() {
   const rootRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
+    const el = rootRef.current;
+    if (!el) return;
 
-    if (prefersReducedMotion()) return;
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setVisible(true);
+      return;
+    }
 
-    const cleanupFns: Array<() => void> = [];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
 
-    const ctx = gsap.context(() => {
-      const headingLines = Array.from(root.querySelectorAll<HTMLElement>('[data-mask-line]'));
-      if (headingLines.length) {
-        gsap.set(headingLines, { y: '115%', opacity: 0 });
-        gsap.to(headingLines, {
-          y: '0%',
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'back.out(1.6)',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top 80%',
-            toggleActions: 'play none none none',
-            invalidateOnRefresh: true,
-          },
-        });
-      }
-
-      const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-team-card]'));
-
-      cards.forEach((card, index) => {
-        gsap.set(card, {
-          opacity: 0,
-          scale: 0.65,
-          rotation: index % 2 === 0 ? -6 : 6,
-          transformOrigin: 'center center',
-        });
-      });
-
-      if (cards.length) {
-        gsap.to(cards, {
-          opacity: 1,
-          scale: 1,
-          rotation: 0,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'back.out(2.2)',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-            invalidateOnRefresh: true,
-          },
-        });
-      }
-
-      cards.forEach((card) => {
-        const frame = card.querySelector<HTMLElement>('[data-team-frame]');
-        const portrait = card.querySelector<HTMLElement>('[data-team-portrait]');
-        const name = card.querySelector<HTMLElement>('[data-team-name]');
-        if (!frame) return;
-
-        const handleEnter = () => {
-          gsap.to(frame, {
-            y: -6,
-            boxShadow: '6px 8px 0 0 #000000',
-            duration: 0.4,
-            ease: 'power2.out',
-            overwrite: 'auto',
-          });
-          if (portrait) {
-            gsap.to(portrait, { scale: 1.06, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
-          }
-          if (name) {
-            gsap.to(name, { x: 8, duration: 0.4, ease: 'power2.out', overwrite: 'auto' });
-          }
-        };
-
-        const handleLeave = () => {
-          gsap.killTweensOf(frame);
-          if (portrait) gsap.killTweensOf(portrait);
-          if (name) gsap.killTweensOf(name);
-
-          gsap.to(frame, {
-            y: 0,
-            boxShadow: '3px 4px 0 0 #000000',
-            duration: 0.45,
-            ease: 'power2.out',
-            overwrite: 'auto',
-          });
-          if (portrait) {
-            gsap.to(portrait, { scale: 1, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
-          }
-          if (name) {
-            gsap.to(name, { x: 0, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
-          }
-        };
-
-        card.addEventListener('mouseenter', handleEnter);
-        card.addEventListener('mouseleave', handleLeave);
-
-        cleanupFns.push(() => {
-          card.removeEventListener('mouseenter', handleEnter);
-          card.removeEventListener('mouseleave', handleLeave);
-          gsap.killTweensOf([frame, portrait, name].filter(Boolean) as HTMLElement[]);
-        });
-      });
-    }, root);
-
-    return () => {
-      cleanupFns.forEach((fn) => fn());
-      ctx.revert();
-    };
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section
       ref={rootRef}
       aria-labelledby="about-team-title-desktop"
-      className="bg-studio-orange py-12"
+      className="border-y border-[#171717]/[0.1] bg-[#FFFFFF] py-20"
     >
       <div className="mx-auto max-w-[1400px] px-10">
-        <header className="relative mb-20 flex flex-col gap-6">
-          <span className="two26-pill-tag self-start lg:absolute lg:left-0 lg:top-1">
-            The people behind the code
-          </span>
-          <MaskedLine
-            className={`${styles.sectionHeading} mx-auto max-w-[9ch] text-center text-studio-cream`}
-            lineClassName="text-studio-cream"
-          >
-            Founding team
-          </MaskedLine>
+        <header className="mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className={`${styles.eyebrow} mb-3 text-[#C83E00]`}>
+              The people behind the code
+            </p>
+            <h2
+              id="about-team-title-desktop"
+              className={`${styles.sectionHeading} text-[#171717]`}
+            >
+              Founding Team
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-[#5C524B]">
+            Senior engineers and designers working directly on every build from kickoff to launch.
+          </p>
         </header>
 
-        <div className="grid grid-cols-2 gap-8 lg:grid-cols-3 lg:gap-8">
+        <div className="grid grid-cols-2 gap-7 lg:grid-cols-3">
           {teamData.map((member, index) => (
             <div
               key={member.name}
-              data-team-card
-              className="flex h-full flex-col items-start"
+              style={{
+                transitionDelay: visible ? `${index * 80}ms` : '0ms',
+              }}
+              className={`group flex h-full flex-col justify-between rounded-3xl border border-[#171717]/[0.1] bg-[#F8EEE8] p-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#FF5400]/45 hover:bg-white hover:shadow-[0_20px_48px_-18px_rgba(200,62,0,0.2)] ${
+                visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
+              }`}
             >
-              <div
-                data-team-frame
-                className="w-full border-[6px] border-studio-cream shadow-[3px_4px_0_0_#000000]"
-              >
-                <div
-                  data-team-portrait
-                  className={`${styles.founderFrame} ${
-                    AVATAR_VARIANTS[index % AVATAR_VARIANTS.length]
-                  }`}
-                  role="img"
-                  aria-label={`Portrait placeholder for ${member.name}`}
-                >
-                  <span className={styles.founderInitials} aria-hidden="true">
-                    {initialsOf(member.name)}
+              <div>
+                <div className="overflow-hidden rounded-2xl border border-[#171717]/[0.08]">
+                  <div
+                    className={`${styles.founderFrame} ${
+                      AVATAR_VARIANTS[index % AVATAR_VARIANTS.length]
+                    } transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105`}
+                    role="img"
+                    aria-label={`Portrait placeholder for ${member.name}`}
+                  >
+                    <span className={styles.founderInitials} aria-hidden="true">
+                      {initialsOf(member.name)}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-5 flex items-center justify-between gap-3">
+                  <h3 className="font-nichrome text-3xl uppercase leading-none text-[#171717]">
+                    {member.name}
+                  </h3>
+                  <span className="rounded-full bg-[#FAE3E2] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#C83E00]">
+                    {member.role}
                   </span>
                 </div>
               </div>
 
-              <h3
-                data-team-name
-                className={`${styles.teamName} mt-5 text-studio-cream`}
+              <ul
+                className="mt-5 flex flex-wrap gap-2 border-t border-[#171717]/[0.08] pt-4"
+                aria-label={`Skills of ${member.name}`}
               >
-                {member.name}
-              </h3>
-
-              <span className="two26-pill-tag mt-3">{member.role}</span>
-
-              <ul className="mt-6 flex flex-wrap gap-2" aria-label={`Skills of ${member.name}`}>
                 {member.services.map((service) => (
-                  <li key={service} className={styles.servicePill}>
+                  <li
+                    key={service}
+                    className="rounded-full border border-[#171717]/10 bg-white/80 px-3 py-1 text-xs font-medium text-[#333333]"
+                  >
                     {service}
                   </li>
                 ))}

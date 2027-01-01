@@ -13,19 +13,13 @@ if (typeof window !== 'undefined') {
 }
 
 const categoryIcon: Record<ServiceCategory, React.ReactNode> = {
-  BUILD: <Code2 aria-hidden="true" />,
-  AI: <Sparkles aria-hidden="true" />,
-  CREATE: <Palette aria-hidden="true" />,
+  BUILD: <Code2 className="h-5 w-5" aria-hidden="true" />,
+  AI: <Sparkles className="h-5 w-5" aria-hidden="true" />,
+  CREATE: <Palette className="h-5 w-5" aria-hidden="true" />,
 };
-
-const PATH_D =
-  'M50 0 C 8 105 8 195 50 300 C 92 405 92 495 50 600 C 8 705 8 795 50 900 C 72 950 58 985 50 1000';
-
-const STEP_DURATION = 0.14;
 
 export function ServicesPreview() {
   const rootRef = useRef<HTMLElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -33,101 +27,21 @@ export function ServicesPreview() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
-      const path = pathRef.current;
-      const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-svc-row]'));
+      const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-svc-card]'));
+      gsap.set(cards, { opacity: 0, y: 22 });
 
-      if (path) {
-        const len = path.getTotalLength();
-        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-      }
-
-      rows.forEach((row) => {
-        const chip = row.querySelector<HTMLElement>('[data-svc-chip]');
-        const bubble = row.querySelector<HTMLElement>('[data-svc-bubble]');
-
-        if (chip) {
-          const naturalWidth =
-            chip.getBoundingClientRect().width ||
-            parseFloat(getComputedStyle(chip).width) ||
-            64;
-          chip.dataset.targetWidth = String(naturalWidth);
-          chip.style.transformOrigin = 'center center';
-          chip.style.willChange = 'transform, width, opacity';
-          gsap.set(chip, {
-            width: 0,
-            borderWidth: 0,
-            scale: 0,
-            opacity: 0,
-            overflow: 'hidden',
-            margin: '0px',
-          });
-        }
-
-        if (bubble) {
-          bubble.style.transformOrigin = 'center center';
-          bubble.style.willChange = 'transform, opacity';
-          gsap.set(bubble, { scale: 0, rotation: 0, opacity: 0 });
-        }
-      });
-
-      const masterTl = gsap.timeline({
+      gsap.to(cards, {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform',
         scrollTrigger: {
           trigger: root,
-          start: 'top 70%',
-          end: 'bottom 70%',
-          scrub: 1.2,
-          invalidateOnRefresh: true,
+          start: 'top 78%',
+          once: true,
         },
-      });
-
-      if (path) {
-        masterTl.to(
-          path,
-          {
-            strokeDashoffset: 0,
-            ease: 'none',
-            duration: 1,
-          },
-          0
-        );
-      }
-
-      const totalLayers = rows.length;
-      rows.forEach((row, index) => {
-        const chip = row.querySelector<HTMLElement>('[data-svc-chip]');
-        const bubble = row.querySelector<HTMLElement>('[data-svc-bubble]');
-
-        const point = totalLayers > 1 ? index / (totalLayers - 1) : 0;
-        const startTime = Math.max(0, point - 0.04);
-
-        if (chip) {
-          masterTl.to(
-            chip,
-            {
-              width: () => parseFloat(chip.dataset.targetWidth || '0') || 0,
-              borderWidth: '1px',
-              scale: 1,
-              opacity: 1,
-              duration: STEP_DURATION,
-              ease: 'back.out(3.5)',
-            },
-            startTime
-          );
-        }
-
-        if (bubble) {
-          masterTl.to(
-            bubble,
-            {
-              scale: 1,
-              rotation: -5,
-              opacity: 1,
-              duration: STEP_DURATION,
-              ease: 'back.out(3.5)',
-            },
-            startTime + 0.02
-          );
-        }
       });
     }, root);
 
@@ -140,87 +54,73 @@ export function ServicesPreview() {
     <section
       ref={rootRef}
       aria-label="Services preview"
-      className="w-full select-none overflow-hidden bg-[#F8EEE8] py-12 lg:py-14"
+      className="w-full select-none border-t border-[#171717]/[0.12] bg-[#F8EEE8] py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
-        <div className={styles.sectionHead}>
-          <p className={`${styles.eyebrow} ${styles.sectionEyebrowCorner}`}>
-            Featured Capabilities
-          </p>
-          <h2 className={`${styles.displaySection} text-center text-[#333333]`}>
-            What We Build
-          </h2>
-        </div>
-
-        <div className="relative mt-10">
-          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <svg
-              className="h-full w-full"
-              viewBox="0 0 100 1000"
-              preserveAspectRatio="none"
-              fill="none"
-              focusable="false"
-            >
-              <path
-                ref={pathRef}
-                d={PATH_D}
-                stroke="#FF5400"
-                strokeWidth="2"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-                opacity="0.25"
-              />
-            </svg>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className={`${styles.eyebrow} mb-3 text-[#C83E00]`}>
+              Featured Capabilities
+            </p>
+            <h2 className={`${styles.displaySection} text-[#333333]`}>
+              What We Build
+            </h2>
           </div>
 
-          <div className="relative flex flex-col gap-16 lg:gap-24">
-            {displayServices.map((service, idx) => {
-              const flip = idx % 2 === 1;
-              return (
-                <div
-                  key={service.slug}
-                  data-svc-row
-                  className={`${styles.svcRow} flex items-center gap-6 lg:gap-10 ${
-                    flip ? 'lg:flex-row-reverse lg:text-right' : ''
-                  }`}
-                >
-                  <span data-svc-chip className={styles.svcIconChip} aria-hidden="true">
-                    {categoryIcon[service.category]}
-                  </span>
-
-                  <div className="min-w-0 flex-1">
-                    <p className={`${styles.eyebrow} text-[#C83E00]`}>{service.category}</p>
-                    <h3 className={`${styles.displayService} mt-3 break-words text-[#C83E00]`}>
-                      <Link
-                        href={`/services/${service.slug}`}
-                        className="transition-colors duration-300 hover:text-[#333333] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C83E00]"
-                      >
-                        {service.title}
-                      </Link>
-                    </h3>
-                  </div>
-
-                  <div className="shrink-0">
-                    <span data-svc-bubble className={styles.svcBubble}>
-                      {service.summary}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="mt-10 flex justify-center">
           <Link
             href="/services"
-            className="group inline-flex items-center gap-2 rounded-full bg-black py-1.5 pl-6 pr-1.5 text-sm font-medium text-[#F0E3DA] transition-transform duration-200 hover:scale-[1.03]"
+            className="group inline-flex items-center gap-2 self-start rounded-full bg-[#171717] py-1.5 pl-5 pr-1.5 text-sm font-medium text-[#F0E3DA] transition-colors duration-200 hover:bg-[#C83E00] md:self-auto"
           >
             <span>View All Services</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF5400] text-[#FFFFFF] transition-transform duration-300 group-hover:rotate-45">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF5400] text-[#171717] transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </span>
           </Link>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {displayServices.map((service, idx) => (
+            <Link
+              key={service.slug}
+              href={`/services/${service.slug}`}
+              data-svc-card
+              className="group flex flex-col justify-between rounded-2xl border border-[#171717]/[0.1] bg-white/80 p-7 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#FF5400]/45 hover:bg-white hover:shadow-[0_18px_40px_-18px_rgba(200,62,0,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C83E00]"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0E3DA] text-[#C83E00] transition-colors duration-300 group-hover:bg-[#FF5400] group-hover:text-white">
+                      {categoryIcon[service.category]}
+                    </span>
+                    <span className="rounded-full bg-[#F8EEE8] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#5C524B]">
+                      {service.category}
+                    </span>
+                  </div>
+
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#171717]/12 text-[#333333] transition-all duration-300 group-hover:border-[#FF5400] group-hover:bg-[#FF5400] group-hover:text-white">
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  </span>
+                </div>
+
+                <h3 className="mt-7 font-nichrome text-3xl uppercase leading-[0.98] tracking-normal text-[#171717] transition-colors duration-300 group-hover:text-[#C83E00]">
+                  {service.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-relaxed text-[#4A433E]">
+                  {service.summary}
+                </p>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between border-t border-[#171717]/[0.08] pt-4">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#5C524B]">
+                  0{idx + 1}
+                </span>
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#C83E00] opacity-80 transition-opacity duration-300 group-hover:opacity-100">
+                  Explore scope →
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

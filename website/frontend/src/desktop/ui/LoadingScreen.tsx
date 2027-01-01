@@ -6,9 +6,10 @@ import gsap from 'gsap';
 export function DesktopLoadingScreen() {
   const [active, setActive] = useState(true);
   const loaderRef = useRef<HTMLDivElement>(null);
-  const pathOrangeRef = useRef<SVGPathElement>(null);
-  const pathPinkRef = useRef<SVGPathElement>(null);
-  const ribbonRef = useRef<SVGPathElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const maskGroupRef = useRef<SVGGElement>(null);
+  const outlineGroupRef = useRef<SVGGElement>(null);
+  const cutoutSvgRef = useRef<SVGSVGElement>(null);
   const letterBoxRef = useRef<HTMLDivElement>(null);
   const tagRef = useRef<HTMLDivElement>(null);
 
@@ -59,38 +60,10 @@ export function DesktopLoadingScreen() {
     // Configure GSAP ticker for smooth frame interpolation
     gsap.ticker.lagSmoothing(500, 33);
 
-    // 1. Initial stroke & element setups
-    const pathOrange = pathOrangeRef.current;
-    const pathPink = pathPinkRef.current;
-    const ribbon = ribbonRef.current;
+    // 1. Initial element setups
     const letterBox = letterBoxRef.current;
     const tag = tagRef.current;
     const loader = loaderRef.current;
-
-    const BG_STROKE_WIDTH = 3200;
-
-    if (pathOrange) {
-      const len0 = pathOrange.getTotalLength ? pathOrange.getTotalLength() : 3000;
-      pathOrange.style.strokeDasharray = `${len0}`;
-      pathOrange.style.strokeDashoffset = '0';
-      gsap.set(pathOrange, { x: 0, y: 0, strokeWidth: BG_STROKE_WIDTH, force3D: true });
-    }
-
-    if (pathPink) {
-      const len1 = pathPink.getTotalLength ? pathPink.getTotalLength() : 3000;
-      pathPink.style.strokeDasharray = `${len1}`;
-      pathPink.style.strokeDashoffset = '0';
-      gsap.set(pathPink, { x: 0, y: 0, strokeWidth: BG_STROKE_WIDTH, force3D: true });
-    }
-
-    // Initial serpentine ribbon state (graceful 36% flowing segment)
-    const lenR = ribbon && ribbon.getTotalLength ? ribbon.getTotalLength() : 2500;
-    const segmentLen = lenR * 0.36;
-    if (ribbon) {
-      ribbon.style.strokeDasharray = `${segmentLen} ${lenR * 1.5}`;
-      ribbon.style.strokeDashoffset = `${segmentLen}`;
-      gsap.set(ribbon, { strokeWidth: 0, opacity: 0.95, force3D: true });
-    }
 
     // Select words and characters
     const wordAmberChars = letterBox
@@ -118,48 +91,11 @@ export function DesktopLoadingScreen() {
     }
 
     // Reveal containers now that initial transforms are applied (prevents FOUC)
-    if (ribbon) ribbon.style.visibility = 'visible';
     if (letterBox) letterBox.style.visibility = 'visible';
     if (tag) tag.style.visibility = 'visible';
 
-    // 2. Main Logo & Ribbon Entrance Timeline (Deliberate, silky editorial pacing)
-    const logoTl = gsap.timeline({ delay: 0.25 });
-
-    if (ribbon) {
-      // Ribbon swells in smoothly and glides continuously across the curve
-      logoTl
-        .to(
-          ribbon,
-          {
-            strokeWidth: 18,
-            duration: 1.05,
-            ease: 'sine.out',
-            force3D: true,
-          },
-          0
-        )
-        .to(
-          ribbon,
-          {
-            strokeDashoffset: -lenR * 1.02,
-            duration: 2.75,
-            ease: 'power2.inOut',
-            force3D: true,
-          },
-          0
-        )
-        .to(
-          ribbon,
-          {
-            strokeWidth: 0,
-            opacity: 0,
-            duration: 0.75,
-            ease: 'sine.inOut',
-            force3D: true,
-          },
-          2.0
-        );
-    }
+    // 2. Main Logo Entrance Timeline (Deliberate, silky editorial pacing)
+    const logoTl = gsap.timeline({ delay: 0.15 });
 
     // Step 2A: First word "AMBER" glides up with silky exponential deceleration
     if (wordAmberChars.length > 0) {
@@ -170,12 +106,12 @@ export function DesktopLoadingScreen() {
           scale: 1,
           rotationX: 0,
           opacity: 1,
-          duration: 1.15,
-          stagger: 0.075,
+          duration: 1.05,
+          stagger: 0.07,
           ease: 'expo.out',
           force3D: true,
         },
-        0.38
+        0
       );
     }
 
@@ -188,12 +124,12 @@ export function DesktopLoadingScreen() {
           scale: 1,
           rotationX: 0,
           opacity: 1,
-          duration: 1.15,
-          stagger: 0.08,
+          duration: 1.05,
+          stagger: 0.075,
           ease: 'expo.out',
           force3D: true,
         },
-        0.78
+        0.35
       );
     }
 
@@ -204,15 +140,15 @@ export function DesktopLoadingScreen() {
         {
           y: 0,
           opacity: 1,
-          duration: 0.95,
+          duration: 0.85,
           ease: 'power3.out',
           force3D: true,
         },
-        1.15
+        0.7
       );
     }
 
-    // 3. Exit Sequence (Appreciation hold -> Silky Blush Curtain -> Electric Orange Curtain -> Reveal)
+    // 3. Exit Sequence (Hold -> Slow opaque-to-translucent growth -> ~80% zoom reveal + slow unblur)
     const runExitSequence = () => {
       let announced = false;
       const triggerEarlyReveal = () => {
@@ -234,83 +170,201 @@ export function DesktopLoadingScreen() {
         },
       });
 
-      // Calm editorial hold so the eye registers the full "AMBER FLOW" lockup
-      exitTl.to({}, { duration: 0.6 });
+      // Minimal beat before zooming into the "R"
+      exitTl.to({}, { duration: 0.05 });
 
-      const SWEEP_DURATION = 1.35;
+      const allChars = letterBox
+        ? Array.from(letterBox.querySelectorAll<HTMLElement>('.amber-char'))
+        : [];
+      const cutoutSvg = cutoutSvgRef.current;
+      const maskGroup = maskGroupRef.current;
+      const outlineGroup = outlineGroupRef.current;
+      const backdrop = backdropRef.current;
 
-      // Center logo & tag float up and dissolve smoothly into the curtain motion
-      if (letterBox) {
+      // Index 4 in "AMBER" + "FLOW" is the 'R'
+      const rChar = allChars[4];
+
+      if (cutoutSvg && maskGroup && outlineGroup && letterBox && allChars.length > 0 && rChar) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        cutoutSvg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        maskGroup.innerHTML = '';
+        outlineGroup.innerHTML = '';
+
+        allChars.forEach((charEl) => {
+          const rect = charEl.getBoundingClientRect();
+          const cs = window.getComputedStyle(charEl);
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+
+          const createCharNode = (isMask: boolean) => {
+            const t = document.createElementNS(SVG_NS, 'text');
+            t.textContent = charEl.textContent || '';
+            t.setAttribute('x', String(cx));
+            t.setAttribute('y', String(cy));
+            t.setAttribute('text-anchor', 'middle');
+            t.setAttribute('dominant-baseline', 'central');
+            t.setAttribute('font-family', cs.fontFamily);
+            t.setAttribute('font-size', cs.fontSize);
+            t.setAttribute('font-weight', cs.fontWeight);
+            t.style.fontSynthesis = cs.fontSynthesis;
+            t.style.fontFeatureSettings = cs.fontFeatureSettings;
+            if (isMask) {
+              t.setAttribute('fill', '#000000');
+            } else {
+              t.setAttribute('fill', 'none');
+              t.setAttribute('stroke', '#FF5400');
+              t.setAttribute('stroke-width', '1');
+              t.setAttribute('vector-effect', 'non-scaling-stroke');
+              t.setAttribute('stroke-linejoin', 'round');
+            }
+            return t;
+          };
+
+          maskGroup.appendChild(createCharNode(true));
+          outlineGroup.appendChild(createCharNode(false));
+        });
+
+        const rRect = rChar.getBoundingClientRect();
+        const originX = rRect.left + rRect.width * 0.42;
+        const originY = rRect.top + rRect.height * 0.45;
+        const lbRect = letterBox.getBoundingClientRect();
+        const lbOriginX = originX - lbRect.left;
+        const lbOriginY = originY - lbRect.top;
+
+        gsap.set([maskGroup, outlineGroup], {
+          svgOrigin: `${originX} ${originY}`,
+          scale: 1,
+        });
+        gsap.set(letterBox, {
+          transformOrigin: `${lbOriginX}px ${lbOriginY}px`,
+          scale: 1,
+        });
+        gsap.set(maskGroup, { opacity: 0 });
+        gsap.set(outlineGroup, { opacity: 0 });
+        gsap.set(cutoutSvg, { opacity: 1, visibility: 'visible' });
+        if (loader) {
+          gsap.set(loader, {
+            backdropFilter: 'blur(18px)',
+            WebkitBackdropFilter: 'blur(18px)',
+          });
+        }
+
+        // Hide solid backdrop seamlessly now that cutoutSvg's #F0E3DA rect is behind letterBox
+        if (backdrop) {
+          exitTl.set(backdrop, { backgroundColor: 'transparent' }, 'zoomStart');
+        }
+        if (tag) {
+          exitTl.to(
+            tag,
+            {
+              y: -12,
+              opacity: 0,
+              duration: 0.45,
+              ease: 'power2.out',
+              force3D: true,
+            },
+            'zoomStart'
+          );
+        }
+
+        // 1. Continuous zoom through the "R" (HTML letterBox + SVG mask & outline in lockstep)
         exitTl.to(
-          letterBox,
+          [letterBox, maskGroup, outlineGroup],
           {
-            y: -26,
-            scale: 0.96,
-            opacity: 0,
-            duration: 0.7,
-            ease: 'power3.inOut',
-            force3D: true,
-          },
-          'curtainStart+=0.08'
-        );
-      }
-
-      if (tag) {
-        exitTl.to(
-          tag,
-          {
-            y: -16,
-            opacity: 0,
-            duration: 0.55,
-            ease: 'power3.inOut',
-            force3D: true,
-          },
-          'curtainStart'
-        );
-      }
-
-      // Phase 1: Blush Cream Curtain (#F0E3DA) glides down & right revealing Electric Orange
-      if (pathPink) {
-        const len1 = pathPink.getTotalLength ? pathPink.getTotalLength() : 3000;
-        exitTl.to(
-          pathPink,
-          {
-            strokeDashoffset: -len1 * 0.45,
-            y: 1750,
-            x: 880,
-            duration: SWEEP_DURATION,
-            ease: 'expo.inOut',
-            force3D: true,
-          },
-          'curtainStart'
-        );
-      }
-
-      // Phase 2: Electric Orange Curtain (#FF5400) follows with a layered offset
-      if (pathOrange) {
-        const len0 = pathOrange.getTotalLength ? pathOrange.getTotalLength() : 3000;
-        exitTl.to(
-          pathOrange,
-          {
-            strokeDashoffset: -len0 * 0.45,
-            y: 1750,
-            x: -880,
-            duration: SWEEP_DURATION * 1.05,
-            ease: 'expo.inOut',
+            scale: 85,
+            duration: 1.85,
+            ease: 'power3.in',
             force3D: true,
             onStart: () => {
-              // Allow pointer interaction with the page as soon as the final curtain is sweeping away
               if (loader) {
                 loader.style.pointerEvents = 'none';
               }
             },
           },
-          'curtainStart+=0.26'
+          'zoomStart'
         );
-      }
 
-      // Announce loader completion partway through the orange sweep so hero entrances choreograph seamlessly
-      exitTl.call(triggerEarlyReveal, [], 'curtainStart+=0.95');
+        // 2. Subtle opaque -> translucent shift while the logo grows (0% -> ~80% of zoom)
+        exitTl.to(
+          letterBox,
+          {
+            opacity: 0.22,
+            duration: 1.35,
+            ease: 'power1.inOut',
+          },
+          'zoomStart+=0.1'
+        );
+        exitTl.to(
+          outlineGroup,
+          {
+            opacity: 0.85,
+            duration: 1.15,
+            ease: 'power1.inOut',
+          },
+          'zoomStart+=0.15'
+        );
+        exitTl.to(
+          maskGroup,
+          {
+            opacity: 0.35,
+            duration: 1.35,
+            ease: 'power1.inOut',
+          },
+          'zoomStart+=0.1'
+        );
+
+        // 3. Around ~80% zoom: slowly open full transparency & unblur the website
+        exitTl.to(
+          letterBox,
+          {
+            opacity: 0,
+            duration: 0.45,
+            ease: 'power2.out',
+          },
+          'zoomStart+=1.45'
+        );
+        exitTl.to(
+          maskGroup,
+          {
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power2.out',
+          },
+          'zoomStart+=1.45'
+        );
+        exitTl.to(
+          cutoutSvg,
+          {
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+          },
+          'zoomStart+=1.55'
+        );
+        if (loader) {
+          exitTl.to(
+            loader,
+            {
+              backdropFilter: 'blur(0px)',
+              WebkitBackdropFilter: 'blur(0px)',
+              duration: 0.9,
+              ease: 'power2.out',
+            },
+            'zoomStart+=1.35'
+          );
+        }
+
+        exitTl.call(triggerEarlyReveal, [], 'zoomStart+=1.35');
+      } else if (loader) {
+        exitTl.to(loader, {
+          opacity: 0,
+          duration: 0.5,
+          ease: 'power2.out',
+        });
+      }
     };
 
     let exitTriggered = false;
@@ -332,6 +386,15 @@ export function DesktopLoadingScreen() {
     if (!isWindowLoaded) {
       window.addEventListener('load', handleWindowLoad, { once: true });
     }
+
+    logoTl.call(
+      () => {
+        isLogoDone = true;
+        checkExit();
+      },
+      [],
+      1.15
+    );
 
     logoTl.eventCallback('onComplete', () => {
       isLogoDone = true;
@@ -359,58 +422,40 @@ export function DesktopLoadingScreen() {
   return (
     <div
       ref={loaderRef}
-      className="loader fixed inset-0 z-[99999] w-full h-[100dvh] flex items-center justify-center overflow-hidden pointer-events-auto bg-[#F8EEE8]/0 select-none"
-      style={{ touchAction: 'none', willChange: 'opacity, transform' }}
+      className="loader fixed inset-0 z-[99999] w-full h-[100dvh] flex items-center justify-center overflow-hidden pointer-events-auto select-none"
+      style={{ touchAction: 'none', willChange: 'opacity' }}
     >
-      {/* Background SVG Stroke Curtain Layers */}
-      <div className="svg-bg-stroke absolute inset-0 w-full h-full pointer-events-none z-[1]">
-        <svg
-          className="w-full h-full object-cover block"
-          viewBox="0 0 1500 1093"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-        >
-          {/* Orange path (bottom layer) */}
-          <path
-            ref={pathOrangeRef}
-            d="M1500 0C687.437 32.0206 767.477 1069.1 4.43459e-05 1093"
-            stroke="#FF5400"
-            strokeWidth="3200"
-            strokeLinecap="round"
-          />
-          {/* Blush Pink path (top layer, covers screen initially) */}
-          <path
-            ref={pathPinkRef}
-            d="M0 0C812.563 32.0206 732.523 1069.1 1500 1093"
-            stroke="#F0E3DA"
-            strokeWidth="3200"
-            strokeLinecap="round"
-          />
-        </svg>
-      </div>
+      {/* Solid cream backdrop until cutout SVG takes over */}
+      <div
+        ref={backdropRef}
+        className="absolute inset-0 bg-[#F0E3DA] pointer-events-none z-0"
+      />
+
+      {/* Fullscreen SVG cutout mask + outline layer for movie-style zoom-through-R */}
+      <svg
+        ref={cutoutSvgRef}
+        className="fixed inset-0 w-full h-full pointer-events-none z-[1]"
+        style={{ visibility: 'hidden' }}
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <mask id="amber-r-zoom-mask">
+            <rect width="100%" height="100%" fill="#FFFFFF" />
+            <g ref={maskGroupRef} />
+          </mask>
+        </defs>
+        <rect
+          width="100%"
+          height="100%"
+          fill="#F0E3DA"
+          mask="url(#amber-r-zoom-mask)"
+        />
+        <g ref={outlineGroupRef} />
+      </svg>
 
       {/* Centered Kinetic Brand Reveal */}
       <div className="loader-inner relative z-[2] flex flex-col items-center justify-center w-full max-w-[1200px] px-6 pointer-events-none">
         <div className="relative w-full max-w-[920px] flex flex-col items-center justify-center min-h-[240px]">
-          {/* Kinetic Serpentine Ribbon SVG */}
-          <svg
-            className="w-full h-auto max-h-[380px] overflow-visible"
-            viewBox="0 0 1451 1004"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              ref={ribbonRef}
-              d="M9.5022 602.203C130.513 541.926 163.851 545.542 284.259 610.875C402.641 675.109 590.609 623.802 578.502 465.31C573.002 393.31 660.002 382.81 660.002 453.81C660.002 483.31 659.762 495.353 660.002 523.727C660.231 550.772 660.002 579.905 680.502 583.81C694.002 586.381 704.502 579.31 714.002 568.81C723.502 558.31 729.048 555.163 742.502 518.31C754.002 486.81 741.002 472.31 725.502 472.31C707.002 472.31 697.492 491.81 709.002 520.31C719.502 546.31 727.301 559.545 738.502 571.31C741.834 574.81 763.118 593.044 779.002 579.31C793.002 567.205 791.002 543.59 791.002 516.31C791.002 500.999 791.002 485.31 791.002 453.81C791.002 249.749 1224 388.703 1246.5 576.703C1256.82 662.894 1163 668.866 1163 619.703C1163 541.203 1350.5 512.703 1441 527.703"
-              stroke="#FF5400"
-              strokeWidth="18"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={{ visibility: 'hidden', willChange: 'stroke-dashoffset, stroke-width' }}
-            />
-          </svg>
-
           {/* Staggered Editorial Brand Characters */}
           <div
             ref={letterBoxRef}

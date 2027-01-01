@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 import styles from '@/common/styles/home.module.css';
 
 const faqs = [
@@ -28,227 +27,106 @@ const faqs = [
 ];
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [visible, setVisible] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
-  const openIndexRef = useRef(openIndex);
 
   useEffect(() => {
-    openIndexRef.current = openIndex;
-  }, [openIndex]);
+    const el = rootRef.current;
+    if (!el) return;
 
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setVisible(true);
+      return;
+    }
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-faq-item]'));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
 
-    const getItem = (idx: number) => {
-      const item = items[idx] ?? null;
-      return {
-        item,
-        wrap: item?.querySelector<HTMLElement>('[data-faq-answer]') ?? null,
-        text: item?.querySelector<HTMLElement>('[data-faq-text]') ?? null,
-        icon: item?.querySelector<SVGElement>('[data-faq-icon]') ?? null,
-      };
-    };
-
-    items.forEach((_, idx) => {
-      const { wrap, text, icon } = getItem(idx);
-      const isOpen = idx === 0;
-      if (wrap) {
-        gsap.set(wrap, {
-          height: isOpen ? 'auto' : 0,
-          scale: isOpen ? 1 : 0,
-          opacity: isOpen ? 1 : 0,
-          transformOrigin: 'left center',
-        });
-      }
-      if (text) gsap.set(text, { opacity: isOpen ? 1 : 0, y: isOpen ? 0 : 20 });
-      if (icon) {
-        gsap.set(icon, {
-          rotation: isOpen ? 45 : 0,
-          scale: 1,
-          transformOrigin: 'center center',
-        });
-      }
-    });
-
-    const openItem = (idx: number) => {
-      const { wrap, text, icon } = getItem(idx);
-      if (!wrap) return;
-
-      if (reduced) {
-        gsap.set(wrap, { height: 'auto', scale: 1, opacity: 1 });
-        if (text) gsap.set(text, { opacity: 1, y: 0 });
-        if (icon) gsap.set(icon, { scale: 1, rotation: 45 });
-        return;
-      }
-
-      const openTl = gsap.timeline();
-
-      openTl.fromTo(
-        wrap,
-        { height: 0, scale: 0 },
-        {
-          height: 'auto',
-          scale: 1,
-          duration: 0.5,
-          ease: 'back.out(1.6)',
-          onComplete: () => {
-            gsap.set(wrap, { height: 'auto' });
-          },
-        },
-        0.05
-      );
-
-      if (icon) {
-        openTl.fromTo(
-          icon,
-          { scale: 0.75 },
-          {
-            scale: 1,
-            rotation: 45,
-            duration: 0.45,
-            ease: 'back.out(2)',
-          },
-          0.15
-        );
-      }
-
-      if (text) {
-        openTl.to(text, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.35);
-      }
-    };
-
-    const closeItem = (idx: number) => {
-      const { wrap, text, icon } = getItem(idx);
-      if (!wrap) return;
-
-      if (reduced) {
-        gsap.set(wrap, { height: 0, scale: 0, opacity: 0 });
-        if (text) gsap.set(text, { opacity: 0, y: 20 });
-        if (icon) gsap.set(icon, { scale: 1, rotation: 0 });
-        return;
-      }
-
-      const closeTl = gsap.timeline();
-
-      if (text) {
-        closeTl.to(text, { opacity: 0, y: 15, duration: 0.22, ease: 'power2.in' }, 0);
-      }
-
-      if (icon) {
-        closeTl.to(icon, { scale: 0.75, rotation: 0, duration: 0.25, ease: 'power2.in' }, 0.12);
-      }
-
-      closeTl.to(
-        wrap,
-        {
-          scale: 0,
-          height: 0,
-          opacity: 0,
-          duration: 0.4,
-          ease: 'power2.inOut',
-        },
-        0.15
-      );
-    };
-
-    const handlers: Array<() => void> = [];
-
-    items.forEach((item, idx) => {
-      const trigger = item.querySelector<HTMLElement>('[data-faq-trigger]');
-      if (!trigger) return;
-
-      const handler = () => {
-        if (openIndexRef.current === idx) return;
-
-        const previous = openIndexRef.current;
-        if (previous !== null) closeItem(previous);
-
-        openItem(idx);
-        openIndexRef.current = idx;
-        setOpenIndex(idx);
-      };
-
-      trigger.addEventListener('click', handler);
-      handlers.push(() => trigger.removeEventListener('click', handler));
-    });
-
-    const handleResize = () => {
-      const current = openIndexRef.current;
-      if (current === null) return;
-      const { wrap } = getItem(current);
-      if (wrap) gsap.set(wrap, { height: 'auto' });
-    };
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      handlers.forEach((fn) => fn());
-      window.removeEventListener('resize', handleResize);
-      const animated: Element[] = [];
-      items.forEach((_, idx) => {
-        const { wrap, text, icon } = getItem(idx);
-        if (wrap) animated.push(wrap);
-        if (text) animated.push(text);
-        if (icon) animated.push(icon);
-      });
-      gsap.killTweensOf(animated);
-    };
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section
       ref={rootRef}
       aria-label="Frequently asked questions"
-      className="w-full select-none bg-[#F8EEE8] px-6 py-12 lg:px-8 lg:py-14"
+      className="w-full select-none bg-[#F8EEE8] px-6 py-16 lg:px-8 lg:py-20"
     >
-      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-2 gap-16">
-        <div className="sticky top-28 min-h-[70svh] self-start">
-          <p className={`${styles.eyebrow} text-black`}>Common Questions</p>
-          <h2 className={`${styles.displaySection} mt-6 max-w-[8ch] text-[#333333]`}>
+      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+          <h2 className={`${styles.displaySection} max-w-[8ch] text-[#333333]`}>
             Things You Might Ask
           </h2>
         </div>
 
-        <div>
+        <div className="lg:col-span-7">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
                 key={faq.q}
-                data-faq-item
-                className={`${styles.ruleRow} ${styles.faqRow} py-7`}
+                style={{
+                  transitionDelay: visible ? `${idx * 65}ms` : '0ms',
+                }}
+                className={`${styles.ruleRow} ${styles.faqRow} group py-6 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+                }`}
               >
                 <h3>
                   <button
                     type="button"
-                    data-faq-trigger
+                    onClick={() => setOpenIndex((prev) => (prev === idx ? null : idx))}
                     aria-expanded={isOpen}
                     aria-controls={`faq-desktop-answer-${idx}`}
-                    className="flex w-full items-start justify-between gap-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C83E00]"
+                    className="flex w-full items-center justify-between gap-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C83E00]"
                   >
-                    <span className="text-lg font-semibold leading-snug text-[#333333] transition-colors duration-300 hover:text-[#C83E00] lg:text-xl">
-                      {faq.q}
-                    </span>
+                    <div className="flex items-baseline gap-4">
+                      <span
+                        className={`font-mono text-xs font-bold tabular-nums transition-colors duration-300 ${
+                          isOpen ? 'text-[#C83E00]' : 'text-[#5C524B]/60 group-hover:text-[#C83E00]'
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span
+                        className={`text-lg font-semibold leading-snug transition-colors duration-300 lg:text-xl ${
+                          isOpen ? 'text-[#C83E00]' : 'text-[#333333] group-hover:text-[#C83E00]'
+                        }`}
+                      >
+                        {faq.q}
+                      </span>
+                    </div>
+
                     <span
-                      className={`${styles.faqIconCircle} mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isOpen
-                          ? 'border-[#FF5400] bg-[#FF5400] text-[#FFFFFF]'
-                          : 'border-[rgba(51,51,51,0.3)] text-[#333333]'
+                          ? 'scale-105 border-[#FF5400] bg-[#FF5400] text-[#FFFFFF] shadow-[0_8px_20px_-6px_rgba(255,84,0,0.45)]'
+                          : 'border-[rgba(51,51,51,0.25)] bg-white/60 text-[#333333] group-hover:scale-105 group-hover:border-[#FF5400]/60'
                       }`}
                       aria-hidden="true"
                     >
                       <svg
-                        data-faq-icon
-                        className={styles.faqIconPlus}
+                        className={`transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isOpen ? 'rotate-45' : 'rotate-0'
+                        }`}
                         width="14"
                         height="14"
                         viewBox="0 0 14 14"
                         fill="none"
                       >
-                        <path d="M7 1v12M1 7h12" stroke="currentColor" strokeLinecap="round" />
+                        <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                       </svg>
                     </span>
                   </button>
@@ -256,13 +134,14 @@ export function FaqSection() {
 
                 <div
                   id={`faq-desktop-answer-${idx}`}
-                  data-faq-answer
-                  className={styles.faqAnswerWrap}
+                  className={`grid pl-9 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
                 >
-                  <div className={styles.faqAnswerInner}>
+                  <div className="overflow-hidden">
                     <p
-                      data-faq-text
-                      className="max-w-2xl pr-12 pt-4 text-base leading-relaxed text-[#333333]/75"
+                      className="max-w-2xl pr-12 pt-3.5 text-base leading-relaxed"
+                      style={{ color: '#333333' }}
                     >
                       {faq.a}
                     </p>

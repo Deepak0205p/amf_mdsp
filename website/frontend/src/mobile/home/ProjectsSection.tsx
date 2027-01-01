@@ -31,9 +31,8 @@ export function ProjectsSection() {
     <section aria-label="Featured projects" className="w-full bg-[#F8EEE8] px-4 py-10">
       <div className="mx-auto w-full max-w-lg">
         <div className="text-center">
-          <p className={`${styles.eyebrow} text-[#333333]/75`}>Featured Projects</p>
-          <h2 className={`${styles.displaySection} mt-3 text-[#333333]`}>
-            Built With Precision
+          <h2 className={`${styles.displaySection} text-[#333333]`}>
+            Projects Built With Precision
           </h2>
         </div>
 
