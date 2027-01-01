@@ -267,7 +267,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="relative z-20 mt-[110px] w-full overflow-x-clip">
+      <div className="relative z-20 mt-14 w-full overflow-x-clip">
         <svg
           viewBox="0 0 1440 340"
           preserveAspectRatio="xMidYMid meet"
@@ -319,7 +319,7 @@ export function HeroSection() {
         </svg>
       </div>
 
-      <div ref={bandRef} className={`${styles.heroBand} z-10 -mt-[25vw]`}>
+      <div ref={bandRef} className={`${styles.heroBand} z-10 -mt-[18vw]`}>
         <div className={`${styles.bandBlob} ${styles.blobOne}`} aria-hidden="true" />
         <div className={`${styles.bandBlob} ${styles.blobTwo}`} aria-hidden="true" />
         <ThreeHeroCanvas />

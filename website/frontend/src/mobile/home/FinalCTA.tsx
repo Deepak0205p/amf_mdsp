@@ -9,20 +9,32 @@ export function FinalCTA() {
   return (
     <section
       aria-label="Start a project"
-      className="w-full bg-[#F8EEE8] px-4 py-20"
+      className="relative w-full overflow-hidden border-t border-[#171717]/[0.1] bg-[#F8EEE8] px-4 py-20"
     >
-      <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-7 text-center">
-        <p className={styles.eyebrow}>Next Step</p>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 85% 70% at 50% 45%, rgba(255, 84, 0, 0.13) 0%, rgba(250, 227, 226, 0.7) 50%, transparent 82%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-50"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(51, 51, 51, 0.16) 1px, transparent 1px)',
+          backgroundSize: '20px 20px',
+          WebkitMaskImage: 'radial-gradient(70% 70% at 50% 50%, #000 10%, transparent 100%)',
+          maskImage: 'radial-gradient(70% 70% at 50% 50%, #000 10%, transparent 100%)',
+        }}
+      />
 
+      <div className="relative z-10 mx-auto flex w-full max-w-lg flex-col items-center gap-7 text-center">
         <h2 className={`${styles.displayHero} text-[#333333]`}>
           Okay, that&rsquo;s enough website.{' '}
           <span className="text-[#C83E00]">Let&rsquo;s talk.</span>
         </h2>
-
-        <p className="max-w-sm text-[15px] leading-relaxed text-[#333333]/80">
-          Tell us about your product, your timeline, or what you want to build. We&rsquo;ll get
-          back to you with honest feedback within 24 hours.
-        </p>
 
         <div className="flex w-full max-w-xs flex-col items-center gap-4">
           <Link

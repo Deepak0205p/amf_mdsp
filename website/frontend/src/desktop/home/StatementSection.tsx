@@ -1,35 +1,36 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowUpRight } from 'lucide-react';
 import styles from '@/common/styles/home.module.css';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const PRINCIPLES = [
+const CONTRASTS = [
   {
-    num: '01',
-    title: 'Relentless Focus',
-    detail: 'Tight senior teams with zero handoff bloat—every pixel and endpoint gets direct ownership.',
+    insteadOf: '4-week handoff chains',
+    amberFlow: 'Direct builder access',
+    detail: 'Talk straight to the engineers & designers shipping your product.',
   },
   {
-    num: '02',
-    title: 'Clean Architecture',
-    detail: 'Bespoke, typed codebases engineered from scratch for maintainability and long-term velocity.',
+    insteadOf: 'Recycled templates & bloat',
+    amberFlow: '100% repo & IP ownership',
+    detail: 'Custom code built from scratch—zero proprietary lock-in.',
   },
   {
-    num: '03',
-    title: 'Sub-Second Speed',
-    detail: 'Edge-first rendering, lean bundles, and 60fps motion tuned from line zero to deployment.',
+    insteadOf: 'Radio silence until launch',
+    amberFlow: 'Weekly live staging builds',
+    detail: 'Test real, clickable progress on a live URL every single week.',
   },
 ] as const;
 
 export function StatementSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -71,106 +72,74 @@ export function StatementSection() {
     <section
       ref={sectionRef}
       aria-label="About Amber Flow"
-      className="relative w-full overflow-hidden bg-[#F8EEE8] px-6 py-24 lg:px-12 lg:py-32"
+      className="relative w-full overflow-hidden border-b border-[#171717]/[0.12] bg-[#F8EEE8] px-6 py-20 lg:px-12 lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Left: Bold editorial statement */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-5">
           <p className={`${styles.eyebrow} about-reveal mb-5 text-[#5C524B]`}>
             A bit about us
           </p>
 
-          <h2 className="about-reveal font-nichrome text-[clamp(3.25rem,6.2vw,5.5rem)] uppercase leading-[0.9] tracking-normal text-[#171717]">
+          <h2 className="about-reveal font-nichrome text-[clamp(3.25rem,5.8vw,5.25rem)] uppercase leading-[0.9] tracking-normal text-[#171717]">
             Small Team.
             <span className="block text-[#C83E00]">Sharp Code.</span>
           </h2>
 
-          <p className="about-reveal mt-6 max-w-lg text-lg leading-relaxed text-[#333333]">
+          <p className="about-reveal mt-6 max-w-md text-lg leading-relaxed text-[#333333]">
             No layers of account managers, no recycled templates—just senior engineers and
             designers shipping fast digital products end to end.
           </p>
-
-          <div className="about-reveal mt-8 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#171717]/15 bg-white/75 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-[#171717]">
-              <span className="h-2 w-2 rounded-full bg-[#FF5400]" aria-hidden="true" />
-              India · Global Clients
-            </span>
-            <span className="inline-flex items-center rounded-full border border-[#171717]/15 bg-white/75 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-[#5C524B]">
-              Web · Mobile · AI
-            </span>
-          </div>
         </div>
 
-        {/* Right: Interactive studio principles stack */}
-        <div
-          className="about-reveal flex flex-col gap-3.5 lg:col-span-6"
-          onMouseLeave={() => setActiveIdx(null)}
-        >
-          {PRINCIPLES.map((item, idx) => {
-            const isActive = activeIdx === idx;
-            return (
-              <button
-                key={item.num}
-                type="button"
-                onMouseEnter={() => setActiveIdx(idx)}
-                onMouseLeave={() => setActiveIdx(null)}
-                onClick={() => setActiveIdx((prev) => (prev === idx ? null : idx))}
-                aria-expanded={isActive}
-                className={`group relative w-full overflow-hidden rounded-2xl border p-6 text-left transition-[background-color,border-color,color,box-shadow,transform] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isActive
-                    ? '-translate-y-0.5 border-[#FF5400]/35 bg-[#FAE3E2] text-[#171717] shadow-[0_14px_32px_-14px_rgba(255,84,0,0.22)]'
-                    : 'border-[#171717]/10 bg-white/80 text-[#333333] shadow-[0_2px_10px_-6px_rgba(23,23,23,0.06)]'
-                }`}
-              >
-                {/* Left interactive accent bar */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-[#FF5400] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
-                    isActive ? 'scale-y-100 opacity-100' : 'scale-y-[0.22] opacity-45'
-                  }`}
-                />
+        {/* Right: Warm editorial studio difference card */}
+        <div className="about-reveal lg:col-span-7">
+          <div className="rounded-3xl border border-[#171717]/[0.1] bg-white p-7 text-[#171717] shadow-[0_20px_50px_-24px_rgba(200,62,0,0.14)] sm:p-9">
+            <div className="grid grid-cols-1 gap-2 border-b border-[#171717]/[0.08] pb-4 sm:grid-cols-12 sm:items-center sm:gap-4">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#5C524B] sm:col-span-5">
+                Typical Agency
+              </span>
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#C83E00] sm:col-span-7">
+                Amber Flow
+              </span>
+            </div>
 
-                <div className="flex items-center justify-between gap-4 pl-2">
-                  <div className="flex items-center gap-4">
-                    <span
-                      className={`font-mono text-sm font-bold leading-none tracking-widest transition-colors duration-300 ${
-                        isActive ? 'text-[#C83E00]' : 'text-[#5C524B]'
-                      }`}
-                    >
-                      {item.num}
-                    </span>
-                    <span className="font-nichrome text-2xl uppercase leading-none tracking-normal sm:text-3xl">
-                      {item.title}
+            <div className="divide-y divide-[#171717]/[0.08]">
+              {CONTRASTS.map((row) => (
+                <div
+                  key={row.amberFlow}
+                  className="group grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-center sm:gap-4"
+                >
+                  <div className="sm:col-span-5">
+                    <span className="text-sm font-medium text-[#5C524B]/75 line-through decoration-[#5C524B]/45">
+                      {row.insteadOf}
                     </span>
                   </div>
-
-                  {/* Interactive + / × affordance */}
-                  <span
-                    aria-hidden="true"
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-sm font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isActive
-                        ? 'rotate-45 border-[#FF5400] bg-[#FF5400] text-white'
-                        : 'border-[#171717]/12 bg-[#F8EEE8] text-[#5C524B]'
-                    }`}
-                  >
-                    +
-                  </span>
-                </div>
-
-                <div
-                  className={`grid pl-2 transition-[grid-template-rows,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isActive ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="pt-3 text-sm leading-relaxed text-[#4A433E]">
-                      {item.detail}
+                  <div className="sm:col-span-7">
+                    <p className="font-nichrome text-2xl font-bold uppercase tracking-normal text-[#C83E00] transition-transform duration-300 ease-out group-hover:translate-x-1">
+                      {row.amberFlow}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#4A433E]">
+                      {row.detail}
                     </p>
                   </div>
                 </div>
-              </button>
-            );
-          })}
+              ))}
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#171717]/[0.08] pt-5">
+              <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#5C524B]">
+                Typical launch: <strong className="font-bold text-[#171717]">3–6 weeks</strong>
+              </span>
+              <Link
+                href="/start-project"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#171717] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors duration-200 hover:bg-[#FF5400] hover:text-[#171717]"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -3,8 +3,9 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Desktop hero particle field.
- * Slow-drifting specks rendered on a 2D canvas with DPR up to 1.5.
+ * Desktop hero canvas:
+ * 1) Slow-drifting ambient specks
+ * 2) Scroll- & pointer-reactive 3D wireframe torus-knot centerpiece
  */
 export default function ThreeHeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -22,9 +23,30 @@ export default function ThreeHeroCanvas() {
     let height = 0;
     let dpr = 1;
     let raf = 0;
+    let time = 0;
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+    let smoothMouseX = 0;
+    let smoothMouseY = 0;
 
     type Speck = { x: number; y: number; r: number; vx: number; vy: number; a: number };
+    type Vec3 = { x: number; y: number; z: number };
+
     let specks: Speck[] = [];
+
+    // Build 3D torus-knot points (p=2, q=3)
+    const KNOT_SEGMENTS = 140;
+    const knotPoints: Vec3[] = Array.from({ length: KNOT_SEGMENTS }, (_, i) => {
+      const t = (i / KNOT_SEGMENTS) * Math.PI * 2;
+      const p = 2;
+      const q = 3;
+      const r = 1 + 0.36 * Math.cos(q * t);
+      return {
+        x: r * Math.cos(p * t),
+        y: r * Math.sin(p * t),
+        z: 0.48 * Math.sin(q * t),
+      };
+    });
 
     const build = () => {
       const rect = canvas.getBoundingClientRect();
@@ -48,15 +70,75 @@ export default function ThreeHeroCanvas() {
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
+
+      // Ambient particles
       for (const s of specks) {
         ctx.beginPath();
         ctx.fillStyle = `rgba(253, 248, 245, ${s.a})`;
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      // 3D Torus-Knot Centerpiece
+      const scrollFactor = Math.min(2.5, (window.scrollY || 0) / 500);
+      const rotY = time * 0.35 + scrollFactor * 1.2 + smoothMouseX * 0.55;
+      const rotX = 0.45 + Math.sin(time * 0.25) * 0.18 + scrollFactor * 0.6 + smoothMouseY * 0.4;
+
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+
+      const radius = Math.min(width, height) * (0.28 + scrollFactor * 0.04);
+      const cx = width * 0.72;
+      const cy = height * 0.52;
+      const fov = 4.2;
+
+      const projected = knotPoints.map((pt) => {
+        // Rotate Y
+        const x1 = pt.x * cosY - pt.z * sinY;
+        const z1 = pt.x * sinY + pt.z * cosY;
+        // Rotate X
+        const y2 = pt.y * cosX - z1 * sinX;
+        const z2 = pt.y * sinX + z1 * cosX;
+
+        const scale = fov / (fov + z2 + 2.2);
+        return {
+          sx: cx + x1 * radius * scale,
+          sy: cy + y2 * radius * scale,
+          z: z2,
+          scale,
+        };
+      });
+
+      // Draw depth-shaded ribbon segments
+      ctx.lineCap = 'round';
+      for (let i = 0; i < projected.length; i += 1) {
+        const a = projected[i];
+        const b = projected[(i + 1) % projected.length];
+        const depth = Math.max(0.15, Math.min(1, (1.2 - a.z) * 0.45));
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.strokeStyle = `rgba(255, 84, 0, ${(depth * 0.55).toFixed(3)})`;
+        ctx.lineWidth = Math.max(1.2, a.scale * 3.2);
+        ctx.stroke();
+
+        // Subtle inner highlight every 4th vertex
+        if (i % 4 === 0) {
+          ctx.beginPath();
+          ctx.arc(a.sx, a.sy, Math.max(1, a.scale * 2.1), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(200, 62, 0, ${(depth * 0.65).toFixed(3)})`;
+          ctx.fill();
+        }
+      }
     };
 
     const tick = () => {
+      time += 0.016;
+      smoothMouseX += (targetMouseX - smoothMouseX) * 0.06;
+      smoothMouseY += (targetMouseY - smoothMouseY) * 0.06;
+
       for (const s of specks) {
         s.x += s.vx;
         s.y += s.vy;
@@ -81,6 +163,11 @@ export default function ThreeHeroCanvas() {
       raf = 0;
     };
 
+    const onPointerMove = (e: PointerEvent) => {
+      targetMouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      targetMouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+    };
+
     build();
 
     let cleanupObserver: (() => void) | null = null;
@@ -89,6 +176,7 @@ export default function ThreeHeroCanvas() {
       draw();
     } else {
       play();
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) play();
@@ -105,6 +193,7 @@ export default function ThreeHeroCanvas() {
       document.addEventListener('visibilitychange', onVisibility);
 
       cleanupObserver = () => {
+        window.removeEventListener('pointermove', onPointerMove);
         observer.disconnect();
         document.removeEventListener('visibilitychange', onVisibility);
       };

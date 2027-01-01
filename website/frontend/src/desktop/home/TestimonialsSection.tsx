@@ -1,22 +1,17 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from '@/common/styles/home.module.css';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const TESTIMONIALS = [
   {
     quote:
-      'Amber Flow completely transformed our technical infrastructure. Our core web vitals jumped straight to 99/100, and our custom AI automation saved over 40 engineering hours every single week.',
+      'Amber Flow completely transformed our technical infrastructure. Our Core Web Vitals jumped straight to 99/100, and our custom AI automation saved over 40 engineering hours every single week.',
     client: 'Aarav Sharma',
     role: 'CTO & Co-Founder',
     company: 'ApexFlow Technologies',
+    outcome: '99/100 Web Vitals · 40h/wk Saved',
   },
   {
     quote:
@@ -24,15 +19,17 @@ const TESTIMONIALS = [
     client: 'Sarah Jenkins',
     role: 'VP of Product',
     company: 'Veloce Global',
+    outcome: 'Ahead of Schedule · Zero Bugs',
   },
   {
     quote:
-      "Their sub-second performance philosophy isn't just marketing—our mobile app launch converted 3.2x higher than our previous release. Remarkable attention to detail.",
+      "Their sub-second performance philosophy isn't just marketing—our mobile app launch converted 3.2× higher than our previous release. Remarkable attention to detail.",
     client: 'Rohan Varma',
     role: 'Founder',
     company: 'Kuro Digital',
+    outcome: '3.2× Launch Conversion',
   },
-];
+] as const;
 
 function initialsOf(name: string) {
   return name
@@ -43,272 +40,198 @@ function initialsOf(name: string) {
 }
 
 export function TestimonialsSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [leavingIndex, setLeavingIndex] = useState<number | null>(null);
-
   const rootRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const mainRef = useRef<HTMLDivElement>(null);
-  const leaveRef = useRef<HTMLDivElement>(null);
-  const busyRef = useRef(false);
-
-  const total = TESTIMONIALS.length;
-
-  const goTo = useCallback(
-    (nextIndex: number) => {
-      if (busyRef.current) return;
-      if (nextIndex === currentIndex) return;
-
-      const direction = nextIndex === (currentIndex + 1) % total ? 1 : -1;
-
-      busyRef.current = true;
-      setLeavingIndex(currentIndex);
-      setCurrentIndex(nextIndex);
-
-      requestAnimationFrame(() => {
-        const outgoing = leaveRef.current;
-        const incoming = mainRef.current;
-
-        const tl = gsap.timeline({
-          onComplete: () => {
-            setLeavingIndex(null);
-            busyRef.current = false;
-            if (outgoing) gsap.set(outgoing, { clearProps: 'opacity,transform' });
-          },
-        });
-
-        if (outgoing) {
-          tl.to(
-            outgoing,
-            {
-              xPercent: direction * 12,
-              opacity: 0,
-              duration: 0.45,
-              ease: 'power2.in',
-            },
-            0
-          );
-          const outAttrib = outgoing.querySelector<HTMLElement>('[data-testimonial-attrib]');
-          if (outAttrib) {
-            tl.to(outAttrib, { opacity: 0, duration: 0.22, ease: 'power2.in' }, 0);
-          }
-        }
-
-        if (incoming) {
-          tl.fromTo(
-            incoming,
-            { xPercent: direction * -12, opacity: 0 },
-            {
-              xPercent: 0,
-              opacity: 1,
-              duration: 0.65,
-              ease: 'back.out(1.3)',
-            },
-            0.05
-          );
-
-          const inAvatar = incoming.querySelector<HTMLElement>('[data-testimonial-avatar]');
-          if (inAvatar) {
-            tl.fromTo(
-              inAvatar,
-              { opacity: 0, scale: 0.6 },
-              {
-                opacity: 1,
-                scale: 1,
-                duration: 0.5,
-                ease: 'back.out(2)',
-              },
-              0.15
-            );
-          }
-
-          const inAttrib = incoming.querySelector<HTMLElement>('[data-testimonial-name]');
-          if (inAttrib) {
-            tl.fromTo(
-              inAttrib,
-              { opacity: 0, y: 15 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.5,
-                ease: 'power2.out',
-              },
-              0.2
-            );
-          }
-        }
-      });
-    },
-    [currentIndex, total]
-  );
-
-  const handleNext = useCallback(() => goTo((currentIndex + 1) % total), [goTo, currentIndex, total]);
-  const handlePrev = useCallback(
-    () => goTo((currentIndex - 1 + total) % total),
-    [goTo, currentIndex, total]
-  );
+  const cardRefs = useRef<Array<HTMLElement | null>>([]);
+  const [visible, setVisible] = useState(false);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = rootRef.current;
+    if (!el) return;
 
-    const ctx = gsap.context(() => {
-      const lines = Array.from(root.querySelectorAll<HTMLElement>('[data-testimonial-line]'));
-      const card = root.querySelector<HTMLElement>('[data-testimonial-card]');
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setVisible(true);
+      return;
+    }
 
-      gsap.set(lines, { y: '115%', opacity: 0 });
-      if (card) {
-        gsap.set(card, {
-          opacity: 0,
-          scale: 0.4,
-          y: 20,
-          transformOrigin: 'center center',
-        });
-      }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: root,
-          start: 'top 80%',
-          toggleActions: 'play none none none',
-          invalidateOnRefresh: true,
-        },
-      });
-      tl.timeScale(0.75);
-
-      tl.to(
-        lines,
-        {
-          y: '0%',
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'back.out(1.4)',
-        },
-        0
-      );
-
-      if (card) {
-        tl.to(
-          card,
-          {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            duration: 0.55,
-            ease: 'back.out(2.5)',
-          },
-          0.2
-        );
-      }
-    }, root);
-
-    return () => ctx.revert();
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
-  const renderPanel = (index: number) => {
-    const item = TESTIMONIALS[index];
-    return (
-      <>
-        <blockquote className={styles.testimonialQuote}>
-          <p className={`${styles.displayMedium} text-[#C83E00]`}>&ldquo;{item.quote}&rdquo;</p>
-        </blockquote>
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (prefersReduced || !finePointer) return;
 
-        <div
-          data-testimonial-attrib
-          className={`${styles.testimonialAttrib} mt-8 flex items-center gap-4 border-t border-[#FF5400]/25 pt-6`}
-        >
-          <span data-testimonial-avatar className={styles.initialsChip} aria-hidden="true">
-            {initialsOf(item.client)}
-          </span>
-          <div data-testimonial-name>
-            <p className="text-lg font-semibold text-black">{item.client}</p>
-            <p className="text-sm text-[#333333]/75">
-              {item.role} • {item.company}
-            </p>
-          </div>
-        </div>
-      </>
-    );
-  };
+    const cleanups: Array<() => void> = [];
+
+    cardRefs.current.forEach((card) => {
+      if (!card) return;
+
+      gsap.set(card, { transformPerspective: 900, transformOrigin: 'center center' });
+
+      const onMove = (e: MouseEvent) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+
+        card.style.setProperty('--mx', `${px * 100}%`);
+        card.style.setProperty('--my', `${py * 100}%`);
+
+        const rotateY = (px - 0.5) * 10;
+        const rotateX = (0.5 - py) * 10;
+
+        gsap.to(card, {
+          rotateX,
+          rotateY,
+          y: -8,
+          scale: 1.02,
+          duration: 0.35,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      };
+
+      const onLeave = () => {
+        gsap.to(card, {
+          rotateX: 0,
+          rotateY: 0,
+          y: 0,
+          scale: 1,
+          duration: 0.85,
+          ease: 'elastic.out(1, 0.42)',
+          overwrite: 'auto',
+        });
+      };
+
+      card.addEventListener('mousemove', onMove);
+      card.addEventListener('mouseleave', onLeave);
+
+      cleanups.push(() => {
+        card.removeEventListener('mousemove', onMove);
+        card.removeEventListener('mouseleave', onLeave);
+        gsap.killTweensOf(card);
+      });
+    });
+
+    return () => cleanups.forEach((fn) => fn());
+  }, []);
 
   return (
     <section
       ref={rootRef}
       aria-label="Client testimonials"
-      className="w-full select-none bg-[#F8EEE8] px-6 pb-12 pt-14 lg:px-8 lg:pb-16 lg:pt-20"
+      className="w-full select-none bg-[#F8EEE8] px-6 py-12 lg:px-8 lg:py-16"
     >
-      <div className="relative mx-auto flex min-h-[60svh] w-full max-w-[1600px] flex-col items-center justify-center gap-10 rounded-[2rem] bg-[#FF5400] px-8 py-12">
-        <p className={`${styles.eyebrow} self-start text-[#FFFFFF]/80`}>Client Feedback</p>
+      <div className="relative mx-auto w-full max-w-[1600px] overflow-hidden rounded-3xl border border-[#FF5400]/20 bg-[linear-gradient(135deg,#FFF6F0_0%,#FAE3E2_48%,#F7CBB8_100%)] px-6 py-14 text-[#171717] shadow-[0_28px_70px_-28px_rgba(200,62,0,0.22)] lg:px-12 lg:py-16">
+        {/* Ambient gradient glow orbs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 -right-24 h-80 w-80 rounded-full bg-[#FF5400]/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#FF8A4C]/25 blur-3xl"
+        />
 
-        <h2 className={`${styles.displaySection} max-w-[12ch] text-center text-[#FFFFFF]`}>
-          <span className={`${styles.lineMask} -mt-[0.06em] pt-[0.06em]`}>
-            <span className={styles.lineInner} data-testimonial-line>
-              Apparently, They Like Us
-            </span>
-          </span>
-        </h2>
-
-        <div ref={stageRef} className={`${styles.testimonialStage} w-full max-w-4xl`}>
-          <div
-            key="leave-slot"
-            ref={leaveRef}
-            aria-hidden="true"
-            className={`${styles.testimonialLayer} pointer-events-none ${
-              leavingIndex !== null
-                ? 'rounded-3xl border border-[#FF5400] bg-[#FFFFFF] p-10 shadow-[0_24px_60px_rgba(0,0,0,0.18)] lg:p-12'
-                : ''
-            }`}
-          >
-            {leavingIndex !== null ? renderPanel(leavingIndex) : null}
-          </div>
-
-          <div
-            key="main-slot"
-            ref={mainRef}
-            data-testimonial-card
-            className={`${styles.testimonialLayer} rounded-3xl border border-[#FF5400] bg-[#FFFFFF] p-10 shadow-[0_24px_60px_rgba(0,0,0,0.18)] lg:p-12`}
-          >
-            <div aria-live="polite">{renderPanel(currentIndex)}</div>
-          </div>
+        {/* Header */}
+        <div className="relative z-10 border-b border-[#171717]/[0.1] pb-8">
+          <h2 className={`${styles.displaySection} text-[#171717]`}>
+            What Founders Say
+          </h2>
         </div>
 
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous testimonial"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-black text-[#F0E3DA] transition-transform duration-300 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-          >
-            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <span className="min-w-[3.5rem] text-center text-sm font-medium tabular-nums text-[#FFFFFF]">
-            {currentIndex + 1} / {total}
-          </span>
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next testimonial"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-black text-[#F0E3DA] transition-transform duration-300 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-          >
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
-        </div>
+        {/* 3-card physics + gradient spotlight deck */}
+        <div
+          className="relative z-10 mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3"
+          onMouseLeave={() => setHoveredIdx(null)}
+        >
+          {TESTIMONIALS.map((item, idx) => {
+            const isHovered = hoveredIdx === idx;
+            const isDimmed = hoveredIdx !== null && hoveredIdx !== idx;
+            return (
+              <article
+                key={item.client}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onMouseLeave={() => setHoveredIdx(null)}
+                style={{
+                  transitionDelay: visible ? `${idx * 80}ms` : '0ms',
+                }}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-7 backdrop-blur-md transition-[opacity,border-color,background-color,box-shadow] duration-300 ${
+                  visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+                } ${
+                  isHovered
+                    ? 'border-[#FF5400]/55 bg-white/95 shadow-[0_24px_50px_-16px_rgba(200,62,0,0.28)]'
+                    : isDimmed
+                      ? 'border-white/50 bg-white/65 opacity-75'
+                      : 'border-white/70 bg-white/85 shadow-[0_12px_32px_-16px_rgba(23,23,23,0.12)]'
+                }`}
+              >
+                {/* Cursor-follow amber gradient spotlight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  style={{
+                    background:
+                      'radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 84, 0, 0.14), transparent 70%)',
+                  }}
+                />
 
-        <div className="flex items-center gap-2.5">
-          {TESTIMONIALS.map((t, idx) => (
-            <button
-              key={t.client}
-              type="button"
-              onClick={() => goTo(idx)}
-              aria-label={`Show testimonial from ${t.client}`}
-              aria-current={idx === currentIndex}
-              className={`h-2.5 rounded-full transition-all duration-300 ${
-                idx === currentIndex ? 'w-7 bg-black' : 'w-2.5 bg-black/35 hover:bg-black/60'
-              }`}
-            />
-          ))}
+                <div className="relative z-10">
+                  <span
+                    aria-hidden="true"
+                    className="block font-nichrome text-4xl leading-none text-[#FF5400]"
+                  >
+                    &ldquo;
+                  </span>
+
+                  <blockquote className="mt-4">
+                    <p className="text-[15px] leading-relaxed text-[#2A2623]">
+                      {item.quote}
+                    </p>
+                  </blockquote>
+                </div>
+
+                <div className="relative z-10 mt-8 flex items-center gap-3.5 border-t border-[#171717]/[0.08] pt-5">
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold transition-colors duration-300 ${
+                      isHovered
+                        ? 'bg-[linear-gradient(135deg,#FF5400_0%,#C83E00_100%)] text-white'
+                        : 'bg-[#F0E3DA] text-[#C83E00]'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {initialsOf(item.client)}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-[#171717]">
+                      {item.client}
+                    </p>
+                    <p className="truncate font-mono text-[11px] uppercase tracking-wider text-[#5C524B]">
+                      {item.role} · {item.company}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

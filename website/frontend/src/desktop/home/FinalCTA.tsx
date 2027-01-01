@@ -27,6 +27,25 @@ export function FinalCTA() {
     const ctx = gsap.context(() => {
       const lines = Array.from(root.querySelectorAll<HTMLElement>('[data-cta-line]'));
       const rises = Array.from(root.querySelectorAll<HTMLElement>('[data-cta-rise]'));
+      const rings = Array.from(root.querySelectorAll<HTMLElement>('[data-cta-ring]'));
+
+      if (rings.length) {
+        gsap.fromTo(
+          rings,
+          { scale: 0.82, opacity: 0.35 },
+          {
+            scale: 1.08,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top bottom',
+              end: 'bottom bottom',
+              scrub: 1,
+            },
+          }
+        );
+      }
 
       gsap.set(lines, { y: '115%', opacity: 0 });
       if (rises.length) {
@@ -240,11 +259,39 @@ export function FinalCTA() {
     <section
       ref={rootRef}
       aria-label="Start a project"
-      className="w-full select-none bg-[#F8EEE8] px-6 py-12 lg:px-8 lg:py-10"
+      className="relative w-full select-none overflow-hidden border-t border-[#171717]/[0.1] bg-[#F8EEE8] px-6 py-20 lg:px-8 lg:py-24"
     >
-      <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center gap-12 text-center">
-        <p className={styles.eyebrow}>Next Step</p>
+      {/* Layered radial glow, dot-grid texture & orbital rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 75% 65% at 50% 48%, rgba(255, 84, 0, 0.13) 0%, rgba(250, 227, 226, 0.7) 48%, transparent 82%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-55"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(51, 51, 51, 0.18) 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+          WebkitMaskImage: 'radial-gradient(65% 65% at 50% 50%, #000 10%, transparent 100%)',
+          maskImage: 'radial-gradient(65% 65% at 50% 50%, #000 10%, transparent 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        data-cta-ring
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FF5400]/[0.18]"
+      />
+      <div
+        aria-hidden="true"
+        data-cta-ring
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[740px] w-[740px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#171717]/[0.08]"
+      />
 
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col items-center gap-8 text-center">
         <h2 className={`${styles.displayHero} max-w-[14ch] text-[#333333]`}>
           <span className={`${styles.ctaLineMask} -mt-[0.06em] pt-[0.06em]`}>
             <span className={styles.ctaLine} data-cta-line>

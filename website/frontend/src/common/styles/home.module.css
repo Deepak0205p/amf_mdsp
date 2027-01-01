@@ -144,7 +144,7 @@
 .heroBand {
   position: relative;
   width: 100%;
-  height: clamp(240px, 32vw, 440px);
+  height: clamp(220px, 26vw, 340px);
   overflow: hidden;
   background:
     radial-gradient(58% 72% at 76% 38%, rgba(255, 84, 0, 0.34) 0%, rgba(255, 84, 0, 0) 62%),

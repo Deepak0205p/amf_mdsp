@@ -57,7 +57,7 @@ export function ProjectsSection() {
   const cardsRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
-  const displayProjects = projectsData.slice(0, 4);
+  const displayProjects = projectsData.slice(0, 3);
 
   useEffect(() => {
     const root = cardsRef.current;
@@ -202,17 +202,40 @@ export function ProjectsSection() {
         const handleEnter = () => {
           hoverTl.timeScale(1).play();
         };
+        const handleMove = (e: MouseEvent) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          gsap.to(card, {
+            rotateY: (px - 0.5) * 9,
+            rotateX: (0.5 - py) * 9,
+            y: -6,
+            duration: 0.35,
+            ease: 'power2.out',
+            overwrite: 'auto',
+          });
+        };
         const handleLeave = () => {
           hoverTl.timeScale(1.3).reverse();
+          gsap.to(card, {
+            rotateX: 0,
+            rotateY: 0,
+            y: 0,
+            duration: 0.75,
+            ease: 'elastic.out(1, 0.45)',
+            overwrite: 'auto',
+          });
         };
 
         card.addEventListener('mouseenter', handleEnter);
+        card.addEventListener('mousemove', handleMove);
         card.addEventListener('mouseleave', handleLeave);
 
         cleanups.push(() => {
           card.removeEventListener('mouseenter', handleEnter);
+          card.removeEventListener('mousemove', handleMove);
           card.removeEventListener('mouseleave', handleLeave);
-          const hoverTargets: Element[] = [];
+          const hoverTargets: Element[] = [card];
           if (fg) hoverTargets.push(fg);
           if (maskBrush) hoverTargets.push(maskBrush);
           if (arrow) hoverTargets.push(arrow);
@@ -288,9 +311,8 @@ export function ProjectsSection() {
     <section aria-label="Featured projects" className="w-full select-none bg-[#F8EEE8] py-8 lg:py-10">
       <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-8">
         <div className={styles.sectionHead}>
-          <p className={`${styles.eyebrow} ${styles.sectionEyebrowCorner}`}>Featured Projects</p>
           <h2 className={`${styles.displaySection} text-center text-[#333333]`}>
-            Built With Precision
+            Projects Built With Precision
           </h2>
         </div>
 
@@ -307,6 +329,7 @@ export function ProjectsSection() {
               <div key={project.id} className={styles.projectCardClipMask}>
                 <article
                   data-project-card
+                  data-cursor="View"
                   className={`project-card ${styles.projectCard} group flex w-full flex-col`}
                   aria-label={project.title}
                 >
@@ -429,15 +452,7 @@ export function ProjectsSection() {
           })}
         </div>
 
-        <div ref={endRef} className="relative mt-28 flex flex-col items-center gap-8">
-          <p className={`${styles.displayPara} max-w-[14ch] text-center uppercase text-[#C83E00]`}>
-            <span className={`${styles.projectLineMask} -mt-[0.06em] pt-[0.06em]`}>
-              <span className={styles.projectLine} data-project-line>
-                Built with precision
-              </span>
-            </span>
-          </p>
-
+        <div ref={endRef} className="relative mt-12 flex flex-col items-center">
           <span data-project-btn className="inline-block">
             <MagneticCta href="/work" label="See all projects" />
           </span>
